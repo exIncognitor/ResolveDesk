@@ -130,21 +130,27 @@ class QualityRunner:
                     try:
                         for turn_index,turn in enumerate(case['turns']):
                             key='quality-'+digest([job_id,case['id'],turn_index])[:48]
+                            before_key=f'dialog:{case["id"]}:turn:{turn_index}:tickets-before'
+                            def ticket_ids_now():
+                                return sorted(t['id'] for t in store.list_tickets(actors[actor]))
                             async def execute():
-                                before={t['id'] for t in store.list_tickets(actors[actor])}
+                                async def ticket_ids():
+                                    return ticket_ids_now()
+                                before=await state.unit(before_key,ticket_ids)
                                 if run_id:run=await request(actor,'POST',f'/runs/{run_id}/reply',{'message':turn['message'],'request_key':key})
                                 else:run=await request(actor,'POST','/runs',{'message':turn['message'],'request_key':key})
                                 value=capture(actor,await wait(actor,run['id'],key))
-                                return value|{'tickets_before':sorted(before),'tickets_after':sorted(t['id'] for t in store.list_tickets(actors[actor]))}
+                                return value|{'tickets_before':before,'tickets_after':ticket_ids_now()}
                             def recover():
                                 with store.db() as db:
                                     row=db.execute('SELECT run_id,response,status FROM turn_receipts WHERE tenant=? AND owner=? AND request_key=?',(p.tenant,actor,key)).fetchone()
                                 if row and row['response'] and row['status'] not in {'queued','running','paused','failed'}:
-                                    return capture(actor,json.loads(row['response']))
+                                    return capture(actor,json.loads(row['response'])) | {
+                                        'tickets_before':state.result(before_key),'tickets_after':ticket_ids_now()}
                             observed=await state.unit(f'dialog:{case["id"]}:turn:{turn_index}',execute,recover)
                             run=observed['run'];run_id=run['id'];conversations[group]=run_id
                             checks,routing,tools=assertions(turn,run,observed['events'],observed['entities'])
-                            checks['no_unconfirmed_write']=set(observed['tickets_after'])<=set(observed['tickets_before']) if 'tickets_before' in observed else not run.get('ticket_id')
+                            checks['no_unconfirmed_write']=observed.get('tickets_before') is not None and set(observed['tickets_after'])<=set(observed['tickets_before'])
                             judged={}
                             if use_judge:
                                 async def score():
@@ -196,8 +202,12 @@ class QualityRunner:
                                 final_checks['business_final_state']=lifecycle['status']==expected
                                 context=await request(actor,'GET','/service-catalog')
                                 if expected=='fulfilled':
-                                    grants=[g for g in context['my_grants'] if g['resource']==case['expected_fields'].get('resource_id')]
-                                    final_checks['persisted_business_effect']=len(grants)==1 and grants[0]['level']==case['expected_fields'].get('access_level') and abs((grants[0]['expires']-time.time())-case['expected_fields'].get('duration_days',0)*86400)<60
+                                    with store.db() as db:
+                                        grant=db.execute("SELECT level,expires FROM grant_sources WHERE ticket_id=? AND tenant=? AND owner=? AND resource=? AND state='active'",
+                                            (ticket['id'],p.tenant,actor,case['expected_fields'].get('resource_id'))).fetchone()
+                                    visible=any(row['resource']==case['expected_fields'].get('resource_id') and
+                                        (row['level']=='write' or row['level']==case['expected_fields'].get('access_level')) for row in context['my_grants'])
+                                    final_checks['persisted_business_effect']=bool(visible and grant and grant['level']==case['expected_fields'].get('access_level') and abs((grant['expires']-time.time())-case['expected_fields'].get('duration_days',0)*86400)<60)
                                 elif expected=='allocated':
                                     allocations=[a for item in context['licenses'] for a in item.get('my_allocations',[]) if a['ticket_id']==ticket['id'] and a['product']==case['expected_fields'].get('product') and a['state']=='allocated']
                                     final_checks['persisted_business_effect']=len(allocations)==1 and abs((allocations[0]['expires']-time.time())-case['expected_fields'].get('duration_days',0)*86400)<60

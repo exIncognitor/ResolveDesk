@@ -1,0 +1,57 @@
+{
+  "model": "controlled protocol fixture",
+  "window": 16384,
+  "scenarios_sha256": "deb0ee685d39f5425582d98e24a90531bfe941ad34cdc787c639557cb6d1529c",
+  "passed": 3,
+  "total": 8,
+  "cases": [
+    {
+      "case": "long",
+      "status": "completed",
+      "model_calls": 1,
+      "max_request_bytes": 294574,
+      "passed": false
+    },
+    {
+      "case": "repeat",
+      "status": "awaiting_input",
+      "model_calls": 5,
+      "max_request_bytes": 7163,
+      "passed": false
+    },
+    {
+      "case": "recovery",
+      "status": "completed",
+      "model_calls": 3,
+      "max_request_bytes": 6814,
+      "passed": true
+    },
+    {
+      "case": "changed",
+      "status": "completed",
+      "model_calls": 3,
+      "max_request_bytes": 6749,
+      "passed": true
+    },
+    {
+      "case": "correction",
+      "current_os": "Ubuntu",
+      "passed": true
+    },
+    {
+      "case": "colleague",
+      "current_os": "macOS",
+      "passed": false
+    },
+    {
+      "case": "temporary",
+      "current_os": "Ubuntu ",
+      "passed": false
+    },
+    {
+      "case": "mixed",
+      "current_os": "macOS",
+      "passed": false
+    }
+  ]
+}

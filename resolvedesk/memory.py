@@ -13,6 +13,7 @@ import re
 import uuid
 
 from resolvedesk.store import Principal, digest, encode
+from resolvedesk.environment_memory import personal_os
 from resolvedesk.tracing import redact_text
 
 
@@ -248,12 +249,14 @@ class ScopedMemory:
 
     def _explicit_facts(self, rows):
         facts = []
-        patterns = {"os":r"(?i)(?<![a-z0-9_])(?:Windows\s*(?:10|11)|Ubuntu\s*[\d.]*|macOS\s*[\w.]*)",
-                    "ide":r"(?i)(?<![a-z0-9_])(?:IntelliJ(?:\s+IDEA)?|VS\s*Code|PyCharm|Eclipse)(?![a-z0-9_])"}
+        patterns = {"ide":r"(?i)(?<![a-z0-9_])(?:IntelliJ(?:\s+IDEA)?|VS\s*Code|PyCharm|Eclipse)(?![a-z0-9_])"}
         for row in rows:
             if row["role"] != "user":
                 continue
             text = safe_text(row["content"], 4000)
+            os_fact = personal_os(text, row["seq"])
+            if os_fact:
+                facts.append(os_fact)
             for field, pattern in patterns.items():
                 for match in re.finditer(pattern,text):
                     if re.search(r"不是|不用|不使用|不再用|不喜欢|不要用",text[max(0,match.start()-8):match.start()]):
@@ -285,6 +288,12 @@ class ScopedMemory:
             if quote not in sources[seq]["content"] or value.strip() not in quote or safe_text(quote,240) != quote or "[REDACTED]" in quote:
                 continue
             if re.search(r"(?i)密码|验证码|token|secret|api.?key|password",quote):
+                continue
+            if category == "environment" and field == "os":
+                # Validate the whole user clause even if a model quoted only the OS name.
+                explicit = personal_os(safe_text(sources[seq]["content"],4000), seq)
+                if explicit and explicit["value"].casefold() == value.strip().casefold():
+                    result.append(explicit)
                 continue
             result.append({"category":category,"field":field,"value":value.strip(),"source_seq":seq,"quote":quote})
         return result
@@ -442,8 +451,16 @@ class ScopedMemory:
             gaps = [dict(r) for r in db.execute("SELECT seq,role,content FROM messages WHERE run_id=? AND seq>? AND seq<? ORDER BY seq DESC LIMIT 12",
                 (run_id,upto,recent[0]["seq"] if recent else 0))][::-1]
             profile = self._profile(db,p)
+            os_seq = db.execute("SELECT MAX(source_seq) FROM memory_facts WHERE tenant=? AND owner=? AND category='environment' AND field='os'", (p.tenant,p.user)).fetchone()[0] or 0
+            # A foreground correction is authoritative before asynchronous maintenance catches up.
+            for message in recent:
+                if message["role"] == "user" and message["seq"] > os_seq:
+                    correction = personal_os(safe_text(message["content"],4000), message["seq"])
+                    if correction:
+                        profile["os"] = correction["value"]
+                        os_seq = correction["source_seq"]
             indexed = db.execute("SELECT COALESCE(SUM(indexed_generation),0) FROM memory_runs WHERE tenant=? AND owner=?",(p.tenant,p.user)).fetchone()[0]
-        scope = ["memory-v2",p.tenant,p.user,run_id,recent[-1]["seq"] if recent else 0,user[0] if user else 0,upto,
+        scope = ["memory-v4",p.tenant,p.user,run_id,recent[-1]["seq"] if recent else 0,user[0] if user else 0,upto,
                  self.embedding.identity if self.embedding else "none",indexed]
         errors = [] if queued else ["maintenance_queue_full"]
         if self.coordination:
@@ -473,12 +490,26 @@ class ScopedMemory:
             "working_messages":[{**r,"content":safe_text(r["content"],450)} for r in recent],
             "relevant_history":recalled,"degraded":bool(errors),"errors":errors,"cache_hit":False,
             "backend":"chroma-private" if self.vector_index else "offline-exact" if self.store.backend=="sqlite" else "unavailable"}
+        if profile.get("os") and os_seq:
+            result["current_environment"] = {"os":profile["os"], "source_seq":os_seq,
+                "scope":"本人长期设备；摘要和召回内容记录历史，当前请求指定其他设备时以当前原话为准。"}
         # Keep the shared paid-call 64KB input limit viable for specialist tools,
         # business context and source excerpts outside this memory envelope.
-        while len(encode(result).encode())>16000:
+        size = len(encode(result).encode())
+        while size > 16000:
             for item in result["working_messages"]+result["relevant_history"]:
                 item["content"]=item["content"][:max(60,len(item["content"])*3//4)]
             result["summary"]=result["summary"][:max(500,len(result["summary"])*3//4)]
+            reduced = len(encode(result).encode())
+            if reduced == size:
+                # All excerpts reached their floors. Legacy profile fields
+                # may be larger than current source-backed facts allow.
+                if not profile:
+                    raise ValueError("Memory metadata exceeds the context budget")
+                largest = max(profile, key=lambda key: len(encode({key: profile[key]}).encode()))
+                del profile[largest]
+                reduced = len(encode(result).encode())
+            size = reduced
         if self.coordination and not errors:
             try:
                 await self.coordination.set_json(scope,result,ttl=1800)

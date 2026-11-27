@@ -11,6 +11,7 @@ import uuid
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.model_client import ModelClient, model_identity, model_scope
+from resolvedesk.harness import ContextTooLarge, OUTPUT_RESERVE, bounded_request, read_signature
 from resolvedesk.store import Conflict, encode
 
 
@@ -208,11 +209,19 @@ class DeskAgent:
         for step in range(state["step"],5):
             if self.store.get_run(p, run_id)["status"] != "running":
                 return
+            if state.get("stalled"):
+                break
             if state.get("pending"):
                 blocks,stop_reason = state["pending"]["blocks"],state["pending"]["stop_reason"]
             else:
                 await self._validate_sources(p,sources)
-                kwargs = dict(model=getattr(self.client,"model","deepseek-flash"),max_tokens=1536,temperature=0,system=system,messages=messages,tools=tools,tool_choice={'type':'any'},thinking={'type':'disabled'})
+                try:
+                    prompt, turns, budget = bounded_request(system, messages, tools, state.get("context", {}))
+                except ContextTooLarge:
+                    self.store.finish(p,run_id,"awaiting_input","当前问题的必要资料超出模型窗口。请指定要处理的单个问题或手册章节。","context_limit")
+                    return
+                self.store.event(p,run_id,"context_budget",dict(budget, step=step+1))
+                kwargs = dict(model=getattr(self.client,"model","deepseek-flash"),max_tokens=OUTPUT_RESERVE,temperature=0,system=prompt,messages=turns,tools=tools,tool_choice={'type':'any'},thinking={'type':'disabled'})
                 if self.services and hasattr(self.client.messages,"stream"):
                     async with self.client.messages.stream(**kwargs) as stream:
                         buffer = ""
@@ -378,8 +387,14 @@ class DeskAgent:
                     try:self.store.trace_tool(p,run_id,run.get('turn_key'),trace)
                     except Exception:pass  # Trace failure cannot undo an answer or a confirmed draft.
             messages.append({"role": "user", "content": outputs})
+            signature = read_signature(calls, outputs)
+            state["stalled"] = signature is not None and signature == state.get("last_read_signature")
+            state["last_read_signature"] = signature
             state.update(step=step+1,pending=None,messages=messages,sources=sources)
             self.store.checkpoint(p,run_id,state)
+        if state.get("stalled"):
+            self.store.finish(p,run_id,"awaiting_input","连续两次查询返回了相同资料。请补充新的现象、错误码或要核对的具体对象。","no_progress")
+            return
         self.store.finish(p, run_id, "awaiting_input", "已达到本轮处理上限，请补充具体故障信息或明确是否需要准备工单。")
 
     async def _bootstrap(self,p,run_id,run,history,state):

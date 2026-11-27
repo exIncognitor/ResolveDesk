@@ -157,6 +157,7 @@ npm --prefix frontend run build
 | 从新机器启动 | [首次启动指南](docs/GETTING_STARTED.md) |
 | 体验三条完整流程 | [业务演示](docs/BUSINESS_DEMOS.md) |
 | 沿代码理解架构 | [当前架构](docs/CURRENT_ARCHITECTURE.md) |
+| 查看 Agent 如何控制上下文、停止重复查询及纠正记忆 | [实现与逐项对照实验](docs/AGENT_HARNESS.md) |
 | 导入、审核和发布知识 | [知识发布操作](docs/KNOWLEDGE_PUBLICATION.md) |
 | 了解模块覆盖与技术范围 | [功能清单](docs/FEATURE_STATUS.md) · [技术范围](docs/TECHNICAL_SCOPE.md) |
 | 接入 MCP 或使用 CLI | [MCP接入](docs/MCP_MIGRATION_2026-10-27.md) · [API与CLI](docs/API_CLI_MIGRATION_2026-10-27.md) |
