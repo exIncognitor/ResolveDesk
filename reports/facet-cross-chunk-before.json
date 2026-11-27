@@ -1,0 +1,183 @@
+{
+  "scope": "Real ASGI /runs and polling, fixed network route, native hybrid without rewrite/rerank, local E5, CPU GGUF decisions. Synthetic texts; offsets and required facts checked against current SQL citations.",
+  "suite": "cross-chunk",
+  "fixture_sha256": "1b2158e52da59d77809f645618aeca9f31a64f0c1640ce009e5ede10edc4d401",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "holdout_passed": 6,
+  "holdout_total": 8,
+  "all_expected_bindings_verified": false,
+  "holdout_calls": 7,
+  "holdout_p95_s": 12.453,
+  "development_passed": false,
+  "results": [
+    {
+      "id": "qinghe-replay",
+      "split": "development",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_joint_decision",
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "passed": false,
+      "calls": 3,
+      "latency_s": 13.516,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "sync-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        true,
+        true
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "answer"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 11.89,
+      "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-ca2b16574eff774b1814dbc6]\n\n青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-d9e6e860804c31b1d862e95b]"
+    },
+    {
+      "id": "sync-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 0,
+      "latency_s": 0.204,
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。"
+    },
+    {
+      "id": "proxy-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        true,
+        true
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "answer"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 10.281,
+      "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-b324375bbff6b438aace1616]\n\n白露代理交接前必须取得两次相同的出口标签。 [C-0ed7f0c0e4c0c8a508cd0671]"
+    },
+    {
+      "id": "proxy-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 10.484,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "dns-both",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 12.235,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "dns-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 12.265,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "agent-both",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 12.453,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "agent-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 12.36,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    }
+  ]
+}

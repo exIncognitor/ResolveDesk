@@ -1,12 +1,13 @@
 {
   "scope": "Real ASGI /runs and polling, fixed network route, native hybrid without rewrite/rerank, local E5, CPU GGUF decisions. Synthetic texts; offsets and required facts checked against current SQL citations.",
+  "suite": "short-manuals",
   "fixture_sha256": "621401571ca5a0b5fce68062936b76ef924e09e7d6f310017a14a0633305efd5",
   "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
   "holdout_passed": 8,
   "holdout_total": 8,
   "all_expected_bindings_verified": true,
   "holdout_calls": 1,
-  "holdout_p95_s": 1.704,
+  "holdout_p95_s": 2.0,
   "development_passed": true,
   "results": [
     {
@@ -28,8 +29,8 @@
         "answer"
       ],
       "passed": true,
-      "calls": 1,
-      "latency_s": 1.125,
+      "calls": 0,
+      "latency_s": 0.281,
       "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-d9e6e860804c31b1d862e95b]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-ca2b16574eff774b1814dbc6]"
     },
     {
@@ -51,7 +52,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.266,
+      "latency_s": 0.204,
       "answer": "启动白榆网关恢复前，请抄录控制台中的同步代号。 [C-bd380de9f89eaaa8bb0007ac]\n\n确认恢复完成的条件是连续四轮收到绿色回执。 [C-bd380de9f89eaaa8bb0007ac]"
     },
     {
@@ -73,7 +74,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.266,
+      "latency_s": 0.25,
       "answer": "只有两块状态面板都显示已送达，才可结束本轮验证。 [C-7b07884d6adbf0c22196d916]\n\n开始墨竹终端回传之前，在记录表填入本轮交接编号。 [C-7b07884d6adbf0c22196d916]"
     },
     {
@@ -95,7 +96,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.297,
+      "latency_s": 0.265,
       "answer": "雾港代理进入检查前，需要保存出口签名。 [C-c78cf95c555783dbcb7d77b9]\n\n结束观察的条件为两条探针均返回就绪。 [C-c78cf95c555783dbcb7d77b9]"
     },
     {
@@ -138,7 +139,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.281,
+      "latency_s": 0.25,
       "answer": "开始墨竹终端回传之前，在记录表填入本轮交接编号。 [C-7b07884d6adbf0c22196d916]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。"
     },
     {
@@ -159,7 +160,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.25,
+      "latency_s": 0.235,
       "answer": "结束观察的条件为两条探针均返回就绪。 [C-c78cf95c555783dbcb7d77b9]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。"
     },
     {
@@ -175,7 +176,7 @@
       ],
       "passed": true,
       "calls": 0,
-      "latency_s": 0.234,
+      "latency_s": 0.203,
       "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。"
     },
     {
@@ -190,7 +191,7 @@
       ],
       "passed": true,
       "calls": 1,
-      "latency_s": 1.704,
+      "latency_s": 2.0,
       "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
     }
   ]

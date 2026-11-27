@@ -1,6 +1,7 @@
 """Exercise the network-diagnostic HTTP path with local E5 and an in-process GGUF model."""
 import argparse
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import logging
@@ -31,26 +32,33 @@ class LocalDecisionModel:
     def __init__(self, model_path):
         from llama_cpp import Llama
         self.llm = Llama(model_path=str(model_path), n_ctx=8192, n_threads=4, seed=19, verbose=False)
-        self.lock = asyncio.Lock()
+        # Cancelling an asyncio task cannot interrupt native GGUF inference.
+        # Keep selection and close serialized even after a request times out.
+        self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="gguf-eval")
+        self.closed = False
         self.messages = self
         self.calls = 0
 
     async def create(self, *, system, messages, max_tokens, **kwargs):
-        async with self.lock:
-            self.calls += 1
-            result = await asyncio.to_thread(self.llm.create_chat_completion,
-                messages=[{"role":"system","content":system}, *messages],
-                temperature=0, max_tokens=max_tokens)
+        self.calls += 1
+        def generate():
+            return self.llm.create_chat_completion(messages=[{"role":"system","content":system}, *messages],
+                temperature=0,max_tokens=max_tokens)
+        result = await asyncio.get_running_loop().run_in_executor(self.executor,generate)
         choice = result["choices"][0]
         return SimpleNamespace(stop_reason="end_turn" if choice["finish_reason"]=="stop" else "max_tokens",
             content=[{"type":"text","text":choice["message"]["content"]}],usage=SimpleNamespace(**result["usage"]))
 
     async def close(self):
-        self.llm.close()
+        if self.closed:
+            return
+        self.closed = True
+        await asyncio.get_running_loop().run_in_executor(self.executor,self.llm.close)
+        self.executor.shutdown(wait=True)
 
 
 def evaluate(args):
-    logging.getLogger('httpx').setLevel(logging.WARNING)
+    logging.disable(logging.INFO)
     fixture = ROOT / "evaluation/facet_holdout_v1.json"
     dataset = json.loads(fixture.read_text(encoding="utf8"))
     development = json.loads((ROOT/"evaluation/diagnostic_cross_chunk_v1.json").read_text(encoding="utf8"))
@@ -60,6 +68,12 @@ def evaluate(args):
     cases = [{"id":"qinghe-replay","doc":sample["document_id"],
         "q":"在 Windows 11 上运行青禾同步，我要留存哪个起始标识？等多久才算观察完成？",
         "facts":["批次指纹","连续三个周期均显示已对齐"]}, *dataset["cases"]]
+    if args.suite == "cross-chunk":
+        fixture = ROOT/"evaluation/diagnostic_cross_chunk_v1.json"
+        manuals = [(m["document_id"], m["title"], m["content"]) for m in development["manuals"]]
+        cases = [cases[0]] + [{"id":case["id"],"doc":next(iter(case["documents"]),None),
+            "q":case["query"],"facts":case["anchors"],"missing":case["expect"]=="no_instruction"}
+            for case in development["cases"]]
     model = LocalDecisionModel(args.model)
     rows = []
     with TemporaryDirectory(prefix="resolvedesk-facet-") as temp:
@@ -99,6 +113,7 @@ def evaluate(args):
                     decision = next((e["payload"] for e in reversed(events) if e["kind"]=="diagnostic_retrieval"),{})
                     cites = set(re.findall(r"\[(C-[0-9a-f]{24})\]", answer))
                     excerpts = []
+                    verified_spans = {}
                     valid = cites == set(decision.get("citations", []))
                     for cid in cites:
                         hit = kb.citation(EMPLOYEE,cid)
@@ -106,14 +121,15 @@ def evaluate(args):
                             left,right=span["start"]-hit["start"],span["end"]-hit["start"]
                             value=hit["content"][left:right]
                             valid &= (0<=left<right<=len(hit["content"]) and value in answer and hit["document_id"]==case["doc"])
+                            if valid:
+                                verified_spans[cid,span["start"],span["end"]] = value
                             excerpts.append(value)
                     bindings = decision.get("facet_bindings", [])
                     bound_facts = []
                     for i,fact in enumerate(case["facts"]):
                         matches = [b for b in bindings if b["index"] == i and b["citation"] in cites]
-                        bound_facts.append(any(fact in kb.citation(EMPLOYEE,b["citation"])["content"][
-                            b["start"]-kb.citation(EMPLOYEE,b["citation"])["start"]:
-                            b["end"]-kb.citation(EMPLOYEE,b["citation"])["start"]] for b in matches))
+                        bound_facts.append(any(fact in verified_spans.get((b["citation"],b["start"],b["end"]),"")
+                                               for b in matches))
                     facts=[any(fact in text for text in excerpts) for fact in case["facts"]]
                     correct_state=run["status"]==("awaiting_input" if case.get("missing") else "completed")
                     rows.append({"id":case["id"],"split":"development" if case is cases[0] else "holdout",
@@ -126,7 +142,7 @@ def evaluate(args):
     with args.model.open("rb") as stream:
         model_digest = hashlib.file_digest(stream,"sha256").hexdigest()
     return {"scope":"Real ASGI /runs and polling, fixed network route, native hybrid without rewrite/rerank, local E5, CPU GGUF decisions. Synthetic texts; offsets and required facts checked against current SQL citations.",
-            "fixture_sha256":hashlib.sha256(fixture.read_bytes()).hexdigest(),"model_sha256":model_digest,
+            "suite":args.suite,"fixture_sha256":hashlib.sha256(fixture.read_bytes()).hexdigest(),"model_sha256":model_digest,
             "holdout_passed":sum(r["passed"] for r in rows[1:]),"holdout_total":len(times),
             "all_expected_bindings_verified":all(all(r["bound_facts"]) for r in rows),
             "holdout_calls":sum(r["calls"] for r in rows[1:]),"holdout_p95_s":times[math.ceil(.95*len(times))-1],
@@ -135,6 +151,8 @@ def evaluate(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suite",choices=("short-manuals","cross-chunk"),default="short-manuals",
+                        help="Run short procedural manuals or the archived four-manual transfer suite.")
     parser.add_argument("--model",type=Path,required=True)
     parser.add_argument("--embedding",type=Path,default=ROOT/"data/models/multilingual-e5-small")
     parser.add_argument("--out",type=Path,required=True)

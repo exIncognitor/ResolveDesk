@@ -13,9 +13,12 @@ from test_knowledge_governance import knowledge, change
 from test_resolvedesk import USER, SUPPORT
 
 
-def material(kb):
+def material(kb, *, ambiguous=False):
     suite=json.loads((Path(__file__).resolve().parents[1]/"evaluation/diagnostic_cross_chunk_v1.json").read_bytes())
     doc=suite["manuals"][0]
+    if ambiguous:
+        # Deliberately leave two unconditional preparation steps for model selection.
+        doc = doc | {"content":doc["content"].replace("复核前后如使用不同设备","开始复核时先登记设备编号")}
     kb.add_many(SUPPORT,[doc])
     change(kb,doc=doc["document_id"])
     return suite["cases"][0]
@@ -64,7 +67,7 @@ async def test_current_turn_reads_real_window_and_delivers_two_offsets(knowledge
         run,_=kb.store.create_run(USER,case["query"],"section-read")
         await agent.execute(USER,run["id"])
         final=kb.store.get_run(USER,run["id"])
-        assert final["status"]=="completed" and len(calls)==1
+        assert final["status"]=="completed" and not calls
         event=next(e for e in kb.store.events(USER,run["id"]) if e["kind"]=="diagnostic_retrieval")["payload"]
         origin = ["use_recalled_section"] if normal_search else ["read_context"]
         assert event["steps"]==origin+["check_two_questions","answer"] and len(event["citations"])==2
@@ -109,7 +112,7 @@ async def test_model_can_request_window_without_two_explicit_clauses(knowledge):
 
 @pytest.mark.asyncio
 async def test_one_supported_facet_does_not_mark_whole_request_completed(knowledge):
-    case=material(knowledge)
+    case=material(knowledge,ambiguous=True)
     initial=knowledge.search(USER,case["query"],1)
     read=AsyncMock(return_value=knowledge.citation_context(USER,initial["items"][0]["citation"]))
     model=client_with(decision(0))
@@ -122,7 +125,7 @@ async def test_one_supported_facet_does_not_mark_whole_request_completed(knowled
 @pytest.mark.asyncio
 @pytest.mark.parametrize("second_supported", [True, False])
 async def test_already_recalled_both_chunks_needs_no_context_read(knowledge, second_supported):
-    case=material(knowledge)
+    case=material(knowledge,ambiguous=True)
     initial=knowledge.search(USER,case["query"],5)
     assert len(initial["items"])==2
     model=client_with()
@@ -154,7 +157,7 @@ async def test_complete_joint_answer_preserves_both_quotes_without_extra_model_c
     result = await investigate(model, case["query"], initial, AsyncMock(), read_context=read)
     assert result[-1][-1] == "answer" and len(result[2]) == 2
     assert [x["facet_bindings"][0]["index"] for x in result[2]] == [0,1]
-    model.messages.create.assert_awaited_once()
+    model.messages.create.assert_not_awaited()
     read.assert_not_awaited()
 
 
@@ -237,3 +240,24 @@ async def test_unmentioned_field_does_not_borrow_a_different_initial_value(knowl
 async def test_extra_questions_cannot_silently_disappear():
     result = await investigate(client_with(),"记录什么，何时结束，如何交接？",{},AsyncMock())
     assert result[0] == "awaiting_input" and result[-1] == ["facet_limit"]
+
+def test_shared_text_never_eliminates_the_only_applicable_instruction():
+    from resolvedesk.diagnostic_retrieval import evidence_choices, shared_excerpts
+    from resolvedesk.retrieval import BM25Index
+    common = "检查开始前请记下设备放置位置。"
+    target = "星河采集开始前请抄录队列序列号。"
+    anchor = {"document_id":"one","content":common+"\n"+target}
+    shared = shared_excerpts(anchor,[anchor,{"document_id":"two","content":common}])
+    entries = [{"text":common},{"text":target}]
+    ranked, _ = evidence_choices("开始前要记下什么",entries,BM25Index([common,target]),shared)
+    assert ranked == [1]
+    ranked, _ = evidence_choices("开始前要记下什么",entries[:1],BM25Index([common]),shared)
+    assert ranked == [0]
+
+def test_conditional_note_requires_matching_environment_for_initial_record():
+    from resolvedesk.diagnostic_retrieval import evidence_choices
+    from resolvedesk.retrieval import BM25Index
+    text = "开始前若使用备用终端，请记下交付地点。"
+    entries, index = [{"text":text}], BM25Index([text])
+    assert evidence_choices("开始前记下什么",entries,index,set(),"开始前记下什么")[0] == []
+    assert evidence_choices("开始前记下什么",entries,index,set(),"使用备用终端，开始前记下什么")[0] == [0]

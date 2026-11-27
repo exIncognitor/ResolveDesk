@@ -1,0 +1,190 @@
+{
+  "scope": "Real ASGI /runs and polling, fixed network route, native hybrid without rewrite/rerank, local E5, CPU GGUF decisions. Synthetic texts; offsets and required facts checked against current SQL citations.",
+  "suite": "cross-chunk",
+  "fixture_sha256": "1b2158e52da59d77809f645618aeca9f31a64f0c1640ce009e5ede10edc4d401",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "holdout_passed": 5,
+  "holdout_total": 8,
+  "all_expected_bindings_verified": false,
+  "holdout_calls": 8,
+  "holdout_p95_s": 12.25,
+  "development_passed": true,
+  "results": [
+    {
+      "id": "qinghe-replay",
+      "split": "development",
+      "status": "completed",
+      "facts_covered": [
+        true,
+        true
+      ],
+      "bound_facts": [
+        true,
+        true
+      ],
+      "citations_valid": true,
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 1.453,
+      "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-d9e6e860804c31b1d862e95b]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-ca2b16574eff774b1814dbc6]"
+    },
+    {
+      "id": "sync-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        false,
+        true
+      ],
+      "bound_facts": [
+        false,
+        true
+      ],
+      "citations_valid": true,
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 0.875,
+      "answer": "复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。 [C-d9e6e860804c31b1d862e95b]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-ca2b16574eff774b1814dbc6]"
+    },
+    {
+      "id": "sync-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 0,
+      "latency_s": 0.204,
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。"
+    },
+    {
+      "id": "proxy-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        false,
+        true
+      ],
+      "bound_facts": [
+        false,
+        true
+      ],
+      "citations_valid": true,
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 1.203,
+      "answer": "复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。 [C-b324375bbff6b438aace1616]\n\n白露代理交接前必须取得两次相同的出口标签。 [C-0ed7f0c0e4c0c8a508cd0671]"
+    },
+    {
+      "id": "proxy-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 12.25,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "dns-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        true,
+        true
+      ],
+      "bound_facts": [
+        true,
+        true
+      ],
+      "citations_valid": true,
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "passed": true,
+      "calls": 2,
+      "latency_s": 5.187,
+      "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-c82a6465a748edcc2bd085ad]\n\n栖木解析的采样验收条件是两组短名均返回同一条测试记录。 [C-03f84325c6c22b157c10e473]"
+    },
+    {
+      "id": "dns-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 11.828,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "agent-both",
+      "split": "holdout",
+      "status": "completed",
+      "facts_covered": [
+        false,
+        true
+      ],
+      "bound_facts": [
+        false,
+        true
+      ],
+      "citations_valid": true,
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 1.375,
+      "answer": "复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。 [C-3aff0ce64a1bebc2ef373039]\n\n云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-6d326f6a2f04d582d346e820]"
+    },
+    {
+      "id": "agent-unknown",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 11.172,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    }
+  ]
+}

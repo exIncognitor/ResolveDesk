@@ -161,14 +161,15 @@ async def investigate(client, query, initial, search, *, allow_supplement=True, 
             other_titles = {item["title"] for item in items[1:] if item["title"] != anchor["title"]}
             if any(names_manual(query,title) for title in other_titles):
                 return "awaiting_input", "问题涉及多份手册，请分别指明每个问题对应的产品。", [], steps + ["ambiguous_manual"]
+            background = shared_excerpts(anchor,items)
             if 0 in expandable:
-                return await investigate_facets(client, query, facets, anchor, read_context)
+                return await investigate_facets(client, query, facets, anchor, read_context, background)
             rows = [anchor]
             if plan_recalled:
                 rows.extend(item for item in items[1:] if adjacent(anchor, item)
                             and item["publication"] == anchor["publication"])
             origin = ["use_recalled_section"] if len(rows) > 1 else []
-            return await select_facets(client, query, facets, anchor, rows, steps + origin)
+            return await select_facets(client, query, facets, anchor, rows, steps + origin, background)
         instructions = SYSTEM
         if expandable:
             instructions += '\n若命中片段只给出了部分依据、完整回答需要该节相邻原文，选择 {"action":"read_context","index":0}，index 必须选可展开的候选。'
@@ -313,19 +314,19 @@ def asks_for_live_value(query):
     return False
 
 
-async def investigate_facets(client, query, facets, anchor, read_context):
+async def investigate_facets(client, query, facets, anchor, read_context, background):
     try:
         rows = verified_window(query,anchor,await read_context(anchor["citation"]))
     except KeyError:
         return "awaiting_input",NO_EVIDENCE,[],["read_context","source_changed"]
     if not rows:
         return "awaiting_input",NO_EVIDENCE,[],["read_context","context_unavailable"]
-    return await select_facets(client, query, facets, anchor, rows, ["read_context"])
+    return await select_facets(client, query, facets, anchor, rows, ["read_context"], background)
 
 
 # Procedural cues narrow the candidates for common runbook questions. They
 # describe the type of fact requested, never a product or an answer value.
-CAPTURE = re.compile(r"留存|抄[录下写]|记下|要记|填写|填入|保存|起始标识|最初.{0,5}记录")
+CAPTURE = re.compile(r"留存|抄[录下写]|记下|要记|填写|填入|保存|起始|初始|最初|首项|第一项记录|开始.{0,8}记录")
 FINISH = re.compile(r"结束|算.{0,3}完成|确定.{0,4}完成|确认.{0,4}完成|验收条件")
 GENERIC = set(terms("什么 怎样 哪个 是否 如何 应该 需要 何时 多少 Windows 11 之前 可以 这个 那个 条件"))
 
@@ -340,7 +341,14 @@ def names_manual(query, title):
 FIELD_TYPES = (r"端口|port", r"地址|IP地址", r"主机名|hostname", r"版本号", r"证书|certificate")
 
 
-def evidence_choices(focus, entries, index):
+def shared_excerpts(anchor, items):
+    """Normalized quotations found in other accessible manuals of this retrieval."""
+    return {part["text"].casefold() for item in items
+            if item.get("document_id") != anchor.get("document_id")
+            for part in evidence_spans(item["content"])}
+
+
+def evidence_choices(focus, entries, index, background, query_context=""):
     ranked = index.scores(focus)
     role = FINISH if FINISH.search(focus) else CAPTURE if CAPTURE.search(focus) else None
     cues = set(terms(focus)) - GENERIC
@@ -356,15 +364,25 @@ def evidence_choices(focus, entries, index):
         if role is FINISH:
             semantic = semantic and bool(re.search(r"要等|只有|条件[是为]|后.{0,3}结束|才[可算能]|直到|即[可为]",text))
         if role is CAPTURE:
-            semantic = semantic and bool(re.search(r"前|开始|起始|先|首先",text))
+            semantic = semantic and bool(re.search(r"前|开始|起始|初始|最初|第一项|先",text))
+            # Conditional instructions apply only when the user supplied that
+            # condition. A side note about a different setup is not a prerequisite.
+            condition = re.search(r"(?:如果|假如|若|如(?=使用|遇到|更换))([^，,。；;]+)[，,]",text)
+            if condition and condition[1] not in query_context:
+                continue
         shared = {t for t in cues.intersection(terms(text)) if len(t) >= 2}
         if semantic or (not role and shared):
             choices.append((semantic,ranked[i],i))
+    # A product-specific question should prefer instructions distinctive to
+    # this manual. Keep common procedures available if they are all we have.
+    specific = [choice for choice in choices if entries[choice[2]]["text"].casefold() not in background]
+    if specific:
+        choices = specific
     choices.sort(reverse=True)
     return [i for _,_,i in choices[:6]], bool(len(choices)==1 and choices[0][0])
 
 
-async def select_facets(client, query, facets, anchor, rows, steps):
+async def select_facets(client, query, facets, anchor, rows, steps, background):
     spans = [applicable_spans(query, row) for row in rows]
     entries = [dict(index=i,span=j,text=part["text"]) for i,parts in enumerate(spans) for j,part in enumerate(parts)]
     index = BM25Index([entry["text"] for entry in entries])
@@ -374,7 +392,7 @@ async def select_facets(client, query, facets, anchor, rows, steps):
     async def select(focus):
         if asks_for_live_value(focus):
             return None, "live_state_required"
-        ranked, certain = evidence_choices(focus, entries, index)
+        ranked, certain = evidence_choices(focus, entries, index, background, query)
         if not ranked:
             return None, "no_support"
         choice = 1

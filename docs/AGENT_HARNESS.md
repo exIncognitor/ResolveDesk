@@ -8,7 +8,7 @@
 
 ## 什么时候提前停，什么时候允许重试
 
-主循环最多五步。连续两轮内置只读工具的名称、参数与有效结果相同，进入等待补充状态，原因为 `no_progress`。检索比对引用和内容，排除缓存标志与延迟的干扰。失败、降级和外部工具调用不触发这个判断。指纹与停止标志跟当前轮次一起保存，中断恢复后能继续识别已经发生的停滞。若下一次查询是在等待一个会自行变化的外部状态，应使用有截止时间的专门轮询机制。[中断恢复测试](../tests/test_agent_harness.py)
+主循环最多五步。连续成功读取期间，当前内置只读工具没有提供此前未见的证据时，进入等待补充状态，原因为 `no_progress`。检索比对引用和内容，排除缓存标志与延迟的干扰。失败、降级和外部工具调用不触发这个判断。指纹与停止标志跟当前轮次一起保存，中断恢复后能继续识别已经发生的停滞。若下一次查询是在等待一个会自行变化的外部状态，应使用有截止时间的专门轮询机制。[中断恢复测试](../tests/test_agent_harness.py)
 
 ## 用户改口时如何读取记忆
 
@@ -55,7 +55,7 @@ python -m pytest -q tests/test_agent_section_read.py tests/test_agent_harness.py
 | --- | ---: | ---: |
 | 三册新手册上的八题通过数 | 2/8 | 8/8 |
 | 八题的模型决策调用 | 6 | 1 |
-| 本机八题的 P95（即最慢一题） | 6.750 秒 | 1.704 秒 |
+| 本机八题的 P95（即最慢一题） | 6.750 秒 | 2.000 秒 |
 | 另计的跨段开发回放 | 0/1 | 1/1 |
 
 真实请求经过 FastAPI、任务执行、原生混合检索及 SQL 引用复核；意图固定为网络排障，关闭改写和重排，向量使用本机 E5。新手册是人工编写的合成资料，集中考察准备项、完成条件、混合实时值与平台冲突。八题不代表全部企业问题，单次计时也不足以估算并发延迟。[题集](../evaluation/facet_holdout_v1.json) · [对照逐题记录](../reports/facet-http-before.json) · [本次逐题记录](../reports/facet-http-after.json)
@@ -67,3 +67,11 @@ python -m pytest -q tests/test_agent_section_read.py tests/test_agent_harness.py
 - 本人明确说“工作电脑从 Windows 11 换成 Ubuntu 24”会更新当前系统。“已经不用 Windows 11”只撤销对应的值。SQL 按租户、用户、标准化系统值保存最新撤销序号，读取时和最新明确设置比较。较早异步任务重放不能复活旧值，后来重新确认可以重新启用。这处理的是当前设备画像，历史消息仍可追溯。[原话解析](../resolvedesk/environment_memory.py) · [SQL 读写](../resolvedesk/memory.py)
 
 LlamaIndex 的子问题引擎可以把问题交给多个查询工具；ResolveDesk 目前限定单一适用手册和两项显式问题，强调每项摘录可复核。LangGraph 提供通用持久化图执行和线程状态，OpenAI Agents SDK 提供通用运行循环，本文指标只评估本项目的这些特定行为。尚无相同任务的框架横评。[LlamaIndex 源码](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/sub_question_query_engine.py) · [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence) · [OpenAI Agents SDK 运行机制](https://openai.github.io/openai-agents-python/running_agents/)
+
+### 换成长手册会发生什么
+
+在同一 HTTP 入口改用 `--suite cross-chunk`，四份手册含有相同的交接说明。四道题要求从同一节的不同位置各取两个事实，四道询问设备或企业的实时值，继续单列青禾开发回放。对照版本通过 **6/8**；第一版逐项核验通过 **5/8**。其中三题引用的确是真原文，却把「记下设备区别」错配给产品专用的起始标识。[原始对照](../reports/facet-cross-chunk-before.json) · [保留的回归记录](../reports/facet-cross-chunk-first-candidate.json)
+
+最终版本优先选用能区分目标手册的适用原文，只有共用说明时仍保留该依据。对起始记录类问题，带有「若使用备用终端」一类先决条件的指引，需要当前问题提供匹配的条件。初始标记也可以用名词句陈述。八题回归通过 **8/8**，证据绑定全部通过，模型调用 6 次，本机最慢一题 12.516 秒。这里用到的失败题已参与修正，成绩代表回归修复。跨手册的全新自然问法和线上延迟还需要另测。[最终逐题记录](../reports/facet-cross-chunk-after.json) · [通用说明、适用条件与误匹配测试](../tests/test_agent_section_read.py)
+
+复测旧行为时，保留相同版本的评测脚本，在对照检出目录运行，并确保 Python 优先从该目录导入 ResolveDesk。两组均采用本地 E5 与相同 SHA-256 的 GGUF。离线模型的原生推理在专用单线程中执行；请求超时后，后续解码和资源关闭继续串行，避免两个请求使用同一个正在计算的模型上下文。[超时和关闭回归](../tests/test_facet_http_model.py)
