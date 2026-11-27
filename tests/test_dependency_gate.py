@@ -1,5 +1,5 @@
 """A deployment exclusion must expire and must not hide new audit findings."""
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
 
@@ -41,7 +41,17 @@ def test_new_advisory_or_version_is_not_silently_excluded(advisory,version):
 
 
 def test_profile_review_expiration_fails_closed():
-    with pytest.raises(ValueError,match='expired'):classify(finding(),policy(),{'chromadb'},today=date(2026,11,27))
+    reviewed=policy()
+    expired=date.fromisoformat(reviewed['expires_on'])+timedelta(days=1)
+    with pytest.raises(ValueError,match='expired'):classify(finding(),reviewed,{'chromadb'},today=expired)
+
+
+def test_mutable_image_tag_invalidates_review(tmp_path):
+    root=profile_copy(tmp_path/'mutable-image')
+    path=root/'compose.services.yaml'
+    digest=policy()['review_evidence']['observed_image_digest']
+    path.write_text(path.read_text(encoding='utf-8').replace('@'+digest,''),encoding='utf-8')
+    with pytest.raises(ValueError,match='server configuration changed'):verify_profile(root)
 
 
 def test_public_raw_service_invalidates_profile_exclusion(tmp_path):

@@ -1,8 +1,16 @@
 {
   "schema": "resolvedesk-dependency-policy-v1",
   "profile": "local-compose-rust-explicit-vectors",
-  "reviewed_on": "2026-10-27",
-  "expires_on": "2026-11-26",
+  "reviewed_on": "2026-11-27",
+  "expires_on": "2026-12-27",
+  "review_evidence": {
+    "commit": "383b0ca95a9a31a64f3d082a8ef5241c9f87a614",
+    "observed_image_digest": "sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6",
+    "observed_entrypoint_and_cmd": ["dumb-init", "--", "chroma", "run", "/config.yaml"],
+    "scope": "Stock local Compose profile only. Loopback raw Chroma port; no reverse-proxy route or backend override. Main API uses scoped v2 HTTP requests with explicit embeddings; the Python SDK is outside the main-entry import graph.",
+    "advisory_review": "PyPI 1.5.9 and the four linked GitHub advisories still report the same four distinct issues after alias deduplication, with no published patched version listed. The existing four exclusions and their scope are unchanged. New findings still fail the gate.",
+    "validation": "https://github.com/exIncognitor/ResolveDesk/actions/runs/45966929241/job/140397719521"
+  },
   "exclusions": [
     {
       "package": "chromadb",

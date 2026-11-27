@@ -74,7 +74,8 @@ def current_main_graph(root):
 def verify_profile(root=ROOT):
     services=yaml.safe_load((root/'compose.services.yaml').read_text(encoding='utf-8'))['services']
     chroma=services['chroma'];overlay=yaml.safe_load((root/'compose.yaml').read_text(encoding='utf-8'))['services']
-    if chroma['image']!='chromadb/chroma:1.5.9' or any(key in chroma for key in ('command','entrypoint')) or overlay.get('chroma'):
+    reviewed_image='chromadb/chroma:1.5.9@sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6'
+    if chroma['image']!=reviewed_image or any(key in chroma for key in ('command','entrypoint')) or overlay.get('chroma'):
         raise ValueError('Reviewed stock Rust server configuration changed')
     if not chroma.get('ports') or any(not isinstance(p,str) or not p.startswith('127.0.0.1:') for p in chroma['ports']):raise ValueError('Raw Chroma must remain loopback-only')
     if set(chroma.get('environment',{}))-{'ANONYMIZED_TELEMETRY'}:raise ValueError('Chroma backend/auth configuration needs fresh review')
