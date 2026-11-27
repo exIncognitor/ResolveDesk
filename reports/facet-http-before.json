@@ -1,0 +1,191 @@
+{
+  "scope": "Real ASGI /runs and polling, fixed network route, native hybrid without rewrite/rerank, local E5, CPU GGUF decisions. Synthetic texts; offsets and required facts checked against current SQL citations.",
+  "fixture_sha256": "621401571ca5a0b5fce68062936b76ef924e09e7d6f310017a14a0633305efd5",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "holdout_passed": 2,
+  "holdout_total": 8,
+  "all_expected_bindings_verified": false,
+  "holdout_calls": 6,
+  "holdout_p95_s": 6.75,
+  "development_passed": false,
+  "results": [
+    {
+      "id": "qinghe-replay",
+      "split": "development",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_joint_decision",
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "passed": false,
+      "calls": 3,
+      "latency_s": 8.61,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "atlas-forward",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 6.75,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "jade-reverse",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 5.093,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "mist-forward",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 5.047,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "atlas-reverse",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false,
+        false
+      ],
+      "bound_facts": [
+        false,
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": false,
+      "calls": 1,
+      "latency_s": 5.235,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "jade-partial",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false
+      ],
+      "bound_facts": [
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "passed": false,
+      "calls": 0,
+      "latency_s": 0.234,
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。"
+    },
+    {
+      "id": "mist-partial",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [
+        false
+      ],
+      "bound_facts": [
+        false
+      ],
+      "citations_valid": true,
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "passed": false,
+      "calls": 0,
+      "latency_s": 0.219,
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。"
+    },
+    {
+      "id": "live-only",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "invalid_decision"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 4.531,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    },
+    {
+      "id": "wrong-platform",
+      "split": "holdout",
+      "status": "awaiting_input",
+      "facts_covered": [],
+      "bound_facts": [],
+      "citations_valid": true,
+      "steps": [
+        "abstain"
+      ],
+      "passed": true,
+      "calls": 1,
+      "latency_s": 0.719,
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。"
+    }
+  ]
+}

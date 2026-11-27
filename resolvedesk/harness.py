@@ -46,9 +46,10 @@ def bounded_request(system, messages, tools, context):
     # Keep the current literal request and all tool call/result pairs together.
     current = max((i for i, m in enumerate(turns)
                    if m["role"] == "user" and isinstance(m["content"], str)), default=0)
-    if current:
-        del turns[:current]
-        edits.append("older_dialogue")
+    # A catalog has a read tool. Evict it before losing the antecedent of "它/刚才那个".
+    if data.get("business"):
+        data["business"] = {"read_on_demand":"business_context"}
+        edits.append("catalog")
     memory = data.get("memory", {})
     for key in ("relevant_history", "working_messages", "summary"):
         prompt, size = measure()
@@ -58,9 +59,8 @@ def bounded_request(system, messages, tools, context):
             memory.pop(key)
             edits.append(key)
     prompt, size = measure()
-    if size > limit and data.get("business"):
-        data["business"] = {"read_on_demand":"business_context"}
-        edits.append("catalog")
+    if size <= limit:
+        return result(prompt, turns, size)
     # Preserve source text once when the exact citation and text also occur in a tool result.
     evidence = {item["citation"]:item.get("content") for item in data.get("evidence", [])[:1]
                 if isinstance(item, dict) and item.get("citation") and item.get("content")}
@@ -100,6 +100,16 @@ def bounded_request(system, messages, tools, context):
         prompt, size = measure()
         if size <= limit:
             return result(prompt, turns, size)
+    # Remove the oldest complete conversational exchange at a time. Retain the
+    # nearest real user turn: it can carry the only fault code or device name.
+    boundaries = [i for i in range(current) if turns[i]["role"] == "user"
+                  and isinstance(turns[i]["content"], str)]
+    for start in boundaries[1:]:
+        candidate = turns[start:]
+        size = request_bytes(prompt,candidate,tools)
+        if size <= limit:
+            edits.append("older_dialogue")
+            return result(prompt,candidate,size)
     raise ContextTooLarge("Required context exceeds configured main-model window")
 
 
@@ -117,3 +127,24 @@ def read_signature(calls, outputs):
                      "evidence_sufficient":value.get("evidence_sufficient")}
         observations.append([call["name"], call.get("input", {}), value])
     return hashlib.sha256(encode(observations).encode()).hexdigest()
+
+
+def repeated_reads(state, calls, outputs):
+    """Track evidence gained since the last failed, degraded or non-read tool step."""
+    exact = read_signature(calls, outputs)
+    state["last_read_signature"] = exact
+    if exact is None:
+        state.pop("seen_read_evidence", None)
+        return False
+    seen = set(state.get("seen_read_evidence", []))
+    observed = set()
+    for call, output in zip(calls, outputs, strict=True):
+        value = json.loads(output["content"])
+        if call["name"] == "knowledge_search" and value.get("items"):
+            for item in value["items"]:
+                observed.add(hashlib.sha256(encode(["knowledge",item["citation"],item.get("version"),
+                    item.get("content"),value.get("evidence_sufficient")]).encode()).hexdigest())
+        else:
+            observed.add(read_signature([call],[output]))
+    state["seen_read_evidence"] = sorted(seen | observed)
+    return bool(observed) and observed <= seen

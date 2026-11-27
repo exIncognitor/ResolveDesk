@@ -64,9 +64,9 @@ async def test_current_turn_reads_real_window_and_delivers_two_offsets(knowledge
         run,_=kb.store.create_run(USER,case["query"],"section-read")
         await agent.execute(USER,run["id"])
         final=kb.store.get_run(USER,run["id"])
-        assert final["status"]=="completed" and len(calls)==2
+        assert final["status"]=="completed" and len(calls)==1
         event=next(e for e in kb.store.events(USER,run["id"]) if e["kind"]=="diagnostic_retrieval")["payload"]
-        origin = ["partial_joint_answer","use_recalled_section"] if normal_search else ["read_context"]
+        origin = ["use_recalled_section"] if normal_search else ["read_context"]
         assert event["steps"]==origin+["check_two_questions","answer"] and len(event["citations"])==2
         for cid,anchor in zip(event["citations"],case["anchors"],strict=True):
             item=kb.citation(USER,cid)
@@ -112,10 +112,11 @@ async def test_one_supported_facet_does_not_mark_whole_request_completed(knowled
     case=material(knowledge)
     initial=knowledge.search(USER,case["query"],1)
     read=AsyncMock(return_value=knowledge.citation_context(USER,initial["items"][0]["citation"]))
-    model=client_with(decision(1),decision(0))
+    model=client_with(decision(0))
     result=await investigate(model,case["query"],initial,AsyncMock(),read_context=read)
-    assert read.await_count==1 and model.messages.create.await_count==2
-    assert result[0]=="awaiting_input" and not result[2] and result[-1][-1]=="abstain"
+    assert read.await_count==1 and model.messages.create.await_count==1
+    assert result[0]=="awaiting_input" and len(result[2])==1 and result[-1][-1]=="partial"
+    assert case["anchors"][1] in result[1] and case["anchors"][0] not in result[1]
 
 
 @pytest.mark.asyncio
@@ -130,16 +131,17 @@ async def test_already_recalled_both_chunks_needs_no_context_read(knowledge, sec
         if "candidates" in data:
             return decision({"action":"answer","index":0,"span":0})
         first = "标识" in data["问题"]
-        if not first and not second_supported:
+        if not second_supported:
             return decision(0)
         anchor = case["anchors"][0 if first else 1]
         return decision(next(s["编号"] for s in data["选项"] if anchor in s["原文"]))
     model.messages.create.side_effect=choose
     read=AsyncMock()
     result=await investigate(model,case["query"],initial,AsyncMock(),read_context=read)
-    assert result[-1]==["partial_joint_answer","use_recalled_section","check_two_questions","answer" if second_supported else "abstain"]
-    assert len(result[2]) == (2 if second_supported else 0)
-    assert model.messages.create.await_count == 3
+    assert result[-1][:2] == ["use_recalled_section","check_two_questions"]
+    assert result[-1][-1] == ("answer" if second_supported else "partial")
+    assert len(result[2]) == (2 if second_supported else 1)
+    assert model.messages.create.await_count == 1
     read.assert_not_awaited()
 
 
@@ -147,32 +149,30 @@ async def test_already_recalled_both_chunks_needs_no_context_read(knowledge, sec
 async def test_complete_joint_answer_preserves_both_quotes_without_extra_model_calls(knowledge):
     case = material(knowledge)
     initial = knowledge.search(USER, case["query"], 5)
-    model = client_with()
-    async def choose(**kwargs):
-        data = json.loads(kwargs["messages"][0]["content"])
-        return decision(span_pair(data, case["anchors"]))
-    model.messages.create.side_effect = choose
+    model = client_with(decision(1))
     read = AsyncMock()
     result = await investigate(model, case["query"], initial, AsyncMock(), read_context=read)
-    assert result[-1] == ["answer"] and len(result[2]) == 2
+    assert result[-1][-1] == "answer" and len(result[2]) == 2
+    assert [x["facet_bindings"][0]["index"] for x in result[2]] == [0,1]
     model.messages.create.assert_awaited_once()
     read.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 async def test_repair_cannot_present_same_quote_as_two_independent_facts(knowledge):
-    case = material(knowledge)
-    initial = knowledge.search(USER, case["query"], 5)
-    model = client_with()
-    async def choose(**kwargs):
-        data = json.loads(kwargs["messages"][0]["content"])
-        if "candidates" in data:
-            return decision({"action":"answer","index":99,"span":0})
-        return decision(next(s["编号"] for s in data["选项"] if case["anchors"][0] in s["原文"]))
-    model.messages.create.side_effect = choose
-    status, _, sources, steps = await investigate(model, case["query"], initial, AsyncMock())
-    assert status == "awaiting_input" and not sources
-    assert steps[-2:] == ["insufficient_facet_support","abstain"]
+    material(knowledge)
+    query = "Windows 11 青禾同步客户端结束观察的条件是什么，何时可以结束观察？"
+    result = await investigate(client_with(),query,knowledge.search(USER,query,5),AsyncMock())
+    assert result[0] == "awaiting_input" and len(result[2]) == 1
+    assert result[-1][-2:] == ["facet_1_shared_unverified_span","partial"]
+
+
+@pytest.mark.asyncio
+async def test_unrelated_product_with_same_procedure_does_not_inherit_answer(knowledge):
+    material(knowledge)
+    query = "Windows 11 陌生网关开始前抄写什么，何时结束观察？"
+    result = await investigate(client_with(decision({"action":"abstain"})),query,knowledge.search(USER,query,5),AsyncMock())
+    assert result[0] == "awaiting_input" and not result[2]
 
 
 @pytest.mark.parametrize("query,expected",[
@@ -224,3 +224,16 @@ async def test_window_shares_action_budget_and_rejects_partial_or_duplicate_pair
     assert result[0]=="awaiting_input" and result[2]==[] and result[-1][-1]=="invalid_decision"
     read.assert_awaited_once()
     search.assert_not_awaited()
+
+@pytest.mark.asyncio
+async def test_unmentioned_field_does_not_borrow_a_different_initial_value(knowledge):
+    material(knowledge)
+    query = "Windows 11 青禾同步客户端应该抄录哪个端口，何时可以结束观察？"
+    result = await investigate(client_with(),query,knowledge.search(USER,query,5),AsyncMock())
+    assert result[0] == "awaiting_input" and "批次指纹" not in result[1]
+    assert "连续三个周期" in result[1] and result[-1][-1] == "partial"
+
+@pytest.mark.asyncio
+async def test_extra_questions_cannot_silently_disappear():
+    result = await investigate(client_with(),"记录什么，何时结束，如何交接？",{},AsyncMock())
+    assert result[0] == "awaiting_input" and result[-1] == ["facet_limit"]

@@ -30,7 +30,7 @@ async def compare(root):
             if mode != "context_loop_memory":
                 changes.enter_context(patch.object(suite,"ScopedMemory",old_memory))
             if mode == "context":
-                changes.enter_context(patch.object(agent,"read_signature",return_value=None))
+                changes.enter_context(patch.object(agent,"repeated_reads",return_value=False))
             arms[mode] = await suite.evaluate()
     return {"method":"Same eight controlled scenarios; class-level ablation using the specified baseline checkout.",
             "arms":arms}

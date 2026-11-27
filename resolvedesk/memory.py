@@ -13,13 +13,13 @@ import re
 import uuid
 
 from resolvedesk.store import Principal, digest, encode
-from resolvedesk.environment_memory import personal_os
+from resolvedesk.environment_memory import os_key, personal_os
 from resolvedesk.tracing import redact_text
 
 
 MEMORY_TABLES = {"memory_summary", "memory_episode", "memory_profile", "memory_users",
                  "memory_runs", "memory_segments", "memory_slots", "memory_facts",
-                 "memory_outbox", "memory_queue_guard"}
+                 "memory_os_revocations", "memory_outbox", "memory_queue_guard"}
 BATCH = 32
 SEGMENT_SIZE = 4
 
@@ -55,6 +55,9 @@ class ScopedMemory:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS memory_summary(run_id TEXT PRIMARY KEY, tenant TEXT, owner TEXT, upto INTEGER, content TEXT);
                 CREATE TABLE IF NOT EXISTS memory_episode(run_id TEXT PRIMARY KEY, tenant TEXT, owner TEXT, content TEXT, vector TEXT, model TEXT,updated REAL NOT NULL DEFAULT 0);
+                CREATE TABLE IF NOT EXISTS memory_os_revocations(tenant TEXT, owner TEXT, os_key TEXT,
+                    source_seq INTEGER NOT NULL, source_run TEXT NOT NULL, quote TEXT NOT NULL,
+                    PRIMARY KEY(tenant,owner,os_key));
                 CREATE TABLE IF NOT EXISTS memory_profile(tenant TEXT, owner TEXT, field TEXT, value TEXT, PRIMARY KEY(tenant,owner,field));
                 CREATE TABLE IF NOT EXISTS memory_queue_guard(id INTEGER PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS memory_users(tenant TEXT,owner TEXT,target_seq INTEGER NOT NULL DEFAULT 0,
@@ -379,6 +382,12 @@ class ScopedMemory:
     @staticmethod
     def _merge_facts(db,job,run_id,facts):
         for fact in sorted(facts,key=lambda f:f["source_seq"]):
+            if fact.get("operation") == "revoke" and fact["field"] == "os":
+                db.execute("INSERT INTO memory_os_revocations VALUES(?,?,?,?,?,?) ON CONFLICT(tenant,owner,os_key) "
+                    "DO UPDATE SET source_seq=excluded.source_seq,source_run=excluded.source_run,quote=excluded.quote "
+                    "WHERE memory_os_revocations.source_seq<excluded.source_seq",
+                    (job["tenant"],job["owner"],os_key(fact["value"]),fact["source_seq"],run_id,fact["quote"]))
+                continue
             if fact["category"] == "environment":
                 latest = db.execute("SELECT MAX(source_seq) FROM memory_facts WHERE tenant=? AND owner=? AND category=? AND field=?",
                     (job["tenant"],job["owner"],fact["category"],fact["field"])).fetchone()[0]
@@ -438,7 +447,37 @@ class ScopedMemory:
             profile["preferences"] = list(dict.fromkeys(preferences))[-12:]
         if products or problems:
             profile["entities"] = {"products":list(dict.fromkeys(products))[-12:],"problem_types":list(dict.fromkeys(problems))[-12:]}
+        value, _ = self._current_os(db,p)
+        if value:
+            profile["os"] = value
+        else:
+            profile.pop("os",None)
         return profile
+
+    @staticmethod
+    def _current_os(db,p,recent=()):
+        owner = (p.tenant,p.user)
+        current = db.execute("SELECT value,source_seq FROM memory_facts WHERE tenant=? AND owner=? "
+            "AND category='environment' AND field='os' ORDER BY source_seq DESC LIMIT 1",owner).fetchone()
+        if current is None:
+            current = db.execute("SELECT value,0 FROM memory_profile WHERE tenant=? AND owner=? AND field='os'",owner).fetchone()
+        value, seq = (current[0], current[1]) if current else (None,0)
+        revocations = {}
+        for message in recent:
+            if message["role"] != "user":
+                continue
+            fact = personal_os(safe_text(message["content"],4000),message["seq"])
+            if fact and fact["operation"] == "revoke":
+                key = os_key(fact["value"])
+                revocations[key] = max(revocations.get(key,0),fact["source_seq"])
+            elif fact and fact["source_seq"] > seq:
+                value, seq = fact["value"],fact["source_seq"]
+        if value:
+            key = os_key(value)
+            row = db.execute("SELECT source_seq FROM memory_os_revocations WHERE tenant=? AND owner=? AND os_key=?",(*owner,key)).fetchone()
+            if max(row[0] if row else -1,revocations.get(key,-1)) >= seq:
+                return None,seq
+        return value,seq
 
     async def context(self,p,run_id):
         self.store.get_run(p,run_id)
@@ -451,16 +490,13 @@ class ScopedMemory:
             gaps = [dict(r) for r in db.execute("SELECT seq,role,content FROM messages WHERE run_id=? AND seq>? AND seq<? ORDER BY seq DESC LIMIT 12",
                 (run_id,upto,recent[0]["seq"] if recent else 0))][::-1]
             profile = self._profile(db,p)
-            os_seq = db.execute("SELECT MAX(source_seq) FROM memory_facts WHERE tenant=? AND owner=? AND category='environment' AND field='os'", (p.tenant,p.user)).fetchone()[0] or 0
-            # A foreground correction is authoritative before asynchronous maintenance catches up.
-            for message in recent:
-                if message["role"] == "user" and message["seq"] > os_seq:
-                    correction = personal_os(safe_text(message["content"],4000), message["seq"])
-                    if correction:
-                        profile["os"] = correction["value"]
-                        os_seq = correction["source_seq"]
+            current_os, os_seq = self._current_os(db,p,recent)
+            if current_os:
+                profile["os"] = current_os
+            else:
+                profile.pop("os",None)
             indexed = db.execute("SELECT COALESCE(SUM(indexed_generation),0) FROM memory_runs WHERE tenant=? AND owner=?",(p.tenant,p.user)).fetchone()[0]
-        scope = ["memory-v4",p.tenant,p.user,run_id,recent[-1]["seq"] if recent else 0,user[0] if user else 0,upto,
+        scope = ["memory-v5",p.tenant,p.user,run_id,recent[-1]["seq"] if recent else 0,user[0] if user else 0,upto,
                  self.embedding.identity if self.embedding else "none",indexed]
         errors = [] if queued else ["maintenance_queue_full"]
         if self.coordination:

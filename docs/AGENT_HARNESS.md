@@ -35,3 +35,35 @@ python -m pytest -q tests/test_agent_harness.py tests/test_quality_workflow_evid
 - 会话内状态、跨会话语义记忆和画像的区分参考 LangGraph；本项目用 SQL 消息序号解决异步更新的先后关系。[Memory](https://docs.langchain.com/oss/python/langgraph/memory)
 - 将可编程断言与模型评分分别解释参考 Inspect AI。这里单列可重放的结果及失败项。[Scorers](https://inspect.aisi.org.uk/scorers.html)
 - 用上下文、工具、状态、反馈和恢复串起一次执行的阅读材料。[小林的 Harness Engineering](https://xiaolinnote.com/agent/engineering/harness-engineering.html)
+
+## 复合排障问题怎样核验
+
+员工一次问“恢复前记录什么，什么时候算恢复完成”。同一条命中可能只解释了第一步。服务端识别两个显式子问，在已发布、适用平台一致且问题中可识别的手册内选择原文。首尾步骤只有一个符合条件的候选时直接引用；仍有多个候选时，模型在最多六条原文中选择。一次可以展开同一节的相邻切片。答复前再校验访问范围和文档版本。事件中的每个 `facet_bindings` 条目记录问题序号、引用和字符区间。[检索决策](../resolvedesk/diagnostic_retrieval.py) · [主流程及证据复核](../resolvedesk/agent.py)
+
+只找到其中一项时，员工先看到有据可查的步骤，同时得到剩余资料的追问，运行状态为 `awaiting_input`。手册可以说明应该记录哪个编号，设备此刻显示的编号需要员工提供。系统也会追问产品不明、多本手册同时匹配和超过两项的显式问题。产品简称、拆句和操作类型目前依赖有限的中文表达。[跨段、撤回、混合问题与误匹配回归](../tests/test_agent_section_read.py)
+
+### 怎么复现这组结果
+
+在各自检出的版本中安装项目依赖，再在独立测试环境准备 `llama-cpp-python==0.3.2`、Qwen2.5-1.5B-Instruct Q4_K_M GGUF 和项目使用的 multilingual-e5-small。运行以下命令。对照实现可检出 `48d4f6e23bdd85674ccda897f6db49b490bd8b70`。报告记录了 GGUF 和题集的 SHA-256。
+
+```sh
+python -m tools.evaluate_facet_http --model /path/to/model.gguf --embedding /path/to/multilingual-e5-small --out report.json
+python -m pytest -q tests/test_agent_section_read.py tests/test_agent_harness.py
+```
+
+| 同一离线 HTTP 题组 | 对照版本 | 本次实现 |
+| --- | ---: | ---: |
+| 三册新手册上的八题通过数 | 2/8 | 8/8 |
+| 八题的模型决策调用 | 6 | 1 |
+| 本机八题的 P95（即最慢一题） | 6.750 秒 | 1.704 秒 |
+| 另计的跨段开发回放 | 0/1 | 1/1 |
+
+真实请求经过 FastAPI、任务执行、原生混合检索及 SQL 引用复核；意图固定为网络排障，关闭改写和重排，向量使用本机 E5。新手册是人工编写的合成资料，集中考察准备项、完成条件、混合实时值与平台冲突。八题不代表全部企业问题，单次计时也不足以估算并发延迟。[题集](../evaluation/facet_holdout_v1.json) · [对照逐题记录](../reports/facet-http-before.json) · [本次逐题记录](../reports/facet-http-after.json)
+
+### 循环、上下文和设备记忆
+
+- 查询换了说法、顺序或在 A/B 之间切换时，宿主按返回的引用、版本、正文以及证据充足标志判断是否取得新信息。失败、降级、外部工具或写入清空比较状态，运行仍受总步数限制。空结果按查询参数分别记录。[循环守卫](../resolvedesk/harness.py)
+- 压缩只处理发给模型的副本。可以重新读取的业务目录优先让出预算，随后移除可选历史与低排名依据，最后按完整对话轮次删除最旧内容。若最近的指代对象和本轮必要输入都放不下，执行器追问，保留持久消息。[窗口预算及错误码回归](../tests/test_agent_harness.py)
+- 本人明确说“工作电脑从 Windows 11 换成 Ubuntu 24”会更新当前系统。“已经不用 Windows 11”只撤销对应的值。SQL 按租户、用户、标准化系统值保存最新撤销序号，读取时和最新明确设置比较。较早异步任务重放不能复活旧值，后来重新确认可以重新启用。这处理的是当前设备画像，历史消息仍可追溯。[原话解析](../resolvedesk/environment_memory.py) · [SQL 读写](../resolvedesk/memory.py)
+
+LlamaIndex 的子问题引擎可以把问题交给多个查询工具；ResolveDesk 目前限定单一适用手册和两项显式问题，强调每项摘录可复核。LangGraph 提供通用持久化图执行和线程状态，OpenAI Agents SDK 提供通用运行循环，本文指标只评估本项目的这些特定行为。尚无相同任务的框架横评。[LlamaIndex 源码](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/query_engine/sub_question_query_engine.py) · [LangGraph 持久化](https://docs.langchain.com/oss/python/langgraph/persistence) · [OpenAI Agents SDK 运行机制](https://openai.github.io/openai-agents-python/running_agents/)

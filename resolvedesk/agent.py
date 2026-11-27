@@ -11,7 +11,7 @@ import uuid
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.model_client import ModelClient, model_identity, model_scope
-from resolvedesk.harness import ContextTooLarge, OUTPUT_RESERVE, bounded_request, read_signature
+from resolvedesk.harness import ContextTooLarge, OUTPUT_RESERVE, bounded_request, repeated_reads
 from resolvedesk.store import Conflict, encode
 
 
@@ -387,13 +387,11 @@ class DeskAgent:
                     try:self.store.trace_tool(p,run_id,run.get('turn_key'),trace)
                     except Exception:pass  # Trace failure cannot undo an answer or a confirmed draft.
             messages.append({"role": "user", "content": outputs})
-            signature = read_signature(calls, outputs)
-            state["stalled"] = signature is not None and signature == state.get("last_read_signature")
-            state["last_read_signature"] = signature
+            state["stalled"] = repeated_reads(state, calls, outputs)
             state.update(step=step+1,pending=None,messages=messages,sources=sources)
             self.store.checkpoint(p,run_id,state)
         if state.get("stalled"):
-            self.store.finish(p,run_id,"awaiting_input","连续两次查询返回了相同资料。请补充新的现象、错误码或要核对的具体对象。","no_progress")
+            self.store.finish(p,run_id,"awaiting_input","查询只返回了本轮已经看过的资料。请补充新的现象、错误码或要核对的具体对象。","no_progress")
             return
         self.store.finish(p, run_id, "awaiting_input", "已达到本轮处理上限，请补充具体故障信息或明确是否需要准备工单。")
 
