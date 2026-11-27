@@ -272,6 +272,7 @@ class HybridKnowledge:
             if not self.vector_index:columns+=',vector'
             with self.store.db() as db:
                 rows=[dict(row) for row in db.execute('SELECT '+columns+" FROM chunks c WHERE tenant=? AND (visibility='tenant' OR owner=?) AND "+readable(db)+" ORDER BY id",(p.tenant,p.user))]
+            mark_context_neighbors(rows)
             index=BM25Index([r['title']+'\n'+r['section']+'\n'+r['content'] for r in rows])
             # Both checks are authoritative SQL reads. An import in the middle
             # may yield partial candidates, but can never populate a new revision.
@@ -329,9 +330,38 @@ class HybridKnowledge:
             citation='C-'+row['id']
             if citation not in current:continue  # Current SQL ACL and version remain authoritative.
             items.append(current[citation] | {
-                "citation": "C-"+row["id"], "score": scores[i], "bm25": lexical[i], "cosine": semantic.get(i)})
+                "citation": "C-"+row["id"], "score": scores[i], "bm25": lexical[i], "cosine": semantic.get(i),
+                "has_context":bool(row.get("context_sides")), "context_sides":row.get("context_sides",[])})
         return {"items":items,"mode":mode,"degraded":degraded,"candidate_count":len(rows),"errors":errors,
                 "evidence_sufficient":evidence_sufficient(query,items)}
+
+    def citation_context(self, p, citation, radius=1):
+        """Read a bounded, ordered window around a live citation in the same section."""
+        if type(radius) is not int or not 1 <= radius <= 2:
+            raise ValueError("Context radius must be 1 or 2")
+        anchor = self.citation(p, citation)
+        params = (p.tenant, anchor["document_id"], anchor["version"], anchor["start"], radius + 1)
+        before, after = [], []
+        with self.store.db() as db:
+            base = "SELECT id,section,content FROM chunks WHERE tenant=? AND document_id=? AND version=? AND start "
+            for direction, order, adjacent in (("<", "DESC", before), (">", "ASC", after)):
+                rows = db.execute(base + direction + "? ORDER BY start " + order + " LIMIT ?", params)
+                previous = anchor["content"]
+                for row in rows:
+                    # Identical headings can recur. A fresh Markdown heading starts a new section.
+                    boundary = previous if direction == "<" else row["content"]
+                    if row["section"] != anchor["section"] or re.match(r"^#{1,6}\s", boundary):
+                        break
+                    adjacent.append("C-" + row["id"])
+                    previous = row["content"]
+        # Check the same snapshot of permissions for every returned chunk and the lookahead.
+        current = self.validate_citations(p, before + [citation] + after)
+        if current.get(citation) != anchor or len(current) != len(before) + len(after) + 1:
+            raise KeyError("Citation context unavailable")
+        ids = list(reversed(before[:radius])) + [citation] + after[:radius]
+        return {"anchor": citation, "version": anchor["version"], "section": anchor["section"],
+                "more_before": len(before) > radius, "more_after": len(after) > radius,
+                "items": [{"citation": key, **current[key]} for key in ids]}
 
     def citation(self, p, citation):
         result=self.validate_citations(p,[citation])
@@ -401,3 +431,14 @@ class HybridKnowledge:
             count = db.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
         return {"embedding": self.embedding.identity if self.embedding else None,
                 "backend":"chroma-hnsw+bm25-rrf" if self.vector_index else "offline-exact-cosine+bm25-rrf", "chunks":count}
+
+
+def mark_context_neighbors(rows):
+    """Annotate contiguous, same-heading chunks while building the visible-document snapshot."""
+    ends = {(r["document_id"], r["version"], r["end"]): r for r in rows}
+    for row in rows:
+        previous = ends.get((row["document_id"], row["version"], row["start"]))
+        if previous and previous["section"] == row["section"] and not re.match(r"^#{1,6}\s", row["content"]):
+            row.setdefault("context_sides",[]).append("before")
+            previous.setdefault("context_sides",[]).append("after")
+    return sorted({r["document_id"] for r in rows})

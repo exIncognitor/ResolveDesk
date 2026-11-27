@@ -398,7 +398,8 @@ class DeskAgent:
         self.store.finish(p, run_id, "awaiting_input", "已达到本轮处理上限，请补充具体故障信息或明确是否需要准备工单。")
 
     async def _bootstrap(self,p,run_id,run,history,state):
-        latest=history[-1]["content"][:4000]
+        from resolvedesk.diagnostic_retrieval import NO_EVIDENCE, SEARCH_UNAVAILABLE, followup_query, investigate, references
+        latest=followup_query(history)[:4000]
         messages=[{"role":m["role"],"content":m["content"][:800]} for m in history[-6:-1]]+[{"role":"user","content":latest}]
         state=state or {"messages":messages,
             "sources":{},"role":"general","step":0,"pending":None,"phase":"bootstrap","model_identity":model_identity(self.client),"context":{"current_draft":run["draft"],"business":self.business.context(p)}}
@@ -478,15 +479,38 @@ class DeskAgent:
             state["sources"]={item["citation"]:item for item in retrieval["items"]}
             context.update(evidence=retrieval["items"],retrieval_degraded=retrieval["degraded"],evidence_sufficient=retrieval.get('evidence_sufficient',False))
             self.store.event(p,run_id,"retrieval",{k:v for k,v in retrieval.items() if k!="items"}|{"citations":list(state["sources"])})
+            routing=context.get('routing',{})
+            if (self.services and fact_source=='knowledge' and routing.get('intent')=='network_endpoint'
+                    and not routing.get('supporting') and not retrieval['degraded']
+                    and (references(retrieval) or not retrieval['items'])):
+                async def supplement(query):
+                    return await self.services.search(p,query,8,optimize=False,role=state["role"])
+                status,answer,selected,steps=await investigate(self.client,latest,retrieval,supplement,read_context=lambda citation: asyncio.to_thread(self.knowledge.citation_context,p,citation))
+                state["sources"]={item["citation"]:item for item in selected}
+                context["diagnostic_result"]={"status":status,"answer":answer,"steps":steps}
+                context["evidence"]=selected
             self.store.checkpoint(p,run_id,state)
             if fact_source=='knowledge' and retrieval["degraded"] and not retrieval["items"]:
                 self.store.finish(p,run_id,"awaiting_input","知识服务暂时不可用，当前没有可核验的处置依据。已保留你的问题，可稍后重试，或明确说明是否需要准备人工处理工单。","knowledge_unavailable")
                 return None
             routing=context.get('routing',{})
-            if self.services and fact_source=='knowledge' and not retrieval.get('evidence_sufficient',False) and await asyncio.to_thread(self.knowledge.has_managed,p):
+            if self.services and 'diagnostic_result' not in context and fact_source=='knowledge' and not retrieval.get('evidence_sufficient',False) and await asyncio.to_thread(self.knowledge.has_managed,p):
                 self.store.event(p,run_id,'turn_action',{'action':'clarify','source':'insufficient_evidence'})
                 self.store.finish(p,run_id,'awaiting_input','当前已发布知识中没有足够的相关依据。请补充产品、系统版本、错误信息或具体场景；也可以明确要求准备人工处理工单。')
                 return None
+        if 'diagnostic_result' in context:
+            decision=context['diagnostic_result']
+            await self._validate_sources(p,state["sources"])
+            self.store.event(p,run_id,"diagnostic_retrieval",{
+                "facet_bindings":[binding for source in state["sources"].values() for binding in source.get("facet_bindings",[])],
+                "steps":decision["steps"],"citations":list(state["sources"]),"source_ranges":{cid:item.get("diagnostic_spans",[item["diagnostic_span"]]) for cid,item in state["sources"].items() if "diagnostic_span" in item},
+                "spans":{cid:item["diagnostic_span"] for cid,item in state["sources"].items() if "diagnostic_span" in item}})
+            reason={NO_EVIDENCE:"insufficient_evidence",SEARCH_UNAVAILABLE:"knowledge_unavailable"}.get(decision["answer"],"diagnostic_retrieval")
+            self.store.event(p,run_id,"turn_action",{
+                "action":"answer" if decision["status"]=="completed" else "clarify",
+                "source":reason})
+            self.store.finish(p,run_id,decision["status"],decision["answer"],reason if reason=="knowledge_unavailable" else None)
+            return None
         skill_prompt=""
         if self.services:
             state.setdefault("consultations",{})

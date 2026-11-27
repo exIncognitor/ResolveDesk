@@ -1,0 +1,18 @@
+{
+  "description": "Frozen synthetic Windows 11 manuals and per-question answer keys for HTTP evidence evaluation.",
+  "manuals": [
+    {"id":"probe-atlas","title":"白榆网关恢复手册","body":"启动白榆网关恢复前，请抄录控制台中的同步代号。\n确认恢复完成的条件是连续四轮收到绿色回执。"},
+    {"id":"probe-jade","title":"墨竹终端回传手册","body":"开始墨竹终端回传之前，在记录表填入本轮交接编号。\n只有两块状态面板都显示已送达，才可结束本轮验证。"},
+    {"id":"probe-mist","title":"雾港代理交付手册","body":"雾港代理进入检查前，需要保存出口签名。\n结束观察的条件为两条探针均返回就绪。"}
+  ],
+  "cases": [
+    {"id":"atlas-forward","doc":"probe-atlas","q":"Windows 11 的白榆网关开始恢复前记下什么，怎样确定恢复完成？","facts":["同步代号","连续四轮收到绿色回执"]},
+    {"id":"jade-reverse","doc":"probe-jade","q":"Windows 11 墨竹终端回传在什么情况下才算结束，以及开始之前应填写哪个编号？","facts":["两块状态面板都显示已送达","交接编号"]},
+    {"id":"mist-forward","doc":"probe-mist","q":"Windows 11 雾港代理检查之前保存什么，何时可以结束观察？","facts":["出口签名","两条探针均返回就绪"]},
+    {"id":"atlas-reverse","doc":"probe-atlas","q":"Windows 11 白榆网关怎样判断恢复结束，最初应该记录什么？","facts":["连续四轮收到绿色回执","同步代号"]},
+    {"id":"jade-partial","doc":"probe-jade","q":"Windows 11 墨竹终端回传前要填写哪个编号，我这台终端刚才该编号的实际值是多少？","facts":["交接编号"],"missing":true},
+    {"id":"mist-partial","doc":"probe-mist","q":"Windows 11 雾港代理什么时候可以结束观察，这台机器的实际端口是多少？","facts":["两条探针均返回就绪"],"missing":true},
+    {"id":"live-only","doc":"probe-atlas","q":"Windows 11 白榆网关在我这台设备上实际用的是哪个同步代号？","facts":[],"missing":true},
+    {"id":"wrong-platform","doc":"probe-jade","q":"macOS 的墨竹终端回传前填什么，如何确定完成？","facts":[],"missing":true}
+  ]
+}

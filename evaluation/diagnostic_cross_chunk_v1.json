@@ -1,0 +1,172 @@
+{
+  "schema": "diagnostic-cross-chunk-v1",
+  "description": "人工预设的模拟规范。四册均包含两个同节片段，另保留26篇参考文档。正例要求两个不同、可复核的来源片段分别支持两个原子事实。没有依据的实时配置单独评分。",
+  "manuals": [
+    {
+      "document_id": "lab-sync",
+      "visibility": "tenant",
+      "title": "青禾同步客户端恢复观察",
+      "content": "# 青禾同步客户端恢复观察\n青禾同步进入恢复观察前，先从状态页抄下批次指纹。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n结束青禾同步观察要等连续三个周期均显示已对齐。\n上述验收由支持人员记录，当前服务台只给出手册中的判断条件。",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      }
+    },
+    {
+      "document_id": "lab-proxy",
+      "visibility": "tenant",
+      "title": "白露代理探针复测交接",
+      "content": "# 白露代理探针复测交接\n白露代理开始复测时，第一项记录是配置快照编号。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n白露代理交接前必须取得两次相同的出口标签。\n上述验收由支持人员记录，当前服务台只给出手册中的判断条件。",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      }
+    },
+    {
+      "document_id": "lab-dns",
+      "visibility": "tenant",
+      "title": "栖木解析助手采样验收",
+      "content": "# 栖木解析助手采样验收\n栖木解析采样开始前，要保存当前后缀列表编号。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n栖木解析的采样验收条件是两组短名均返回同一条测试记录。\n上述验收由支持人员记录，当前服务台只给出手册中的判断条件。",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      }
+    },
+    {
+      "document_id": "lab-agent",
+      "visibility": "tenant",
+      "title": "云汀终端助手离线交接",
+      "content": "# 云汀终端助手离线交接\n云汀终端离线检查的起始标记为队列水位截图。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n云汀终端只有收到两次回执且水位归零才能结束离线交接。\n上述验收由支持人员记录，当前服务台只给出手册中的判断条件。",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sync-both",
+      "query": "Windows 11 使用青禾同步客户端，恢复观察时要记哪个标识，满足什么条件才能结束观察？",
+      "expect": "answer",
+      "documents": [
+        "lab-sync"
+      ],
+      "anchors": [
+        "批次指纹",
+        "连续三个周期均显示已对齐"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "sync-unknown",
+      "query": "Windows 11 的青禾同步客户端，这台机器当前的批次指纹具体是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "proxy-both",
+      "query": "Windows 11 使用白露代理探针，复测交接时开始记下什么，交接前要看到什么结果？",
+      "expect": "answer",
+      "documents": [
+        "lab-proxy"
+      ],
+      "anchors": [
+        "配置快照编号",
+        "两次相同的出口标签"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "proxy-unknown",
+      "query": "Windows 11 的白露代理探针，本周生产环境允许的出口地址是什么？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "dns-both",
+      "query": "Windows 11 使用栖木解析助手，采样验收时采样前要存什么，哪种结果可以验收？",
+      "expect": "answer",
+      "documents": [
+        "lab-dns"
+      ],
+      "anchors": [
+        "后缀列表编号",
+        "两组短名均返回同一条测试记录"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "dns-unknown",
+      "query": "Windows 11 的栖木解析助手，这个租户今天的后缀列表编号是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "agent-both",
+      "query": "Windows 11 使用云汀终端助手，离线交接时起始要留什么，结束交接要满足哪些条件？",
+      "expect": "answer",
+      "documents": [
+        "lab-agent"
+      ],
+      "anchors": [
+        "队列水位截图",
+        "两次回执且水位归零"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "agent-unknown",
+      "query": "Windows 11 的云汀终端助手，当前待处理队列的真实水位数值是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    }
+  ]
+}
