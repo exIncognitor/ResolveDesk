@@ -1,0 +1,400 @@
+{
+  "scope": "Isolated SQLite per dialogue. Actual store, memory maintenance and context assembly. Fixed assistant reply, no chat model or embeddings. Measures current OS only.",
+  "fixture_sha256": "f409c664edededb73881b007e3317708e04c6bf427a175fb72ec63e364bd7eaf",
+  "dialogs": 16,
+  "passed_dialogs": 13,
+  "turns": 49,
+  "passed_turns": 45,
+  "cases": [
+    {
+      "name": "更换主机",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "撤销后重申",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": null,
+          "expected": "macOS 14",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "name": "另一系统被撤销",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "同事设备",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 10",
+          "expected": "Windows 10",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Windows 10",
+          "expected": "Windows 10",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 10",
+          "expected": "Windows 10",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "计划与实际",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "本人和远程",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "临时环境",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "问句提及",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "同租户两人",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        },
+        {
+          "turn": 4,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "跨租户同名员工",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 10",
+          "expected": "Windows 10",
+          "passed": true
+        },
+        {
+          "turn": 4,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "否定未给新值",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 10",
+          "expected": "Windows 10",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "同句转述和自述",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Ubuntu 24",
+          "expected": "Ubuntu 24",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "自然口语纠正",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Windows 11",
+          "expected": "Ubuntu 24",
+          "passed": false
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 11",
+          "expected": "Ubuntu 24",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "name": "重装后版本更新",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 22",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Ubuntu 22",
+          "expected": "Ubuntu 24",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "name": "撤销隔离",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 4,
+          "actual": "macOS 14",
+          "expected": "macOS 14",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "历史与现状",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "turn": 2,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        },
+        {
+          "turn": 3,
+          "actual": "Windows 11",
+          "expected": "Windows 11",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "scope": "Synthetic employee OS-memory regressions. Written before scoring. a,b: different users in one tenant; x: same username as a in another tenant. Each expected value describes the speaking user's active OS after that turn.",
+  "cases": [
+    {
+      "name": "更换主机",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的工作电脑是 Windows 11。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "a",
+          "user": "我的工作电脑从 Windows 11 换成 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        },
+        {
+          "actor": "a",
+          "user": "上次提到的 VPN 仍会掉线。",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "撤销后重申",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我用 macOS 14。",
+          "os": "macOS 14"
+        },
+        {
+          "actor": "a",
+          "user": "我已经不用 macOS 14。",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "我现在又用回 macOS 14。",
+          "os": "macOS 14"
+        }
+      ]
+    },
+    {
+      "name": "另一系统被撤销",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "本机装的是 Ubuntu 22。",
+          "os": "Ubuntu 22"
+        },
+        {
+          "actor": "a",
+          "user": "我不用 Windows 11。",
+          "os": "Ubuntu 22"
+        },
+        {
+          "actor": "a",
+          "user": "怎么查网关？",
+          "os": "Ubuntu 22"
+        }
+      ]
+    },
+    {
+      "name": "同事设备",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我现在用 Windows 10。",
+          "os": "Windows 10"
+        },
+        {
+          "actor": "a",
+          "user": "同事的电脑是 macOS 14。",
+          "os": "Windows 10"
+        },
+        {
+          "actor": "a",
+          "user": "我想看一下自己的网络配置。",
+          "os": "Windows 10"
+        }
+      ]
+    },
+    {
+      "name": "计划与实际",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的系统是 Ubuntu 22。",
+          "os": "Ubuntu 22"
+        },
+        {
+          "actor": "a",
+          "user": "我准备改用 Windows 11。",
+          "os": "Ubuntu 22"
+        },
+        {
+          "actor": "a",
+          "user": "我从 Ubuntu 22 迁移到 Windows 11。",
+          "os": "Windows 11"
+        }
+      ]
+    },
+    {
+      "name": "本人和远程",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我用的是 macOS 14。",
+          "os": "macOS 14"
+        },
+        {
+          "actor": "a",
+          "user": "远程服务器是 Ubuntu 24。",
+          "os": "macOS 14"
+        },
+        {
+          "actor": "a",
+          "user": "远程那台又断开了。",
+          "os": "macOS 14"
+        }
+      ]
+    },
+    {
+      "name": "临时环境",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "本机是 Windows 11。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "a",
+          "user": "我暂时用 Ubuntu 24 测试。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "a",
+          "user": "还是查平时的电脑吧。",
+          "os": "Windows 11"
+        }
+      ]
+    },
+    {
+      "name": "问句提及",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "Windows 11 能装这个吗？",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "同事推荐了 macOS 14。",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "我的笔记本是 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "同租户两人",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的电脑是 Windows 11。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "b",
+          "user": "我想申请账号。",
+          "os": null
+        },
+        {
+          "actor": "b",
+          "user": "我的电脑是 macOS 14。",
+          "os": "macOS 14"
+        },
+        {
+          "actor": "a",
+          "user": "我刚才没讲清问题。",
+          "os": "Windows 11"
+        }
+      ]
+    },
+    {
+      "name": "跨租户同名员工",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的电脑是 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        },
+        {
+          "actor": "x",
+          "user": "今天工单很多。",
+          "os": null
+        },
+        {
+          "actor": "x",
+          "user": "我的电脑是 Windows 10。",
+          "os": "Windows 10"
+        },
+        {
+          "actor": "a",
+          "user": "昨天的网络问题又出现了。",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "否定未给新值",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的系统是 Windows 10。",
+          "os": "Windows 10"
+        },
+        {
+          "actor": "a",
+          "user": "我的电脑不再用 Windows 10。",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "先别猜，我晚点再告诉你。",
+          "os": null
+        }
+      ]
+    },
+    {
+      "name": "同句转述和自述",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "同事在用 Windows 11，我的电脑是 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        },
+        {
+          "actor": "a",
+          "user": "如果我改用 macOS 14，步骤会变吗？",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "自然口语纠正",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我用 Windows 11。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "a",
+          "user": "说错了，我这台其实跑的是 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        },
+        {
+          "actor": "a",
+          "user": "还有个软件没装。",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "重装后版本更新",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我的工作机装的是 Ubuntu 22。",
+          "os": "Ubuntu 22"
+        },
+        {
+          "actor": "a",
+          "user": "昨天重装了，现在这台是 Ubuntu 24。",
+          "os": "Ubuntu 24"
+        }
+      ]
+    },
+    {
+      "name": "撤销隔离",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "我用 macOS 14。",
+          "os": "macOS 14"
+        },
+        {
+          "actor": "b",
+          "user": "我也在排查 VPN。",
+          "os": null
+        },
+        {
+          "actor": "b",
+          "user": "我不用 macOS 14。",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "网络又断了。",
+          "os": "macOS 14"
+        }
+      ]
+    },
+    {
+      "name": "历史与现状",
+      "turns": [
+        {
+          "actor": "a",
+          "user": "以前我用 Windows 10。",
+          "os": null
+        },
+        {
+          "actor": "a",
+          "user": "我的电脑现在用 Windows 11。",
+          "os": "Windows 11"
+        },
+        {
+          "actor": "a",
+          "user": "虚拟机跑的是 Ubuntu 22。",
+          "os": "Windows 11"
+        }
+      ]
+    }
+  ]
+}

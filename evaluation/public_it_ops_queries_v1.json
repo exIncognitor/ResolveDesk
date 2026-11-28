@@ -1,0 +1,125 @@
+{
+  "scope": "Project-authored Chinese, one intended reference article per query. Frozen before first scoring. Not vendor judgments. Alternative valid pages may be unlabelled.",
+  "cases": [
+    {
+      "id": "ops-01",
+      "query": "容器能用 IP 连到数据库，但输入服务名一直提示解析失败，从集群哪里查起？",
+      "document": "administer-cluster/dns-debugging-resolution.md"
+    },
+    {
+      "id": "ops-02",
+      "query": "我们内网的域名需要转发到公司的 DNS，其他域名要继续正常解析，该改哪里？",
+      "document": "administer-cluster/dns-custom-nameservers.md"
+    },
+    {
+      "id": "ops-03",
+      "query": "想让某组 Pod 只接受指定命名空间的流量，怎么写访问规则？",
+      "document": "administer-cluster/declare-network-policy.md"
+    },
+    {
+      "id": "ops-04",
+      "query": "有两个存储类，用户创建 PVC 时不写类名，怎样切换默认选中的那一个？",
+      "document": "administer-cluster/change-default-storage-class.md"
+    },
+    {
+      "id": "ops-05",
+      "query": "测试环境删除 PVC 后底层盘也被删了，怎样让现有卷保留下来？",
+      "document": "administer-cluster/change-pv-reclaim-policy.md"
+    },
+    {
+      "id": "ops-06",
+      "query": "审计要求 Secret 写进 etcd 之前先加密，要在哪一层配？",
+      "document": "administer-cluster/encrypt-data.md"
+    },
+    {
+      "id": "ops-07",
+      "query": "准备撤掉集群的存储加密，现有的加密对象应该怎么转回明文？",
+      "document": "administer-cluster/decrypt-data.md"
+    },
+    {
+      "id": "ops-08",
+      "query": "多个团队共用集群，如何限制某个命名空间能申请的持久卷存储总量？",
+      "document": "administer-cluster/limit-storage-consumption.md"
+    },
+    {
+      "id": "ops-09",
+      "query": "开发同事创建容器时没填 CPU 请求值，如何让命名空间自动补默认值？",
+      "document": "administer-cluster/manage-resources/cpu-default-namespace.md"
+    },
+    {
+      "id": "ops-10",
+      "query": "要拒绝内存上限太大或太小的容器，怎么给一个命名空间设允许范围？",
+      "document": "administer-cluster/manage-resources/memory-constraint-namespace.md"
+    },
+    {
+      "id": "ops-11",
+      "query": "新 Pod 访问私有镜像仓库提示未授权，镜像拉取凭据该怎样提供？",
+      "document": "configure-pod-container/pull-image-private-registry.md"
+    },
+    {
+      "id": "ops-12",
+      "query": "应用预热很慢，启动阶段老被杀掉，预热成功后才应该接流量，怎么区分检查？",
+      "document": "configure-pod-container/configure-liveness-readiness-startup-probes.md"
+    },
+    {
+      "id": "ops-13",
+      "query": "服务的配置文件想独立于镜像更新，怎样把配置传进容器？",
+      "document": "configure-pod-container/configure-pod-configmap.md"
+    },
+    {
+      "id": "ops-14",
+      "query": "应用需要用单独的服务身份访问 API，如何给它所在的 Pod 指定账号？",
+      "document": "configure-pod-container/configure-service-account.md"
+    },
+    {
+      "id": "ops-15",
+      "query": "运维 sidecar 看不到同一 Pod 内主容器的进程，怎样让两边共用进程视图？",
+      "document": "configure-pod-container/share-process-namespace.md"
+    },
+    {
+      "id": "ops-16",
+      "query": "应用容器默认使用 root，希望限制运行用户和 Linux capabilities，要设置哪些字段？",
+      "document": "configure-pod-container/security-context.md"
+    },
+    {
+      "id": "ops-17",
+      "query": "业务容器一直没启动，状态卡在 Init，怎么找出哪个初始化步骤退出了？",
+      "document": "debug/debug-application/debug-init-containers.md"
+    },
+    {
+      "id": "ops-18",
+      "query": "如何进入一个正在运行、有 shell 的容器里检查它的文件和环境？",
+      "document": "debug/debug-application/get-shell-running-container.md"
+    },
+    {
+      "id": "ops-19",
+      "query": "容器退出后，怎样把失败原因作为终止消息留给查看 Pod 状态的人？",
+      "document": "debug/debug-application/determine-reason-pod-failure.md"
+    },
+    {
+      "id": "ops-20",
+      "query": "节点上的容器运行时可能有问题，怎么直接通过 CRI 查看容器和日志？",
+      "document": "debug/debug-cluster/crictl.md"
+    },
+    {
+      "id": "ops-21",
+      "query": "没有节点的 SSH 权限，怎样通过 kubectl 启动调试会话来查看宿主机？",
+      "document": "debug/debug-cluster/kubectl-node-debug.md"
+    },
+    {
+      "id": "ops-22",
+      "query": "计划维护时需要限制同时被主动驱逐的副本数，怎样声明最少可用副本？",
+      "document": "run-application/configure-pdb.md"
+    },
+    {
+      "id": "ops-23",
+      "query": "Deployment 需要逐批替换旧版本，并观察升级进度，该怎样操作？",
+      "document": "run-application/update-deployment-rolling.md"
+    },
+    {
+      "id": "ops-24",
+      "query": "有状态应用残留的 Pod 卡在 Terminating，强制删除前需要确认哪些风险？",
+      "document": "run-application/force-delete-stateful-set-pod.md"
+    }
+  ]
+}

@@ -1,0 +1,3210 @@
+{
+  "suite": "chinese",
+  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "count": 104,
+  "no_positive": 2,
+  "design": {
+    "public_articles": 188,
+    "internal_manuals": 26,
+    "corpus_documents": 214,
+    "passages": 3064,
+    "sources_sha256": "36e17d0b458b2ff8e535969acdb291b6ee35592567e5c7a921b5d8f33af402f5",
+    "legacy_cases_sha256": "9c0c28de342f9491ab481e340084fab04e847891d9b5ce7e6170447745befaa0",
+    "new_cases_sha256": "57f1951572cfe7704ea14dfbbe442a52b16ffaee8ebfcaa2a418e0f227625d06",
+    "scope": "Full local Markdown text except comments, Hugo markup and pages with fewer than 150 body characters. No linked snippets fetched. Full-pool chunk ranking, top-40/channel, document dedup before top-5. No-answer rows excluded from ranking metrics."
+  },
+  "metrics": {
+    "all": {
+      "bm25": {
+        "scored": 102,
+        "hits": 95,
+        "hit_at_5": 0.9313725490196079,
+        "recall_at_5": 0.9313725490196079,
+        "mrr_at_5": 0.8872549019607843
+      },
+      "e5": {
+        "scored": 102,
+        "hits": 84,
+        "hit_at_5": 0.8235294117647058,
+        "recall_at_5": 0.8235294117647058,
+        "mrr_at_5": 0.728921568627451
+      },
+      "rrf": {
+        "scored": 102,
+        "hits": 96,
+        "hit_at_5": 0.9411764705882353,
+        "recall_at_5": 0.9411764705882353,
+        "mrr_at_5": 0.8351307189542484
+      }
+    },
+    "service_desk": {
+      "bm25": {
+        "scored": 78,
+        "hits": 77,
+        "hit_at_5": 0.9871794871794872,
+        "recall_at_5": 0.9871794871794872,
+        "mrr_at_5": 0.967948717948718
+      },
+      "e5": {
+        "scored": 78,
+        "hits": 64,
+        "hit_at_5": 0.8205128205128205,
+        "recall_at_5": 0.8205128205128205,
+        "mrr_at_5": 0.739102564102564
+      },
+      "rrf": {
+        "scored": 78,
+        "hits": 75,
+        "hit_at_5": 0.9615384615384616,
+        "recall_at_5": 0.9615384615384616,
+        "mrr_at_5": 0.8673076923076923
+      }
+    },
+    "kubernetes": {
+      "bm25": {
+        "scored": 24,
+        "hits": 18,
+        "hit_at_5": 0.75,
+        "recall_at_5": 0.75,
+        "mrr_at_5": 0.625
+      },
+      "e5": {
+        "scored": 24,
+        "hits": 20,
+        "hit_at_5": 0.8333333333333334,
+        "recall_at_5": 0.8333333333333334,
+        "mrr_at_5": 0.6958333333333334
+      },
+      "rrf": {
+        "scored": 24,
+        "hits": 21,
+        "hit_at_5": 0.875,
+        "recall_at_5": 0.875,
+        "mrr_at_5": 0.7305555555555555
+      }
+    }
+  },
+  "source_sha256": {
+    "evaluate_public_it.py": "812065ae69dec4629954a158d0de52db08f7dd39e294f7c57b33440d659145f6",
+    "retrieval.py": "f91c3473b7e260353546c37b221b76780f53417ff94748622ef9e3ae447067e9",
+    "public_it_sources.py": "1f9b9f693a06b3e2e56b1d4c21b82f5a15fe1625ec8725e7f1336632078817f3"
+  },
+  "rows": [
+    {
+      "id": "kb-1-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-sspr"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-sspr",
+          "ref-entra-mfa",
+          "ref-entra-signin",
+          "ref-entra-revoke",
+          "ref-idea-register"
+        ],
+        "e5": [
+          "ref-entra-sspr",
+          "ref-entra-revoke",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/configure-feature-gates.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md"
+        ],
+        "rrf": [
+          "ref-entra-sspr",
+          "ref-entra-revoke",
+          "ref-entra-signin",
+          "ref-entra-mfa",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-1-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-sspr"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-sspr",
+          "ref-surface-service",
+          "ref-vpn-691",
+          "ref-battery-report",
+          "ref-bitlocker-key"
+        ],
+        "e5": [
+          "configure-pod-container/migrate-from-psp.md",
+          "ref-entra-sspr",
+          "debug/debug-cluster/topology.md",
+          "configure-pod-container/configure-service-account.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md"
+        ],
+        "rrf": [
+          "ref-entra-sspr",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "ref-surface-service",
+          "debug/debug-cluster/topology.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-1-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-sspr"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-sspr",
+          "extend-kubernetes/configure-multiple-schedulers.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-dns-client",
+          "ref-vpn-691"
+        ],
+        "e5": [
+          "ref-entra-sspr",
+          "administer-cluster/kms-provider.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "access-application-cluster/access-cluster.md",
+          "ref-entra-revoke"
+        ],
+        "rrf": [
+          "ref-entra-sspr",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/kms-provider.md",
+          "extend-kubernetes/configure-multiple-schedulers.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-2-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-mfa"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-mfa",
+          "ref-entra-sspr",
+          "network/reconfigure-default-service-ip-ranges.md",
+          "ref-entra-revoke",
+          "debug/debug-cluster/troubleshoot-kubectl.md"
+        ],
+        "e5": [
+          "ref-entra-mfa",
+          "ref-entra-revoke",
+          "ref-entra-sspr",
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/assign-resources/access-dra-device-metadata.md"
+        ],
+        "rrf": [
+          "ref-entra-mfa",
+          "ref-entra-sspr",
+          "ref-entra-revoke",
+          "network/reconfigure-default-service-ip-ranges.md",
+          "ref-entra-signin"
+        ]
+      }
+    },
+    {
+      "id": "kb-2-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-mfa"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-mfa",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "tls/manual-rotation-of-ca-certificates.md",
+          "ref-tcp-connect",
+          "run-application/access-api-from-pod.md"
+        ],
+        "e5": [
+          "ref-entra-mfa",
+          "ref-entra-revoke",
+          "tls/managing-tls-in-a-cluster.md",
+          "configure-pod-container/configure-service-account.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-entra-mfa",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "ref-entra-revoke",
+          "tls/managing-tls-in-a-cluster.md",
+          "tls/manual-rotation-of-ca-certificates.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-2-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-mfa"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-mfa",
+          "configure-pod-container/configure-service-account.md",
+          "tls/manual-rotation-of-ca-certificates.md",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "ref-idea-register"
+        ],
+        "e5": [
+          "configure-pod-container/configure-service-account.md",
+          "tls/managing-tls-in-a-cluster.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "configure-pod-container/migrate-from-psp.md"
+        ],
+        "rrf": [
+          "configure-pod-container/configure-service-account.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "tls/certificate-issue-client-csr.md",
+          "ref-entra-mfa"
+        ]
+      }
+    },
+    {
+      "id": "kb-3-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-signin"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "ref-entra-conditional",
+          "configure-pod-container/pull-image-private-registry.md",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md"
+        ],
+        "e5": [
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "ref-entra-conditional",
+          "ref-entra-revoke",
+          "network/validate-dual-stack.md"
+        ],
+        "rrf": [
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "ref-entra-conditional",
+          "ref-entra-mfa",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-3-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-signin"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "ref-dns-client",
+          "configure-pod-container/pull-image-private-registry.md",
+          "ref-entra-revoke"
+        ],
+        "e5": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-gmsa.md",
+          "ref-entra-sspr",
+          "administer-cluster/kubelet-in-userns.md",
+          "administer-cluster/hardening-dra.md"
+        ],
+        "rrf": [
+          "ref-entra-sspr",
+          "ref-entra-revoke",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "administer-cluster/hardening-dra.md",
+          "debug/debug-cluster/audit.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-3-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-signin"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "configure-pod-container/pull-image-private-registry.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-vpn-691"
+        ],
+        "e5": [
+          "ref-entra-sspr",
+          "administer-cluster/dns-debugging-resolution.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/encrypt-data.md",
+          "configure-pod-container/configure-gmsa.md"
+        ],
+        "rrf": [
+          "ref-entra-sspr",
+          "administer-cluster/dns-debugging-resolution.md",
+          "ref-entra-signin",
+          "administer-cluster/encrypt-data.md",
+          "configure-pod-container/pull-image-private-registry.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-4-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-conditional"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-conditional",
+          "ref-entra-signin",
+          "run-application/configure-pdb.md",
+          "administer-cluster/switch-to-evented-pleg.md",
+          "administer-cluster/change-pv-reclaim-policy.md"
+        ],
+        "e5": [
+          "ref-entra-conditional",
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "administer-cluster/kubelet-in-userns.md",
+          "administer-cluster/decrypt-data.md"
+        ],
+        "rrf": [
+          "ref-entra-conditional",
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "ref-entra-least-privilege",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-4-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-conditional"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-conditional",
+          "debug/debug-cluster/audit.md",
+          "manage-kubernetes-objects/update-api-object-kubectl-patch.md",
+          "administer-cluster/access-cluster-api.md",
+          "network/extend-service-ip-ranges.md"
+        ],
+        "e5": [
+          "ref-entra-conditional",
+          "administer-cluster/memory-manager.md",
+          "administer-cluster/cpu-management-policies.md",
+          "administer-cluster/topology-manager.md",
+          "administer-cluster/hardening-dra.md"
+        ],
+        "rrf": [
+          "ref-entra-conditional",
+          "administer-cluster/cpu-management-policies.md",
+          "administer-cluster/memory-manager.md",
+          "manage-kubernetes-objects/update-api-object-kubectl-patch.md",
+          "administer-cluster/topology-manager.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-4-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-conditional"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-conditional",
+          "ref-entra-signin",
+          "configure-pod-container/pull-image-private-registry.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "configure-pod-container/create-hostprocess-pod.md"
+        ],
+        "e5": [
+          "debug/debug-cluster/audit.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-entra-conditional",
+          "administer-cluster/configure-feature-gates.md"
+        ],
+        "rrf": [
+          "ref-entra-conditional",
+          "debug/debug-cluster/audit.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "ref-entra-signin"
+        ]
+      }
+    },
+    {
+      "id": "kb-5-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-least-privilege"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-least-privilege",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/switch-to-evented-pleg.md",
+          "administer-cluster/change-default-storage-class.md"
+        ],
+        "e5": [
+          "administer-cluster/limit-storage-consumption.md",
+          "configure-pod-container/configure-service-account.md",
+          "job/parallel-processing-expansion.md",
+          "configure-pod-container/security-context.md",
+          "administer-cluster/extended-resource-node.md"
+        ],
+        "rrf": [
+          "administer-cluster/limit-storage-consumption.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "ref-entra-least-privilege",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "configure-pod-container/configure-service-account.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-5-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-least-privilege"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-least-privilege",
+          "administer-cluster/controller-manager-leader-migration.md",
+          "configure-pod-container/translate-compose-kubernetes.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "configure-pod-container/create-hostprocess-pod.md"
+        ],
+        "e5": [
+          "administer-cluster/controller-manager-leader-migration.md",
+          "administer-cluster/topology-manager.md",
+          "manage-kubernetes-objects/declarative-config.md",
+          "administer-cluster/running-cloud-controller.md",
+          "administer-cluster/memory-manager.md"
+        ],
+        "rrf": [
+          "ref-entra-least-privilege",
+          "administer-cluster/running-cloud-controller.md",
+          "configure-pod-container/extended-resource.md",
+          "administer-cluster/memory-manager.md",
+          "administer-cluster/cpu-management-policies.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-5-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-least-privilege"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-requirements",
+          "debug/debug-cluster/audit.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "job/parallel-processing-expansion.md",
+          "run-application/horizontal-pod-autoscale-walkthrough.md"
+        ],
+        "e5": [
+          "administer-cluster/running-cloud-controller.md",
+          "configure-pod-container/security-context.md",
+          "manage-kubernetes-objects/declarative-config.md",
+          "administer-cluster/securing-a-cluster.md",
+          "manage-kubernetes-objects/imperative-config.md"
+        ],
+        "rrf": [
+          "administer-cluster/limit-storage-consumption.md",
+          "ref-entra-least-privilege",
+          "ref-vault-revoke",
+          "administer-cluster/running-cloud-controller.md",
+          "ref-vault-requirements"
+        ]
+      }
+    },
+    {
+      "id": "kb-6-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-revoke",
+          "configure-pod-container/migrate-from-psp.md",
+          "job/fine-parallel-processing-work-queue.md",
+          "job/coarse-parallel-processing-work-queue.md",
+          "debug/debug-application/get-shell-running-container.md"
+        ],
+        "e5": [
+          "ref-entra-revoke",
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "run-application/update-deployment-rolling.md",
+          "configure-pod-container/assign-resources/set-up-dra-cluster.md",
+          "configure-pod-container/attach-handler-lifecycle-event.md"
+        ],
+        "rrf": [
+          "ref-entra-revoke",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "job/fine-parallel-processing-work-queue.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-6-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "ref-vault-revoke",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "configure-pod-container/configure-gmsa.md"
+        ],
+        "e5": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "access-application-cluster/access-cluster.md",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "administer-cluster/securing-a-cluster.md"
+        ],
+        "rrf": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/change-pv-reclaim-policy.md",
+          "ref-vault-revoke"
+        ]
+      }
+    },
+    {
+      "id": "kb-6-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-entra-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-entra-revoke",
+          "ref-idea-register",
+          "ref-bitlocker-key",
+          "ref-tcp-connect",
+          "ref-idea-proxy"
+        ],
+        "e5": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/ip-masq-agent.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md"
+        ],
+        "rrf": [
+          "ref-entra-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "ref-idea-register",
+          "ref-bitlocker-key",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-7-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-client"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "debug/debug-application/debug-service.md",
+          "ref-surface-startup",
+          "ref-tcp-connect"
+        ],
+        "e5": [
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "debug/debug-application/debug-service.md",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "rrf": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "configure-pod-container/configure-gmsa.md",
+          "debug/debug-cluster/windows.md",
+          "administer-cluster/dns-custom-nameservers.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-7-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-client"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-client",
+          "administer-cluster/dns-custom-nameservers.md",
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "debug/debug-application/debug-pods.md",
+          "debug/debug-cluster/windows.md"
+        ],
+        "e5": [
+          "ref-dns-client",
+          "ref-nslookup",
+          "administer-cluster/dns-debugging-resolution.md",
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/configure-gmsa.md"
+        ],
+        "rrf": [
+          "ref-dns-client",
+          "administer-cluster/dns-custom-nameservers.md",
+          "ref-nslookup",
+          "administer-cluster/dns-debugging-resolution.md",
+          "inject-data-application/define-interdependent-environment-variables.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-7-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-client"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-client",
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/dns-debugging-resolution.md",
+          "ref-pip-resolver",
+          "debug/debug-application/debug-service.md"
+        ],
+        "e5": [
+          "administer-cluster/dns-debugging-resolution.md",
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/dns-horizontal-autoscaling.md",
+          "configure-pod-container/configure-service-account.md",
+          "ref-dns-client"
+        ],
+        "rrf": [
+          "administer-cluster/dns-debugging-resolution.md",
+          "ref-dns-client",
+          "ref-nslookup",
+          "configure-pod-container/configure-gmsa.md",
+          "network/customize-hosts-file-for-pods.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-8-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-tests"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-tests",
+          "administer-cluster/dns-debugging-resolution.md",
+          "administer-cluster/dns-custom-nameservers.md",
+          "configure-pod-container/configure-pod-initialization.md",
+          "debug/debug-application/get-shell-running-container.md"
+        ],
+        "e5": [
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/dns-debugging-resolution.md",
+          "debug/debug-application/debug-service.md",
+          "administer-cluster/certificates.md"
+        ],
+        "rrf": [
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/dns-debugging-resolution.md",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/namespaces.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-8-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-tests"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "administer-cluster/dns-custom-nameservers.md",
+          "ref-nslookup",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "e5": [
+          "ref-dns-tests",
+          "ref-nslookup",
+          "debug/debug-application/debug-service.md",
+          "ref-dns-client",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "rrf": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "ref-nslookup",
+          "administer-cluster/dns-debugging-resolution.md",
+          "debug/debug-application/debug-service.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-8-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-dns-tests"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "access-application-cluster/access-cluster.md",
+          "administer-cluster/nodelocaldns.md",
+          "administer-cluster/access-cluster-api.md"
+        ],
+        "e5": [
+          "ref-nslookup",
+          "ref-dns-client",
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "configure-pod-container/configure-gmsa.md"
+        ],
+        "rrf": [
+          "ref-dns-tests",
+          "ref-dns-client",
+          "administer-cluster/nodelocaldns.md",
+          "ref-nslookup",
+          "access-application-cluster/access-cluster.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-9-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-nslookup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-nslookup",
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "configure-pod-container/configure-service-account.md",
+          "ref-dns-client"
+        ],
+        "e5": [
+          "ref-nslookup",
+          "administer-cluster/certificates.md",
+          "administer-cluster/dns-custom-nameservers.md",
+          "ref-dns-tests",
+          "debug/debug-application/debug-service.md"
+        ],
+        "rrf": [
+          "ref-nslookup",
+          "ref-dns-tests",
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/certificates.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-9-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-nslookup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-nslookup",
+          "debug/debug-application/debug-service.md",
+          "ref-battery-report",
+          "configure-pod-container/pull-image-private-registry.md",
+          "debug/debug-cluster/audit.md"
+        ],
+        "e5": [
+          "run-application/run-replicated-stateful-application.md",
+          "ref-nslookup",
+          "configure-pod-container/security-context.md",
+          "job/indexed-parallel-processing-static.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "ref-nslookup",
+          "configure-pod-container/configure-gmsa.md",
+          "debug/debug-cluster/audit.md",
+          "run-application/run-replicated-stateful-application.md",
+          "debug/debug-application/debug-service.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-9-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-nslookup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-nslookup",
+          "job/job-with-pod-to-pod-communication.md",
+          "ref-dns-client",
+          "administer-cluster/nodelocaldns.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "e5": [
+          "administer-cluster/dns-custom-nameservers.md",
+          "configure-pod-container/configure-service-account.md",
+          "ref-nslookup",
+          "administer-cluster/coredns.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "rrf": [
+          "ref-nslookup",
+          "ref-dns-client",
+          "administer-cluster/dns-debugging-resolution.md",
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/configure-gmsa.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-10-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-tcp-connect"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-tcp-connect",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "ref-entra-signin",
+          "ref-entra-sspr",
+          "configure-pod-container/configure-persistent-volume-storage.md"
+        ],
+        "e5": [
+          "ref-tcp-connect",
+          "configure-pod-container/configure-gmsa.md",
+          "debug/debug-application/debug-service.md",
+          "run-application/run-replicated-stateful-application.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "ref-tcp-connect",
+          "debug/debug-application/debug-service.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "configure-pod-container/configure-gmsa.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-10-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-tcp-connect"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-tcp-connect",
+          "debug/debug-application/debug-service.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+          "administer-cluster/kubelet-in-userns.md"
+        ],
+        "e5": [
+          "ref-tcp-connect",
+          "debug/debug-application/debug-service.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "configure-pod-container/configure-service-account.md",
+          "network/validate-dual-stack.md"
+        ],
+        "rrf": [
+          "ref-tcp-connect",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "debug/debug-application/debug-service.md",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "debug/debug-cluster/local-debugging.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-10-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-tcp-connect"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-cluster/audit.md",
+          "ref-tcp-connect",
+          "administer-cluster/dns-custom-nameservers.md",
+          "debug/debug-application/debug-service.md",
+          "debug/debug-application/debug-running-pod.md"
+        ],
+        "e5": [
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+          "configure-pod-container/configure-gmsa.md",
+          "configure-pod-container/configure-runasusername.md",
+          "access-application-cluster/configure-access-multiple-clusters.md",
+          "ref-tcp-connect"
+        ],
+        "rrf": [
+          "ref-tcp-connect",
+          "debug/debug-application/debug-service.md",
+          "debug/debug-cluster/resource-usage-monitoring.md",
+          "access-application-cluster/create-external-load-balancer.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-11-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vpn-691"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vpn-691",
+          "ref-entra-sspr",
+          "debug/debug-application/debug-service.md",
+          "ref-entra-signin",
+          "configure-pod-container/configure-gmsa.md"
+        ],
+        "e5": [
+          "ref-vpn-691",
+          "configure-pod-container/pull-image-private-registry.md",
+          "ref-entra-sspr",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "rrf": [
+          "ref-vpn-691",
+          "ref-entra-sspr",
+          "configure-pod-container/pull-image-private-registry.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-11-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vpn-691"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vpn-691",
+          "administer-cluster/limit-storage-consumption.md",
+          "ref-entra-sspr",
+          "administer-cluster/running-cloud-controller.md",
+          "ref-vault-requirements"
+        ],
+        "e5": [
+          "administer-cluster/cpu-management-policies.md",
+          "administer-cluster/memory-manager.md",
+          "administer-cluster/running-cloud-controller.md",
+          "administer-cluster/topology-manager.md",
+          "administer-cluster/configure-feature-gates.md"
+        ],
+        "rrf": [
+          "administer-cluster/cpu-management-policies.md",
+          "ref-vpn-691",
+          "administer-cluster/topology-manager.md",
+          "configure-pod-container/resize-container-resources.md",
+          "administer-cluster/extended-resource-node.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-11-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vpn-691"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vpn-691",
+          "ref-bitlocker-key",
+          "ref-entra-sspr",
+          "ref-idea-proxy",
+          "ref-python-venv"
+        ],
+        "e5": [
+          "ref-vpn-691",
+          "administer-cluster/kubeadm/adding-linux-nodes.md",
+          "administer-cluster/kubeadm/adding-windows-nodes.md",
+          "network/validate-dual-stack.md",
+          "administer-cluster/certificates.md"
+        ],
+        "rrf": [
+          "ref-vpn-691",
+          "ref-entra-sspr",
+          "ref-winhttp-proxy",
+          "administer-cluster/kubeadm/adding-linux-nodes.md",
+          "ref-bitlocker-key"
+        ]
+      }
+    },
+    {
+      "id": "kb-12-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-winhttp-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-winhttp-proxy",
+          "access-application-cluster/access-cluster-services.md",
+          "administer-cluster/access-cluster-api.md",
+          "extend-kubernetes/http-proxy-access-api.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md"
+        ],
+        "e5": [
+          "ref-winhttp-proxy",
+          "access-application-cluster/access-cluster-services.md",
+          "ref-idea-proxy",
+          "debug/debug-application/debug-service.md",
+          "debug/debug-cluster/windows.md"
+        ],
+        "rrf": [
+          "ref-winhttp-proxy",
+          "access-application-cluster/access-cluster-services.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "debug/debug-application/debug-service.md",
+          "administer-cluster/access-cluster-api.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-12-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-winhttp-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-winhttp-proxy",
+          "ref-idea-proxy",
+          "administer-cluster/sysctl-cluster.md",
+          "administer-cluster/ip-masq-agent.md",
+          "extend-kubernetes/http-proxy-access-api.md"
+        ],
+        "e5": [
+          "ref-winhttp-proxy",
+          "debug/debug-application/debug-service.md",
+          "access-application-cluster/access-cluster.md",
+          "access-application-cluster/access-cluster-services.md",
+          "configure-pod-container/create-hostprocess-pod.md"
+        ],
+        "rrf": [
+          "ref-winhttp-proxy",
+          "administer-cluster/ip-masq-agent.md",
+          "access-application-cluster/access-cluster.md",
+          "debug/debug-application/debug-service.md",
+          "ref-idea-proxy"
+        ]
+      }
+    },
+    {
+      "id": "kb-12-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-winhttp-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-winhttp-proxy",
+          "ref-idea-proxy",
+          "ref-dns-client",
+          "ref-entra-conditional",
+          "ref-entra-sspr"
+        ],
+        "e5": [
+          "access-application-cluster/access-cluster.md",
+          "administer-cluster/ip-masq-agent.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "ref-idea-proxy",
+          "debug/debug-application/debug-service.md"
+        ],
+        "rrf": [
+          "ref-idea-proxy",
+          "ref-winhttp-proxy",
+          "ref-entra-sspr",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "debug/debug-cluster/windows.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-13-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-register"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-register",
+          "ref-idea-proxy",
+          "ref-entra-signin",
+          "ref-idea-plugins",
+          "ref-vault-requirements"
+        ],
+        "e5": [
+          "ref-idea-register",
+          "ref-idea-proxy",
+          "ref-idea-plugins",
+          "ref-vault-requirements",
+          "configure-pod-container/configure-service-account.md"
+        ],
+        "rrf": [
+          "ref-idea-register",
+          "ref-idea-proxy",
+          "ref-idea-plugins",
+          "ref-vault-requirements",
+          "ref-entra-revoke"
+        ]
+      }
+    },
+    {
+      "id": "kb-13-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-register"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-register",
+          "debug/debug-cluster/monitor-node-health.md",
+          "access-application-cluster/access-cluster.md",
+          "ref-tcp-connect",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "e5": [
+          "ref-idea-register",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/verify-signed-artifacts.md",
+          "tls/manual-rotation-of-ca-certificates.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ],
+        "rrf": [
+          "ref-idea-register",
+          "ref-idea-proxy",
+          "administer-cluster/kms-provider.md",
+          "debug/debug-cluster/monitor-node-health.md",
+          "access-application-cluster/access-cluster.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-13-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-register"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-register",
+          "ref-vault-requirements",
+          "ref-entra-least-privilege",
+          "ref-vault-revoke",
+          "debug/debug-application/debug-service.md"
+        ],
+        "e5": [
+          "administer-cluster/memory-manager.md",
+          "run-application/run-replicated-stateful-application.md",
+          "run-application/run-single-instance-stateful-application.md",
+          "ref-vault-requirements",
+          "debug/debug-cluster/topology.md"
+        ],
+        "rrf": [
+          "ref-vault-requirements",
+          "run-application/run-replicated-stateful-application.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/memory-manager.md",
+          "ref-idea-register"
+        ]
+      }
+    },
+    {
+      "id": "kb-14-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-plugins"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "ref-idea-register"
+        ],
+        "e5": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-idea-register",
+          "ref-vault-requirements",
+          "administer-cluster/kms-provider.md"
+        ],
+        "rrf": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-vault-requirements",
+          "ref-idea-register",
+          "administer-cluster/kms-provider.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-14-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-plugins"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-plugins",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+          "administer-cluster/kms-provider.md",
+          "ref-pip-resolver",
+          "extend-kubectl/kubectl-plugins.md"
+        ],
+        "e5": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/kms-provider.md",
+          "job/parallel-processing-expansion.md"
+        ],
+        "rrf": [
+          "ref-idea-plugins",
+          "administer-cluster/kms-provider.md",
+          "ref-idea-proxy",
+          "debug/debug-cluster/topology.md",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-14-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-plugins"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-python-venv",
+          "ref-pip-resolver",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md"
+        ],
+        "e5": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-idea-register",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ],
+        "rrf": [
+          "ref-idea-plugins",
+          "ref-idea-proxy",
+          "ref-idea-register",
+          "ref-vault-requirements",
+          "administer-cluster/kubelet-credential-provider.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-15-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-proxy",
+          "ref-idea-plugins",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+          "ref-vault-requirements"
+        ],
+        "e5": [
+          "ref-idea-proxy",
+          "ref-idea-plugins",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "manage-daemon/update-daemon-set.md",
+          "access-application-cluster/access-cluster.md"
+        ],
+        "rrf": [
+          "ref-idea-proxy",
+          "ref-idea-plugins",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "ref-idea-register",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-15-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-proxy",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "debug/debug-cluster/monitor-node-health.md",
+          "administer-cluster/reserve-compute-resources.md",
+          "manage-kubernetes-objects/declarative-config.md"
+        ],
+        "e5": [
+          "ref-idea-proxy",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "ref-idea-register",
+          "access-application-cluster/access-cluster-services.md",
+          "administer-cluster/ip-masq-agent.md"
+        ],
+        "rrf": [
+          "ref-idea-proxy",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "administer-cluster/ip-masq-agent.md",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-15-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-idea-proxy"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-idea-proxy",
+          "ref-entra-sspr",
+          "access-application-cluster/access-cluster.md",
+          "tools/install-kubectl-linux.md",
+          "tools/install-kubectl-macos.md"
+        ],
+        "e5": [
+          "ref-idea-proxy",
+          "access-application-cluster/access-cluster.md",
+          "ref-entra-sspr",
+          "access-application-cluster/access-cluster-services.md",
+          "administer-cluster/ip-masq-agent.md"
+        ],
+        "rrf": [
+          "ref-idea-proxy",
+          "ref-entra-sspr",
+          "access-application-cluster/access-cluster-services.md",
+          "extend-kubernetes/configure-aggregation-layer.md",
+          "debug/debug-application/debug-service.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-16-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-requirements"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-requirements",
+          "ref-vault-revoke",
+          "configmap-secret/managing-secret-using-config-file.md",
+          "ref-vault-capacity",
+          "inject-data-application/distribute-credentials-secure.md"
+        ],
+        "e5": [
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "configure-pod-container/configure-service-account.md"
+        ],
+        "rrf": [
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "ref-vault-revoke",
+          "configure-pod-container/configure-service-account.md",
+          "extend-kubectl/kubectl-plugins.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-16-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-requirements"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "ref-vault-revoke",
+          "ref-idea-register",
+          "manage-kubernetes-objects/kustomization.md"
+        ],
+        "e5": [
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/securing-a-cluster.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "configure-pod-container/security-context.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-vault-revoke"
+        ]
+      }
+    },
+    {
+      "id": "kb-16-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-requirements"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "ref-vault-revoke",
+          "ref-idea-register",
+          "ref-entra-sspr"
+        ],
+        "e5": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "network/validate-dual-stack.md",
+          "administer-cluster/kubelet-credential-provider.md"
+        ],
+        "rrf": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-vault-revoke"
+        ]
+      }
+    },
+    {
+      "id": "kb-17-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "run-application/delete-stateful-set.md",
+          "job/automated-tasks-with-cron-jobs.md"
+        ],
+        "e5": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-entra-revoke",
+          "ref-vault-capacity",
+          "configure-pod-container/migrate-from-psp.md"
+        ],
+        "rrf": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "administer-cluster/change-pv-reclaim-policy.md",
+          "ref-entra-revoke"
+        ]
+      }
+    },
+    {
+      "id": "kb-17-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-revoke",
+          "administer-cluster/declare-network-policy.md",
+          "job/automated-tasks-with-cron-jobs.md",
+          "ref-idea-proxy",
+          "administer-cluster/change-pv-reclaim-policy.md"
+        ],
+        "e5": [
+          "ref-vault-revoke",
+          "ref-entra-revoke",
+          "ref-idea-proxy",
+          "ref-vault-requirements",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-vault-revoke",
+          "ref-idea-proxy",
+          "ref-vault-requirements",
+          "ref-entra-revoke",
+          "configure-pod-container/resize-container-resources.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-17-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-revoke"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "ref-entra-revoke",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md"
+        ],
+        "e5": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-entra-revoke"
+        ],
+        "rrf": [
+          "ref-vault-revoke",
+          "ref-vault-requirements",
+          "ref-vault-capacity",
+          "ref-entra-revoke",
+          "administer-cluster/change-pv-reclaim-policy.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-18-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-capacity"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "debug/debug-application/debug-init-containers.md",
+          "job/fine-parallel-processing-work-queue.md",
+          "access-application-cluster/connecting-frontend-backend.md"
+        ],
+        "e5": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "administer-cluster/kubeadm/kubeadm-certs.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "tls/managing-tls-in-a-cluster.md"
+        ],
+        "rrf": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "run-application/horizontal-pod-autoscale-walkthrough.md",
+          "tls/managing-tls-in-a-cluster.md",
+          "administer-cluster/kubeadm/kubeadm-certs.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-18-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-capacity"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-capacity",
+          "ref-entra-signin",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/node-overprovisioning.md",
+          "configure-pod-container/migrate-from-psp.md"
+        ],
+        "e5": [
+          "ref-vault-capacity",
+          "administer-cluster/quota-api-object.md",
+          "run-application/run-replicated-stateful-application.md",
+          "administer-cluster/node-overprovisioning.md",
+          "run-application/run-single-instance-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-vault-capacity",
+          "administer-cluster/node-overprovisioning.md",
+          "configure-pod-container/attach-handler-lifecycle-event.md",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/quota-api-object.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-18-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-vault-capacity"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-vault-capacity",
+          "ref-vault-requirements",
+          "ref-idea-proxy",
+          "ref-idea-register",
+          "ref-idea-plugins"
+        ],
+        "e5": [
+          "ref-vault-capacity",
+          "administer-cluster/controller-manager-leader-migration.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/memory-manager.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md"
+        ],
+        "rrf": [
+          "ref-vault-capacity",
+          "administer-cluster/controller-manager-leader-migration.md",
+          "ref-vault-requirements",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "ref-idea-proxy"
+        ]
+      }
+    },
+    {
+      "id": "kb-19-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-battery"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-battery",
+          "ref-battery-report",
+          "configure-pod-container/configure-pod-configmap.md",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "ref-surface-startup"
+        ],
+        "e5": [
+          "ref-surface-battery",
+          "configure-pod-container/configure-service-account.md",
+          "ref-surface-startup",
+          "run-application/update-deployment-rolling.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md"
+        ],
+        "rrf": [
+          "ref-surface-battery",
+          "ref-surface-startup",
+          "configure-pod-container/configure-service-account.md",
+          "ref-battery-report",
+          "configure-pod-container/configure-pod-configmap.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-19-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-battery"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-battery",
+          "ref-battery-report",
+          "ref-surface-startup",
+          "ref-bitlocker-key",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ],
+        "e5": [
+          "ref-surface-battery",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "run-application/run-stateless-application-deployment.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "configure-pod-container/migrate-from-psp.md"
+        ],
+        "rrf": [
+          "ref-surface-battery",
+          "run-application/update-deployment-rolling.md",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-19-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-battery"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-battery",
+          "ref-battery-report",
+          "administer-cluster/kms-provider.md",
+          "inject-data-application/environment-variable-expose-pod-information.md",
+          "network/reconfigure-default-service-ip-ranges.md"
+        ],
+        "e5": [
+          "configure-pod-container/configure-service-account.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-surface-battery",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/kubeadm/kubeadm-reconfigure.md"
+        ],
+        "rrf": [
+          "ref-surface-battery",
+          "debug/debug-cluster/windows.md",
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/resize-pod-resources.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-20-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-battery-report"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-battery-report",
+          "administer-cluster/dns-horizontal-autoscaling.md",
+          "ref-surface-battery",
+          "administer-cluster/topology-manager.md",
+          "debug/debug-cluster/monitor-node-health.md"
+        ],
+        "e5": [
+          "ref-battery-report",
+          "manage-kubernetes-objects/kustomization.md",
+          "configure-pod-container/configure-pod-configmap.md",
+          "configure-pod-container/security-context.md",
+          "debug/debug-cluster/topology.md"
+        ],
+        "rrf": [
+          "ref-battery-report",
+          "manage-kubernetes-objects/kustomization.md",
+          "configmap-secret/managing-secret-using-kustomize.md",
+          "configure-pod-container/configure-pod-configmap.md",
+          "administer-cluster/dns-horizontal-autoscaling.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-20-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-battery-report"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-battery-report",
+          "ref-surface-battery",
+          "administer-cluster/securing-a-cluster.md",
+          "run-application/configure-pdb.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md"
+        ],
+        "e5": [
+          "ref-battery-report",
+          "configure-pod-container/configure-service-account.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "run-application/configure-pdb.md",
+          "debug/debug-cluster/topology.md"
+        ],
+        "rrf": [
+          "ref-battery-report",
+          "administer-cluster/securing-a-cluster.md",
+          "configure-pod-container/security-context.md",
+          "debug/debug-cluster/monitor-node-health.md",
+          "configure-pod-container/configure-service-account.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-20-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-battery-report"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-battery-report",
+          "ref-surface-battery",
+          "debug/debug-application/debug-service.md",
+          "debug/debug-cluster/monitor-node-health.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md"
+        ],
+        "e5": [
+          "ref-surface-battery",
+          "ref-battery-report",
+          "configure-pod-container/attach-handler-lifecycle-event.md",
+          "administer-cluster/guaranteed-scheduling-critical-addon-pods.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "ref-battery-report",
+          "ref-surface-battery",
+          "run-application/configure-pdb.md",
+          "debug/debug-application/debug-pods.md",
+          "configure-pod-container/attach-handler-lifecycle-event.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-21-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-bitlocker-key"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-bitlocker-key",
+          "administer-cluster/encrypt-data.md",
+          "ref-surface-startup",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "ref-battery-report"
+        ],
+        "e5": [
+          "ref-bitlocker-key",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/decrypt-data.md",
+          "administer-cluster/reserve-compute-resources.md",
+          "administer-cluster/encrypt-data.md"
+        ],
+        "rrf": [
+          "ref-bitlocker-key",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "ref-surface-startup"
+        ]
+      }
+    },
+    {
+      "id": "kb-21-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-bitlocker-key"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-bitlocker-key",
+          "configure-pod-container/assign-resources/access-dra-device-metadata.md",
+          "ref-surface-service",
+          "ref-surface-startup",
+          "administer-cluster/encrypt-data.md"
+        ],
+        "e5": [
+          "ref-bitlocker-key",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/encrypt-data.md",
+          "configure-pod-container/pull-image-private-registry.md",
+          "ref-entra-revoke"
+        ],
+        "rrf": [
+          "ref-bitlocker-key",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/kms-provider.md",
+          "configure-pod-container/assign-resources/access-dra-device-metadata.md",
+          "ref-surface-service"
+        ]
+      }
+    },
+    {
+      "id": "kb-21-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-bitlocker-key"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-bitlocker-key",
+          "debug/debug-cluster/troubleshoot-kubectl.md",
+          "administer-cluster/encrypt-data.md",
+          "run-application/update-deployment-rolling.md",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ],
+        "e5": [
+          "ref-bitlocker-key",
+          "administer-cluster/kms-provider.md",
+          "ref-entra-revoke",
+          "administer-cluster/securing-a-cluster.md",
+          "configure-pod-container/pull-image-private-registry.md"
+        ],
+        "rrf": [
+          "ref-bitlocker-key",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/kms-provider.md",
+          "run-application/update-deployment-rolling.md",
+          "debug/debug-cluster/troubleshoot-kubectl.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-22-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-service"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-service",
+          "ref-surface-battery",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md",
+          "configure-pod-container/assign-resources/access-dra-device-metadata.md"
+        ],
+        "e5": [
+          "ref-surface-service",
+          "administer-cluster/safely-drain-node.md",
+          "configure-pod-container/resize-container-resources.md",
+          "configure-pod-container/configure-gmsa.md",
+          "configure-pod-container/static-pod.md"
+        ],
+        "rrf": [
+          "ref-surface-service",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/safely-drain-node.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-22-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-service"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-service",
+          "administer-cluster/dns-horizontal-autoscaling.md",
+          "ref-surface-battery",
+          "debug/debug-cluster/troubleshoot-kubectl.md",
+          "ref-surface-startup"
+        ],
+        "e5": [
+          "ref-surface-service",
+          "ref-surface-startup",
+          "job/parallel-processing-expansion.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "configure-pod-container/assign-resources/access-dra-device-metadata.md"
+        ],
+        "rrf": [
+          "ref-surface-service",
+          "ref-surface-startup",
+          "ref-surface-battery",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/dns-horizontal-autoscaling.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-22-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-service"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-service",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "ref-bitlocker-key",
+          "manage-kubernetes-objects/declarative-config.md",
+          "ref-surface-startup"
+        ],
+        "e5": [
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "configure-pod-container/configure-gmsa.md",
+          "manage-daemon/rollback-daemon-set.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "manage-daemon/update-daemon-set.md"
+        ],
+        "rrf": [
+          "ref-device-manager",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "run-application/update-deployment-rolling.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-23-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-device-manager"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-device-manager",
+          "manage-gpus/scheduling-gpus.md",
+          "administer-cluster/topology-manager.md",
+          "administer-cluster/cluster-upgrade.md",
+          "configure-pod-container/assign-resources/set-up-dra-cluster.md"
+        ],
+        "e5": [
+          "ref-device-manager",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "debug/debug-cluster/windows.md",
+          "configure-pod-container/assign-resources/set-up-dra-cluster.md"
+        ],
+        "rrf": [
+          "ref-device-manager",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "debug/debug-cluster/topology.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "manage-gpus/scheduling-gpus.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-23-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-device-manager"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-device-manager",
+          "administer-cluster/topology-manager.md",
+          "manage-gpus/scheduling-gpus.md",
+          "administer-cluster/cluster-upgrade.md",
+          "debug/debug-cluster/topology.md"
+        ],
+        "e5": [
+          "ref-device-manager",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "debug/debug-cluster/topology.md",
+          "ref-entra-conditional",
+          "debug/debug-cluster/windows.md"
+        ],
+        "rrf": [
+          "ref-device-manager",
+          "debug/debug-cluster/topology.md",
+          "ref-entra-conditional",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/topology-manager.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-23-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-device-manager"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-device-manager",
+          "administer-cluster/topology-manager.md",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/cluster-upgrade.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md"
+        ],
+        "e5": [
+          "ref-device-manager",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md"
+        ],
+        "rrf": [
+          "ref-device-manager",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "administer-cluster/topology-manager.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "configure-pod-container/configure-gmsa.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-24-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-startup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-startup",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "ref-surface-service",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "e5": [
+          "ref-surface-startup",
+          "job/parallel-processing-expansion.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "run-application/run-replicated-stateful-application.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "ref-surface-startup",
+          "run-application/update-deployment-rolling.md",
+          "run-application/run-replicated-stateful-application.md",
+          "tls/manual-rotation-of-ca-certificates.md",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-24-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-startup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-startup",
+          "ref-battery-report",
+          "ref-surface-service",
+          "debug/debug-cluster/audit.md",
+          "ref-bitlocker-key"
+        ],
+        "e5": [
+          "ref-surface-startup",
+          "ref-surface-service",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/cpu-management-policies.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-surface-startup",
+          "ref-surface-service",
+          "ref-device-manager",
+          "ref-entra-sspr",
+          "ref-surface-battery"
+        ]
+      }
+    },
+    {
+      "id": "kb-24-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-surface-startup"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-surface-startup",
+          "ref-entra-mfa",
+          "ref-bitlocker-key",
+          "ref-device-manager",
+          "ref-tcp-connect"
+        ],
+        "e5": [
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "configure-pod-container/configure-runasusername.md",
+          "job/parallel-processing-expansion.md",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/memory-manager.md"
+        ],
+        "rrf": [
+          "configure-pod-container/configure-runasusername.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "ref-surface-startup",
+          "ref-entra-mfa",
+          "job/parallel-processing-expansion.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-25-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-python-venv"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-python-venv",
+          "debug/debug-cluster/windows.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "debug/debug-application/debug-service.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "e5": [
+          "ref-python-venv",
+          "debug/debug-cluster/topology.md",
+          "job/parallel-processing-expansion.md",
+          "administer-cluster/kubelet-in-userns.md",
+          "run-application/run-replicated-stateful-application.md"
+        ],
+        "rrf": [
+          "ref-python-venv",
+          "run-application/run-replicated-stateful-application.md",
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "debug/debug-cluster/topology.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-25-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-python-venv"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-python-venv",
+          "debug/debug-cluster/windows.md",
+          "tools/install-kubectl-linux.md",
+          "inject-data-application/distribute-credentials-secure.md",
+          "inject-data-application/define-environment-variable-via-file.md"
+        ],
+        "e5": [
+          "ref-python-venv",
+          "configure-pod-container/configure-runasusername.md",
+          "configure-pod-container/security-context.md",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "inject-data-application/define-interdependent-environment-variables.md"
+        ],
+        "rrf": [
+          "ref-python-venv",
+          "inject-data-application/define-environment-variable-via-file.md",
+          "debug/debug-cluster/troubleshoot-kubectl.md",
+          "inject-data-application/define-environment-variable-container.md",
+          "access-application-cluster/configure-access-multiple-clusters.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-25-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-python-venv"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-python-venv",
+          "ref-pip-resolver",
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "inject-data-application/environment-variable-expose-pod-information.md",
+          "configure-pod-container/translate-compose-kubernetes.md"
+        ],
+        "e5": [
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "debug/debug-cluster/topology.md",
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "manage-daemon/update-daemon-set.md",
+          "inject-data-application/define-environment-variable-via-file.md"
+        ],
+        "rrf": [
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/use-cascading-deletion.md",
+          "inject-data-application/define-environment-variable-via-file.md",
+          "debug/debug-cluster/troubleshoot-kubectl.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-26-1",
+      "group": "service_desk",
+      "relevant": [
+        "ref-pip-resolver"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-pip-resolver",
+          "configure-pod-container/configure-persistent-volume-storage.md",
+          "debug/debug-cluster/windows.md",
+          "administer-cluster/configure-upgrade-etcd.md",
+          "debug/debug-cluster/crictl.md"
+        ],
+        "e5": [
+          "ref-pip-resolver",
+          "debug/debug-application/debug-pods.md",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+          "debug/debug-application/debug-service.md",
+          "debug/debug-cluster/windows.md"
+        ],
+        "rrf": [
+          "ref-pip-resolver",
+          "debug/debug-application/debug-pods.md",
+          "debug/debug-cluster/windows.md",
+          "administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+          "administer-cluster/cluster-upgrade.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-26-2",
+      "group": "service_desk",
+      "relevant": [
+        "ref-pip-resolver"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-pip-resolver",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/use-cascading-deletion.md",
+          "administer-cluster/dns-debugging-resolution.md"
+        ],
+        "e5": [
+          "ref-pip-resolver",
+          "run-application/configure-pdb.md",
+          "configure-pod-container/resize-container-resources.md",
+          "debug/debug-cluster/topology.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ],
+        "rrf": [
+          "ref-pip-resolver",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "run-application/configure-pdb.md",
+          "configure-pod-container/resize-container-resources.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-26-3",
+      "group": "service_desk",
+      "relevant": [
+        "ref-pip-resolver"
+      ],
+      "top5": {
+        "bm25": [
+          "ref-pip-resolver",
+          "configure-pod-container/configure-gmsa.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "inject-data-application/define-interdependent-environment-variables.md",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ],
+        "e5": [
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "manage-daemon/update-daemon-set.md",
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "run-application/configure-pdb.md"
+        ],
+        "rrf": [
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "administer-cluster/use-cascading-deletion.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "ref-pip-resolver",
+          "configure-pod-container/configure-gmsa.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-outside-01",
+      "group": "service_desk",
+      "relevant": [],
+      "top5": {
+        "bm25": [
+          "configure-pod-container/assign-memory-resource.md",
+          "configure-pod-container/assign-cpu-resource.md",
+          "ref-idea-register",
+          "administer-cluster/limit-storage-consumption.md",
+          "job/indexed-parallel-processing-static.md"
+        ],
+        "e5": [
+          "administer-cluster/node-overprovisioning.md",
+          "debug/debug-cluster/resource-metrics-pipeline.md",
+          "debug/debug-cluster/monitor-node-health.md",
+          "configure-pod-container/extended-resource.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "administer-cluster/node-overprovisioning.md",
+          "configure-pod-container/assign-memory-resource.md",
+          "configure-pod-container/assign-cpu-resource.md",
+          "debug/debug-cluster/resource-metrics-pipeline.md",
+          "debug/debug-cluster/monitor-node-health.md"
+        ]
+      }
+    },
+    {
+      "id": "kb-outside-02",
+      "group": "service_desk",
+      "relevant": [],
+      "top5": {
+        "bm25": [
+          "ref-battery-report",
+          "administer-cluster/certificates.md",
+          "debug/debug-application/debug-service.md",
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/configure-emptydir-volume-mode.md"
+        ],
+        "e5": [
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "network/validate-dual-stack.md",
+          "administer-cluster/quota-api-object.md",
+          "run-application/configure-pdb.md",
+          "run-application/update-deployment-rolling.md"
+        ],
+        "rrf": [
+          "administer-cluster/limit-storage-consumption.md",
+          "run-application/configure-pdb.md",
+          "configure-pod-container/configure-service-account.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-01",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/dns-debugging-resolution.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/run-single-instance-stateful-application.md",
+          "ref-dns-client",
+          "administer-cluster/dns-custom-nameservers.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "access-application-cluster/web-ui-dashboard.md"
+        ],
+        "e5": [
+          "access-application-cluster/access-cluster-services.md",
+          "network/validate-dual-stack.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "inject-data-application/environment-variable-expose-pod-information.md",
+          "debug/debug-application/debug-pods.md"
+        ],
+        "rrf": [
+          "access-application-cluster/web-ui-dashboard.md",
+          "access-application-cluster/access-cluster-services.md",
+          "run-application/run-single-instance-stateful-application.md",
+          "access-application-cluster/connecting-frontend-backend.md",
+          "network/validate-dual-stack.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-02",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/dns-custom-nameservers.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/dns-custom-nameservers.md",
+          "ref-dns-client",
+          "administer-cluster/dns-debugging-resolution.md",
+          "access-application-cluster/port-forward-access-application-cluster.md",
+          "administer-cluster/namespaces.md"
+        ],
+        "e5": [
+          "administer-cluster/dns-custom-nameservers.md",
+          "administer-cluster/dns-debugging-resolution.md",
+          "network/reconfigure-default-service-ip-ranges.md",
+          "debug/debug-application/debug-pods.md",
+          "administer-cluster/kubeadm/kubeadm-reconfigure.md"
+        ],
+        "rrf": [
+          "administer-cluster/dns-debugging-resolution.md",
+          "debug/debug-application/debug-pods.md",
+          "administer-cluster/dns-custom-nameservers.md",
+          "network/reconfigure-default-service-ip-ranges.md",
+          "ref-nslookup"
+        ]
+      }
+    },
+    {
+      "id": "ops-03",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/declare-network-policy.md"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-application/debug-service.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "debug/debug-application/debug-running-pod.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "access-application-cluster/list-all-running-container-images.md"
+        ],
+        "e5": [
+          "configure-pod-container/migrate-from-psp.md",
+          "administer-cluster/node-overprovisioning.md",
+          "configure-pod-container/share-process-namespace.md",
+          "administer-cluster/securing-a-cluster.md",
+          "configure-pod-container/user-namespaces.md"
+        ],
+        "rrf": [
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/sysctl-cluster.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/declare-network-policy.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-04",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/change-default-storage-class.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/change-default-storage-class.md",
+          "access-application-cluster/configure-access-multiple-clusters.md",
+          "manage-kubernetes-objects/storage-version-migration.md",
+          "configmap-secret/managing-secret-using-kubectl.md",
+          "configure-pod-container/create-hostprocess-pod.md"
+        ],
+        "e5": [
+          "administer-cluster/limit-storage-consumption.md",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "administer-cluster/change-default-storage-class.md",
+          "run-application/run-replicated-stateful-application.md",
+          "administer-cluster/quota-api-object.md"
+        ],
+        "rrf": [
+          "administer-cluster/change-default-storage-class.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/limit-storage-consumption.md",
+          "access-application-cluster/configure-access-multiple-clusters.md",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-05",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/change-pv-reclaim-policy.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/delete-stateful-set.md",
+          "inject-data-application/distribute-credentials-secure.md",
+          "run-application/run-single-instance-stateful-application.md",
+          "administer-cluster/dns-debugging-resolution.md",
+          "manage-kubernetes-objects/update-api-object-kubectl-patch.md"
+        ],
+        "e5": [
+          "run-application/delete-stateful-set.md",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "configure-pod-container/configure-volume-storage.md",
+          "configure-pod-container/security-context.md",
+          "administer-cluster/change-pv-reclaim-policy.md"
+        ],
+        "rrf": [
+          "run-application/delete-stateful-set.md",
+          "run-application/run-single-instance-stateful-application.md",
+          "administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/configure-projected-volume-storage.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-06",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/encrypt-data.md"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-cluster/audit.md",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/securing-a-cluster.md",
+          "manage-kubernetes-objects/storage-version-migration.md"
+        ],
+        "e5": [
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/kms-provider.md",
+          "inject-data-application/distribute-credentials-secure.md",
+          "administer-cluster/configure-upgrade-etcd.md"
+        ],
+        "rrf": [
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/kms-provider.md",
+          "administer-cluster/securing-a-cluster.md",
+          "debug/debug-cluster/audit.md",
+          "administer-cluster/decrypt-data.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-07",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/decrypt-data.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/decrypt-data.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/cluster-upgrade.md"
+        ],
+        "e5": [
+          "manage-kubernetes-objects/storage-version-migration.md",
+          "administer-cluster/encrypt-data.md",
+          "administer-cluster/decrypt-data.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/kms-provider.md"
+        ],
+        "rrf": [
+          "administer-cluster/encrypt-data.md",
+          "manage-kubernetes-objects/storage-version-migration.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/decrypt-data.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-08",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/limit-storage-consumption.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/limit-storage-consumption.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/securing-a-cluster.md"
+        ],
+        "e5": [
+          "administer-cluster/limit-storage-consumption.md",
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md"
+        ],
+        "rrf": [
+          "administer-cluster/limit-storage-consumption.md",
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/securing-a-cluster.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-09",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/manage-resources/cpu-default-namespace.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md"
+        ],
+        "e5": [
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "configure-pod-container/resize-container-resources.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md"
+        ],
+        "rrf": [
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/quota-pod-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-10",
+      "group": "kubernetes",
+      "relevant": [
+        "administer-cluster/manage-resources/memory-constraint-namespace.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/limit-storage-consumption.md"
+        ],
+        "e5": [
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md"
+        ],
+        "rrf": [
+          "administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md",
+          "administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-11",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/pull-image-private-registry.md"
+      ],
+      "top5": {
+        "bm25": [
+          "configure-pod-container/pull-image-private-registry.md",
+          "administer-cluster/kubelet-credential-provider.md",
+          "debug/debug-application/debug-pods.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "job/fine-parallel-processing-work-queue.md"
+        ],
+        "e5": [
+          "configure-pod-container/pull-image-private-registry.md",
+          "administer-cluster/kubelet-credential-provider.md",
+          "configure-pod-container/configure-service-account.md",
+          "job/pod-failure-policy.md",
+          "run-application/access-api-from-pod.md"
+        ],
+        "rrf": [
+          "configure-pod-container/pull-image-private-registry.md",
+          "administer-cluster/kubelet-credential-provider.md",
+          "configure-pod-container/configure-service-account.md",
+          "administer-cluster/verify-signed-artifacts.md",
+          "debug/debug-application/debug-pods.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-12",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/configure-liveness-readiness-startup-probes.md"
+      ],
+      "top5": {
+        "bm25": [
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "configure-pod-container/assign-memory-resource.md",
+          "job/indexed-parallel-processing-static.md",
+          "job/coarse-parallel-processing-work-queue.md",
+          "administer-cluster/switch-to-evented-pleg.md"
+        ],
+        "e5": [
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "debug/debug-application/debug-pods.md",
+          "manage-daemon/update-daemon-set.md",
+          "run-application/configure-pdb.md",
+          "debug/debug-cluster/windows.md"
+        ],
+        "rrf": [
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "configure-pod-container/assign-resources/allocate-devices-dra.md",
+          "debug/debug-application/debug-pods.md",
+          "configure-pod-container/assign-memory-resource.md",
+          "manage-daemon/update-daemon-set.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-13",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/configure-pod-configmap.md"
+      ],
+      "top5": {
+        "bm25": [
+          "manage-kubernetes-objects/imperative-config.md",
+          "run-application/update-deployment-rolling.md",
+          "debug/debug-application/debug-running-pod.md",
+          "configure-pod-container/configure-volume-storage.md",
+          "debug/debug-cluster/monitor-node-health.md"
+        ],
+        "e5": [
+          "inject-data-application/define-command-argument-container.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "administer-cluster/kubelet-credential-provider.md",
+          "administer-cluster/kubelet-config-file.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md"
+        ],
+        "rrf": [
+          "run-application/update-deployment-rolling.md",
+          "administer-cluster/kubelet-config-file.md",
+          "inject-data-application/define-command-argument-container.md",
+          "access-application-cluster/web-ui-dashboard.md",
+          "access-application-cluster/connecting-frontend-backend.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-14",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/configure-service-account.md"
+      ],
+      "top5": {
+        "bm25": [
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/configure-gmsa.md",
+          "run-application/access-api-from-pod.md",
+          "administer-cluster/access-cluster-api.md",
+          "access-application-cluster/access-cluster-services.md"
+        ],
+        "e5": [
+          "configure-pod-container/configure-service-account.md",
+          "run-application/access-api-from-pod.md",
+          "configure-pod-container/create-hostprocess-pod.md",
+          "access-application-cluster/access-cluster.md",
+          "inject-data-application/environment-variable-expose-pod-information.md"
+        ],
+        "rrf": [
+          "configure-pod-container/configure-service-account.md",
+          "run-application/access-api-from-pod.md",
+          "configure-pod-container/configure-gmsa.md",
+          "access-application-cluster/access-cluster-services.md",
+          "configure-pod-container/create-hostprocess-pod.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-15",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/share-process-namespace.md"
+      ],
+      "top5": {
+        "bm25": [
+          "access-application-cluster/communicate-containers-same-pod-shared-volume.md",
+          "configure-pod-container/share-process-namespace.md",
+          "debug/debug-application/debug-running-pod.md",
+          "configure-pod-container/security-context.md",
+          "configure-pod-container/user-namespaces.md"
+        ],
+        "e5": [
+          "configure-pod-container/share-process-namespace.md",
+          "extend-kubernetes/configure-multiple-schedulers.md",
+          "debug/debug-application/debug-running-pod.md",
+          "access-application-cluster/communicate-containers-same-pod-shared-volume.md",
+          "configure-pod-container/assign-pods-nodes-using-node-affinity.md"
+        ],
+        "rrf": [
+          "configure-pod-container/share-process-namespace.md",
+          "debug/debug-application/debug-running-pod.md",
+          "access-application-cluster/communicate-containers-same-pod-shared-volume.md",
+          "configure-pod-container/security-context.md",
+          "configure-pod-container/configure-persistent-volume-storage.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-16",
+      "group": "kubernetes",
+      "relevant": [
+        "configure-pod-container/security-context.md"
+      ],
+      "top5": {
+        "bm25": [
+          "administer-cluster/securing-a-cluster.md",
+          "configure-pod-container/security-context.md",
+          "access-application-cluster/configure-access-multiple-clusters.md",
+          "manage-kubernetes-objects/declarative-config.md",
+          "administer-cluster/namespaces.md"
+        ],
+        "e5": [
+          "configure-pod-container/security-context.md",
+          "administer-cluster/manage-resources/cpu-default-namespace.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "administer-cluster/securing-a-cluster.md",
+          "administer-cluster/manage-resources/memory-default-namespace.md"
+        ],
+        "rrf": [
+          "configure-pod-container/security-context.md",
+          "administer-cluster/securing-a-cluster.md",
+          "configure-pod-container/assign-cpu-resource.md",
+          "configure-pod-container/configure-runasusername.md",
+          "manage-kubernetes-objects/declarative-config.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-17",
+      "group": "kubernetes",
+      "relevant": [
+        "debug/debug-application/debug-init-containers.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/configure-pod-initialization.md",
+          "administer-cluster/configure-feature-gates.md",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "network/reconfigure-default-service-ip-ranges.md"
+        ],
+        "e5": [
+          "debug/debug-application/debug-init-containers.md",
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/configure-pod-initialization.md",
+          "administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+          "administer-cluster/configure-feature-gates.md"
+        ],
+        "rrf": [
+          "configure-pod-container/configure-pod-initialization.md",
+          "run-application/run-replicated-stateful-application.md",
+          "administer-cluster/configure-feature-gates.md",
+          "configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "debug/debug-application/debug-init-containers.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-18",
+      "group": "kubernetes",
+      "relevant": [
+        "debug/debug-application/get-shell-running-container.md"
+      ],
+      "top5": {
+        "bm25": [
+          "inject-data-application/define-environment-variable-via-file.md",
+          "inject-data-application/environment-variable-expose-pod-information.md",
+          "configure-pod-container/configure-persistent-volume-storage.md",
+          "inject-data-application/define-environment-variable-container.md",
+          "inject-data-application/downward-api-volume-expose-pod-information.md"
+        ],
+        "e5": [
+          "debug/debug-application/get-shell-running-container.md",
+          "debug/debug-application/debug-running-pod.md",
+          "inject-data-application/define-command-argument-container.md",
+          "configure-pod-container/configure-runasusername.md",
+          "debug/debug-application/debug-init-containers.md"
+        ],
+        "rrf": [
+          "debug/debug-application/get-shell-running-container.md",
+          "inject-data-application/environment-variable-expose-pod-information.md",
+          "configure-pod-container/configure-volume-storage.md",
+          "configure-pod-container/security-context.md",
+          "debug/debug-application/debug-running-pod.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-19",
+      "group": "kubernetes",
+      "relevant": [
+        "debug/debug-application/determine-reason-pod-failure.md"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "job/coarse-parallel-processing-work-queue.md",
+          "job/pod-failure-policy.md",
+          "debug/debug-application/debug-running-pod.md"
+        ],
+        "e5": [
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "configure-pod-container/security-context.md",
+          "job/pod-failure-policy.md",
+          "run-application/run-replicated-stateful-application.md",
+          "debug/debug-application/debug-service.md"
+        ],
+        "rrf": [
+          "debug/debug-application/determine-reason-pod-failure.md",
+          "job/pod-failure-policy.md",
+          "run-application/run-replicated-stateful-application.md",
+          "job/coarse-parallel-processing-work-queue.md",
+          "administer-cluster/guaranteed-scheduling-critical-addon-pods.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-20",
+      "group": "kubernetes",
+      "relevant": [
+        "debug/debug-cluster/crictl.md"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-cluster/crictl.md",
+          "administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md"
+        ],
+        "e5": [
+          "administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+          "debug/debug-cluster/crictl.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "administer-cluster/switch-to-evented-pleg.md"
+        ],
+        "rrf": [
+          "debug/debug-cluster/crictl.md",
+          "administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+          "administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+          "administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-21",
+      "group": "kubernetes",
+      "relevant": [
+        "debug/debug-cluster/kubectl-node-debug.md"
+      ],
+      "top5": {
+        "bm25": [
+          "debug/debug-application/debug-running-pod.md",
+          "debug/debug-cluster/kubectl-node-debug.md",
+          "configure-pod-container/user-namespaces.md",
+          "debug/debug-cluster/windows.md",
+          "administer-cluster/sysctl-cluster.md"
+        ],
+        "e5": [
+          "debug/debug-cluster/kubectl-node-debug.md",
+          "debug/debug-application/debug-running-pod.md",
+          "administer-cluster/kubelet-in-userns.md",
+          "configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+          "configure-pod-container/security-context.md"
+        ],
+        "rrf": [
+          "debug/debug-application/debug-running-pod.md",
+          "debug/debug-cluster/kubectl-node-debug.md",
+          "administer-cluster/sysctl-cluster.md",
+          "configure-pod-container/user-namespaces.md",
+          "debug/debug-application/debug-pods.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-22",
+      "group": "kubernetes",
+      "relevant": [
+        "run-application/configure-pdb.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/configure-pdb.md",
+          "run-application/scale-deployment.md",
+          "administer-cluster/node-overprovisioning.md",
+          "run-application/horizontal-pod-autoscale-walkthrough.md",
+          "administer-cluster/manage-resources/memory-constraint-namespace.md"
+        ],
+        "e5": [
+          "run-application/configure-pdb.md",
+          "administer-cluster/node-overprovisioning.md",
+          "run-application/run-stateless-application-deployment.md",
+          "administer-cluster/safely-drain-node.md",
+          "run-application/horizontal-pod-autoscale-walkthrough.md"
+        ],
+        "rrf": [
+          "run-application/configure-pdb.md",
+          "administer-cluster/node-overprovisioning.md",
+          "run-application/horizontal-pod-autoscale-walkthrough.md",
+          "run-application/scale-deployment.md",
+          "administer-cluster/safely-drain-node.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-23",
+      "group": "kubernetes",
+      "relevant": [
+        "run-application/update-deployment-rolling.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/update-deployment-rolling.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md",
+          "administer-cluster/kubeadm/upgrading-linux-nodes.md",
+          "administer-cluster/cluster-upgrade.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md"
+        ],
+        "e5": [
+          "run-application/update-deployment-rolling.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "run-application/run-single-instance-stateful-application.md",
+          "run-application/run-stateless-application-deployment.md",
+          "administer-cluster/cluster-upgrade.md"
+        ],
+        "rrf": [
+          "run-application/update-deployment-rolling.md",
+          "administer-cluster/cluster-upgrade.md",
+          "extend-kubernetes/custom-resources/custom-resource-definitions.md",
+          "extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "administer-cluster/kubeadm/kubeadm-upgrade.md"
+        ]
+      }
+    },
+    {
+      "id": "ops-24",
+      "group": "kubernetes",
+      "relevant": [
+        "run-application/force-delete-stateful-set-pod.md"
+      ],
+      "top5": {
+        "bm25": [
+          "run-application/delete-stateful-set.md",
+          "run-application/force-delete-stateful-set-pod.md",
+          "run-application/run-replicated-stateful-application.md",
+          "debug/debug-application/debug-pods.md",
+          "run-application/run-single-instance-stateful-application.md"
+        ],
+        "e5": [
+          "configure-pod-container/migrate-from-psp.md",
+          "configure-pod-container/configure-service-account.md",
+          "configure-pod-container/assign-resources/set-up-dra-cluster.md",
+          "configure-pod-container/assign-memory-resource.md",
+          "manage-daemon/update-daemon-set.md"
+        ],
+        "rrf": [
+          "run-application/force-delete-stateful-set-pod.md",
+          "run-application/run-replicated-stateful-application.md",
+          "configure-pod-container/migrate-from-psp.md",
+          "run-application/delete-stateful-set.md",
+          "configure-pod-container/configure-service-account.md"
+        ]
+      }
+    }
+  ]
+}
