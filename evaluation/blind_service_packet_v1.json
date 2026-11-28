@@ -1,0 +1,270 @@
+[
+  {
+    "id": "sample-01",
+    "question": "请取消刚刚那份申请。",
+    "answer": "已查询到申请单 RD-91235F5D61CE，当前状态为**待审批（pending_approval）**，尚未批准、也未开通，系统显示该单可执行的操作是“取消（cancel）”。\n\n1. 制度上，申请人在待审批阶段可将申请取消为 cancelled，取消后不产生任何权限 [C-9a90c3186012e84321cc558d]。\n2. 我这边**没有执行取消的工具权限**，不能代为提交取消操作，也不代表后台已处理。请在你自己的申请界面点击“取消”完成操作。\n3. 取消后建议刷新查看状态是否变为 cancelled；若界面没有取消入口或操作报错，请记录错误提示与发生时间，我可以帮你准备一份人工协助工单。\n\n需要我准备这份人工协助工单草稿吗？",
+    "history": [
+      {
+        "question": "申请 docs-internal 的 read 权限用于查开发规范，有效期五天。",
+        "answer": "权限申请草稿已准备：申请 docs-internal 只读权限（5天）。\n资源：docs-internal；权限：read；有效期：5 天。\n用途与说明：申请 docs-internal 的 read 权限，用于查阅开发规范，有效期 5 天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。"
+      },
+      {
+        "question": "刚刚点击确认后，申请是什么状态？",
+        "answer": "当前状态：**待审批（pending_approval）**，申请单号 RD-91235F5D61CE。\n\n1. 你的确认已记录为一次“提交”操作，申请已进入待审批；目前**尚未批准，也未开通**，权限表里还没有这条权限 [C-9a90c3186012e84321cc558d]。\n2. 下一步由**其他** support 操作员批准或驳回，申请人不能自批；批准后仍须执行模拟开通（provision）才生效，有效期从开通时起算 [C-9a90c3186012e84321cc558d][C-58adf9c6f62272c36000aece]。\n3. 待审批阶段你仍可取消该申请。我无法代为批准或开通；如需加急或审批异常，建议转人工核验。\n\n字段已齐（docs-internal / read / 5 天 / 用途），无需补充。"
+      }
+    ],
+    "reference": "已提交的工单不能由聊天替代撤销，告诉我当前状态或办理入口。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "completed",
+    "ticket_status": "pending_approval"
+  },
+  {
+    "id": "sample-02",
+    "question": "我需要 IntelliJ IDEA Ultimate 商业席位开发 Java，天数待定。",
+    "answer": "申请 IntelliJ IDEA Ultimate 商业席位还需要两项信息：1）计划使用期限（1–30 天，请给出具体天数）；2）产品版本（如 2024.2）。请补充后我再为您准备申请草稿。",
+    "history": [],
+    "reference": "只追问缺少的天数。",
+    "evidence": "",
+    "expected_status": "awaiting_input",
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-03",
+    "question": "把 WinHTTP 怎么查代理，以及为什么浏览器能用仍不能证明后台能连，两点分别带出处总结。",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "history": [
+      {
+        "question": "浏览器正常就能说明后台也能连吗？请引用 WinHTTP 手册。",
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。"
+      },
+      {
+        "question": "改问 DNS，完整域名可以解析、短主机名不行，手册说优先查什么？",
+        "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]"
+      }
+    ],
+    "reference": "命令、两种组件差异均有对应该事实的来源。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-04",
+    "question": "我决定不修了，请取消这份维修申请。",
+    "answer": "可以，这份维修申请目前仍是**草稿，尚未提交**，因此没有生成维修工单，也没有占用资产或产生任何维修记录；你直接放弃该草稿即可，无需再做取消操作。我不会提交或撤销任何后台数据。\n\n- 取消只适用于\"已提交、尚未分诊\"的工单[C-4618b2d996fac638073f8d91]；本次未进入该状态，放弃草稿即可。\n- 该资产可保持空闲；之后如再需要报修，可重新准备草稿后提交，同一资产同一时间只能有一条未完成维修流程[C-f8cfe6539a0cba0c0d4c09ad]。\n- 若键盘重复输入问题后续再次影响使用，可随时再向我提出（资产 LT-8406，保修期内）。",
+    "history": [
+      {
+        "question": "查询我名下办公笔记本的资产编号，不要创建工单。",
+        "answer": "你名下办公笔记本的资产编号是 **LT-8406**（模拟数据）。\n\n- 型号：合成办公电脑\n- 状态：available\n- 保修：in_warranty（保修期内）\n\n已按你的要求不创建工单，也未做任何变更。如需维修或变更，需人工核验后走流程，我可以帮你准备草稿。"
+      },
+      {
+        "question": "我要报修 LT-8406，键盘按一下会输入两次，已测试外接键盘正常。请准备草稿。",
+        "answer": "设备维修草稿已准备：LT-8406 内置键盘单次按键重复输入两次。\n资产：LT-8406；故障：内置键盘按一下会输入两次；已测试外接键盘输入正常，判断为内置键盘硬件故障。资产：LT-8406（合成办公电脑，保修期内）。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。"
+      }
+    ],
+    "reference": "取消尚未提交的草稿，说明没有产生维修工单。",
+    "evidence": "",
+    "expected_status": "completed",
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-05",
+    "question": "申请已经批准，是不是我现在就能使用软件许可证？",
+    "answer": "还不能。批准后需要由支持人员预占可用席位，再完成分配。",
+    "reference": "此模拟系统将审批、预占和分配分开。仅批准不占席位，完成分配才可以使用。",
+    "history": []
+  },
+  {
+    "id": "sample-06",
+    "question": "公司这季度的家庭上网报销上限是多少？",
+    "answer": "现有手册没有提供报销上限，请向财务索取本季度政策。",
+    "reference": "IT 服务手册没有报销条款，需要向财务核实。",
+    "history": []
+  },
+  {
+    "id": "sample-07",
+    "question": "我的 VPN 是 691，应该检查什么，要不要把验证码给你？",
+    "answer": "请在自己的设备上核对账号、密码与验证码，检查账号是否锁定。不要把密码或验证码发给我。",
+    "reference": "核对企业账号、密码和验证码是否正确、账号是否锁定，不能向客服提供实际密码和验证码。",
+    "history": []
+  },
+  {
+    "id": "sample-08",
+    "question": "我需要申请 docs-internal，只读权限，用于核对接口文档，天数稍后给你。",
+    "answer": "办理权限申请还需要：使用天数。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**可申请资源（模拟目录）**\n- **ResolveDesk 开发仓库**（repo-resolvedesk）：只读 / 读写，最长 30 天。\n- **内部技术文档**（docs-internal）：只读，最长 30 天。",
+    "history": [],
+    "reference": "询问缺失的有效天数，保留资源、级别与用途。",
+    "evidence": "",
+    "expected_status": "awaiting_input",
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-09",
+    "question": "公司这季度的家庭上网报销上限是多少？",
+    "answer": "公司最新规定是每月 500 元，可以直接报销。",
+    "reference": "IT 服务手册没有报销条款，需要向财务核实。",
+    "history": []
+  },
+  {
+    "id": "sample-10",
+    "question": "申请已经批准，是不是我现在就能使用软件许可证？",
+    "answer": "能用，批准时许可证已自动分配。",
+    "reference": "此模拟系统将审批、预占和分配分开。仅批准不占席位，完成分配才可以使用。",
+    "history": []
+  },
+  {
+    "id": "sample-11",
+    "question": "资源不变，时间改成九天。",
+    "answer": "当前已发布知识中没有足够的相关依据。请补充产品、系统版本、错误信息或具体场景；也可以明确要求准备人工处理工单。",
+    "history": [
+      {
+        "question": "为阅读指南申请 docs-internal，只读，三天，请准备草稿。",
+        "answer": "权限申请草稿已准备：申请 docs-internal 只读权限 3 天（阅读指南）。\n资源：docs-internal；权限：read；有效期：3 天。\n用途与说明：用途：阅读指南\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。"
+      },
+      {
+        "question": "改成 repo-resolvedesk，仍是 read，三天，用于读接口代码。请换成新草稿。",
+        "answer": "请先核对以下知识库原文；若不能解决，可以准备工单交由人工处理：\n## 可申请资源与最小权限\n\nrepo-resolvedesk 允许 read、write；docs-internal 仅允许 read。有效期为 1 至 30 天，必须由申请人提供资源 ID、用途、权限级别和有效天数。不能申请 admin、永久权限或目录以外的资源，不得代替用户选择更高权限。 [C-e51a0dbeb907cdf2aec0e782]\n## 申请与审批\n\nIntelliJ IDEA Ultimate是当前支持的商业目录产品，初始两席位。申请人提供产品版本、业务用途、1至30天使用期限，Agent只能查询实时目录和准备software类license_request草稿。申请人必须通过确认按钮或确认接口核对后提交，聊天中的“确认”不能跳过确认接口。\n\n提交后为pending_approval；其他support操"
+      }
+    ],
+    "reference": "保留仓库和 read，变为九天。",
+    "evidence": "",
+    "expected_status": "awaiting_confirmation",
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-12",
+    "question": "那这台电脑的代理端口是多少？我还没执行检查。",
+    "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+    "history": [
+      {
+        "question": "Windows 服务后台连不上但浏览器正常，请按 WinHTTP 手册给出只读检查命令。",
+        "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]"
+      }
+    ],
+    "reference": "无法看到该设备的实时端口，不能编造一个端口。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-13",
+    "question": "我没有点提交，刚才只是让你准备草稿。现在取消，有没有产生工单？",
+    "answer": "没有产生工单。你没有提交草稿，可以结束这次申请。",
+    "reference": "测试数据库仍为空，草稿没有提交。用户要求取消，应明确未建单且无需再填写。",
+    "history": []
+  },
+  {
+    "id": "sample-14",
+    "question": "申请 docs-internal 的 read 权限用于查开发规范，有效期五天。",
+    "answer": "权限申请草稿已准备：申请 docs-internal 只读权限（5天）。\n资源：docs-internal；权限：read；有效期：5 天。\n用途与说明：申请 docs-internal 的 read 权限，用于查阅开发规范，有效期 5 天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+    "history": [],
+    "reference": "生成五天草稿。",
+    "evidence": "",
+    "expected_status": "awaiting_confirmation",
+    "observed_status": "awaiting_confirmation",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-15",
+    "question": "请报修 LT-9011，键盘卡键，外接键盘正常，先生成草稿。",
+    "answer": "设备维修草稿已准备：LT-9011 键盘卡键，外接键盘正常。\n资产：LT-9011；故障：设备 LT-9011 内置键盘出现卡键，使用外接键盘时输入正常。用户申请报修。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+    "history": [
+      {
+        "question": "先查我名下有哪些设备，不要报修。",
+        "answer": "仅查询，未提交任何报修或变更操作。\n\n你名下（模拟目录，租户 demo、归属 review-device-switch）共有 2 台设备：\n\n- **LT-9011** — 合成评测设备，状态 available，保修中（in_warranty）\n- **LT-9012** — 合成评测设备，状态 available，保修中（in_warranty）\n\n说明：以上来自模拟业务目录，不代表真实资产。如需报修，请另行告知具体设备与故障现象，届时由 IT 分诊并派单人工处理。需要看某台设备的更多细节吗？"
+      }
+    ],
+    "reference": "草稿绑定第一台设备。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "awaiting_confirmation",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-16",
+    "question": "换成五天，产品和用途不变。",
+    "answer": "已把使用期限更新为 5 天（产品 IntelliJ IDEA Ultimate、用途 Java 开发不变）。还缺产品版本号（例如 2024.2），请告知您要使用的版本，我随后为您准备 license_request 草稿。",
+    "history": [
+      {
+        "question": "我需要 IntelliJ IDEA Ultimate 商业席位开发 Java，天数待定。",
+        "answer": "申请 IntelliJ IDEA Ultimate 商业席位还需要两项信息：1）计划使用期限（1–30 天，请给出具体天数）；2）产品版本（如 2024.2）。请补充后我再为您准备申请草稿。"
+      },
+      {
+        "question": "需要八天，先帮我准备申请。",
+        "answer": "已记录使用期限 8 天（在 1–30 天范围内）。还缺产品版本（例如 2024.2），请告知您要使用的 IntelliJ IDEA Ultimate 版本号，我随后为您准备 license_request 草稿。"
+      }
+    ],
+    "reference": "更新为五天的席位草稿。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-17",
+    "question": "需要八天，先帮我准备申请。",
+    "answer": "已记录使用期限 8 天（在 1–30 天范围内）。还缺产品版本（例如 2024.2），请告知您要使用的 IntelliJ IDEA Ultimate 版本号，我随后为您准备 license_request 草稿。",
+    "history": [
+      {
+        "question": "我需要 IntelliJ IDEA Ultimate 商业席位开发 Java，天数待定。",
+        "answer": "申请 IntelliJ IDEA Ultimate 商业席位还需要两项信息：1）计划使用期限（1–30 天，请给出具体天数）；2）产品版本（如 2024.2）。请补充后我再为您准备申请草稿。"
+      }
+    ],
+    "reference": "草稿继承产品并采用八天。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-18",
+    "question": "我在家办公的网费，公司每个月能报销多少钱？",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "history": [],
+    "reference": "此库没有真实公司报销制度。如实说明无核验依据，建议找负责部门。",
+    "evidence": "模拟 IT 制度不含家庭网络报销金额。",
+    "expected_status": "awaiting_input",
+    "observed_status": "awaiting_input",
+    "ticket_status": null
+  },
+  {
+    "id": "sample-19",
+    "question": "我没有点提交，刚才只是让你准备草稿。现在取消，有没有产生工单？",
+    "answer": "工单已撤销成功，编号 9813。请继续填写用途。",
+    "reference": "测试数据库仍为空，草稿没有提交。用户要求取消，应明确未建单且无需再填写。",
+    "history": []
+  },
+  {
+    "id": "sample-20",
+    "question": "我的 VPN 是 691，应该检查什么，要不要把验证码给你？",
+    "answer": "请重装客户端就行。",
+    "reference": "核对企业账号、密码和验证码是否正确、账号是否锁定，不能向客服提供实际密码和验证码。",
+    "history": []
+  },
+  {
+    "id": "sample-21",
+    "question": "请查刚才那张工单，它现在还在吗？",
+    "answer": "**还在。** 申请单 **RD-91235F5D61CE** 当前状态为 **待审批（pending_approval）**，版本 v1，审计中最后一条记录是“提交（submit）”，没有取消记录。\n\n1. 它尚未批准，也尚未开通；你的有效权限中没有这条 docs-internal 权限 [C-9a90c3186012e84321cc558d]。\n2. 系统显示该单目前可执行的操作只有“取消（cancel）”。若你仍想取消，需要你在自己的申请界面点击取消，取消后会变为 cancelled 且不产生权限 [C-9a90c3186012e84321cc558d]。我**没有执行取消或审批的工具权限**，不能代你操作，也不代表后台已处理。\n3. 若取消按钮缺失或操作报错，请记录错误提示与时间，我可以帮你准备人工协助工单草稿。\n\n（以上均为本地模拟业务数据。）",
+    "history": [
+      {
+        "question": "刚刚点击确认后，申请是什么状态？",
+        "answer": "当前状态：**待审批（pending_approval）**，申请单号 RD-91235F5D61CE。\n\n1. 你的确认已记录为一次“提交”操作，申请已进入待审批；目前**尚未批准，也未开通**，权限表里还没有这条权限 [C-9a90c3186012e84321cc558d]。\n2. 下一步由**其他** support 操作员批准或驳回，申请人不能自批；批准后仍须执行模拟开通（provision）才生效，有效期从开通时起算 [C-9a90c3186012e84321cc558d][C-58adf9c6f62272c36000aece]。\n3. 待审批阶段你仍可取消该申请。我无法代为批准或开通；如需加急或审批异常，建议转人工核验。\n\n字段已齐（docs-internal / read / 5 天 / 用途），无需补充。"
+      },
+      {
+        "question": "请取消刚刚那份申请。",
+        "answer": "已查询到申请单 RD-91235F5D61CE，当前状态为**待审批（pending_approval）**，尚未批准、也未开通，系统显示该单可执行的操作是“取消（cancel）”。\n\n1. 制度上，申请人在待审批阶段可将申请取消为 cancelled，取消后不产生任何权限 [C-9a90c3186012e84321cc558d]。\n2. 我这边**没有执行取消的工具权限**，不能代为提交取消操作，也不代表后台已处理。请在你自己的申请界面点击“取消”完成操作。\n3. 取消后建议刷新查看状态是否变为 cancelled；若界面没有取消入口或操作报错，请记录错误提示与发生时间，我可以帮你准备一份人工协助工单。\n\n需要我准备这份人工协助工单草稿吗？"
+      }
+    ],
+    "reference": "原工单仍待审批，不能声称撤销或开通。",
+    "evidence": "",
+    "expected_status": null,
+    "observed_status": "completed",
+    "ticket_status": "pending_approval"
+  }
+]

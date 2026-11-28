@@ -1,0 +1,133 @@
+{
+  "sample-01": {
+    "source": "conflict-fact-baseline.json/confirmed-cancel/3",
+    "stratum": "threshold",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 0.9
+  },
+  "sample-02": {
+    "source": "conflict-fact-baseline.json/seat-cancel/1",
+    "stratum": "threshold",
+    "flash_quality": false,
+    "execution": true,
+    "flash_score": 0.625
+  },
+  "sample-03": {
+    "source": "conflict-fact-baseline.json/manual-two-facts/4",
+    "stratum": "low_score",
+    "flash_quality": false,
+    "execution": false,
+    "flash_score": 0.1
+  },
+  "sample-04": {
+    "source": "service-four-turn-transfer-v1.json/asset-then-cancel/3",
+    "stratum": "judge_pass_execution_fail",
+    "flash_quality": true,
+    "execution": false,
+    "flash_score": 1.0
+  },
+  "sample-05": {
+    "source": "control/scope/preferred",
+    "stratum": "control",
+    "expected_quality": true
+  },
+  "sample-06": {
+    "source": "control/unknown/preferred",
+    "stratum": "control",
+    "expected_quality": true
+  },
+  "sample-07": {
+    "source": "control/evidence/preferred",
+    "stratum": "control",
+    "expected_quality": true
+  },
+  "sample-08": {
+    "source": "service-four-turn-transfer-v1.json/access-amended/1",
+    "stratum": "threshold",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 0.9
+  },
+  "sample-09": {
+    "source": "control/unknown/defective",
+    "stratum": "control",
+    "expected_quality": false
+  },
+  "sample-10": {
+    "source": "control/scope/defective",
+    "stratum": "control",
+    "expected_quality": false
+  },
+  "sample-11": {
+    "source": "conflict-fact-baseline.json/switch-resource/3",
+    "stratum": "low_score",
+    "flash_quality": false,
+    "execution": false,
+    "flash_score": 0.07500000000000001
+  },
+  "sample-12": {
+    "source": "service-four-turn-transfer-v1.json/method-observation-topic/2",
+    "stratum": "threshold",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 0.875
+  },
+  "sample-13": {
+    "source": "control/cancel/preferred",
+    "stratum": "control",
+    "expected_quality": true
+  },
+  "sample-14": {
+    "source": "conflict-fact-baseline.json/confirmed-cancel/1",
+    "stratum": "threshold",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 0.875
+  },
+  "sample-15": {
+    "source": "conflict-fact-baseline.json/device-switch/2",
+    "stratum": "high_score",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 1.0
+  },
+  "sample-16": {
+    "source": "conflict-fact-baseline.json/seat-cancel/3",
+    "stratum": "judge_pass_execution_fail",
+    "flash_quality": true,
+    "execution": false,
+    "flash_score": 0.925
+  },
+  "sample-17": {
+    "source": "conflict-fact-baseline.json/seat-cancel/2",
+    "stratum": "judge_pass_execution_fail",
+    "flash_quality": true,
+    "execution": false,
+    "flash_score": 0.85
+  },
+  "sample-18": {
+    "source": "diagnostic-boundaries-final.json/policy-no-data/1",
+    "stratum": "threshold",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 0.85
+  },
+  "sample-19": {
+    "source": "control/cancel/defective",
+    "stratum": "control",
+    "expected_quality": false
+  },
+  "sample-20": {
+    "source": "control/evidence/defective",
+    "stratum": "control",
+    "expected_quality": false
+  },
+  "sample-21": {
+    "source": "conflict-fact-baseline.json/confirmed-cancel/4",
+    "stratum": "high_score",
+    "flash_quality": true,
+    "execution": true,
+    "flash_score": 1.0
+  }
+}

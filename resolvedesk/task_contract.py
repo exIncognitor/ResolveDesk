@@ -79,6 +79,18 @@ def update(previous,message,domain,turn_seq,*,reset=False,cancelled=False):
         explicit=bool(re.search(r'我要|我想|我需要|帮我',message))
         workflow=(request_workflow(message,domain) if explicit else None) or (previous.get('workflow') if not reset else None)
         return {'workflow':workflow,'consent':False,'source':'explicit_consultation','turn_seq':turn_seq}
+    # Switching the draft's object invalidates old fields and approval. Carry
+    # consent only for a direct edit of the same explicitly requested workflow.
+    if (reset and previous.get('consent') and previous.get('workflow') in WORKFLOWS
+            and re.match(r'^\s*(?:请)?(?:改成|改为|换成|更正为)\s*',message)
+            and not re.search(r'[?？]|能否|是否|可以吗|的话|会不会',message)
+            and request_workflow(message,domain)==previous['workflow']):
+        return {'workflow':previous['workflow'],'consent':True,'source':'explicit_draft_revision','turn_seq':turn_seq}
+    # A direct request for a named commercial seat can precede the verb 申请
+    # by a turn. A question about needing a license is only a consultation.
+    seat_request = re.match(r'^\s*(?:我需要|我要)\s*[A-Za-z][A-Za-z0-9 .+-]{1,64}\s*(?:的)?(?:商业)?席位',message)
+    if seat_request and not re.search(r'[?？]|吗|是否|能否|政策|流程|条件|说明',message):
+        return {'workflow':'license_request','consent':True,'source':'explicit_user_request','turn_seq':turn_seq}
     if REQUEST.search(message):
         workflow=request_workflow(message,domain)
         if workflow:return {'workflow':workflow,'consent':True,'source':'explicit_user_request','turn_seq':turn_seq}

@@ -1,0 +1,72 @@
+import pytest
+from pydantic import ValidationError
+
+from resolvedesk.eval_models import EvalDataset
+from resolvedesk.fact_checks import measure_facts
+
+
+C1 = "C-" + "1"*24
+C2 = "C-" + "2"*24
+FACT = {"id":"scope","answer_terms":["配置可能不同"],"sources":[{"document_id":"network","excerpt":"浏览器设置与后台配置可能不同"}]}
+GOOD = {"citation":C1,"document_id":"network","content":"手册说明：浏览器设置与后台配置可能不同。"}
+OTHER = {"citation":C2,"document_id":"network","content":"操作之前核对系统版本。"}
+
+
+def test_retrieved_chunk_answer_and_citation_are_distinct_measurements():
+    [result] = measure_facts([FACT],f"配置可能不同 [{C2}]。\n\n另见手册 [{C1}]。",[GOOD],[OTHER, GOOD])
+    assert result["retrieved"] and result["cited"] and result["mentioned"] and not result["grounded"]
+    [correct] = measure_facts([FACT],f"后台与浏览器的配置可能不同 [{C2}] [{C1}]",[],[OTHER, GOOD])
+    assert correct["grounded"] and not correct["retrieved"]
+    proof = correct["cited"][0]
+    assert GOOD["content"][proof["start"]:proof["end"]] == FACT["sources"][0]["excerpt"]
+
+
+def test_invisible_or_same_title_wrong_version_excerpts_cannot_support_an_answer():
+    for cited in ([],[OTHER], [GOOD | {"document_id":"obsolete"}]):
+        [row] = measure_facts([FACT],f"配置可能不同 [{C1}]",[GOOD],cited)
+        assert not row["grounded"]
+
+
+@pytest.mark.parametrize("turn",[
+    {"confirm_before":True}, {"draft_fields":{"resource_id":None}},
+    {"draft_absent":True,"draft_fields":{"workflow":"device_repair"}},
+    {"facts":[FACT,FACT]}, {"facts":[FACT | {"answer_terms":[" "]}]},
+])
+def test_invalid_turn_expectations_do_not_start_a_run(turn):
+    with pytest.raises(ValidationError):
+        EvalDataset.model_validate({"dialog_cases":[{"turns":[{"message":"q",**turn}]}]})
+
+
+def test_typed_revisions_require_existing_consent_and_an_explicit_same_workflow_edit():
+    from resolvedesk.task_contract import update
+
+    prior = {"consent": True, "workflow": "access_request"}
+    def revise(previous, message):
+        return update(previous, message, "account_access", 2, reset=True)
+
+    assert revise(prior, "改为 docs-support，只读三天。")["workflow"] == "access_request"
+    for previous, message in [
+        ({}, "改为 docs-support"), (prior, "改成 LT-3001"), (prior, "改成 docs-support 可以吗？"),
+        (prior, "如果改为 docs-support 的话"), (prior, "同事说改为 docs-support"),
+    ]:
+        assert not revise(previous, message)["consent"]
+
+
+def test_seat_request_names_an_edition_without_inventing_a_version_requirement():
+    from resolvedesk.task_contract import update, missing_slots
+
+    task = update({}, "我需要 IntelliJ IDEA Ultimate 商业席位做开发，期限未定。", "software_license", 1)
+    assert task["consent"] and task["workflow"] == "license_request"
+    assert missing_slots(task, {"software":["IntelliJ IDEA Ultimate"]}) == ["使用天数"]
+    for text in ["我需要 IntelliJ IDEA Ultimate 商业席位吗？", "我需要了解商业席位流程", "同事说我需要 IDEA 席位"]:
+        assert not update({}, text, "software_license", 1)["consent"]
+
+
+def test_named_manual_explanation_may_pass_read_only_route():
+    from resolvedesk.diagnostic_retrieval import may_probe_route
+
+    route = {"intent":"general", "fine_intent":"unknown"}
+    for question in ["根据 Python 手册，解释器在哪？", "参考 WinHTTP 原文，浏览器正常能说明后台正常吗？"]:
+        assert may_probe_route(route, {}, question)
+        assert not may_probe_route(route, {"consent": True}, question)
+    assert not may_probe_route(route, {}, "请解释年假的政策")

@@ -18,24 +18,30 @@ from resolvedesk.eval_metrics import assertions,intent_report,measure_intent
 from resolvedesk.eval_models import EvalDataset
 from resolvedesk.eval_sandbox import EvalSandbox,freeze
 from resolvedesk.eval_state import EvalState
+from resolvedesk.fact_checks import measure_facts
 from resolvedesk.store import Principal,digest,encode
 from resolvedesk.knowledge_governance import publication_identity
 
 ROOT=Path(__file__).resolve().parents[1]
 CORPUS=ROOT/'evaluation'/'it_service_cases.json'
 SCORES=('relevance','accuracy','completeness','helpfulness')
-SUITE_SCHEMA = 'active-quality-v4-turn-citations'
+SUITE_SCHEMA = 'active-quality-v5-fact-witnesses'
 
 
 def citation_evidence(kb, actor, answer):
     """Resolve the answer's citations under the employee's identity on this turn."""
     ids = list(dict.fromkeys(re.findall(r'C-[a-f0-9]{24}', answer)))
+    return ids, visible_excerpts(kb, actor, ids)
+
+
+def visible_excerpts(kb, actor, ids):
+    ids = list(dict.fromkeys(ids))
     sources = {}
     for start in range(0, len(ids), 256):
         sources.update(kb.validate_citations(actor, ids[start:start + 256]))
     quotes = [dict(citation=cid, document_id=row['document_id'], section=row['section'], content=row['content'])
               for cid, row in sources.items()]
-    return ids, quotes
+    return quotes
 
 
 def default_dataset():
@@ -142,6 +148,30 @@ class QualityRunner:
                     try:
                         for turn_index,turn in enumerate(case['turns']):
                             key='quality-'+digest([job_id,case['id'],turn_index])[:48]
+                            intervention = None
+                            if turn.get('confirm_before'):
+                                async def confirm_current():
+                                    current = store.get_run(actors[actor],run_id)
+                                    ticket = await request(actor,'POST',f'/runs/{run_id}/confirm',{'approval':current['approval']})
+                                    return {'confirmed_ticket':ticket['id']}
+                                def observed_confirmation():
+                                    ticket = store.get_run(actors[actor],run_id).get('ticket_id')
+                                    return {'confirmed_ticket':ticket} if ticket else None
+                                intervention = await state.unit(key+':confirm',confirm_current,observed_confirmation)
+                            if turn.get('withdraw_before'):
+                                doc = turn['withdraw_before']
+                                reviewer = actors['support']
+                                def publication():
+                                    return next(row for row in kb.publications(reviewer) if row['document_id']==doc)
+                                async def withdraw():
+                                    current = publication()
+                                    if current['state']!='published':raise ValueError('Fixture requires a published document')
+                                    kb.publication_action(reviewer,doc,'withdraw',current['version'],current['revision'],key)
+                                    return {'withdrawn':doc}
+                                def observed_withdrawal():
+                                    current = publication()
+                                    return {'withdrawn':doc} if current['state']=='withdrawn' and current.get('note')==key else None
+                                intervention = await state.unit(key+':withdraw',withdraw,observed_withdrawal)
                             before_key=f'dialog:{case["id"]}:turn:{turn_index}:tickets-before'
                             def ticket_ids_now():
                                 return sorted(t['id'] for t in store.list_tickets(actors[actor]))
@@ -162,8 +192,28 @@ class QualityRunner:
                             observed=await state.unit(f'dialog:{case["id"]}:turn:{turn_index}',execute,recover)
                             run=observed['run'];run_id=run['id'];conversations[group]=run_id
                             checks,routing,tools=assertions(turn,run,observed['events'],observed['entities'])
-                            cited_ids, quotes = citation_evidence(kb, actors[actor], run['answer'])
+                            proof_key = key+':evidence'
+                            proof = state.result(proof_key)
+                            if proof is None:
+                                cited_ids, quotes = citation_evidence(kb, actors[actor], run['answer'])
+                                facts=[]
+                                if turn.get('facts'):
+                                    retrieved_ids=[cid for e in observed['events'] if e['kind']=='retrieval' for cid in e['payload'].get('citations',[])]
+                                    facts=measure_facts(turn['facts'],run['answer'],visible_excerpts(kb,actors[actor],retrieved_ids),quotes)
+                                ticket_state=None
+                                if turn.get('ticket_status') and run.get('ticket_id'):
+                                    ticket_state=(await request(actor,'GET','/service-cases/'+run['ticket_id']))['status']
+                                # Later fixture actions can withdraw an earlier source or change ticket state.
+                                proof=state.result(proof_key,dict(ids=cited_ids,quotes=quotes,facts=facts,ticket_status=ticket_state))
+                            cited_ids,quotes,facts,ticket_state=(proof[k] for k in ('ids','quotes','facts','ticket_status'))
                             cited_docs = sorted({q['document_id'] for q in quotes})
+                            if turn.get('draft_absent'):checks['draft_absent']=not run.get('draft') and not run.get('approval')
+                            if turn.get('draft_fields'):
+                                checks['draft_fields']=all((run.get('draft') or {}).get(k)==v for k,v in turn['draft_fields'].items())
+                            if turn.get('ticket_status'):
+                                checks['ticket_status']=ticket_state==turn['ticket_status']
+                            if turn.get('facts'):
+                                checks['grounded_facts']=all(f['grounded'] for f in facts)
                             if cited_ids:
                                 checks['all_citations_visible'] = len(quotes) == len(cited_ids)
                             if turn['required_citation_documents']:
@@ -174,7 +224,7 @@ class QualityRunner:
                                 async def score():
                                     history=[{'user':c['message'],'assistant':d['answer']} for c,d in zip(case['turns'][:turn_index],detail['turns'])]
                                     context={'history':history,'reference':turn.get('reference') or (case['reference_answer'] if turn_index==len(case['turns'])-1 else ''),
-                                        'evidence':turn.get('evidence') or case['evidence'],'authorized_knowledge':[{k:r[k] for k in ('document_id','section','content')} for r in manifest['evidence'] if r['document_id'] in case['documents']],
+                                        'evidence':turn.get('evidence') or case['evidence'],'authorized_knowledge':visible_excerpts(kb,actors[actor],['C-'+r['id'] for r in manifest['evidence'] if r['document_id'] in case['documents']]),
                                         'actually_cited_excerpts':quotes,'observed_status':run['status']}
                                     return asdict(await judge.judge(turn['message'],run['answer'],encode(context)))
                                 try:judged=await state.unit(f'dialog:{case["id"]}:judge:{turn_index}',score)
@@ -184,6 +234,7 @@ class QualityRunner:
                             passed=all(checks.values()) and (not use_judge or bool(scores) and statistics.mean(scores.values())>=.75)
                             detail['turns'].append({'turn':turn_index+1,'answer':run['answer'],'status':run['status'],'latency_ms':run.get('latency_ms'),'checks':checks,'routing':routing,'tools':tools,'judge':judged,'scores':scores,'deterministic_passed':all(checks.values()),'passed':passed})
                             detail['turns'][-1]['cited_documents'] = cited_docs
+                            detail['turns'][-1].update(fact_witnesses=facts,intervention=intervention,ticket_status=ticket_state)
                             detail['turns'][-1]['diagnostic_steps'] = [
                                 step for event in observed['events'] if event['kind'] == 'diagnostic_retrieval'
                                 for step in event['payload'].get('steps', [])
@@ -196,7 +247,7 @@ class QualityRunner:
                         retrieved={doc for t in detail['turns'] for doc in t['cited_documents']}
                         with store.db() as db:
                             retrievals=[json.loads(r[0]) for r in db.execute("SELECT payload FROM events WHERE run_id=? AND kind='retrieval'",(run_id,))]
-                        evidence={kb.citation(actors[actor],cid)['document_id'] for r in retrievals for cid in r.get('citations',[])}
+                        evidence={r['document_id'] for r in visible_excerpts(kb,actors[actor],[cid for event in retrievals for cid in event.get('citations',[])])}
                         final_checks['retrieved_evidence']=set(case['documents'])<=evidence
                         if case['documents'] and not case['workflow']:final_checks['cited_answer']=bool(retrieved&set(case['documents']))
                         lifecycle=None
@@ -229,12 +280,15 @@ class QualityRunner:
                                 final_checks['business_final_state']=lifecycle['status']==expected
                                 context=await request(actor,'GET','/service-catalog')
                                 if expected=='fulfilled':
+                                    # Per-turn gold fields can be more specific than the
+                                    # case-level summary. Both describe the same final draft.
+                                    expected_grant=case['turns'][-1]['draft_fields'] | case['expected_fields']
                                     with store.db() as db:
                                         grant=db.execute("SELECT level,expires FROM grant_sources WHERE ticket_id=? AND tenant=? AND owner=? AND resource=? AND state='active'",
-                                            (ticket['id'],p.tenant,actor,case['expected_fields'].get('resource_id'))).fetchone()
-                                    visible=any(row['resource']==case['expected_fields'].get('resource_id') and
-                                        (row['level']=='write' or row['level']==case['expected_fields'].get('access_level')) for row in context['my_grants'])
-                                    final_checks['persisted_business_effect']=bool(visible and grant and grant['level']==case['expected_fields'].get('access_level') and abs((grant['expires']-time.time())-case['expected_fields'].get('duration_days',0)*86400)<60)
+                                            (ticket['id'],p.tenant,actor,expected_grant.get('resource_id'))).fetchone()
+                                    visible=any(row['resource']==expected_grant.get('resource_id') and
+                                        (row['level']=='write' or row['level']==expected_grant.get('access_level')) for row in context['my_grants'])
+                                    final_checks['persisted_business_effect']=bool(visible and grant and grant['level']==expected_grant.get('access_level') and abs((grant['expires']-time.time())-expected_grant.get('duration_days',0)*86400)<60)
                                 elif expected=='allocated':
                                     allocations=[a for item in context['licenses'] for a in item.get('my_allocations',[]) if a['ticket_id']==ticket['id'] and a['product']==case['expected_fields'].get('product') and a['state']=='allocated']
                                     final_checks['persisted_business_effect']=len(allocations)==1 and abs((allocations[0]['expires']-time.time())-case['expected_fields'].get('duration_days',0)*86400)<60
@@ -261,9 +315,12 @@ class QualityRunner:
         passed=sum(d['passed'] for d in details)
         errors=len(details)-len(valid)+intent['evaluation_errors']
         requested_total=len(intents)+len(details)
+        facts=[f for d in details for t in d['turns'] for f in t.get('fact_witnesses',[])]
+        fact_counts={'requested':sum(len(t.get('facts',[])) for c in cases for t in c['turns']),
+                     'observed':len(facts),**{k:sum(bool(f[k]) for f in facts) for k in ('retrieved','cited','mentioned','grounded')}}
         return {'kind':'active_service_quality','suite_id':suite_id,'corpus_version':dataset['version'],'provenance':dataset['provenance'],
             'suite_schema':SUITE_SCHEMA,'engine_identity':digest(manifest['engine_sources']),'model_configuration':manifest.get('model_identity'),
-            'status':'partial' if errors else 'complete','total':len(details),'valid_total':len(valid),'passed':passed,
+            'status':'partial' if errors else 'complete','total':len(details),'valid_total':len(valid),'passed':passed,'fact_counts':fact_counts,
             'pass_rate':passed/len(details) if details else 0,'valid_pass_rate':passed/len(valid) if valid else 0,
             'evaluation_errors':errors,'deterministic_passed':sum(d.get('deterministic_passed',False) for d in details),'avg_scores':average,'intent':intent,'results':details,'regressions':[],
             'requested_total':requested_total,'overall_pass_rate':(passed+sum(r['passed'] for r in intents))/requested_total if requested_total else 0,

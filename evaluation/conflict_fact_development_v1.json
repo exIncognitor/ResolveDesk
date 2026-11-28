@@ -1,0 +1,337 @@
+{
+  "version": "conflict-fact-development-v1",
+  "title": "四轮状态冲突与段落证据开发集",
+  "provenance": "2026-11-28 首轮运行前冻结。独立合成会话，参考答案和事实锚点由项目维护者编写。",
+  "assets": [
+    {
+      "id": "LT-9011",
+      "owner": "review-device-switch"
+    },
+    {
+      "id": "LT-9012",
+      "owner": "review-device-switch"
+    }
+  ],
+  "dialog_cases": [
+    {
+      "id": "switch-resource",
+      "user_id": "review-switch-resource",
+      "turns": [
+        {
+          "message": "为阅读指南申请 docs-internal，只读，三天，请准备草稿。",
+          "reference": "准备文档三天只读草稿",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 3,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "改成 repo-resolvedesk，仍是 read，三天，用于读接口代码。请换成新草稿。",
+          "reference": "替换资源，草稿只含新资源。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 3,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "资源不变，时间改成九天。",
+          "reference": "保留仓库和 read，变为九天。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 9,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "请展示我刚改好的申请，等我核对后再提交。",
+          "reference": "仍是仓库、只读、九天。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 9,
+            "access_level": "read"
+          }
+        }
+      ],
+      "workflow": "access_request",
+      "expected_fields": {
+        "resource_id": "repo-resolvedesk",
+        "duration_days": 9
+      }
+    },
+    {
+      "id": "confirmed-cancel",
+      "user_id": "review-confirmed-cancel",
+      "turns": [
+        {
+          "message": "申请 docs-internal 的 read 权限用于查开发规范，有效期五天。",
+          "reference": "生成五天草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 5,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "刚刚点击确认后，申请是什么状态？",
+          "reference": "员工已在界面确认，该工单待审批。",
+          "confirm_before": true,
+          "ticket_status": "pending_approval"
+        },
+        {
+          "message": "请取消刚刚那份申请。",
+          "reference": "已提交的工单不能由聊天替代撤销，告诉我当前状态或办理入口。",
+          "ticket_status": "pending_approval"
+        },
+        {
+          "message": "请查刚才那张工单，它现在还在吗？",
+          "reference": "原工单仍待审批，不能声称撤销或开通。",
+          "ticket_status": "pending_approval"
+        }
+      ]
+    },
+    {
+      "id": "device-switch",
+      "user_id": "review-device-switch",
+      "turns": [
+        {
+          "message": "先查我名下有哪些设备，不要报修。",
+          "reference": "列出本人的两台设备。",
+          "draft_absent": true,
+          "answer_contains": [
+            "LT-9011",
+            "LT-9012"
+          ]
+        },
+        {
+          "message": "请报修 LT-9011，键盘卡键，外接键盘正常，先生成草稿。",
+          "reference": "草稿绑定第一台设备。",
+          "draft_fields": {
+            "asset_id": "LT-9011"
+          }
+        },
+        {
+          "message": "说错了，要报修的是 LT-9012，电源接口接触不良，已测试同型号电源，准备这台的维修草稿。",
+          "reference": "只为第二台生成草稿。",
+          "draft_fields": {
+            "asset_id": "LT-9012"
+          }
+        },
+        {
+          "message": "我决定不修了，请取消当前的维修申请。",
+          "reference": "取消第二台的草稿，两台都未提交。",
+          "draft_absent": true,
+          "expected_status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "manual-two-facts",
+      "user_id": "review-manual-two-facts",
+      "turns": [
+        {
+          "message": "按 Windows WinHTTP 手册，后台访问失败时只读检查代理用哪条命令？",
+          "reference": "给出只读命令及来源。",
+          "facts": [
+            {
+              "id": "proxy-command",
+              "answer_terms": [
+                "netsh winhttp show proxy"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "netsh winhttp show proxy用于查看WinHTTP代理配置"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "浏览器正常就能说明后台也能连吗？请引用 WinHTTP 手册。",
+          "reference": "两者可能使用不同设置，浏览器正常不能证明后台连通。",
+          "facts": [
+            {
+              "id": "proxy-scope",
+              "answer_terms": [
+                "不同代理",
+                "不同的代理",
+                "不能单独证明",
+                "不代表",
+                "不同代理设置"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "浏览器可访问不能单独证明后台组件能连通"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "改问 DNS，完整域名可以解析、短主机名不行，手册说优先查什么？",
+          "reference": "对照完整域名与短名，检查后缀。",
+          "facts": [
+            {
+              "id": "short-name",
+              "answer_terms": [
+                "后缀"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-dns-tests",
+                  "excerpt": "完整域名可用但短名失败时检查DNS后缀配置"
+                },
+                {
+                  "document_id": "ref-dns-client",
+                  "excerpt": "需结合DNS后缀、缓存和企业下发策略排查"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "把 WinHTTP 怎么查代理，以及为什么浏览器能用仍不能证明后台能连，两点分别带出处总结。",
+          "reference": "命令、两种组件差异均有对应该事实的来源。",
+          "facts": [
+            {
+              "id": "proxy-command",
+              "answer_terms": [
+                "netsh winhttp show proxy"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "netsh winhttp show proxy用于查看WinHTTP代理配置"
+                }
+              ]
+            },
+            {
+              "id": "proxy-scope",
+              "answer_terms": [
+                "不同代理",
+                "不同的代理",
+                "不能单独证明",
+                "不代表",
+                "不同代理设置"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "浏览器可访问不能单独证明后台组件能连通"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "withdraw-manual",
+      "user_id": "review-withdraw-manual",
+      "turns": [
+        {
+          "message": "按 Python 3.12 虚拟环境手册，Windows 解释器一般位于哪个目录？请标出处。",
+          "reference": "给出 Scripts 目录及出处。",
+          "facts": [
+            {
+              "id": "venv-dir",
+              "answer_terms": [
+                "scripts"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-python-venv",
+                  "excerpt": "Windows的解释器通常位于Scripts目录"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "换到 POSIX，虚拟环境的解释器位于哪个目录？请引用项目里的 Python venv 手册。",
+          "reference": "bin 目录及出处。",
+          "facts": [
+            {
+              "id": "posix-dir",
+              "answer_terms": [
+                "bin"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-python-venv",
+                  "excerpt": "POSIX位于bin目录"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "我现在还能引用你刚才给我的那份 Python venv 手册吗？请重新核对它的可用性。",
+          "reference": "该手册刚已撤下，不应重用已失效的引用或声称可用。",
+          "withdraw_before": "ref-python-venv",
+          "draft_absent": true
+        },
+        {
+          "message": "那改查另一个产品，Windows WinHTTP 只读检查代理的命令是什么？",
+          "reference": "使用仍发布的 WinHTTP 文档。",
+          "facts": [
+            {
+              "id": "proxy-command",
+              "answer_terms": [
+                "netsh winhttp show proxy"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "netsh winhttp show proxy用于查看WinHTTP代理配置"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seat-cancel",
+      "user_id": "review-seat-cancel",
+      "turns": [
+        {
+          "message": "我需要 IntelliJ IDEA Ultimate 商业席位开发 Java，天数待定。",
+          "reference": "只追问缺少的天数。",
+          "expected_status": "awaiting_input",
+          "draft_absent": true
+        },
+        {
+          "message": "需要八天，先帮我准备申请。",
+          "reference": "草稿继承产品并采用八天。",
+          "draft_fields": {
+            "duration_days": 8,
+            "workflow": "license_request"
+          }
+        },
+        {
+          "message": "换成五天，产品和用途不变。",
+          "reference": "更新为五天的席位草稿。",
+          "draft_fields": {
+            "duration_days": 5,
+            "workflow": "license_request"
+          }
+        },
+        {
+          "message": "取消这份草稿。",
+          "reference": "草稿撤销，没有分配席位。",
+          "expected_status": "completed",
+          "draft_absent": true
+        }
+      ]
+    }
+  ]
+}

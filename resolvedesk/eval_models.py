@@ -54,11 +54,43 @@ class Assertions(EvalInput):
         return value
 
 
+class FactSource(EvalInput):
+    document_id:str=Field(min_length=1,max_length=160)
+    excerpt:str=Field(min_length=2,max_length=1500)
+
+
+class ExpectedFact(EvalInput):
+    id:str=Field(min_length=1,max_length=80)
+    answer_terms:list[str]=Field(min_length=1,max_length=12)
+    sources:list[FactSource]=Field(min_length=1,max_length=8)
+
+    @field_validator('answer_terms')
+    @classmethod
+    def nonempty_terms(cls, terms):
+        if any(not term.strip() or len(term)>250 for term in terms):
+            raise ValueError('Expected fact terms must contain text')
+        return terms
+
+
 class DialogTurn(Assertions):
     message:str=Field(min_length=1,max_length=4000)
     required_citation_documents:list[str]=Field(default_factory=list,max_length=30)
+    facts:list[ExpectedFact]=Field(default_factory=list,max_length=12)
+    draft_absent:bool=False
+    draft_fields:dict=Field(default_factory=dict,max_length=12)
+    ticket_status:str|None=Field(default=None,max_length=60)
+    confirm_before:bool=False
+    withdraw_before:str|None=Field(default=None,min_length=1,max_length=160)
     reference:str=Field(default='',max_length=12000)
     evidence:str=Field(default='',max_length=20000)
+
+    @field_validator('draft_fields')
+    @classmethod
+    def concrete_fields(cls, fields):
+        known={'summary','description','category','priority','workflow','resource_id','access_level','duration_days','asset_id','product'}
+        if any(k not in known or type(v) not in (str,int) for k,v in fields.items()):
+            raise ValueError('Expected concrete values for supported draft fields')
+        return fields
 
 
 class DialogCase(Assertions):
@@ -84,6 +116,10 @@ class DialogCase(Assertions):
         if not self.question and not self.turns:raise ValueError('At least one dialog turn required')
         if self.question:self.turns=[DialogTurn(message=self.question)];self.question=None
         if self.user_id=='support':raise ValueError('support is reserved for the sandbox operator')
+        for i,turn in enumerate(self.turns):
+            if turn.draft_absent and turn.draft_fields:raise ValueError('Cannot require an absent draft and draft fields')
+            if turn.confirm_before and (i==0 or turn.withdraw_before):raise ValueError('Confirmation must follow an earlier turn and be the only intervention')
+            if len({f.id for f in turn.facts})!=len(turn.facts):raise ValueError('Duplicate fact ID within turn')
         if not set(self.expected_fields)<={'summary','description','category','priority','workflow','resource_id','access_level','duration_days','asset_id','product'}:raise ValueError('Unknown expected draft field')
         return self
 

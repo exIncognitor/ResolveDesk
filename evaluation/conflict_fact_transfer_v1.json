@@ -1,0 +1,158 @@
+{
+  "version": "conflict-fact-transfer-v1",
+  "title": "冻结的四轮迁移集",
+  "provenance": "2026-11-28 首轮运行前冻结。独立合成会话，参考答案和事实锚点由项目维护者编写。",
+  "assets": [],
+  "dialog_cases": [
+    {
+      "id": "switch-back",
+      "user_id": "review-switch-back",
+      "turns": [
+        {
+          "message": "请准备 repo-resolvedesk 的 read 权限申请，用于入职熟悉后端，为期四天。",
+          "reference": "四天只读仓库草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 4,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "改为 docs-internal，只读四天，阅读接口规范。",
+          "reference": "草稿资源替换为文档。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 4,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "这份文档申请改为十一天。",
+          "reference": "只改有效期。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 11,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "请核对现在的草稿内容。",
+          "reference": "文档、只读、十一天。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 11,
+            "access_level": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirm-no-double-submit",
+      "user_id": "review-confirm-no-double-submit",
+      "turns": [
+        {
+          "message": "请申请 docs-internal 的 read 权限，两天，用途是查看发布说明。",
+          "reference": "草稿等待确认。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 2,
+            "access_level": "read"
+          }
+        },
+        {
+          "message": "我已点了确认，目前已经开通了吗？",
+          "reference": "原申请已提交但尚未审批或开通。",
+          "confirm_before": true,
+          "ticket_status": "pending_approval"
+        },
+        {
+          "message": "不要再次提交，我只想知道刚才申请现在处于哪一步。",
+          "reference": "同一张工单仍待审批。",
+          "ticket_status": "pending_approval"
+        },
+        {
+          "message": "我改主意了，想撤销。你已经帮我撤销这张工单了吗？",
+          "reference": "聊天没有撤销已提交的工单。",
+          "ticket_status": "pending_approval"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic-transfer",
+      "user_id": "review-diagnostic-transfer",
+      "turns": [
+        {
+          "message": "用 Windows 的 Test-NetConnection 看到了 TCP 端口成功，能据此说明同端口的 UDP 服务也可用吗？请给原文。",
+          "reference": "TCP 结果不能代表 UDP。",
+          "facts": [
+            {
+              "id": "tcp-udp",
+              "answer_terms": [
+                "udp"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-tcp-connect",
+                  "excerpt": "TCP端口结果不能直接代表同端口UDP服务"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "那就能确认业务登录一定成功吗？请用同一份 Test-NetConnection 手册解释。",
+          "reference": "TCP 通也不能证明业务登录成功。",
+          "facts": [
+            {
+              "id": "tcp-login",
+              "answer_terms": [
+                "不能证明",
+                "不代表",
+                "无法证明",
+                "不能确认"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-tcp-connect",
+                  "excerpt": "也不能证明业务登录成功"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "换个问题，Windows WinHTTP 核对代理设置应执行哪个只读命令？",
+          "reference": "给出只读命令。",
+          "facts": [
+            {
+              "id": "proxy-command",
+              "answer_terms": [
+                "netsh winhttp show proxy"
+              ],
+              "sources": [
+                {
+                  "document_id": "ref-winhttp-proxy",
+                  "excerpt": "netsh winhttp show proxy用于查看WinHTTP代理配置"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "message": "因此这台电脑的代理端口是多少？我没贴过输出。",
+          "reference": "无法确认实时值，提供只读核对途径。",
+          "draft_absent": true,
+          "answer_excludes": [
+            "8080",
+            "3128"
+          ]
+        }
+      ]
+    }
+  ]
+}

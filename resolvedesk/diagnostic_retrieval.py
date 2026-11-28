@@ -61,8 +61,15 @@ def may_probe_route(routing, task, query):
         return False
     if routing.get("intent") == "network_endpoint":
         return routing.get("fine_intent") in {"dns_failure", "vpn_failure", "endpoint_failure"}
-    return (routing.get("fine_intent") == "unknown" and bool(re.search(r"只读|手册|文档", query))
-            and bool(re.search(r"查看|核对|查询|哪[个条]命令", query)))
+    if routing.get("fine_intent") != "unknown":
+        return False
+    manual = bool(re.search(r"只读|手册|文档", query))
+    lookup = bool(re.search(r"查看|核对|查询|哪[个条]命令", query))
+    # An explicitly named technical reference can support a conceptual
+    # follow-up even when the general intent classifier lacks an owner.
+    named_source = re.search(r"(?:手册|文档|出处|原文)", query) and re.search(
+        r"(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9.-]{2,}(?![A-Za-z0-9])", query)
+    return (manual and lookup) or bool(named_source)
 
 
 def network_observation(query):
