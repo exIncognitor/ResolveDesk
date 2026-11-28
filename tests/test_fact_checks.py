@@ -110,7 +110,18 @@ async def test_inspecting_a_draft_refreshes_confirmation_and_reads_the_submitted
         result = store.get_run(USER,rid)
         assert result["status"] == "completed" and ticket["id"] in result["answer"]
         assert "待审批" in result["answer"] and len(store.list_tickets(USER)) == 1
+        store.reply(USER,rid,"我已点了确认，目前已经开通了吗？","review-confirmed")
+        await agent.execute(USER,rid)
+        assert "pending_approval" in store.get_run(USER,rid)["answer"]
         services.route.assert_not_awaited()
     finally:
         await agent.close()
         store.close()
+
+
+def test_status_question_does_not_accept_actions_or_another_ticket():
+    from resolvedesk.task_contract import CASE_PROGRESS
+
+    assert CASE_PROGRESS.fullmatch("我刚点击提交按钮，现在审批通过了吗？")
+    for text in ("我点了确认，取消", "我已点了确认，怎样开通？", "工单 RD-000000000001 是什么状态？"):
+        assert not CASE_PROGRESS.fullmatch(text)
