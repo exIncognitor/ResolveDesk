@@ -125,3 +125,27 @@ def test_status_question_does_not_accept_actions_or_another_ticket():
     assert CASE_PROGRESS.fullmatch("我刚点击提交按钮，现在审批通过了吗？")
     for text in ("我点了确认，取消", "我已点了确认，怎样开通？", "工单 RD-000000000001 是什么状态？"):
         assert not CASE_PROGRESS.fullmatch(text)
+
+
+@pytest.mark.asyncio
+async def test_two_facts_in_one_paragraph_bind_distinct_sentences_and_keep_the_qualifier():
+    import json
+    from resolvedesk.diagnostic_retrieval import select_facets
+    from test_agent_section_read import decision
+    from test_resolvedesk import client_with
+
+    paragraph = "使用甲命令检查代理配置。浏览器连通无法单独证明后台连通。修改配置须经管理员授权。"
+    row = {"document_id":"manual","citation":C1,"content":paragraph,"title":"代理工具","start":41,
+           "publication":{"metadata":{"material_type":"technical_reference"}}}
+    facets = ["什么命令检查代理配置","浏览器连通说明什么"]
+    model = client_with()
+    async def choose(**request):
+        payload = json.loads(request["messages"][0]["content"])
+        term = "甲命令" if payload["问题"] == facets[0] else "无法单独证明"
+        return decision(next(c["编号"] for c in payload["选项"] if term in c["原文"]))
+    model.messages.create.side_effect = choose
+    status,answer,items,_ = await select_facets(model,"，".join(facets),facets,row,[row],[],set())
+    assert status == "completed" and answer.count(paragraph) == 1
+    bindings = items[0]["facet_bindings"]
+    assert [paragraph[b["start"]-41:b["end"]-41] for b in bindings] == [
+        "使用甲命令检查代理配置。","浏览器连通无法单独证明后台连通。"]

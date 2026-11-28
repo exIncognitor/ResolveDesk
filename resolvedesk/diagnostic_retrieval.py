@@ -64,7 +64,7 @@ def may_probe_route(routing, task, query):
     if routing.get("fine_intent") not in {"unknown","software_install"}:
         return False
     manual = bool(re.search(r"只读|手册|文档", query))
-    lookup = bool(re.search(r"查看|核对|查询|哪[个条]命令|只读命令", query))
+    lookup = bool(re.search(r"查看|核对|检查|查询|哪[个条]命令|只读命令", query))
     # An explicitly named technical reference can support a conceptual
     # follow-up even when the general intent classifier lacks an owner.
     named_source = re.search(r"(?:手册|文档|出处|原文)", query) and re.search(
@@ -322,7 +322,7 @@ def source_answer(decision, items, spans, query, sufficient, expanded):
         offset = item["start"]
         selected.append(item | {"diagnostic_span":{"start":offset+source["start"],"end":offset+source["end"]}})
         label = "服务台模拟指引：" if item["publication"]["metadata"]["material_type"] == "simulated_policy" else ""
-        excerpts.append(label + source["text"] + " [" + item["citation"] + "]")
+        excerpts.append(label + source.get("paragraph",source["text"]) + " [" + item["citation"] + "]")
     if len(selected)==2 and not expanded and not adjacent(*selected):
         return None
     return "\n\n".join(excerpts), selected
@@ -437,7 +437,19 @@ def evidence_choices(focus, entries, index, background, query_context=""):
 
 
 async def select_facets(client, query, facets, anchor, rows, steps, background):
-    spans = [applicable_spans(query, row) for row in rows]
+    # Two questions may be answered by different sentences in the same short
+    # paragraph. Bind the selected sentence offsets but display the paragraph
+    # so that conditions and exceptions remain visible alongside the answer.
+    def candidate_sentences(row):
+        result = []
+        for part in applicable_spans(query, row):
+            for match in re.finditer(r"[^。！？]+[。！？]?",part["text"]):
+                result.append({"text":match[0],"paragraph":part["text"],
+                               "start":part["start"]+match.start(),"end":part["start"]+match.end()})
+        return result
+
+    spans = [candidate_sentences(row) for row in rows]
+    background = {m[0] for paragraph in background for m in re.finditer(r"[^。！？]+[。！？]?",paragraph)}
     entries = [dict(index=i,span=j,text=part["text"]) for i,parts in enumerate(spans) for j,part in enumerate(parts)]
     index = BM25Index([entry["text"] for entry in entries])
     instruction = ("你负责从手册中核对一个问题。选出直接回答问题的一条原文，返回其编号（正整数）。"
@@ -451,17 +463,23 @@ async def select_facets(client, query, facets, anchor, rows, steps, background):
             return None, "no_support"
         choice = 1
         if not certain:
-            choices = [{"编号":n,"原文":entries[i]["text"]} for n,i in enumerate(ranked,1)]
+            choices = [{"编号":n,"原文":entries[i]["text"],
+                        "所在段落":spans[entries[i]["index"]][entries[i]["span"]]["paragraph"]}
+                       for n,i in enumerate(ranked,1)]
             try:
-                async with asyncio.timeout(12):
+                async with asyncio.timeout(18):
                     reply = await client.messages.create(model=getattr(client,"model","deepseek-flash"),
-                        temperature=0,max_tokens=24,system=instruction,messages=[{"role":"user",
+                        temperature=0,max_tokens=1024,system=instruction,messages=[{"role":"user",
                         "content":encode({"手册":anchor["title"],"问题":focus,"选项":choices})}])
                 raw = "".join(p.get("text","") if isinstance(p,dict) else getattr(p,"text","") for p in reply.content)
+                if reply.stop_reason=="max_tokens":
+                    return None, "truncated_decision"
                 choice = json.loads(raw.strip())
                 if reply.stop_reason != "end_turn" or type(choice) is not int or not 0 <= choice <= len(ranked):
-                    raise ValueError("invalid facet selection")
-            except (ValueError,TimeoutError,TypeError):
+                    return None, "invalid_decision"
+            except TimeoutError:
+                return None, "decision_timeout"
+            except (ValueError,TypeError):
                 return None, "invalid_decision"
             if not choice:
                 return None, "no_support"
@@ -483,7 +501,8 @@ async def select_facets(client, query, facets, anchor, rows, steps, background):
             continue
         source["diagnostic_spans"].append(span)
         source["facet_bindings"].append({"index":i,"question":facets[i],"citation":cid,**span})
-        answers.append(excerpt)
+        if excerpt not in answers:
+            answers.append(excerpt)
     if missing:
         for i,reason in missing:
             steps.append(f"facet_{i}_{reason}")
