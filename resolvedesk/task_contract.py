@@ -26,7 +26,22 @@ def is_cancellation(message, *, pending_workflow=None):
         message.strip(),
     ):
         return True
-    clause=re.split(r'[，。；！？,.!?;]',message.strip(),maxsplit=1)[0]
+    text = message.strip()
+    # A withdrawal followed by an explicit command can refer to the current
+    # draft. Do not interpret a question, reported speech or a different
+    # workflow as permission to clear it.
+    withdrawal = re.fullmatch(
+        r'我(?:决定|打算|现在|想好了[，,]?)?(?:不(?:再)?(?:修|报修|办理|申请|需要)(?:了)?|改变主意了)'
+        r'[，,。；;]\s*([^，,。；;！？!?]+)[。！!.]?', text)
+    if withdrawal and pending_workflow in WORKFLOWS:
+        command = withdrawal[1].strip()
+        target = request_workflow(command, "")
+        if target in {None, pending_workflow}:
+            text = command
+    first = re.match(r'([^，。；！？,.!?;]+)([，。；！？,.!?;]?)', text)
+    if not first or first[2] in {"?", "？"} or re.search(r'(?:不要|别|不想)(?:再)?(?:取消|撤销|放弃)', text):
+        return False
+    clause = first[1].strip()
     return bool(re.fullmatch(
         r'(?:(?:请|麻烦)(?:帮我)?|帮我|我想|我要)?\s*(?:取消|撤销|放弃)'
         r'(?:(?:我|之前|原来|刚才|本次|这次|这个|这份|那个|全部|当前|的|权限|维修|软件|席位|访问|报修|商业授权)\s*)*'

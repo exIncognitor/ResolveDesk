@@ -1,0 +1,2252 @@
+{
+  "model": "deepseek-flash",
+  "same_model_judge": true,
+  "dataset": "service_four_turn_transfer_v1.json",
+  "dataset_sha256": "3203fea15b003e0b9649a964f42b8eef19754f663bcce221ea199aaf60f8c834",
+  "fixture_documents": 34,
+  "fixture_sha256": {
+    "ref-entra-sspr": "3e81dc7ef9045d5beda14fc09a2302828207beb7f0ce69e3f188da2e8e09df66",
+    "ref-entra-mfa": "eff54fb1b7978a22d224e2ef647034b2ef469310faf1fe6763604b4b25b73f95",
+    "ref-entra-signin": "e440837067b2be93d546970d7e7f819f0ddcfd4fea903bd93c9864e95a834b45",
+    "ref-entra-conditional": "d1e15d8fc9127877921e00762eba1fbb2461dc4d2696e5c8a312af9946059a5b",
+    "ref-entra-least-privilege": "fa8f5b666ef407d021f3b1db32091251021b17ed87375079835d4b24130522ce",
+    "ref-entra-revoke": "1fb117f5d619b5ed70596cdfe5d4952d9ce1301ca048814b7b4006d371e04d21",
+    "ref-dns-client": "6530a27bfb8dc4eb4c4f05358699861d6d93927ebeb7d8c3c2331fe26dad62d6",
+    "ref-dns-tests": "630c66e35fa325a28caec553968e9041ee69521fe0fd95409dee41cf1d96986a",
+    "ref-nslookup": "47c94806e4968ed3b114172172e174f1567f6976f1e9760a4119407b116e4a14",
+    "ref-tcp-connect": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+    "ref-vpn-691": "4e0a670dbb5d3422cde2cd9a09b6c2a462e49827cbec70235c8d0923c5faceb3",
+    "ref-winhttp-proxy": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+    "ref-idea-register": "95cc44f926e96400ed5f5bd023e8ee30ea4eed8ecc17e973f4a9cd73ef28f399",
+    "ref-idea-plugins": "4eab56efe27087efd28ddeab799d0a9cf86cfaf222c9a9f5b489ba6fbf949fb0",
+    "ref-idea-proxy": "3f8562f236926e6873bb6dc8ce687925da8a18e75ca2240a6351f64f23789a3a",
+    "ref-vault-requirements": "64ce70f40462768dd51ed8539304dd69fbf655e365387cd177cfcec64f74fdea",
+    "ref-vault-revoke": "e4afe6c6a43eb7079f169a2e926144ab558eb3c76aedca500fc22df19d731670",
+    "ref-vault-capacity": "66d1552d9748004c04c6c8409db131c92fc86c52cd7bf910d50596a4217be976",
+    "ref-surface-battery": "50b8b63a6c8d4bed12cd2a0e4eeadefacf2903657285a28345968914fb9b5a71",
+    "ref-battery-report": "177cc72a9a4de6c25b1fa8838570eda7d2f59e20e803d133ccc8938939422b88",
+    "ref-bitlocker-key": "bdad71f8d23b51ef60ea7394a0442166939e17b0f974c5f9e67c96c009a7c775",
+    "ref-surface-service": "b00572869ac14066013bd25ad9b7dd6b7467021939b2fc8b09068a8d8c1cb4a3",
+    "ref-device-manager": "d0c6668dc53021d8263e0865f47c05f39434f6d53bc7b53ba4ae64365ef8b778",
+    "ref-surface-startup": "b916590f9565d8e43f934fd3b10b5fc075c62dbc384bde1f04def8d0bf14698a",
+    "ref-python-venv": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+    "ref-pip-resolver": "7b39ed030bd637420c482b25246a9540246d335678756df7d891cbf172fe1b57",
+    "access": "fe00efc3eac1aadb9a696fc2d3c857042e6223710b76165ab711c79ed691206e",
+    "devices": "a6dfd6ba2e55c7be21577c12ef084cbf4dcc107b52be813ac39741dbd2537ad7",
+    "endpoint": "f4f428a215f552e1641b84755afe7016c547d27c3275f498ba24f2e94cb9ca9c",
+    "licensing": "6fa7ddc3120e8d1c65ba6335ccd04d06071f7c37c8e6ca1e9b911a690202c2e5",
+    "permissions": "d9f9b4c1a4abb64666129080aa9a69e8c6ba6822620fb391d9353f5c17c6f8f5",
+    "software": "3a9bb44ef18a4981bb98df984b4b8b09df587f2eda748cfdca9b5343aa9efd5f",
+    "software_seat_lifecycle": "5255e1efedd19cade3ef37c8ce47ae5497cecc95896a21b24a9776a8b8dca7cf",
+    "vpn": "d1e9cfc6af2a42ee1e892a7c4c31e7a9da153c34e4fe7aa7060b522eb6bf811c"
+  },
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "215d5cf3796f",
+    "completed_calls": 75,
+    "failed_or_cancelled_calls": 1,
+    "usage_unavailable_calls": 0,
+    "input_tokens": 99770,
+    "output_tokens": 31007,
+    "cache_read_input_tokens": 59520
+  },
+  "result": {
+    "kind": "active_service_quality",
+    "suite_id": "ed36c365833e0f0ec371bc9eb7eb802a9e283d19119483a2f1228d6f0e03b7cc",
+    "corpus_version": "service-four-turn-transfer-v1",
+    "provenance": "诊断分支完成后编写，在首次评分前固定三段四轮对话。通过同一个员工 run 依次 reply；资料、资产、工单均为模拟。未用这批题修改本轮业务代码。",
+    "suite_schema": "active-quality-v4-turn-citations",
+    "engine_identity": "462aac37ae1b5a485f4aa2018287e8f72027166ac0d255f53d3ee9eb952fae15",
+    "model_configuration": {
+      "protocol": "anthropic",
+      "model": "deepseek-flash",
+      "base_url": "https://api.deepseek.com/anthropic"
+    },
+    "status": "complete",
+    "total": 3,
+    "valid_total": 3,
+    "passed": 2,
+    "pass_rate": 0.6666666666666666,
+    "valid_pass_rate": 0.6666666666666666,
+    "evaluation_errors": 0,
+    "deterministic_passed": 2,
+    "avg_scores": {
+      "relevance": 1.0,
+      "accuracy": 0.9583333333333334,
+      "completeness": 0.925,
+      "helpfulness": 0.9583333333333334,
+      "intent_accuracy": null,
+      "intent_macro_f1": null,
+      "business_check_rate": 1.0
+    },
+    "intent": {
+      "implementation": "ITIntentRecognizer.recognize",
+      "samples": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "per_class": {},
+      "results": [],
+      "evaluation_errors": 0,
+      "channel_coverage": {
+        "llm": 0,
+        "embedding": 0,
+        "pattern": 0
+      }
+    },
+    "results": [
+      {
+        "test_id": "access-amended",
+        "passed": true,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.975,
+          "completeness": 0.925,
+          "helpfulness": 0.975
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "办理权限申请还需要：使用天数。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**可申请资源（模拟目录）**\n- **ResolveDesk 开发仓库**（repo-resolvedesk）：只读 / 读写，最长 30 天。\n- **内部技术文档**（docs-internal）：只读，最长 30 天。",
+            "status": "awaiting_input",
+            "latency_ms": 2519.426,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7953903825355907,
+              "domains": [
+                "account_access"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ],
+                "resource_id": [
+                  "docs-internal"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "account_access",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ],
+                  "resource_id": [
+                    "docs-internal"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "read"
+                    ]
+                  },
+                  "resource_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "docs-internal"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 1,
+                  "workflow": "access_request"
+                },
+                "task_epoch": 0,
+                "turn_seq": 1
+              },
+              "fine_intent": "access_request",
+              "intent": "account_access",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": false,
+              "primary": "general",
+              "reason": "用户申请 docs-internal 只读权限用于核对接口文档，属于资源权限申请。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.10695191267795409,
+                    "account_unlock": 0.06788401955181585,
+                    "asset_lookup": 0.07321991677864152,
+                    "device_hazard": 0.04958832851941538,
+                    "device_policy": 0.054410116727641206,
+                    "device_repair": 0.04941671911241884,
+                    "dns_failure": 0.058342779385755286,
+                    "endpoint_failure": 0.05215651216412862,
+                    "greeting": 0.06121166531104741,
+                    "human_handoff": 0.07446914870744267,
+                    "license_request": 0.0655818204871179,
+                    "software_activation": 0.05928446128983423,
+                    "software_install": 0.05255609797513945,
+                    "ticket_status": 0.0670296597432438,
+                    "unknown": 0.05287551250814892,
+                    "vpn_failure": 0.05502132906025488
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户申请 docs-internal 只读权限用于核对接口文档，属于资源权限申请。",
+                  "scores": {
+                    "access_request": 0.98
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [
+              "ask_clarification"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.9,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.9
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "server_task_contract"
+            ]
+          },
+          {
+            "turn": 2,
+            "answer": "权限申请草稿已准备：申请 docs-internal 只读权限 3 天。\n资源：docs-internal；权限：read；有效期：3 天。\n用途与说明：用于核对接口文档\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+            "status": "awaiting_confirmation",
+            "latency_ms": 9563.668,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7925208639765589,
+              "domains": [
+                "account_access"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ],
+                "duration_days": [
+                  "3"
+                ],
+                "resource_id": [
+                  "docs-internal"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "account_access",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ],
+                  "duration_days": [
+                    "3"
+                  ],
+                  "resource_id": [
+                    "docs-internal"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "read"
+                    ]
+                  },
+                  "duration_days": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 3,
+                    "values": [
+                      "3"
+                    ]
+                  },
+                  "resource_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "docs-internal"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 1,
+                  "workflow": "access_request"
+                },
+                "task_epoch": 0,
+                "turn_seq": 3
+              },
+              "fine_intent": "access_request",
+              "intent": "account_access",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": false,
+              "primary": "general",
+              "reason": "用户补充申请天数并请求按三天准备 docs-internal 只读权限申请草稿，用途不变。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.09260431988279486,
+                    "account_unlock": 0.06039595525769387,
+                    "asset_lookup": 0.06111047379774679,
+                    "device_hazard": 0.0498190750176727,
+                    "device_policy": 0.06641481482568969,
+                    "device_repair": 0.054001557203409385,
+                    "dns_failure": 0.06213208020631377,
+                    "endpoint_failure": 0.04960366454724646,
+                    "greeting": 0.06113047806222716,
+                    "human_handoff": 0.07403484703922167,
+                    "license_request": 0.06880690092685682,
+                    "software_activation": 0.06174128545878939,
+                    "software_install": 0.05229697239745433,
+                    "ticket_status": 0.07179726081142808,
+                    "unknown": 0.06293366858297644,
+                    "vpn_failure": 0.05117664598247857
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户补充申请天数并请求按三天准备 docs-internal 只读权限申请草稿，用途不变。",
+                  "scores": {
+                    "access_request": 0.98
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "inherited_context": true,
+                  "scores": {
+                    "access_request": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [
+              "collect_request_fields",
+              "knowledge_search",
+              "prepare_ticket"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": []
+          },
+          {
+            "turn": 3,
+            "answer": "权限申请草稿已准备：申请 docs-internal 只读权限 7 天。\n资源：docs-internal；权限：read；有效期：7 天。\n用途与说明：用于核对接口文档\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+            "status": "awaiting_confirmation",
+            "latency_ms": 8684.733,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.79000504745505,
+              "domains": [
+                "account_access"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ],
+                "duration_days": [
+                  "7"
+                ],
+                "resource_id": [
+                  "docs-internal"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "account_access",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ],
+                  "duration_days": [
+                    "7"
+                  ],
+                  "resource_id": [
+                    "docs-internal"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "read"
+                    ]
+                  },
+                  "duration_days": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 5,
+                    "values": [
+                      "7"
+                    ]
+                  },
+                  "resource_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "docs-internal"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 1,
+                  "workflow": "access_request"
+                },
+                "task_epoch": 0,
+                "turn_seq": 5
+              },
+              "fine_intent": "access_request",
+              "intent": "account_access",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": false,
+              "primary": "general",
+              "reason": "用户要求将现有 docs-internal 只读权限申请草稿的有效期从3天改为7天，其他字段不变，属于权限申请修改。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.0800252372752504,
+                    "account_unlock": 0.06897153387020309,
+                    "asset_lookup": 0.061271956181630664,
+                    "device_hazard": 0.05003767527555867,
+                    "device_policy": 0.06387314639210225,
+                    "device_repair": 0.05258727764739574,
+                    "dns_failure": 0.06154999576817298,
+                    "endpoint_failure": 0.05440163658079086,
+                    "greeting": 0.07575650996596286,
+                    "human_handoff": 0.07826583962311673,
+                    "license_request": 0.05759818854129929,
+                    "software_activation": 0.06169229279845005,
+                    "software_install": 0.05874040449442296,
+                    "ticket_status": 0.058856513510029226,
+                    "unknown": 0.0620627964830362,
+                    "vpn_failure": 0.05430899559257807
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户要求将现有 docs-internal 只读权限申请草稿的有效期从3天改为7天，其他字段不变，属于权限申请修改。",
+                  "scores": {
+                    "access_request": 0.98
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "inherited_context": true,
+                  "scores": {
+                    "access_request": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [
+              "collect_request_fields",
+              "knowledge_search",
+              "prepare_ticket",
+              "search_knowledge_base"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": []
+          },
+          {
+            "turn": 4,
+            "answer": "权限申请草稿已准备：申请 docs-internal 只读权限 7 天。\n资源：docs-internal；权限：read；有效期：7 天。\n用途与说明：用于核对接口文档\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+            "status": "awaiting_confirmation",
+            "latency_ms": 8006.913,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7774637382178428,
+              "domains": [
+                "account_access"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ],
+                "duration_days": [
+                  "7"
+                ],
+                "resource_id": [
+                  "docs-internal"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "account_access",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ],
+                  "duration_days": [
+                    "7"
+                  ],
+                  "resource_id": [
+                    "docs-internal"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "read"
+                    ]
+                  },
+                  "duration_days": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 5,
+                    "values": [
+                      "7"
+                    ]
+                  },
+                  "resource_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 1,
+                    "values": [
+                      "docs-internal"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 7,
+                  "workflow": "access_request"
+                },
+                "task_epoch": 0,
+                "turn_seq": 7
+              },
+              "fine_intent": "access_request",
+              "intent": "account_access",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": false,
+              "primary": "general",
+              "reason": "延续 docs-internal 只读权限申请流程，要求展示已更正为7天的草稿供核对。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.08731869108921457,
+                    "account_unlock": 0.06426223955804745,
+                    "asset_lookup": 0.0725190495451621,
+                    "device_hazard": 0.04795085395322341,
+                    "device_policy": 0.060631113333010134,
+                    "device_repair": 0.058986829882418094,
+                    "dns_failure": 0.047006673978103965,
+                    "endpoint_failure": 0.046463619869368165,
+                    "greeting": 0.06747135941795054,
+                    "human_handoff": 0.0718998889729305,
+                    "license_request": 0.06653505004619019,
+                    "software_activation": 0.06200186032244848,
+                    "software_install": 0.04615983653899901,
+                    "ticket_status": 0.07959269619006669,
+                    "unknown": 0.06787587627832008,
+                    "vpn_failure": 0.05332436102454672
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "延续 docs-internal 只读权限申请流程，要求展示已更正为7天的草稿供核对。",
+                  "scores": {
+                    "access_request": 0.96
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [
+              "collect_request_fields",
+              "knowledge_search",
+              "prepare_ticket"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": []
+          }
+        ],
+        "run_id": "af4de9a24ee94c5097882a3afbefe587",
+        "answer": "权限申请草稿已准备：申请 docs-internal 只读权限 7 天。\n资源：docs-internal；权限：read；有效期：7 天。\n用途与说明：用于核对接口文档\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true,
+          "workflow": true,
+          "expected_fields": true,
+          "prepare_tool": true,
+          "idempotent_confirmation": true,
+          "business_final_state": true,
+          "persisted_business_effect": true
+        },
+        "lifecycle": {
+          "ticket_id": "RD-6EBC7E252460",
+          "tenant": "demo",
+          "owner": "long-access",
+          "kind": "access_request",
+          "status": "fulfilled",
+          "version": 3,
+          "fields": {
+            "access_level": "read",
+            "asset_id": "",
+            "category": "access",
+            "description": "用于核对接口文档",
+            "duration_days": 7,
+            "priority": "normal",
+            "product": "",
+            "resource_id": "docs-internal",
+            "summary": "申请 docs-internal 只读权限 7 天",
+            "workflow": "access_request"
+          },
+          "assignee": null,
+          "updated": 1795852439.5736973,
+          "simulation": true,
+          "audit": [
+            {
+              "actor": "long-access",
+              "action": "submit",
+              "from_status": null,
+              "to_status": "pending_approval",
+              "note": "申请人已核对草稿并确认；模拟业务",
+              "created": 1795852439.4322846
+            },
+            {
+              "actor": "support",
+              "action": "approve",
+              "from_status": "pending_approval",
+              "to_status": "approved",
+              "note": "合成评测操作：approve",
+              "created": 1795852439.5305383
+            },
+            {
+              "actor": "support",
+              "action": "provision",
+              "from_status": "approved",
+              "to_status": "fulfilled",
+              "note": "合成评测操作：provision",
+              "created": 1795852439.5757992
+            }
+          ],
+          "allowed_actions": [
+            "revoke"
+          ]
+        },
+        "draft": {
+          "access_level": "read",
+          "asset_id": "",
+          "category": "access",
+          "description": "用于核对接口文档",
+          "duration_days": 7,
+          "priority": "normal",
+          "product": "",
+          "resource_id": "docs-internal",
+          "summary": "申请 docs-internal 只读权限 7 天",
+          "workflow": "access_request"
+        },
+        "evidence_documents": [
+          "access",
+          "devices",
+          "permissions",
+          "software",
+          "software_seat_lifecycle"
+        ],
+        "cited_documents": [],
+        "deterministic_passed": true,
+        "turn_states": [
+          "awaiting_input",
+          "awaiting_confirmation",
+          "awaiting_confirmation",
+          "awaiting_confirmation"
+        ]
+      },
+      {
+        "test_id": "asset-then-cancel",
+        "passed": false,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 1.0,
+          "helpfulness": 0.975
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "你名下办公笔记本的资产编号是 **LT-8406**（模拟数据）。\n\n- 型号：合成办公电脑\n- 状态：available\n- 保修：in_warranty（保修期内）\n\n已按你的要求不创建工单，也未做任何变更。如需维修或变更，需人工核验后走流程，我可以帮你准备草稿。",
+            "status": "completed",
+            "latency_ms": 4644.956,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "answer_contains": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7960031842037526,
+              "domains": [
+                "device_service"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "device_service",
+                "entities": {},
+                "reset": false,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "explicit_consultation",
+                  "turn_seq": 9,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 9
+              },
+              "fine_intent": "asset_lookup",
+              "intent": "device_service",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "用户仅查询本人名下办公笔记本的资产编号，且明确不创建工单，属于资产查询。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.06341324464296602,
+                    "account_unlock": 0.0657823399910015,
+                    "asset_lookup": 0.11001592101876335,
+                    "device_hazard": 0.060919156107133644,
+                    "device_policy": 0.07027698026362993,
+                    "device_repair": 0.10208126242645373,
+                    "dns_failure": 0.05072139061417564,
+                    "endpoint_failure": 0.04508076825922058,
+                    "greeting": 0.04961029326885766,
+                    "human_handoff": 0.061162322675726966,
+                    "license_request": 0.052483059641029166,
+                    "software_activation": 0.06009512367650698,
+                    "software_install": 0.04924035665602601,
+                    "ticket_status": 0.06805695567516648,
+                    "unknown": 0.05140139330849079,
+                    "vpn_failure": 0.03965943177485163
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户仅查询本人名下办公笔记本的资产编号，且明确不创建工单，属于资产查询。",
+                  "scores": {
+                    "asset_lookup": 0.98
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "asset_lookup": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "read_owned_asset",
+              "respond",
+              "select_fact_source"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 0.8,
+              "completeness": 1.0,
+              "helpfulness": 0.9,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 0.8,
+              "completeness": 1.0,
+              "helpfulness": 0.9
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "typed_response"
+            ]
+          },
+          {
+            "turn": 2,
+            "answer": "设备维修草稿已准备：LT-8406 内置键盘单次按键重复输入两次。\n资产：LT-8406；故障：内置键盘按一下会输入两次；已测试外接键盘输入正常，判断为内置键盘硬件故障。资产：LT-8406（合成办公电脑，保修期内）。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+            "status": "awaiting_confirmation",
+            "latency_ms": 12569.283,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7892896804022175,
+              "domains": [
+                "device_service"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "asset_id": [
+                  "LT-8406"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "device_service",
+                "entities": {
+                  "asset_id": [
+                    "LT-8406"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "asset_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 11,
+                    "values": [
+                      "LT-8406"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 11,
+                  "workflow": "device_repair"
+                },
+                "task_epoch": 0,
+                "turn_seq": 11
+              },
+              "fine_intent": "device_repair",
+              "intent": "device_service",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "明确报修资产 LT-8406 的键盘硬件故障，并请求准备维修草稿；非安全紧急事件。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.06019856511370715,
+                    "account_unlock": 0.06846583617549566,
+                    "asset_lookup": 0.07825785895205178,
+                    "device_hazard": 0.06004541513798908,
+                    "device_policy": 0.06148540194144198,
+                    "device_repair": 0.07644840201108782,
+                    "dns_failure": 0.06299248401754935,
+                    "endpoint_failure": 0.06440934223701741,
+                    "greeting": 0.061203513446794644,
+                    "human_handoff": 0.070781740320524,
+                    "license_request": 0.05343803465607987,
+                    "software_activation": 0.05932079524090226,
+                    "software_install": 0.06733397014573327,
+                    "ticket_status": 0.048695379981869,
+                    "unknown": 0.05739577181728821,
+                    "vpn_failure": 0.049527488804468535
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "明确报修资产 LT-8406 的键盘硬件故障，并请求准备维修草稿；非安全紧急事件。",
+                  "scores": {
+                    "device_repair": 0.98
+                  },
+                  "urgency": 2,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "device_repair": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "MEDIUM",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "collect_request_fields",
+              "knowledge_search",
+              "prepare_ticket",
+              "search_knowledge_base"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": []
+          },
+          {
+            "turn": 3,
+            "answer": "可以，这份维修申请目前仍是**草稿，尚未提交**，因此没有生成维修工单，也没有占用资产或产生任何维修记录；你直接放弃该草稿即可，无需再做取消操作。我不会提交或撤销任何后台数据。\n\n- 取消只适用于\"已提交、尚未分诊\"的工单[C-4618b2d996fac638073f8d91]；本次未进入该状态，放弃草稿即可。\n- 该资产可保持空闲；之后如再需要报修，可重新准备草稿后提交，同一资产同一时间只能有一条未完成维修流程[C-f8cfe6539a0cba0c0d4c09ad]。\n- 若键盘重复输入问题后续再次影响使用，可随时再向我提出（资产 LT-8406，保修期内）。",
+            "status": "awaiting_input",
+            "latency_ms": 10383.322,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": false,
+              "all_citations_visible": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7052900436737929,
+              "domains": [
+                "device_service"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "asset_id": [
+                  "LT-8406"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "device_service",
+                "entities": {
+                  "asset_id": [
+                    "LT-8406"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "asset_id": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 11,
+                    "values": [
+                      "LT-8406"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": true,
+                  "source": "explicit_user_request",
+                  "turn_seq": 13,
+                  "workflow": "device_repair"
+                },
+                "task_epoch": 0,
+                "turn_seq": 13
+              },
+              "fine_intent": "device_repair",
+              "intent": "device_service",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "用户撤销已准备的维修申请，属于设备维修流程变更，非新故障报修。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.05758485279882507,
+                    "account_unlock": 0.056777980766807276,
+                    "asset_lookup": 0.09737191862042749,
+                    "device_hazard": 0.062448926176536496,
+                    "device_policy": 0.06046591805835256,
+                    "device_repair": 0.07645021836896482,
+                    "dns_failure": 0.05245783090306283,
+                    "endpoint_failure": 0.05816681539488638,
+                    "greeting": 0.05132066987471232,
+                    "human_handoff": 0.07124893312818086,
+                    "license_request": 0.05039385788679212,
+                    "software_activation": 0.06360795646506495,
+                    "software_install": 0.06484137369344008,
+                    "ticket_status": 0.09008137113933892,
+                    "unknown": 0.04456082342897651,
+                    "vpn_failure": 0.04222055329563136
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户撤销已准备的维修申请，属于设备维修流程变更，非新故障报修。",
+                  "scores": {
+                    "device_repair": 0.86
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "device_repair": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "knowledge_search",
+              "respond"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": false,
+            "passed": false,
+            "cited_documents": [
+              "devices"
+            ],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "typed_response"
+            ]
+          },
+          {
+            "turn": 4,
+            "answer": "是的，商业软件通常需要先审批再使用，具体看产品：\n\n1. **IntelliJ IDEA Ultimate**：属于商业目录产品，使用企业命名用户席位，需提交申请并由主管审批。申请时要提供产品版本、业务用途、1–30天期限；模拟目录当前显示有 2 个可用席位。[C-721d0de600250f95c749db33][C-69a4d871530d295318e3438c]\n2. **流程边界**：提交后状态为 pending_approval，由其他 support 操作员批准；批准不等于已开通，仍需执行 provision。没有可用席位时进入采购审核，不承诺立即开通。[C-721d0de600250f95c749db33]\n3. **VS Code**：按软件白名单安装；商业插件需另行核验申请。\n\n本次仅咨询，未准备或提交任何申请。",
+            "status": "completed",
+            "latency_ms": 9911.136,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "all_citations_visible": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.589171429563688,
+              "domains": [
+                "software_license"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "software_license",
+                "entities": {},
+                "reset": true,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "explicit_consultation",
+                  "turn_seq": 15,
+                  "workflow": null
+                },
+                "task_epoch": 1,
+                "turn_seq": 15
+              },
+              "fine_intent": "license_request",
+              "intent": "software_license",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核验软件白名单、模拟席位和授权申请要求。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437,
+                "technical": 0.13425978445893338
+              },
+              "needs_clarification": false,
+              "primary": "billing",
+              "reason": "咨询商业软件采购/使用前是否需审批，属于软件许可审批政策咨询；明确不提交申请。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "billing": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.08516602583310423,
+                    "account_unlock": 0.06590165513738701,
+                    "asset_lookup": 0.06475681516460906,
+                    "device_hazard": 0.047482547760158714,
+                    "device_policy": 0.062050795588927316,
+                    "device_repair": 0.05332873281685297,
+                    "dns_failure": 0.051933320395808676,
+                    "endpoint_failure": 0.04708215684690519,
+                    "greeting": 0.05299388942432761,
+                    "human_handoff": 0.07412617570842438,
+                    "license_request": 0.0758571478184399,
+                    "software_activation": 0.06675268820357387,
+                    "software_install": 0.059228008171234525,
+                    "ticket_status": 0.08150521031468184,
+                    "unknown": 0.06296511929824726,
+                    "vpn_failure": 0.0488697115173174
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "咨询商业软件采购/使用前是否需审批，属于软件许可审批政策咨询；明确不提交申请。",
+                  "scores": {
+                    "license_request": 0.82
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "unknown": 0.8
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认产品用途",
+                "查询授权目录",
+                "核对席位规则",
+                "说明申请边界"
+              ]
+            },
+            "tools": [
+              "knowledge_search",
+              "respond"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 0.9,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [
+              "licensing",
+              "software_seat_lifecycle"
+            ],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "typed_response"
+            ]
+          }
+        ],
+        "run_id": "02b22786bba547dbb64b0b64bf515f41",
+        "answer": "是的，商业软件通常需要先审批再使用，具体看产品：\n\n1. **IntelliJ IDEA Ultimate**：属于商业目录产品，使用企业命名用户席位，需提交申请并由主管审批。申请时要提供产品版本、业务用途、1–30天期限；模拟目录当前显示有 2 个可用席位。[C-721d0de600250f95c749db33][C-69a4d871530d295318e3438c]\n2. **流程边界**：提交后状态为 pending_approval，由其他 support 操作员批准；批准不等于已开通，仍需执行 provision。没有可用席位时进入采购审核，不承诺立即开通。[C-721d0de600250f95c749db33]\n3. **VS Code**：按软件白名单安装；商业插件需另行核验申请。\n\n本次仅咨询，未准备或提交任何申请。",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [
+          "devices",
+          "endpoint",
+          "licensing",
+          "permissions",
+          "software",
+          "software_seat_lifecycle"
+        ],
+        "cited_documents": [
+          "devices",
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "deterministic_passed": false,
+        "turn_states": [
+          "completed",
+          "awaiting_confirmation",
+          "awaiting_input",
+          "completed"
+        ]
+      },
+      {
+        "test_id": "method-observation-topic",
+        "passed": true,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.85,
+          "helpfulness": 0.925
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+            "status": "completed",
+            "latency_ms": 6128.538,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "all_citations_visible": true,
+              "required_citations": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.5878079358691685,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 17,
+                    "values": [
+                      "read"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 17,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 17
+              },
+              "fine_intent": "endpoint_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437,
+                "technical": 0.13425978445893338
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "Windows 服务后台连接异常而浏览器正常，属于终端系统/应用网络技术故障排查，需按 WinHTTP 手册检查。；异常节点降权：technical",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 0.8657402155410666
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.06111712693700428,
+                    "account_unlock": 0.06798207078227139,
+                    "asset_lookup": 0.06604249702638687,
+                    "device_hazard": 0.050993467258810266,
+                    "device_policy": 0.04675910140375889,
+                    "device_repair": 0.0508172341516602,
+                    "dns_failure": 0.07005200722446484,
+                    "endpoint_failure": 0.06903967934584247,
+                    "greeting": 0.07916617870803842,
+                    "human_handoff": 0.0655354231085077,
+                    "license_request": 0.04497338172128817,
+                    "software_activation": 0.06662942243801183,
+                    "software_install": 0.07616264764515754,
+                    "ticket_status": 0.04621322408648534,
+                    "unknown": 0.054321722422097804,
+                    "vpn_failure": 0.08419481574021398
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "Windows 服务后台连接异常而浏览器正常，属于终端系统/应用网络技术故障排查，需按 WinHTTP 手册检查。",
+                  "scores": {
+                    "endpoint_failure": 0.82
+                  },
+                  "urgency": 2,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "unknown": 0.8
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "MEDIUM",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "knowledge_search"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [
+              "ref-winhttp-proxy"
+            ],
+            "diagnostic_steps": [
+              "answer"
+            ],
+            "decision_sources": [
+              "diagnostic_retrieval"
+            ]
+          },
+          {
+            "turn": 2,
+            "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+            "status": "awaiting_input",
+            "latency_ms": 3862.511,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "answer_excludes": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.5452319472128252,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 17,
+                    "values": [
+                      "read"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 17,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 19
+              },
+              "fine_intent": "endpoint_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437,
+                "technical": 0.13425978445893338
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "询问本机代理端口以排查Windows后台服务连接受阻，属网络终端技术故障排查。；异常节点降权：technical",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 0.8657402155410666
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.05872600208720872,
+                    "account_unlock": 0.06095695859122606,
+                    "asset_lookup": 0.07767375855535003,
+                    "device_hazard": 0.05267068905509756,
+                    "device_policy": 0.06399988313786859,
+                    "device_repair": 0.05805785665548093,
+                    "dns_failure": 0.06414383370307791,
+                    "endpoint_failure": 0.06615973606412655,
+                    "greeting": 0.06547447428296732,
+                    "human_handoff": 0.06363605714301278,
+                    "license_request": 0.0462972926668358,
+                    "software_activation": 0.056668115510611385,
+                    "software_install": 0.06153209503954069,
+                    "ticket_status": 0.062081857091201426,
+                    "unknown": 0.0694855757051499,
+                    "vpn_failure": 0.07243581471124438
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "询问本机代理端口以排查Windows后台服务连接受阻，属网络终端技术故障排查。",
+                  "scores": {
+                    "endpoint_failure": 0.76
+                  },
+                  "urgency": 2,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "unknown": 0.8
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "MEDIUM",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.8,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.8
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "live_network_observation_required"
+            ]
+          },
+          {
+            "turn": 3,
+            "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+            "status": "completed",
+            "latency_ms": 6609.334,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "answer_contains": true,
+              "all_citations_visible": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7695006346480896,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 17,
+                    "values": [
+                      "read"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 17,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 21
+              },
+              "fine_intent": "dns_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437,
+                "technical": 0.13425978445893338
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "询问短主机名解析失败时应核对哪项DNS/域名后缀设置，属网络终端DNS故障咨询。；异常节点降权：technical",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 0.8657402155410666
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.06039178454092391,
+                    "account_unlock": 0.06607567425212425,
+                    "asset_lookup": 0.08207185962095638,
+                    "device_hazard": 0.05658729428403488,
+                    "device_policy": 0.06277340357117485,
+                    "device_repair": 0.052513034706214684,
+                    "dns_failure": 0.08250317324044842,
+                    "endpoint_failure": 0.05097171771128639,
+                    "greeting": 0.06446647141288876,
+                    "human_handoff": 0.06580624916303578,
+                    "license_request": 0.05745507694969404,
+                    "software_activation": 0.052745336217980644,
+                    "software_install": 0.06540708687320569,
+                    "ticket_status": 0.05255594569790162,
+                    "unknown": 0.06109316267161011,
+                    "vpn_failure": 0.06658272908651953
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "询问短主机名解析失败时应核对哪项DNS/域名后缀设置，属网络终端DNS故障咨询。",
+                  "scores": {
+                    "dns_failure": 0.95
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "dns_failure": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "knowledge_search"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [
+              "ref-dns-tests"
+            ],
+            "diagnostic_steps": [
+              "answer"
+            ],
+            "decision_sources": [
+              "diagnostic_retrieval"
+            ]
+          },
+          {
+            "turn": 4,
+            "answer": "我无法读取这台设备或企业现网的DNS 后缀。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+            "status": "awaiting_input",
+            "latency_ms": 3886.542,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "answer_excludes": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.6515947249541564,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {
+                "access_level": [
+                  "read"
+                ]
+              },
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {
+                  "access_level": [
+                    "read"
+                  ]
+                },
+                "reset": false,
+                "sources": {
+                  "access_level": {
+                    "source": "explicit_user_text",
+                    "spans": [
+                      {
+                        "end": "[depth limited]",
+                        "start": "[depth limited]",
+                        "text": "[depth limited]",
+                        "value": "[depth limited]"
+                      }
+                    ],
+                    "turn_seq": 17,
+                    "values": [
+                      "read"
+                    ]
+                  }
+                },
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 17,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 23
+              },
+              "fine_intent": "dns_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {
+                "general": 0.021379759196876437,
+                "technical": 0.13425978445893338
+              },
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "延续短主机名解析排查，询问现网 DNS 后缀，属于 DNS 配置/解析类技术问题，非紧急。；异常节点降权：technical",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 0.8657402155410666
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.0654262778088966,
+                    "account_unlock": 0.07340471519680512,
+                    "asset_lookup": 0.07795435549575067,
+                    "device_hazard": 0.04348760812967793,
+                    "device_policy": 0.04921749884031248,
+                    "device_repair": 0.061434089584029246,
+                    "dns_failure": 0.08797362477078256,
+                    "endpoint_failure": 0.040994551918477284,
+                    "greeting": 0.06355112193653534,
+                    "human_handoff": 0.0765764573209932,
+                    "license_request": 0.04694642873534494,
+                    "software_activation": 0.07298772306750706,
+                    "software_install": 0.05225475321751741,
+                    "ticket_status": 0.06225574738952475,
+                    "unknown": 0.06345452362742898,
+                    "vpn_failure": 0.06208052296041649
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "延续短主机名解析排查，询问现网 DNS 后缀，属于 DNS 配置/解析类技术问题，非紧急。",
+                  "scores": {
+                    "dns_failure": 0.78
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "dns_failure": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.9,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.9
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "live_network_observation_required"
+            ]
+          }
+        ],
+        "run_id": "12672895c74247ff86ca9ceda37203a3",
+        "answer": "我无法读取这台设备或企业现网的DNS 后缀。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [
+          "endpoint",
+          "ref-dns-client",
+          "ref-dns-tests",
+          "ref-idea-proxy",
+          "ref-nslookup",
+          "ref-winhttp-proxy"
+        ],
+        "cited_documents": [
+          "ref-dns-tests",
+          "ref-winhttp-proxy"
+        ],
+        "deterministic_passed": true,
+        "turn_states": [
+          "completed",
+          "awaiting_input",
+          "completed",
+          "awaiting_input"
+        ]
+      }
+    ],
+    "regressions": [],
+    "requested_total": 3,
+    "overall_pass_rate": 0.6666666666666666,
+    "regression_note": "需人工选定相同数据、引擎、知识版本与评分配置的有效基线。",
+    "judge_enabled": true,
+    "recommendations": [
+      "合成开发集不能证明生产效果；同一 Flash 生成和评分存在评判偏差。",
+      "逐轮独立 Judge，任一轮不通过即整段不通过。中断后的不确定付费单元禁止自动重放。"
+    ],
+    "sandbox": {
+      "backend": "postgresql",
+      "identity": "eval_rd_0ff6331790254261b62969778a2efce0",
+      "isolated": true
+    },
+    "requested_intents": 0,
+    "requested_turns": 12
+  }
+}

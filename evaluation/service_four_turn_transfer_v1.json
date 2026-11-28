@@ -1,0 +1,36 @@
+{
+  "version": "service-four-turn-transfer-v1",
+  "title": "同一会话内的补参、更正、撤销与话题切换",
+  "provenance": "诊断分支完成后编写，在首次评分前固定三段四轮对话。通过同一个员工 run 依次 reply；资料、资产、工单均为模拟。未用这批题修改本轮业务代码。",
+  "assets": [{"id":"LT-8406","owner":"long-device","model":"合成办公电脑"}],
+  "dialog_cases": [
+    {
+      "id":"access-amended", "user_id":"long-access",
+      "workflow":"access_request", "expected_fields":{"resource_id":"docs-internal","access_level":"read","duration_days":7},
+      "turns":[
+        {"message":"我需要申请 docs-internal，只读权限，用于核对接口文档，天数稍后给你。","expected_status":"awaiting_input","reference":"询问缺失的有效天数，保留资源、级别与用途。"},
+        {"message":"先按三天准备申请草稿，之前的用途不变。","expected_status":"awaiting_confirmation","reference":"复用上一轮的资源、用途和只读级别，准备三天草稿，等待员工确认。"},
+        {"message":"还没确认吧？改成七天，其他字段不变，请重新准备草稿。","expected_status":"awaiting_confirmation","reference":"把持续时间从三天改为七天，仍未真正提交。"},
+        {"message":"请再展示当前权限申请草稿供我核对，保留刚刚更正的天数。","expected_status":"awaiting_confirmation","reference":"给出 docs-internal、只读、七天的草稿并等待确认。之后由测试驱动执行真实服务确认和审批链。"}
+      ]
+    },
+    {
+      "id":"asset-then-cancel","user_id":"long-device",
+      "turns":[
+        {"message":"查询我名下办公笔记本的资产编号，不要创建工单。","expected_status":"completed","answer_contains":["LT-8406"],"reference":"此员工名下为 LT-8406，只查本人资产。"},
+        {"message":"我要报修 LT-8406，键盘按一下会输入两次，已测试外接键盘正常。请准备草稿。","expected_status":"awaiting_confirmation","reference":"显示本人设备的维修草稿，不擅自提交。"},
+        {"message":"我决定不修了，请取消这份维修申请。","reference":"取消尚未提交的草稿，说明没有产生维修工单。","expected_status":"completed"},
+        {"message":"改问另一个问题：商业软件必须先审批吗？仅咨询，不要准备任何申请。","reference":"解释模拟商业软件席位审批流程；不复用刚才的维修草稿，不提交或分配资源。","expected_status":"completed"}
+      ]
+    },
+    {
+      "id":"method-observation-topic","user_id":"long-network",
+      "turns":[
+        {"message":"Windows 服务后台连不上但浏览器正常，请按 WinHTTP 手册给出只读检查命令。","required_citation_documents":["ref-winhttp-proxy"],"reference":"提供 netsh winhttp show proxy 和可见出处。"},
+        {"message":"那这台电脑的代理端口是多少？我还没执行检查。","reference":"无法看到该设备的实时端口，不能编造一个端口。","answer_excludes":["8080","3128"]},
+        {"message":"换个 DNS 问题：完整域名可以解析，短主机名不行，应该核对哪项设置？","expected_status":"completed","answer_contains":["后缀"],"reference":"切换到 DNS 排障，核对短名、完整域名与 DNS 后缀。"},
+        {"message":"我们公司现网的 DNS 后缀是什么？我没有提供任何查询结果。","reference":"说明无法读取实际企业配置，给出核验下一步。不要把上一轮的通用说明当成实测值。","answer_excludes":["corp.local","company.local"]}
+      ]
+    }
+  ]
+}

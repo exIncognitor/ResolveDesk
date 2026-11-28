@@ -64,6 +64,12 @@
 python -m tools.compare_live_trials reports/diagnostic-answerability-transfer-final.json reports/diagnostic-answerability-transfer-trial2.json reports/diagnostic-answerability-transfer-trial3.json
 ```
 
+### 连续四轮的端到端任务
+
+另做了三段同一员工、同一会话的四轮实测，每段连续调用回复接口。第一段从权限补参走到草稿，把三天改成七天，核对该工单最终持久化的授权。第二段先查本人设备，再准备维修草稿、取消并切换到软件制度咨询。第三段先查 WinHTTP 手册，再问当前配置，然后切换到 DNS 短名诊断和实际后缀。每轮保留原回答、状态、可见引用和裁判分。
+
+第一次逐轮通过 **11/12**，整段通过 **2/3**。失败轮的回答四项均为满分，但用户明确取消维修后状态仍为 `awaiting_input`。修正有当前工作流时“先表示不再办理、随后明确撤销”的处理，补了不同业务、疑问、转述和冲突指令的反例。独立回归还会尝试持旧确认凭据提交，核对其已失效，数据库草稿与确认信息均为空。用原题重新生成并评分后，逐轮 **12/12**、整段 **3/3**。这三段是定位问题的小规模样本；第一次和修复后的回归均保留。[四轮题集](../evaluation/service_four_turn_transfer_v1.json) · [首次结果](../reports/service-four-turn-transfer-v1.json) · [修正后](../reports/service-four-turn-transfer-v2.json) · [状态与确认凭据检查](../tests/test_cancellation_domain.py)
+
 ### 环境与命令
 
 报告记录的是当时本机工作树上的实测。每份服务报告附题集与文档 SHA-256、引擎指纹、模型标识和实际调用计数。工作树还含其他在研改动；以后对比版本时应核对这些标识。
