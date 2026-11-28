@@ -59,12 +59,12 @@ def may_probe_route(routing, task, query):
     """Low-confidence ownership can authorize a read-only evidence check, never a workflow."""
     if routing.get("supporting") or routing.get("urgency") == "CRITICAL" or task.get("workflow") or task.get("consent"):
         return False
-    if routing.get("intent") == "network_endpoint":
-        return routing.get("fine_intent") in {"dns_failure", "vpn_failure", "endpoint_failure"}
-    if routing.get("fine_intent") != "unknown":
+    if routing.get("intent") == "network_endpoint" and routing.get("fine_intent") in {"dns_failure", "vpn_failure", "endpoint_failure"}:
+        return True
+    if routing.get("fine_intent") not in {"unknown","software_install"}:
         return False
     manual = bool(re.search(r"只读|手册|文档", query))
-    lookup = bool(re.search(r"查看|核对|查询|哪[个条]命令", query))
+    lookup = bool(re.search(r"查看|核对|查询|哪[个条]命令|只读命令", query))
     # An explicitly named technical reference can support a conceptual
     # follow-up even when the general intent classifier lacks an owner.
     named_source = re.search(r"(?:手册|文档|出处|原文)", query) and re.search(
@@ -385,6 +385,9 @@ GENERIC = set(terms("什么 怎样 哪个 是否 如何 应该 需要 何时 多
 def names_manual(query, title):
     """A procedural match alone cannot identify a product. Require an explicit title prefix."""
     name = re.sub(r"^[#\s]+", "", title).strip()
+    platform_product = re.match(r"(?:Windows|Linux|macOS)\s+([a-z][a-z0-9_.-]+)", name, re.I)
+    if platform_product and platform_product[1].lower() not in {"server","client"}:
+        return bool(re.search(r"(?<![a-z0-9])"+re.escape(platform_product[1])+r"(?![a-z0-9])", query, re.I))
     prefix = re.match(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*|[\u3400-\u9fff]{2,4}",name,re.I)
     return bool(prefix and prefix[0].casefold() in query.casefold())
 

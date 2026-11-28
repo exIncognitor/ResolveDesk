@@ -254,7 +254,10 @@ class QualityRunner:
                         if case['workflow']:
                             final_checks['workflow']=bool(run.get('draft')) and run['draft'].get('workflow')==case['workflow']
                             final_checks['expected_fields']=all((run.get('draft') or {}).get(k)==v for k,v in case['expected_fields'].items())
-                            final_checks['prepare_tool']='prepare_ticket' in detail['turns'][-1]['tools']
+                            last_turn=detail['turns'][-1]
+                            reviewed_prepared=('stored_draft' in last_turn['decision_sources']
+                                               and any('prepare_ticket' in t['tools'] for t in detail['turns'][:-1]))
+                            final_checks['prepare_tool']='prepare_ticket' in last_turn['tools'] or reviewed_prepared
                             if run['status']=='awaiting_confirmation' and final_checks['workflow']:
                                 async def confirm():
                                     ticket=await request(actor,'POST',f'/runs/{run_id}/confirm',{'approval':run['approval']})

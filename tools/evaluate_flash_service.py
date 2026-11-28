@@ -39,8 +39,8 @@ def fixtures():
     return docs
 
 
-def flash():
-    config = dotenv_values(ROOT / ".env")
+def flash(runtime_root=ROOT):
+    config = dotenv_values(runtime_root / ".env")
     key = config.get("DEEPSEEK_API_KEY")
     if not key and urlsplit(config.get("ANTHROPIC_BASE_URL") or "").hostname == "api.deepseek.com":
         key = config.get("ANTHROPIC_API_KEY")
@@ -52,13 +52,13 @@ def flash():
 
 async def evaluate(args):
     dataset = EvalDataset.model_validate_json(args.dataset.read_bytes()).model_dump()
-    settings = ServiceSettings.load(ROOT)
+    settings = ServiceSettings.load(args.runtime_root)
     identity = "judge_" + uuid.uuid4().hex
     store = Store(settings.database_url, schema=identity)
-    model = LocalEmbedding(ROOT / "data/models/multilingual-e5-small")
+    model = LocalEmbedding(args.runtime_root / "data/models/multilingual-e5-small")
     vectors = ChromaVectors(settings.chroma_url, model.identity, collection=identity.replace("_", "-"))
     coord = Coordination(settings.redis_url, identity)
-    client = flash()
+    client = flash(args.runtime_root)
     try:
         kb = HybridKnowledge(store, model, vectors)
         reviewer = Principal("demo", "support", "support")
@@ -86,6 +86,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--runtime-root", type=Path, default=ROOT,
+                        help="Read credentials, local service addresses and E5 weights from this installation")
     parser.add_argument("--live", action="store_true", required=True, help="Send synthetic evaluation turns to DeepSeek")
     args = parser.parse_args()
     if args.output.exists():
@@ -94,6 +96,6 @@ if __name__ == "__main__":
     os.environ["RESOLVEDESK_RETRIEVAL_POLICY"] = "always"
     logging.disable(logging.INFO)
     result = asyncio.run(evaluate(args))
-    with args.output.open("x", encoding="utf8") as f:
+    with args.output.open("x", encoding="utf8", newline="\n") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
         f.write("\n")

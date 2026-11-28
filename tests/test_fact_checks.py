@@ -63,13 +63,16 @@ def test_seat_request_names_an_edition_without_inventing_a_version_requirement()
 
 
 def test_named_manual_explanation_may_pass_read_only_route():
-    from resolvedesk.diagnostic_retrieval import may_probe_route
+    from resolvedesk.diagnostic_retrieval import may_probe_route, names_manual
 
     route = {"intent":"general", "fine_intent":"unknown"}
     for question in ["根据 Python 手册，解释器在哪？", "参考 WinHTTP 原文，浏览器正常能说明后台正常吗？"]:
         assert may_probe_route(route, {}, question)
         assert not may_probe_route(route, {"consent": True}, question)
     assert not may_probe_route(route, {}, "请解释年假的政策")
+    assert may_probe_route({"intent":"network_endpoint","fine_intent":"software_install"}, {}, "Python 手册里如何查目录？")
+    assert names_manual("根据 WinHTTP 手册怎么查代理？", "Windows WinHTTP代理只读核对")
+    assert not names_manual("根据 Windows 手册怎么查代理？", "Windows WinHTTP代理只读核对")
 
 
 @pytest.mark.asyncio
