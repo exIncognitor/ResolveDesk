@@ -2,9 +2,9 @@
 from copy import deepcopy
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
+from evaluation.evaluator import LLMJudge
 
 from resolvedesk.agent import DeskAgent
 from resolvedesk.business import BusinessService
@@ -91,13 +91,14 @@ def test_new_missing_metadata_import_is_draft_and_can_be_completed(environment):
 
 
 def test_publication_changes_invalidate_measurement_identity_but_engine_changes_do_not():
-    judge=SimpleNamespace(JUDGE_PROMPT='fixed',few_shot_prompt=lambda:'fixed')
+    judge=LLMJudge(None,'controlled',max_attempts=1)
     original={'dataset':{'version':'fixed'},'backend':'postgresql','evidence':[{'document_id':'doc','content':'same'}],
         'publications':[{'document_id':'doc','content_version':'one','state':'published','metadata':metadata()}],'engine_sources':{'agent.py':'one'}}
     changed=deepcopy(original);changed['publications'][0]['metadata']['applicability']=['Windows 10']
     assert suite_identity(original,1,True,'e5',judge)!=suite_identity(changed,1,True,'e5',judge)
     changed=deepcopy(original);changed['engine_sources']['agent.py']='two'
     assert suite_identity(original,1,True,'e5',judge)==suite_identity(changed,1,True,'e5',judge)
+    assert suite_identity(original,1,True,'e5',judge)!=suite_identity(original,1,True,'e5',LLMJudge(None,'controlled',max_attempts=2))
 
 
 @pytest.mark.asyncio

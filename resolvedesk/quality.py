@@ -184,6 +184,14 @@ class QualityRunner:
                             passed=all(checks.values()) and (not use_judge or bool(scores) and statistics.mean(scores.values())>=.75)
                             detail['turns'].append({'turn':turn_index+1,'answer':run['answer'],'status':run['status'],'latency_ms':run.get('latency_ms'),'checks':checks,'routing':routing,'tools':tools,'judge':judged,'scores':scores,'deterministic_passed':all(checks.values()),'passed':passed})
                             detail['turns'][-1]['cited_documents'] = cited_docs
+                            detail['turns'][-1]['diagnostic_steps'] = [
+                                step for event in observed['events'] if event['kind'] == 'diagnostic_retrieval'
+                                for step in event['payload'].get('steps', [])
+                            ]
+                            detail['turns'][-1]['decision_sources'] = [
+                                event['payload']['source'] for event in observed['events']
+                                if event['kind'] == 'turn_action' and event['payload'].get('source')
+                            ]
                         final_checks,_,_=assertions(case,run,observed['events'],observed['entities'])
                         retrieved={doc for t in detail['turns'] for doc in t['cited_documents']}
                         with store.db() as db:

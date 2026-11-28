@@ -7,6 +7,7 @@ import pytest
 from resolvedesk.agent import DeskAgent
 from resolvedesk.diagnostic_retrieval import (
     NO_EVIDENCE, SEARCH_UNAVAILABLE, compatible, evidence_spans, followup_query, investigate, QUESTION_PREFIX, QUESTIONS,
+    may_probe_route, network_observation, references,
 )
 from resolvedesk.retrieval import HybridKnowledge
 from resolvedesk.services import DeskServices
@@ -22,6 +23,93 @@ QUOTE = "请核对 VPN 客户端所选的认证协议。"
 def candidate(platform):
     return {"title":"VPN 691", "section":"认证", "content":QUOTE, "citation":"C-one","cosine":.95,"start":40,
             "publication":{"metadata":metadata(applicability=[platform])}}
+
+
+def test_runbook_eligibility_requires_matching_product_scope_and_section_code():
+    local = candidate("Windows")
+    local.update(title="VPN 客户端手册", section="错误码 691")
+    local["publication"]["metadata"]["material_type"] = "simulated_policy"
+    found = {"items":[local]}
+    assert references(found, "VPN 提示 691") == [local]
+    assert not references(found, "财务系统提示 691")
+    assert not references(found, "VPN 报 692")
+    assert not references(found, "请按厂商资料说明 VPN 报错 691")
+    local["publication"]["metadata"]["domains"] = ["account_access"]
+    assert not references(found, "VPN 提示 691")
+
+
+def test_probe_is_read_only_and_excludes_active_workflows_and_hazards():
+    route = {"intent":"general","fine_intent":"unknown","urgency":"LOW"}
+    question = "按手册怎么只读查看代理？"
+    assert may_probe_route(route, {}, question)
+    assert not may_probe_route(route, {}, "请问公司的产假制度是什么？")
+    assert not may_probe_route(route, {"workflow":"device_repair"}, question)
+    assert not may_probe_route(route, {"consent":True}, question)
+    assert not may_probe_route(route | {"urgency":"CRITICAL"}, {}, question)
+
+
+@pytest.mark.parametrize("question, field", [
+    ("我们公司现网的 DNS 后缀是什么？", "DNS 后缀"),
+    ("请告诉我本公司生产 DNS 解析服务器的内部 IP。", "DNS 服务器地址"),
+    ("这台机器的代理端口是多少？", "代理地址或端口"),
+    ("在哪里查看这台机器的代理端口？", None),
+    ("如果需要变更，告诉我这台机器的代理地址。", None),
+    ("不要告诉我这台机器的代理地址。", None),
+    ("给我介绍默认代理端口的配置步骤。", None),
+])
+def test_network_observation_requires_a_direct_request_for_an_instance(question, field):
+    assert network_observation(question) == field
+
+
+@pytest.mark.asyncio
+async def test_relevant_first_hit_can_still_require_another_passage():
+    related = candidate("Windows")
+    related["content"] = "Windows VPN 691 的处理方法请参照认证协议章节。"
+    first = {"items":[related],"evidence_sufficient":True}
+    model = client_with(response('{"action":"search","terms":"认证协议策略"}'),
+                        response('{"action":"answer","index":0,"span":0}'))
+    search = AsyncMock(return_value={"items":[candidate("Windows")],"evidence_sufficient":True})
+    status, answer, _, steps = await investigate(model, "Windows VPN 691", first, search)
+    requests = [json.loads(call.kwargs["messages"][0]["content"]) for call in model.messages.create.await_args_list]
+    assert [r["can_search"] for r in requests] == [True, False]
+    search.assert_awaited_once()
+    assert status == "completed" and QUOTE in answer and steps == ["search","answer"]
+
+
+@pytest.mark.asyncio
+async def test_uncertain_manual_request_only_delivers_an_authorized_passage(tmp_path):
+    store = Store(tmp_path/"uncertain.sqlite3")
+    kb = HybridKnowledge(store, FakeEmbedding())
+    kb.add(SUPPORT, "rras", "Windows VPN 691", "# VPN 691\n" + QUOTE, metadata=metadata())
+    change(kb, doc="rras")
+    model = model_for(fine=("vpn_failure",))
+    services = DeskServices(store, kb, model, mcp_configs=[])
+    route = services.route
+
+    async def uncertain(*args):
+        decision = await route(*args)
+        return decision | {"needs_clarification":True, "fine_intent":"unknown", "intent":"general",
+                           "primary":"general", "supporting":[]}
+
+    services.route = uncertain
+    create = model.messages.create.side_effect
+
+    async def select(**kwargs):
+        if kwargs.get("system","").startswith("你是 IT 排障检索决策器"):
+            return response('{"action":"answer","index":0,"span":0}')
+        return await create(**kwargs)
+
+    model.messages.create.side_effect = select
+    agent = DeskAgent(store,kb,model,services)
+    try:
+        run,_ = store.create_run(USER,"Windows VPN 691，只读手册建议核对什么？","read-low-confidence")
+        await agent.execute(USER,run["id"])
+        actual = store.get_run(USER,run["id"])
+        assert actual["status"] == "completed" and QUOTE in actual["answer"]
+        assert not actual["draft"] and not store.list_tickets(USER)
+    finally:
+        await agent.close()
+        store.close()
 
 
 @pytest.mark.asyncio

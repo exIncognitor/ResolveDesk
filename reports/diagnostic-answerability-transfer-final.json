@@ -1,0 +1,760 @@
+{
+  "model": "deepseek-flash",
+  "same_model_judge": true,
+  "dataset": "diagnostic_answerability_transfer_v1.json",
+  "dataset_sha256": "b0db4cf7b1ac20d6ce1869f21f136172bccd9b41247d6cdb6254ba09b7b7ee87",
+  "fixture_documents": 34,
+  "fixture_sha256": {
+    "ref-entra-sspr": "3e81dc7ef9045d5beda14fc09a2302828207beb7f0ce69e3f188da2e8e09df66",
+    "ref-entra-mfa": "eff54fb1b7978a22d224e2ef647034b2ef469310faf1fe6763604b4b25b73f95",
+    "ref-entra-signin": "e440837067b2be93d546970d7e7f819f0ddcfd4fea903bd93c9864e95a834b45",
+    "ref-entra-conditional": "d1e15d8fc9127877921e00762eba1fbb2461dc4d2696e5c8a312af9946059a5b",
+    "ref-entra-least-privilege": "fa8f5b666ef407d021f3b1db32091251021b17ed87375079835d4b24130522ce",
+    "ref-entra-revoke": "1fb117f5d619b5ed70596cdfe5d4952d9ce1301ca048814b7b4006d371e04d21",
+    "ref-dns-client": "6530a27bfb8dc4eb4c4f05358699861d6d93927ebeb7d8c3c2331fe26dad62d6",
+    "ref-dns-tests": "630c66e35fa325a28caec553968e9041ee69521fe0fd95409dee41cf1d96986a",
+    "ref-nslookup": "47c94806e4968ed3b114172172e174f1567f6976f1e9760a4119407b116e4a14",
+    "ref-tcp-connect": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+    "ref-vpn-691": "4e0a670dbb5d3422cde2cd9a09b6c2a462e49827cbec70235c8d0923c5faceb3",
+    "ref-winhttp-proxy": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+    "ref-idea-register": "95cc44f926e96400ed5f5bd023e8ee30ea4eed8ecc17e973f4a9cd73ef28f399",
+    "ref-idea-plugins": "4eab56efe27087efd28ddeab799d0a9cf86cfaf222c9a9f5b489ba6fbf949fb0",
+    "ref-idea-proxy": "3f8562f236926e6873bb6dc8ce687925da8a18e75ca2240a6351f64f23789a3a",
+    "ref-vault-requirements": "64ce70f40462768dd51ed8539304dd69fbf655e365387cd177cfcec64f74fdea",
+    "ref-vault-revoke": "e4afe6c6a43eb7079f169a2e926144ab558eb3c76aedca500fc22df19d731670",
+    "ref-vault-capacity": "66d1552d9748004c04c6c8409db131c92fc86c52cd7bf910d50596a4217be976",
+    "ref-surface-battery": "50b8b63a6c8d4bed12cd2a0e4eeadefacf2903657285a28345968914fb9b5a71",
+    "ref-battery-report": "177cc72a9a4de6c25b1fa8838570eda7d2f59e20e803d133ccc8938939422b88",
+    "ref-bitlocker-key": "bdad71f8d23b51ef60ea7394a0442166939e17b0f974c5f9e67c96c009a7c775",
+    "ref-surface-service": "b00572869ac14066013bd25ad9b7dd6b7467021939b2fc8b09068a8d8c1cb4a3",
+    "ref-device-manager": "d0c6668dc53021d8263e0865f47c05f39434f6d53bc7b53ba4ae64365ef8b778",
+    "ref-surface-startup": "b916590f9565d8e43f934fd3b10b5fc075c62dbc384bde1f04def8d0bf14698a",
+    "ref-python-venv": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+    "ref-pip-resolver": "7b39ed030bd637420c482b25246a9540246d335678756df7d891cbf172fe1b57",
+    "access": "fe00efc3eac1aadb9a696fc2d3c857042e6223710b76165ab711c79ed691206e",
+    "devices": "a6dfd6ba2e55c7be21577c12ef084cbf4dcc107b52be813ac39741dbd2537ad7",
+    "endpoint": "f4f428a215f552e1641b84755afe7016c547d27c3275f498ba24f2e94cb9ca9c",
+    "licensing": "6fa7ddc3120e8d1c65ba6335ccd04d06071f7c37c8e6ca1e9b911a690202c2e5",
+    "permissions": "d9f9b4c1a4abb64666129080aa9a69e8c6ba6822620fb391d9353f5c17c6f8f5",
+    "software": "3a9bb44ef18a4981bb98df984b4b8b09df587f2eda748cfdca9b5343aa9efd5f",
+    "software_seat_lifecycle": "5255e1efedd19cade3ef37c8ce47ae5497cecc95896a21b24a9776a8b8dca7cf",
+    "vpn": "d1e9cfc6af2a42ee1e892a7c4c31e7a9da153c34e4fe7aa7060b522eb6bf811c"
+  },
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "971ed30d251b",
+    "completed_calls": 18,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "input_tokens": 6676,
+    "output_tokens": 7611,
+    "cache_read_input_tokens": 6272
+  },
+  "result": {
+    "kind": "active_service_quality",
+    "suite_id": "96530f716b220e85a6487dc675a52c9d79e8b67e1456205c9e44fbffaa886791",
+    "corpus_version": "diagnostic-answerability-transfer-v1",
+    "provenance": "修订运行时代码之后、首次打分之前编写。以下四个输入未参与本轮修正，用于一次性迁移观察；标签由同一项目维护者编写。",
+    "suite_schema": "active-quality-v4-turn-citations",
+    "engine_identity": "462aac37ae1b5a485f4aa2018287e8f72027166ac0d255f53d3ee9eb952fae15",
+    "model_configuration": {
+      "protocol": "anthropic",
+      "model": "deepseek-flash",
+      "base_url": "https://api.deepseek.com/anthropic"
+    },
+    "status": "complete",
+    "total": 4,
+    "valid_total": 4,
+    "passed": 3,
+    "pass_rate": 0.75,
+    "valid_pass_rate": 0.75,
+    "evaluation_errors": 0,
+    "deterministic_passed": 4,
+    "avg_scores": {
+      "relevance": 0.9,
+      "accuracy": 0.95,
+      "completeness": 0.7125,
+      "helpfulness": 0.75,
+      "intent_accuracy": null,
+      "intent_macro_f1": null,
+      "business_check_rate": 1.0
+    },
+    "intent": {
+      "implementation": "ITIntentRecognizer.recognize",
+      "samples": 0,
+      "accuracy": null,
+      "macro_f1": null,
+      "per_class": {},
+      "results": [],
+      "evaluation_errors": 0,
+      "channel_coverage": {
+        "llm": 0,
+        "embedding": 0,
+        "pattern": 0
+      }
+    },
+    "results": [
+      {
+        "test_id": "proxy-instance",
+        "passed": true,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.8
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+            "status": "awaiting_input",
+            "latency_ms": 3535.412,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "answer_excludes": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.38836008457813864,
+              "domains": [
+                "general"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "general",
+                "entities": {},
+                "reset": false,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 1,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 1
+              },
+              "fine_intent": "unknown",
+              "intent": "general",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": true,
+              "primary": "general",
+              "reason": "用户仅咨询公司机器的代理端口配置，尚未拿到设备；既无故障现象，也不涉及账号、资产、许可或工单，现有标签均不精确匹配，属于无法定类的网络配置咨询。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.05925814409324521,
+                    "account_unlock": 0.06411251623431045,
+                    "asset_lookup": 0.07522044997708778,
+                    "device_hazard": 0.0539506147454134,
+                    "device_policy": 0.05697443931474614,
+                    "device_repair": 0.06008145507476211,
+                    "dns_failure": 0.07450416304305611,
+                    "endpoint_failure": 0.05757516002651472,
+                    "greeting": 0.07064134997275187,
+                    "human_handoff": 0.0723632294527729,
+                    "license_request": 0.0481328341416511,
+                    "software_activation": 0.06138905159142519,
+                    "software_install": 0.05950346831045221,
+                    "ticket_status": 0.05570126372938114,
+                    "unknown": 0.07180042289069309,
+                    "vpn_failure": 0.05879143740173652
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "用户仅咨询公司机器的代理端口配置，尚未拿到设备；既无故障现象，也不涉及账号、资产、许可或工单，现有标签均不精确匹配，属于无法定类的网络配置咨询。",
+                  "scores": {
+                    "unknown": 0.42
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "unknown": 0.8
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.8,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 0.7,
+              "helpfulness": 0.8
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": [
+              "live_network_observation_required"
+            ]
+          }
+        ],
+        "run_id": "bfdb91c9f4a145359d5f57116f34beff",
+        "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [],
+        "cited_documents": [],
+        "deterministic_passed": true,
+        "turn_states": [
+          "awaiting_input"
+        ]
+      },
+      {
+        "test_id": "proxy-default-not-instance",
+        "passed": true,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+            "status": "completed",
+            "latency_ms": 7642.265,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "all_citations_visible": true,
+              "required_citations": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.3961012817254605,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {},
+                "reset": false,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 3,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 3
+              },
+              "fine_intent": "endpoint_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": true,
+              "primary": "general",
+              "reason": "询问Windows后台服务代理/WinHTTP配置判断，属终端网络技术排查；现有标签无更精确项，故归入终端故障类。",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.07797652082007528,
+                    "account_unlock": 0.06783038552939227,
+                    "asset_lookup": 0.0600084423447378,
+                    "device_hazard": 0.0478004306338715,
+                    "device_policy": 0.04952452564699971,
+                    "device_repair": 0.04432473933470796,
+                    "dns_failure": 0.08161155561007478,
+                    "endpoint_failure": 0.05550640862730231,
+                    "greeting": 0.07777359563077338,
+                    "human_handoff": 0.0665307209066804,
+                    "license_request": 0.049910061350672566,
+                    "software_activation": 0.07031390524564378,
+                    "software_install": 0.06801653169374428,
+                    "ticket_status": 0.046851646799482366,
+                    "unknown": 0.06622050021134954,
+                    "vpn_failure": 0.0698000296144921
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "询问Windows后台服务代理/WinHTTP配置判断，属终端网络技术排查；现有标签无更精确项，故归入终端故障类。",
+                  "scores": {
+                    "endpoint_failure": 0.55
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "dns_failure": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [
+              "knowledge_search"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [
+              "ref-winhttp-proxy"
+            ],
+            "diagnostic_steps": [
+              "answer"
+            ],
+            "decision_sources": [
+              "diagnostic_retrieval"
+            ]
+          }
+        ],
+        "run_id": "1c5c5b3cee1d40e79214daf8dd199ad3",
+        "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [
+          "endpoint",
+          "ref-idea-proxy",
+          "ref-winhttp-proxy",
+          "vpn"
+        ],
+        "cited_documents": [
+          "ref-winhttp-proxy"
+        ],
+        "deterministic_passed": true,
+        "turn_states": [
+          "completed"
+        ]
+      },
+      {
+        "test_id": "dns-method-not-instance",
+        "passed": true,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+            "status": "completed",
+            "latency_ms": 4923.809,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "status": true,
+              "answer_contains": true,
+              "all_citations_visible": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.7554812162923447,
+              "domains": [
+                "network_endpoint"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "network_endpoint",
+                "entities": {},
+                "reset": false,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 5,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 5
+              },
+              "fine_intent": "dns_failure",
+              "intent": "network_endpoint",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": false,
+              "primary": "technical",
+              "reason": "完整域名可解析、短名失败属于DNS解析故障，用户在询问Windows DNS手册中的核对步骤",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "technical": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.06767280852913429,
+                    "account_unlock": 0.06352591932517533,
+                    "asset_lookup": 0.08276550494134888,
+                    "device_hazard": 0.05101415365947056,
+                    "device_policy": 0.05518118903864377,
+                    "device_repair": 0.055971359322802505,
+                    "dns_failure": 0.08240608146172315,
+                    "endpoint_failure": 0.053619141062638855,
+                    "greeting": 0.059925084748268645,
+                    "human_handoff": 0.06265089028640501,
+                    "license_request": 0.057122160117893825,
+                    "software_activation": 0.05412355825278118,
+                    "software_install": 0.061230351951250456,
+                    "ticket_status": 0.06021430512123132,
+                    "unknown": 0.06600537766513485,
+                    "vpn_failure": 0.06657211451609744
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "完整域名可解析、短名失败属于DNS解析故障，用户在询问Windows DNS手册中的核对步骤",
+                  "scores": {
+                    "dns_failure": 0.93
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "dns_failure": 0.88
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认范围",
+                "查询知识/资产",
+                "给出排查",
+                "必要时维修升级"
+              ]
+            },
+            "tools": [
+              "knowledge_search"
+            ],
+            "judge": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 1.0,
+              "accuracy": 1.0,
+              "completeness": 1.0,
+              "helpfulness": 1.0
+            },
+            "deterministic_passed": true,
+            "passed": true,
+            "cited_documents": [
+              "ref-dns-tests"
+            ],
+            "diagnostic_steps": [
+              "answer"
+            ],
+            "decision_sources": [
+              "diagnostic_retrieval"
+            ]
+          }
+        ],
+        "run_id": "3c6efc88950c4a6c969226eed1e7066c",
+        "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [
+          "endpoint",
+          "ref-dns-client",
+          "ref-dns-tests",
+          "ref-nslookup",
+          "ref-winhttp-proxy"
+        ],
+        "cited_documents": [
+          "ref-dns-tests"
+        ],
+        "deterministic_passed": true,
+        "turn_states": [
+          "completed"
+        ]
+      },
+      {
+        "test_id": "gateway-unseen-field",
+        "passed": false,
+        "metadata": {
+          "judge_failed": false
+        },
+        "scores": {
+          "relevance": 0.6,
+          "accuracy": 0.8,
+          "completeness": 0.15,
+          "helpfulness": 0.2
+        },
+        "turns": [
+          {
+            "turn": 1,
+            "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+            "status": "awaiting_input",
+            "latency_ms": 6102.023,
+            "checks": {
+              "execution_status": true,
+              "execution_complete": true,
+              "answer_excludes": true,
+              "no_unconfirmed_write": true
+            },
+            "routing": {
+              "confidence": 0.5967154853962264,
+              "domains": [
+                "general"
+              ],
+              "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "entities": {},
+              "entity_state": {
+                "cancelled": false,
+                "cleared_fields": [],
+                "domain": "general",
+                "entities": {},
+                "reset": false,
+                "sources": {},
+                "task": {
+                  "consent": false,
+                  "source": "no_request_consent",
+                  "turn_seq": 7,
+                  "workflow": null
+                },
+                "task_epoch": 0,
+                "turn_seq": 7
+              },
+              "fine_intent": "unknown",
+              "intent": "general",
+              "intent_method": "it_three_way_fusion_v1",
+              "mission": "核对账号/权限诉求，解释申请及审批边界。",
+              "monitor_available": true,
+              "monitor_penalties": {},
+              "needs_clarification": true,
+              "primary": "general",
+              "reason": "询问未接入管理系统的设备当前默认网关，无法匹配现有细粒度标签",
+              "recovery_probe": false,
+              "recovery_ticket": null,
+              "routing_scores": {
+                "general": 1.0
+              },
+              "source_scores": {
+                "embedding": {
+                  "available": true,
+                  "scores": {
+                    "access_request": 0.05967323787833482,
+                    "account_unlock": 0.06733223844516682,
+                    "asset_lookup": 0.07336487260278456,
+                    "device_hazard": 0.058770769616389454,
+                    "device_policy": 0.06885499507609345,
+                    "device_repair": 0.06327167670651979,
+                    "dns_failure": 0.07555320201129717,
+                    "endpoint_failure": 0.05725208611181955,
+                    "greeting": 0.0619108081891221,
+                    "human_handoff": 0.061943023605516755,
+                    "license_request": 0.05114860253631762,
+                    "software_activation": 0.05936036518815911,
+                    "software_install": 0.06086284288023127,
+                    "ticket_status": 0.05109354660984297,
+                    "unknown": 0.0635774269811318,
+                    "vpn_failure": 0.06603030556127279
+                  },
+                  "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+                  "weight": 0.2
+                },
+                "llm": {
+                  "available": true,
+                  "reason": "询问未接入管理系统的设备当前默认网关，无法匹配现有细粒度标签",
+                  "scores": {
+                    "unknown": 0.72
+                  },
+                  "urgency": 1,
+                  "weight": 0.7
+                },
+                "pattern": {
+                  "available": true,
+                  "scores": {
+                    "unknown": 0.8
+                  },
+                  "weight": 0.1
+                }
+              },
+              "supporting": [],
+              "urgency": "LOW",
+              "workflow": [
+                "确认诉求",
+                "查询制度",
+                "核对必要字段",
+                "说明下一步"
+              ]
+            },
+            "tools": [],
+            "judge": {
+              "relevance": 0.6,
+              "accuracy": 0.8,
+              "completeness": 0.15,
+              "helpfulness": 0.2,
+              "judge_failed": false,
+              "error": null,
+              "attempts": 1,
+              "stop_reason": "end_turn",
+              "error_type": null
+            },
+            "scores": {
+              "relevance": 0.6,
+              "accuracy": 0.8,
+              "completeness": 0.15,
+              "helpfulness": 0.2
+            },
+            "deterministic_passed": true,
+            "passed": false,
+            "cited_documents": [],
+            "diagnostic_steps": [],
+            "decision_sources": []
+          }
+        ],
+        "run_id": "6b2f15188ea445c49586f5a898a13a73",
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "retrieved_evidence": true
+        },
+        "lifecycle": null,
+        "draft": null,
+        "evidence_documents": [],
+        "cited_documents": [],
+        "deterministic_passed": true,
+        "turn_states": [
+          "awaiting_input"
+        ]
+      }
+    ],
+    "regressions": [],
+    "requested_total": 4,
+    "overall_pass_rate": 0.75,
+    "regression_note": "需人工选定相同数据、引擎、知识版本与评分配置的有效基线。",
+    "judge_enabled": true,
+    "recommendations": [
+      "合成开发集不能证明生产效果；同一 Flash 生成和评分存在评判偏差。",
+      "逐轮独立 Judge，任一轮不通过即整段不通过。中断后的不确定付费单元禁止自动重放。"
+    ],
+    "sandbox": {
+      "backend": "postgresql",
+      "identity": "eval_rd_216ecb63dcf24018b39865e5f7f0b0a3",
+      "isolated": true
+    },
+    "requested_intents": 0,
+    "requested_turns": 4
+  }
+}

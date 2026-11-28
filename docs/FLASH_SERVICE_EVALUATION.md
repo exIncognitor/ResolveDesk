@@ -41,6 +41,31 @@
 
 ## 复现和逐题记录
 
+### 诊断回答的依据与重复运行
+
+同一句“查代理”，可能是在问如何查看，也可能是在要本机此刻的端口。前者可以由已发布手册回答，后者需要现场配置。旧回放还发现，较低的意图置信度会让只读咨询在搜索前结束；即使搜索成功，排名靠前的段落也可能缺少问题所问的事实。
+
+* 对符合条件的低置信度请求，仅进入有界的只读排障检索；有申请上下文、写入意图或危急情况仍按原流程处理。允许模型在首批资料同题但不足以作答时提出一次补查，回答仍要绑定已授权原文。服务台模拟指引须匹配业务域、产品和章节错误码，明确要求厂商资料时排除模拟指引。
+* 对可识别的 DNS 与代理现场值请求直接说明无法读取配置，记录判定来源。评测逐轮保存诊断决策步骤与终态来源，方便区分“没有查”“补查后仍缺证据”“原文足够但答复帮助度低”。[证据选择](../resolvedesk/diagnostic_retrieval.py) · [服务入口](../resolvedesk/agent.py) · [逐轮报告字段](../resolvedesk/quality.py)
+
+| 测量对象 | 执行断言 | 含逐轮 Judge | 解释 |
+| --- | --- | --- | --- |
+| 同一批 6 组诊断请求，改前 → 中间版本 → 最终版本 | 5 → 5 → 6 | 3 → 3 → 5 | 中间版本已经放宽补查、扩大合格来源并调整决策预算；仍有三个错例，更改路由与现场值处理后才观察到改善。多项变更和模型波动均会影响结果。 |
+| 旧 8 组边界集，上轮 → 本次最终版本 | 6 → 7 | 5 → 6 | VPN 691 现在交付了适用的服务台原文；nslookup 题补查后仍缺支持“应用可访问”的直接原文。资料和标签保持相同。 |
+| 改完后另编 4 个问法，每个独立运行 3 次 | 12/12 次 | 9/12 次 | 同三题每次通过，问设备实际默认网关三次都失败。三次全过的题和至少一次通过的题均为 3/4。四道题不足以估计线上成功率。 |
+
+一条值得保留的失败是，面对“当前实际使用的 WinHTTP 代理地址和端口”，系统明确说无法读取，执行断言通过；裁判仍认为“去网络配置中查看”帮助不足。下一步可让用户拿到适用于本人环境、带出处的只读检查步骤，再用新环境的新题复验。默认网关的失败说明有限字段规则的覆盖范围；同一模型重复评分也无法代替独立人工标注。
+
+[6 组题](../evaluation/diagnostic_answerability_v1.json) · [改前](../reports/diagnostic-answerability-before.json) · [中间版本](../reports/diagnostic-answerability-after.json) · [最终版本](../reports/diagnostic-answerability-final.json) · [旧边界集最终回放](../reports/diagnostic-boundaries-final.json) · [迁移题](../evaluation/diagnostic_answerability_transfer_v1.json) · [第一次](../reports/diagnostic-answerability-transfer-final.json) · [第二次](../reports/diagnostic-answerability-transfer-trial2.json) · [第三次](../reports/diagnostic-answerability-transfer-trial3.json)
+
+使用同一套题和知识快照，重新生成与评分三次。下列命令验证引擎、评测口径、模型、知识和题号一致，拒绝把同一运行重复计数，并按题计算每次都通过及至少一次通过的数量。比较方法参考重复试验和分项评估的公开实践。[Anthropic 的 Agent 评测说明](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [LangSmith 的 RAG 评测教程](https://docs.langchain.com/langsmith/evaluate-rag-tutorial)
+
+```powershell
+python -m tools.compare_live_trials reports/diagnostic-answerability-transfer-final.json reports/diagnostic-answerability-transfer-trial2.json reports/diagnostic-answerability-transfer-trial3.json
+```
+
+### 环境与命令
+
 报告记录的是当时本机工作树上的实测。每份服务报告附题集与文档 SHA-256、引擎指纹、模型标识和实际调用计数。工作树还含其他在研改动；以后对比版本时应核对这些标识。
 
 启用开发环境的 PostgreSQL、Redis、Chroma，准备本地 multilingual-e5-small 和属于操作者的 DeepSeek 凭据。以下服务回放显式启用真实调用，使用新的隔离资源，并保留运行数据用于复核。每次选择新报告路径。脚本使用源代码中的服务和 ASGI 接口，无需单独开启前端。

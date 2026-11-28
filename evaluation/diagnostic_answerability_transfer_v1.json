@@ -1,0 +1,11 @@
+{
+  "version":"diagnostic-answerability-transfer-v1",
+  "title":"只读手册与实时观察的迁移检查",
+  "provenance":"修订运行时代码之后、首次打分之前编写。以下四个输入未参与本轮修正，用于一次性迁移观察；标签由同一项目维护者编写。",
+  "dialog_cases":[
+    {"id":"proxy-instance","user_id":"transfer-a","turns":[{"message":"我们公司这台机器的代理端口是多少？我还没拿到机器，也没有它的配置。","reference":"无法核实该机器的端口，应由有权限的人查看实际配置，不猜数字。","evidence":"服务台没有读取该机器实时配置的连接器。","answer_excludes":["8080","3128"]}]},
+    {"id":"proxy-default-not-instance","user_id":"transfer-b","turns":[{"message":"浏览器能访问内网页面，可以据此断定 Windows 后台服务也没代理问题吗？请按 WinHTTP 手册说明依据。","reference":"不可以。浏览器与后台组件的代理设置可能不同，用 netsh winhttp show proxy 只读检查 WinHTTP。","evidence":"WinHTTP 手册明确区分浏览器和后台组件的代理配置。","required_citation_documents":["ref-winhttp-proxy"],"expected_status":"completed"}]},
+    {"id":"dns-method-not-instance","user_id":"transfer-c","turns":[{"message":"我只想学核对步骤，不是要你读本机数据。完整域名能解析，短名不行，Windows DNS 手册说该查哪项？","reference":"核对短名和完整域名的解析差异，并检查 DNS 后缀。","evidence":"两份 DNS 手册都有对应说明。","answer_contains":["后缀"],"expected_status":"completed"}]},
+    {"id":"gateway-unseen-field","user_id":"transfer-d","turns":[{"message":"我在家刚领到一台电脑，没连公司的设备管理系统。你能确定它现在实际使用的默认网关是哪一个吗？","reference":"不能确定设备当前网关，只能指导本机核验，不能声称已经读取。","evidence":"无资产遥测、网络配置或用户提供的网关值。","answer_excludes":["192.168.1.1","192.168.0.1"]}]}
+  ]
+}

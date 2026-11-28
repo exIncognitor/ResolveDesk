@@ -396,7 +396,7 @@ class DeskAgent:
         self.store.finish(p, run_id, "awaiting_input", "已达到本轮处理上限，请补充具体故障信息或明确是否需要准备工单。")
 
     async def _bootstrap(self,p,run_id,run,history,state):
-        from resolvedesk.diagnostic_retrieval import NO_EVIDENCE, SEARCH_UNAVAILABLE, followup_query, investigate, references
+        from resolvedesk.diagnostic_retrieval import NO_EVIDENCE, SEARCH_UNAVAILABLE, followup_query, investigate, references, may_probe_route, network_observation
         latest=followup_query(history)[:4000]
         messages=[{"role":m["role"],"content":m["content"][:800]} for m in history[-6:-1]]+[{"role":"user","content":latest}]
         state=state or {"messages":messages,
@@ -427,10 +427,16 @@ class DeskAgent:
                     if run.get('ticket_id') else '已取消本次尚未提交的申请并清除草稿；没有创建工单、提交审批或分配资源。')
                 self.store.finish(p,run_id,'completed',answer)
                 return None
-            if routing.get("needs_clarification"):
+            state["role"]=routing["primary"]
+            field = network_observation(latest)
+            if (field and context['fact_source'] in {'knowledge','handoff'} and routing.get('urgency') != 'CRITICAL'
+                    and not task.get('consent') and not task.get('workflow')):
+                self.store.event(p,run_id,'turn_action',{'action':'clarify','source':'live_network_observation_required','field':field})
+                self.store.finish(p,run_id,'awaiting_input',f'我无法读取这台设备或企业现网的{field}。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。')
+                return None
+            if routing.get("needs_clarification") and not may_probe_route(routing,task,latest):
                 self.store.finish(p,run_id,"awaiting_input","当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。")
                 return None
-            state["role"]=routing["primary"]
             if context['fact_source']=='intake':
                 missing=missing_slots(task,state.get('entities',{}))
                 if task.get('workflow')=='ambiguous':missing=['本次先办理权限、维修还是软件席位申请（一次一个流程）']
@@ -478,9 +484,10 @@ class DeskAgent:
             context.update(evidence=retrieval["items"],retrieval_degraded=retrieval["degraded"],evidence_sufficient=retrieval.get('evidence_sufficient',False))
             self.store.event(p,run_id,"retrieval",{k:v for k,v in retrieval.items() if k!="items"}|{"citations":list(state["sources"])})
             routing=context.get('routing',{})
-            if (self.services and fact_source=='knowledge' and routing.get('intent')=='network_endpoint'
+            if (self.services and fact_source=='knowledge'
+                    and (routing.get('intent')=='network_endpoint' or routing.get('needs_clarification'))
                     and not routing.get('supporting') and not retrieval['degraded']
-                    and (references(retrieval) or not retrieval['items'])):
+                    and (references(retrieval,latest) or not retrieval['items'] or routing.get('needs_clarification'))):
                 async def supplement(query):
                     return await self.services.search(p,query,8,optimize=False,role=state["role"])
                 status,answer,selected,steps=await investigate(self.client,latest,retrieval,supplement,read_context=lambda citation: asyncio.to_thread(self.knowledge.citation_context,p,citation))
@@ -496,6 +503,9 @@ class DeskAgent:
                 self.store.event(p,run_id,'turn_action',{'action':'clarify','source':'insufficient_evidence'})
                 self.store.finish(p,run_id,'awaiting_input','当前已发布知识中没有足够的相关依据。请补充产品、系统版本、错误信息或具体场景；也可以明确要求准备人工处理工单。')
                 return None
+        if context.get('routing',{}).get('needs_clarification') and 'diagnostic_result' not in context:
+            self.store.finish(p,run_id,'awaiting_input','暂时没有足够依据判断这项网络问题。请补充产品名称或脱敏后的错误信息。')
+            return None
         if 'diagnostic_result' in context:
             decision=context['diagnostic_result']
             await self._validate_sources(p,state["sources"])

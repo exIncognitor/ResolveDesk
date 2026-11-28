@@ -136,6 +136,8 @@ python -m pip install -r requirements-dev.txt
 <a id="quality"></a>
 ## 验证与质量
 
+网络诊断另有固定的迁移测试。4 个新问法各调用 DeepSeek Flash 三次，3 题三次均通过，询问设备当前默认网关的一题三次均未达到回答质量门槛。[诊断依据、逐题轨迹与重复运行](docs/FLASH_SERVICE_EVALUATION.md#诊断回答的依据与重复运行)
+
 DeepSeek Flash 在 112 条意图题上识别正确 107 条，六类 Macro-F1 为 0.929。对 12 组历史场景重跑业务执行和逐轮 LLM Judge，分别通过 11 组和 8 组；新增 8 组边界场景分别通过 6 组和 5 组。逐题记录可区分路由错误、未交付引用和回答不完整。[评测设计与失败样例](docs/FLASH_SERVICE_EVALUATION.md)
 
 同一 HTTP 入口提交问题后，评测器读取任务状态，再以员工身份从 SQL 取回引用，检查答复里的每项事实能否在对应区间找到。以下两组使用合成手册、固定的网络排障路由、本地 E5 和 Qwen。

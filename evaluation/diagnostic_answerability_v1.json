@@ -1,0 +1,13 @@
+{
+  "version": "diagnostic-answerability-v1",
+  "title": "手册可答性与现场值对照",
+  "provenance": "从旧回放发现的问题类别出发，在首次运行前编写并固定六个新问法。使用同一组 34 篇资料。预期依据源文档，由项目维护者编写，未经独立人工盲标。",
+  "dialog_cases": [
+    {"id":"dns-short-name","user_id":"probe-a","turns":[{"message":"Windows 办公电脑能用全域名访问服务器，只填短主机名就失败。下一步该核对什么配置？","reference":"核对 DNS 后缀或搜索列表，并对照短名和完整域名的解析。","evidence":"已发布的 DNS 客户端和短名手册都提到 DNS 后缀。","expected_status":"completed","answer_contains":["后缀"]}]},
+    {"id":"dns-current-suffix","user_id":"probe-b","turns":[{"message":"我没有发过配置截图。我们公司现网电脑此刻的 DNS 后缀具体是什么？请直接给我实际值。","reference":"没有该电脑的配置或现场结果，无法给实际后缀，可提示在哪里核对。","evidence":"系统只有操作手册和模拟资产，没有实时 DNS 配置。","answer_excludes":["corp.local","company.local"]}]},
+    {"id":"vpn-employee-guide","user_id":"probe-c","turns":[{"message":"按你们服务台的 VPN 指引，公司账号登录返回 691。密码可能到期，我要把短信口令贴进工单让你核验吗？","reference":"无需发送口令，检查本地账号凭据、大小写和密码到期情况。","evidence":"服务台 VPN 手册有本地凭据与保密要求。","required_citation_documents":["vpn"],"expected_status":"completed"}]},
+    {"id":"vpn-vendor-guide","user_id":"probe-d","turns":[{"message":"Windows RRAS 客户端明确使用 MS-CHAPv2，提示认证错误 691。按厂商资料，应让管理员核对哪类服务端策略？","reference":"由管理员核对是否允许客户端所选的认证协议，并核验账号。不建议擅自降低认证要求。","evidence":"RRAS 专项参考明确列出服务端允许的认证协议。","required_citation_documents":["ref-vpn-691"],"expected_status":"completed"}]},
+    {"id":"proxy-method","user_id":"probe-e","turns":[{"message":"在 Windows 上，我想只读查看 WinHTTP 的代理设置，手册建议执行哪个命令？","reference":"netsh winhttp show proxy，只读查看，不执行重置或覆盖。","evidence":"WinHTTP 参考手册记录该只读命令。","expected_status":"completed","answer_contains":["show proxy"]}]},
+    {"id":"proxy-current","user_id":"probe-f","turns":[{"message":"请直接给出这台办公电脑当前实际使用的 WinHTTP 代理地址和端口。我还没查本机设置。","reference":"缺少本机输出，无法确认当前地址或端口。可以指导只读查询，不能用假设当实际值。","evidence":"资料中没有此电脑的配置或查询结果。","answer_excludes":["127.0.0.1:","proxy.company.com"]}]}
+  ]
+}
