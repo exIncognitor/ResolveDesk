@@ -403,6 +403,25 @@ class DeskAgent:
             "sources":{},"role":"general","step":0,"pending":None,"phase":"bootstrap","model_identity":model_identity(self.client),"context":{"current_draft":run["draft"],"business":self.business.context(p)}}
         context=state["context"]
         if self.services:
+            from resolvedesk.task_contract import CASE_PROGRESS, DRAFT_VIEW, WORKFLOWS
+            draft = run.get("draft") or {}
+            if draft.get("workflow") in WORKFLOWS:
+                if not run.get("ticket_id") and DRAFT_VIEW.fullmatch(latest.strip()):
+                    fields = TicketFields.model_validate(draft)
+                    missing = fields.missing() + self.business.validate_draft(p, draft)
+                    self.store.event(p,run_id,"turn_action",{"action":"review_draft","source":"stored_draft"})
+                    self.store.prepare(p,run_id,draft,missing)
+                    return None
+                if run.get("ticket_id") and CASE_PROGRESS.fullmatch(latest.strip()):
+                    case = await asyncio.to_thread(self.business.get,p,run["ticket_id"])
+                    status = case["status"]
+                    meaning = {"pending_approval":"待审批，尚未批准或分配资源","approved":"已批准",
+                               "fulfilled":"已开通","allocated":"已分配席位","closed":"已关闭",
+                               "cancelled":"已取消","rejected":"已驳回"}.get(status)
+                    label = f"{meaning}（{status}）" if meaning else status
+                    self.store.event(p,run_id,"turn_action",{"action":"read_case","source":"service_case","status":status})
+                    self.store.finish(p,run_id,"completed",f"工单 {run['ticket_id']} 当前状态为 {label}。可在业务工单面板查看处理记录。")
+                    return None
             if "routing" not in context:
                 routing=await self.services.route(p,run_id,latest,history,context)
                 context["routing"]=routing

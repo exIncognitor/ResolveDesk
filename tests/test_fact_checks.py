@@ -70,3 +70,44 @@ def test_named_manual_explanation_may_pass_read_only_route():
         assert may_probe_route(route, {}, question)
         assert not may_probe_route(route, {"consent": True}, question)
     assert not may_probe_route(route, {}, "请解释年假的政策")
+
+
+@pytest.mark.asyncio
+async def test_inspecting_a_draft_refreshes_confirmation_and_reads_the_submitted_case(tmp_path):
+    from unittest.mock import AsyncMock
+    from resolvedesk.agent import DeskAgent
+    from resolvedesk.retrieval import HybridKnowledge
+    from resolvedesk.services import DeskServices
+    from resolvedesk.store import Conflict, Store
+    from test_it_execution import model_for
+    from test_it_workflows import USER, ACCESS
+
+    store = Store(tmp_path/"review.sqlite3")
+    kb = HybridKnowledge(store)
+    model = model_for()
+    services = DeskServices(store,kb,model,mcp_configs=[])
+    services.route = AsyncMock(side_effect=AssertionError("Exact state reads should bypass model routing"))
+    agent = DeskAgent(store,kb,model,services)
+    try:
+        run,_ = store.create_run(USER,"准备申请","review-start")
+        rid = run["id"]
+        store.claim(USER,rid)
+        store.prepare(USER,rid,ACCESS,[])
+        original = store.get_run(USER,rid)["approval"]
+        store.reply(USER,rid,"请核对现在的草稿内容。","review-draft")
+        await agent.execute(USER,rid)
+        current = store.get_run(USER,rid)
+        assert current["status"] == "awaiting_confirmation" and current["draft"] == ACCESS
+        assert current["approval"] != original and not store.list_tickets(USER)
+        with pytest.raises(Conflict):
+            store.confirm(USER,rid,original)
+        ticket = store.confirm(USER,rid,current["approval"])
+        store.reply(USER,rid,"不要再次提交，我只想知道刚才申请现在处于哪一步。","review-case")
+        await agent.execute(USER,rid)
+        result = store.get_run(USER,rid)
+        assert result["status"] == "completed" and ticket["id"] in result["answer"]
+        assert "待审批" in result["answer"] and len(store.list_tickets(USER)) == 1
+        services.route.assert_not_awaited()
+    finally:
+        await agent.close()
+        store.close()
