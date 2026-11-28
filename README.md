@@ -1,18 +1,28 @@
 <div align="center">
   <img src="docs/media/cover.svg" alt="ResolveDesk — From an IT request to a resolved workflow" width="100%" />
-  <p><strong>把员工的 IT 诉求，变成有依据、可确认、可追踪的服务流程。</strong></p>
+  <p><strong>企业 IT 服务 Agent · 查手册有出处，办申请有确认，任务中断可恢复。</strong></p>
   <p>
     <a href="https://github.com/exIncognitor/ResolveDesk/actions/workflows/ci.yml"><img src="https://github.com/exIncognitor/ResolveDesk/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
     <a href="docs/GETTING_STARTED.md"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" /></a>
     <a href="frontend/package.json"><img src="https://img.shields.io/badge/Vue-3-42B883?logo=vuedotjs&logoColor=white" alt="Vue 3" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-245FE5" alt="MIT License" /></a>
   </p>
-  <p><a href="#preview">界面预览</a> · <a href="#quick-start">快速开始</a> · <a href="#architecture">系统架构</a> · <a href="docs/README.md">项目文档</a> · <a href="https://github.com/exIncognitor/ResolveDesk/releases">版本发布</a></p>
+  <p><a href="#quick-start">快速开始</a> · <a href="#engineering">核心机制</a> · <a href="#quality">评测结果</a> · <a href="#preview">界面预览</a> · <a href="#architecture">系统架构</a> · <a href="docs/README.md">项目文档</a></p>
 </div>
 
-ResolveDesk 是一个面向企业内部 IT 服务的 Python Agent 应用。员工通过对话查询制度、排查故障、准备申请；服务人员在工作台审批、处理和验收。知识检索、多角色协作与业务状态围绕同一项服务连接起来。
+员工问「VPN 报错 691，先检查什么？」时，ResolveDesk 从员工有权阅读的已发布手册中查找依据，回答附上可复核的原文。员工说「申请九天只读权限」时，Agent 准备草稿，员工确认、支持人员审批后，系统写入授权记录。
 
-项目覆盖 **账号权限、网络终端、软件授权、设备服务**，提供权限开通、设备维修、软件席位三条持久化业务闭环。内置企业制度、账号资源和资产为模拟数据，适合本地体验、工程实践和二次开发。
+项目以 **Python / FastAPI** 实现，覆盖账号权限、网络终端、软件授权和设备服务。内置模拟企业资源，可在本地走完权限开通、设备维修、软件席位三条流程。[三条业务演示](docs/BUSINESS_DEMOS.md)
+
+<a id="engineering"></a>
+## 核心机制
+
+| 工程问题 | ResolveDesk 如何处理 | 实现与验证 |
+| --- | --- | --- |
+| 两个 worker 接手同一轮任务，谁能写结果？ | Redis 租约协调认领和续期，SQL 在写入时校验执行代次，拒绝已经失去资格的 worker。逐轮幂等回执和模型、工具检查点支持重试与恢复。 | [任务存储](resolvedesk/store.py) · [双 worker 集成测试](tests/test_turn_http.py) |
+| 手册找对了，怎样避免只答对一半？ | BM25 和 E5 向量检索经 RRF 合并候选。排障时，对同一适用手册里的两个显式子问分别绑定引用和原文偏移，交付前复核访问范围、版本与发布状态。缺少设备现场值就交付已核实的部分并追问。 | [证据选择](resolvedesk/diagnostic_retrieval.py) · [逐题回答](reports/facet-http-after.json) |
+| 员工换个说法，Agent 会不会一直搜？ | 有界工具循环跟踪成功读取的证据。遇到 A → B → A 的重复结果就停下来追问。上下文超限时优先移除可重读目录，保留最近一轮指代。个人设备画像按消息序号处理纠正与撤销。 | [循环与预算](resolvedesk/harness.py) · [记忆与恢复回归](tests/test_agent_harness.py) |
+| 怎样证明本次申请真的生效？ | 草稿绑定员工确认，审批和资源变更受事务、版本与资源锁约束。评测会核对**本工单**对应的授权来源，员工原先已有同项权限也不能让空操作通过。 | [业务事务](resolvedesk/business.py) · [业务效果测试](tests/test_quality_workflow_evidence.py) |
 
 <a id="preview"></a>
 ## 界面预览
@@ -67,15 +77,6 @@ ResolveDesk 是一个面向企业内部 IT 服务的 Python Agent 应用。员�
 
 三条流程的角色、操作步骤和状态变化见 [业务演示](docs/BUSINESS_DEMOS.md)。
 
-## 工程亮点
-
-- **从对话到可确认申请**：保存用户明确给出的资源、设备、期限和用途；支持字段更正、取消和补充信息。模型准备草稿，授权接口完成确认、审批与资源操作。
-- **带发布治理的混合 RAG**：Markdown 原文跨度分块，BM25 + 本地 E5 + Chroma + RRF；文档经历草稿、审核、发布和撤回，引用按当前身份、版本与有效期复核。
-- **有界多角色协作**：三路意图融合连接账号权限、技术诊断、软件授权和升级角色；普通及复合请求保留实际执行节点、工具结果和回退轨迹。
-- **可恢复执行与事务状态**：逐轮幂等回执、模型/工具检查点、Redis 租约与 SQL 执行代次；业务动作结合版本检查、资源行锁和事务审计。
-- **会话记忆与标准工具接入**：可追溯摘要、画像和私有情景召回；按角色加载 Skills，支持 MCP stdio / Streamable HTTP，并提供鉴权的知识 MCP 服务。
-- **配置化模型接入与质量观测**：支持 Anthropic Messages 和 OpenAI Chat Completions 兼容协议；隔离质量评测、逐轮断言与辅助 Judge、持久指标、Prometheus 和告警 outbox。
-
 <a id="architecture"></a>
 ## 系统架构
 
@@ -85,10 +86,14 @@ flowchart TD
     API --> CONTEXT["多轮字段 · 任务契约 · 会话记忆"]
     CONTEXT --> ROUTE["意图识别与专业角色"]
     ROUTE --> LOOP["有界 Agent 工具循环"]
-    KB["发布知识 · BM25 / E5 / Chroma"] --> LOOP
+    KB["发布知识 · BM25 / E5 / Chroma"] --> VERIFY["排障子问逐项核验与引用复核"]
+    ROUTE --> VERIFY
+    KB --> LOOP
     TOOLS["只读业务工具 · Skills · MCP"] --> LOOP
-    LOOP --> RESPONSE["回答 / 追问 / 待确认草稿"]
-    RESPONSE --> HUMAN["申请人确认 · 操作员办理"]
+    VERIFY --> RESPONSE["回答 / 追问"]
+    LOOP --> RESPONSE
+    LOOP --> DRAFT["待确认草稿"]
+    DRAFT --> HUMAN["申请人确认 · 操作员办理"]
     HUMAN --> BUSINESS["权限 / 维修 / 席位状态机"]
     BUSINESS --> PG[("PostgreSQL · 事务与审计")]
     REDIS[("Redis · 租约与共享缓存")] -.-> API
@@ -126,9 +131,24 @@ python -m pip install -r requirements-dev.txt
 - 接口文档：`/docs`；依赖检查：`/ready`
 - CLI：`python -m resolvedesk.cli --base-url http://127.0.0.1:8080 --actor learner`
 
-首次登录凭据写入本机 `.codex-runtime/login-accounts.json`，不上传仓库。测试环境可显式开启员工/support快速切换；正式登录支持8小时会话、退出、撤销和账号禁用。支持人员在后台配置与切换模型，员工无法调用这些管理接口。`.env`提供默认模型，支持Anthropic Messages与OpenAI Chat Completions；真实质量结果仍来自Flash。正常运行没有累计费用上限，费用页根据实际Token和配置单价估算，缺失信息显示未知。说明见[模型与身份配置](docs/MODEL_CONFIGURATION.md)。
+首次登录凭据写入本机 `.codex-runtime/login-accounts.json`。测试环境可开启员工与支持人员快速切换。正式登录支持 8 小时会话、退出、撤销和账号禁用。支持人员可在后台配置兼容 Anthropic Messages 或 OpenAI Chat Completions 的模型服务，查看按实际 Token 和配置单价估算的费用。[模型与身份配置](docs/MODEL_CONFIGURATION.md)
 
+<a id="quality"></a>
 ## 验证与质量
+
+同一 HTTP 入口提交问题后，评测器读取任务状态，再以员工身份从 SQL 取回引用，检查答复里的每项事实能否在对应区间找到。以下两组使用合成手册、固定的网络排障路由、本地 E5 和 Qwen。
+
+| 排障题组 | 改前 | 首版逐项核验 | 最终回归 | 逐题记录 |
+| --- | ---: | ---: | ---: | --- |
+| 三本短手册，双事实、现场缺值和平台冲突 | 2/8 | 8/8 | 8/8 | [改前](reports/facet-http-before.json) · [最终](reports/facet-http-after.json) |
+| 四本长手册，跨段取证及共用交接说明 | 6/8 | 5/8 | 8/8 | [改前](reports/facet-cross-chunk-before.json) · [首次失败](reports/facet-cross-chunk-first-candidate.json) · [最终](reports/facet-cross-chunk-after.json) |
+
+第一版在长手册上退步，是因为它引用了真实存在的「记下设备区别」，却用这句话回答某个产品的起始标识。修复后，候选选择优先考虑适用于目标产品的原文，并检查条件句的前提。长手册的失败题参与了修复。短手册八题的模型决策调用总数从 6 次降至 1 次。两组成绩只描述这些排障样例。[复现实验](docs/AGENT_HARNESS.md)
+
+**发布版本 `02b741d` 的 CI** 同时运行 Windows、Linux、Vue 和真实依赖集成。两个 Python 平台各通过 517 项，PostgreSQL、Redis、Chroma 集成作业通过 558 项、跳过 1 项。[对应运行记录](https://github.com/exIncognitor/ResolveDesk/actions/runs/45995147112)
+
+<details>
+<summary><strong>历史验收记录：登录、浏览器业务演示与真实模型复验</strong></summary>
 
 | 验证层 | 已记录结果 | 证据 |
 | --- | --- | --- |
@@ -138,7 +158,9 @@ python -m pip install -r requirements-dev.txt
 | 浏览器业务演示 | 权限、维修、席位三条闭环，落库复核11/11 | [业务证据](reports/final-polish-ui-workflows.json) |
 | 真实 Flash 复验 | 同12组合成对话两轮硬检查均12/12；含Judge分别11/12、10/12 | [第一轮](reports/iteration4-final-polish-live-r1.json) / [第二轮](reports/iteration4-final-polish-live-r2.json) |
 
-前两行是模型配置与权限更新后的回归，发布凭据扫描另有3项针对性回归通过；业务演示和Flash质量记录对应 `resolvedesk-demo-v1` 的业务引擎，本轮未重跑收费质量评测。固定合成题用于项目回归，原始失败与评分均保留；实验设置见 [验收报告](docs/FINAL_POLISH_ACCEPTANCE.md)。
+前两行记录模型配置与权限更新时的回归。业务演示和 Flash 质量记录对应 `resolvedesk-demo-v1` 的业务引擎。[历史验收报告](docs/FINAL_POLISH_ACCEPTANCE.md)
+
+</details>
 
 系统内已具备账号停用、会话撤销、授权合并/撤销/到期、软件席位回收、目录派单/转派和停用申请人的审计代验收。内置资源仍为模拟企业数据，未连接真实企业目录、设备或供应商。试运行范围和外部接入前提见[企业使用边界](docs/ENTERPRISE_READINESS.md)。根目录统一使用本README；`docs/README.md`仅为专题文档索引。
 
