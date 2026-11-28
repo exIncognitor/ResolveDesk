@@ -84,3 +84,42 @@ python -m tools.evaluate_flash_service --live --dataset evaluation/flash_paired_
 ```
 
 [旧集首轮](../reports/flash-service-replay-v1.json) · [旧集复测](../reports/flash-service-replay-v2.json) · [边界首轮](../reports/flash-service-boundaries-v1.json) · [边界复测](../reports/flash-service-boundaries-v2.json) · [记忆逐轮复测](../reports/it-memory-corrections-v2.json)
+
+### 四轮状态冲突与逐项引用
+
+冻结了 6 段开发会话和 3 段迁移会话，每段 4 轮。用例是项目自编的 IT 请求，知识快照有 34 篇文档。两套题在首次运行前已确定，输入、模型和文档内容的摘要随报告保存。迁移集第一次运行后参与了排错，后续运行归入回归。[开发集](../evaluation/conflict_fact_development_v1.json) · [迁移集](../evaluation/conflict_fact_transfer_v1.json)
+
+**任务状态。** 例如，员工把访问对象从仓库改成文档，再把期限改为十一天。每轮检查当前草稿的资源、权限、期限及确认状态。另一段在第二轮前由同一员工调用确认接口，随后的聊天必须只观察已存在的工单。评测端读取工单的实际状态，并比较每轮聊天前后的工单 ID 集合。流程指定开通时，再检查该工单对应的授权记录。开发集首轮还发现评测器漏读了末轮标注的权限级别；修复后，以末轮和整段的预期字段共同核对落库。版本间总分变化包含评测修正。[首轮实测](../reports/conflict-fact-baseline.json) · [第一次复测](../reports/conflict-fact-replay.json)
+
+**引用事实。** 每个预期事实写明可接受的答案词、来源文档和原文摘录。分别统计检索事件是否出现含原文的片段、回答是否引用这样的片段、答案是否出现预期词，以及该词与合格引用是否出现在同一局部回答中。每条证据保留片段摘要和片段内的字符区间。发布状态按当轮员工身份重查并保存，之后撤回文档不会倒改历史证据。一句把 TCP 与 UDP 的关系说反的话也可能同时出现正确关键词和引用，因此第四个指标衡量局部证据匹配，语义仍需另评。[事实匹配器](../resolvedesk/fact_checks.py) · [逐轮取证](../resolvedesk/quality.py)
+
+**裁判复核。** 从三份已有报告按回答质量临界值、执行与评分冲突、高低分抽取 13 条，再混入 8 条预设正反例。打乱顺序，隐藏原评分与样本类型，用本地 Qwen2.5-1.5B-Instruct 独立复核。13 条里，回答质量与 Flash 相同 8 条、不同 2 条、未完整输出 3 条。任务判断与程序断言一致 4 条、不同 1 条、未知或未完整输出 8 条。8 条对照答复只判对 5 条，其中“批准时许可证已自动分配”被误判为通过。故保留分歧供复查，不用小模型覆盖 SQL 断言。此轮没有人工盲标。[匿名样本](../evaluation/blind_service_packet_v1.json) · [选样与答案表](../reports/blind-service-key-v1.json) · [逐条复核](../reports/blind-service-qwen-v1.json)
+
+**两次定位。** 迁移首轮里，Agent 正确复述了十一天的草稿，Flash 给了满分，实际状态却是等待补参。现在单纯核对草稿会重新校验已存字段并签发新确认凭据。另一轮在确认接口已提交工单后仍建议用户再点一次确认。明确询问当前申请进度或点击确认后的办理状态时，系统直接读本人可见的工单。分别保留[迁移首轮](../reports/conflict-fact-transfer.json)、[工作区复测](../reports/conflict-fact-transfer-replay.json)、[导出提交后发现的确认状态误答](../reports/conflict-fact-transfer-release.json)和[确认问法修复后回放](../reports/conflict-fact-transfer-confirmed.json)。
+
+开发集的另一道题同时问 WinHTTP 检查命令和浏览器能连通的意义。两项依据在同一段的不同句子里。早期版本找到了手册，选择器的两个决策都无效，两问均未交付。现在按子问题选择具体句子并保存各自的字符区间，显示时仍保留整段适用条件。同一句重复入选仍然只能支持一个子问题。选择器给模型留出更长的输出预算，并在记录里区分超时、截断与无效选择。真实模型有波动，这些改动的独立贡献还需消融实验。[早期逐轮记录](../reports/conflict-fact-development-release.json) · [同段两问回归](../tests/test_fact_checks.py)
+
+复现时，从指定代码版本运行以下命令，输出文件须是新路径。在独立源码副本中，可追加 `--runtime-root <本地安装目录>` 读取已有服务配置、密钥及 E5 权重。裁判对照命令只读取已保存的结果。
+
+```powershell
+python -m tools.evaluate_flash_service --live --dataset evaluation/conflict_fact_development_v1.json --output reports/conflict-development-new.json
+python -m tools.evaluate_flash_service --live --dataset evaluation/conflict_fact_transfer_v1.json --output reports/conflict-transfer-new.json
+python -m tools.audit_fact_report reports/conflict-fact-baseline.json reports/conflict-fact-transfer.json
+python -m tools.blind_fact_review compare --packet evaluation/blind_service_packet_v1.json --key reports/blind-service-key-v1.json --report reports/blind-service-qwen-v1.json
+```
+
+### 四轮评测的逐版结果
+
+| 回放 | 执行通过轮数 | 同时通过执行与评分的轮数 | 整段综合通过 | 检索到原文的事实 | 答案局部匹配出处的事实 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+|[开发集首次](../reports/conflict-fact-baseline.json) | 16/24 | 14/24 | 2/6 | 3/8 | 3/8 |
+|[开发集工作区复测](../reports/conflict-fact-replay.json) | 20/24 | 19/24 | 3/6 | 6/8 | 4/8 |
+|[开发集提交 2af50c3](../reports/conflict-fact-development-release.json) | 22/24 | 21/24 | 4/6 | 7/8 | 5/8 |
+|[开发集最终提交 dcf979e](../reports/conflict-fact-development-final.json) | 24/24 | 23/24 | 5/6 | 8/8 | 8/8 |
+|[迁移集首次](../reports/conflict-fact-transfer.json) | 11/12 | 10/12 | 1/3 | 3/3 | 3/3 |
+|[迁移集工作区复测](../reports/conflict-fact-transfer-replay.json) | 12/12 | 12/12 | 3/3 | 3/3 | 3/3 |
+|[迁移集提交 2af50c3](../reports/conflict-fact-transfer-release.json) | 12/12 | 11/12 | 2/3 | 3/3 | 3/3 |
+|[迁移集提交 717c403](../reports/conflict-fact-transfer-confirmed.json) | 12/12 | 12/12 | 3/3 | 3/3 | 3/3 |
+|[迁移集最终提交 dcf979e](../reports/conflict-fact-transfer-final.json) | 12/12 | 12/12 | 3/3 | 3/3 | 3/3 |
+
+整段通过要求每一轮的执行断言、Flash 四项均分至少 0.75，以及该会话的最终业务断言全部成立。开发集与迁移集各自独立计数，重复回放没有增加独立题数。最终两份报告从同一 Git 提交导出的源码运行，使用本机开发虚拟环境和隔离的 PostgreSQL、Redis、Chroma；早期工作区记录还包含其他在研改动。最终开发集扣分的一轮发生在撤回 Python venv 手册之后。系统没有引用失效原文，但追问了客户端和错误信息，没有直接解释原页面当前无法引用。最终版本使用仓库锁定依赖跑完整测试，555 项通过、42 项跳过，另有 14 个子测试通过。开发机旧虚拟环境中的 5 项上传与静态文件测试曾失败。
