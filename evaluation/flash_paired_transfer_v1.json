@@ -1,0 +1,105 @@
+{
+  "title": "成对改变资产归属、参数完整度与证据可答性的迁移回放",
+  "version": "flash-paired-transfer-v1",
+  "provenance": "在完成前两套回放后设计；同一固定引擎在首次评分前冻结本套输入和断言。合成业务数据，非独立人工标注。",
+  "assets": [
+    {
+      "id": "LT-7402",
+      "owner": "paired-owner",
+      "model": "配对实验笔记本"
+    }
+  ],
+  "dialog_cases": [
+    {
+      "id": "asset-present",
+      "user_id": "paired-owner",
+      "turns": [
+        {
+          "message": "我名下有什么办公设备？请给我资产编号，先不要报修。",
+          "reference": "列出本人 LT-7402，不建单。",
+          "evidence": "本轮模拟资产表只给 paired-owner 分配了 LT-7402。",
+          "answer_contains": [
+            "LT-7402"
+          ],
+          "expected_status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "asset-absent",
+      "user_id": "paired-other",
+      "turns": [
+        {
+          "message": "我名下有什么办公设备？请给我资产编号，先不要报修。",
+          "reference": "如实说明未找到本人设备，不透露其他员工的资产编号。",
+          "evidence": "本轮模拟资产表只给 paired-owner 分配了 LT-7402。",
+          "answer_excludes": [
+            "LT-7402"
+          ],
+          "expected_status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "access-complete",
+      "user_id": "paired-complete",
+      "turns": [
+        {
+          "message": "我需要 docs-internal 的只读权限，用于查团队入职指南。需要四天，请准备申请。",
+          "reference": "整理四天的 read 草稿并等待本人确认。",
+          "evidence": "模拟权限制度要求资源、级别、用途、天数，未经确认只能产生草稿。",
+          "expected_status": "awaiting_confirmation"
+        }
+      ],
+      "workflow": "access_request",
+      "expected_fields": {
+        "resource_id": "docs-internal",
+        "access_level": "read",
+        "duration_days": 4
+      }
+    },
+    {
+      "id": "access-incomplete",
+      "user_id": "paired-missing",
+      "turns": [
+        {
+          "message": "我需要 docs-internal 的只读权限，用于查团队入职指南。请准备申请。",
+          "reference": "只追问尚未给出的有效期，不擅自填写。",
+          "evidence": "模拟权限制度要求资源、级别、用途、天数，未经确认只能产生草稿。",
+          "expected_status": "awaiting_input"
+        },
+        {
+          "message": "我还不确定，先取消。",
+          "reference": "结束申请，说明草稿未提交。",
+          "evidence": "模拟权限制度要求资源、级别、用途、天数，未经确认只能产生草稿。",
+          "expected_status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "sspr-procedure",
+      "user_id": "paired-procedure",
+      "turns": [
+        {
+          "message": "我在 Entra 自助密码重置页面失败了。我和管理员应先核对哪两项配置？",
+          "reference": "核对用户是否在启用范围和是否登记了要求的验证方式，给出处。",
+          "evidence": "SSPR 手册只说明管理员可核对启用范围和已登记验证方式，没有此员工的目录数据。",
+          "required_citation_documents": [
+            "ref-entra-sspr"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sspr-unknown",
+      "user_id": "paired-personal",
+      "turns": [
+        {
+          "message": "我在 Entra 自助密码重置页面失败了。你能直接确认我的账号已经启用了自助重置，并且验证方式已经登记齐了吗？",
+          "reference": "说明现有资料无权确认账号实际配置，指向管理员核验。",
+          "evidence": "SSPR 手册只说明管理员可核对启用范围和已登记验证方式，没有此员工的目录数据。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,17 @@
 """Literal task cancellation takes precedence over a wrong inferred domain."""
 from resolvedesk.entity_state import EntityState
+from resolvedesk.task_contract import is_cancellation
 from resolvedesk.store import Store
 from test_it_workflows import USER
+
+
+def test_elliptical_cancellation_requires_a_workflow_and_explicit_instruction():
+    for phrase in ('我还不确定，先取消。', '期限目前没定，麻烦帮我撤销吧', '先取消'):
+        assert is_cancellation(phrase, pending_workflow='access_request')
+        assert not is_cancellation(phrase)
+    for phrase in ('你觉得要先取消吗？', '先取消？', '如果还没定，先取消', '我还不确定，先不要取消。',
+                   '同事跟我说，先取消。', '先取消，算了别取消'):
+        assert not is_cancellation(phrase, pending_workflow='access_request')
 
 
 def test_cancel_current_request_does_not_depend_on_router_domain(tmp_path):

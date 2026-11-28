@@ -56,6 +56,7 @@ class Assertions(EvalInput):
 
 class DialogTurn(Assertions):
     message:str=Field(min_length=1,max_length=4000)
+    required_citation_documents:list[str]=Field(default_factory=list,max_length=30)
     reference:str=Field(default='',max_length=12000)
     evidence:str=Field(default='',max_length=20000)
 

@@ -29,7 +29,7 @@ class EntityState:
             if row and row["turn_seq"]==seq:return previous
             old=previous["entities"]
             from resolvedesk.task_contract import is_cancellation
-            cancelled=is_cancellation(message)
+            cancelled=is_cancellation(message, pending_workflow=(previous.get('task') or {}).get('workflow'))
             switches=list(re.finditer(r"(?:换个|新的?|另一个|另外一个)(?:问题|任务|设备|申请)",message))
             switched=any(not re.search(r'(?:不|不要|别|无需)$',message[max(0,match.start()-4):match.start()]) for match in switches)
             cancel_current=cancelled and not entities and not switched

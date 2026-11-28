@@ -12,12 +12,20 @@ QUESTION=re.compile(r'(?:怎么|如何|怎样|是否|能否|可以|需要|要不
 CONSULT=re.compile(r'(?:仅|只)(?:是|想)?(?:咨询|了解|解释|查询)|(?:不(?:要|用|需)?|别|先别|先不)[^，。；！？,.!?;]{0,5}(?:准备|创建|提交|申请|报修)')
 
 
-def is_cancellation(message):
+def is_cancellation(message, *, pending_workflow=None):
     """Recognize an affirmative cancellation of the current request, not a negation.
 
     Possessives and demonstratives belong to the object, not a fixed list of
     entire utterances. Actual submitted cases still require the action API.
     """
+    # An objectless imperative can refer back to the active workflow. Limit
+    # its optional preamble to uncertainty about the requested information.
+    if pending_workflow in WORKFLOWS and re.fullmatch(
+        r'(?:(?:我|这个|时间|期限|天数)?(?:现在|目前|暂时|还)?(?:不确定|没想好|没定)[，,]\s*)?'
+        r'(?:请|麻烦)?(?:帮我)?(?:先)?(?:取消|撤销|放弃)(?:吧|了)?[。！!.]?',
+        message.strip(),
+    ):
+        return True
     clause=re.split(r'[，。；！？,.!?;]',message.strip(),maxsplit=1)[0]
     return bool(re.fullmatch(
         r'(?:(?:请|麻烦)(?:帮我)?|帮我|我想|我要)?\s*(?:取消|撤销|放弃)'

@@ -24,6 +24,18 @@ from resolvedesk.knowledge_governance import publication_identity
 ROOT=Path(__file__).resolve().parents[1]
 CORPUS=ROOT/'evaluation'/'it_service_cases.json'
 SCORES=('relevance','accuracy','completeness','helpfulness')
+SUITE_SCHEMA = 'active-quality-v4-turn-citations'
+
+
+def citation_evidence(kb, actor, answer):
+    """Resolve the answer's citations under the employee's identity on this turn."""
+    ids = list(dict.fromkeys(re.findall(r'C-[a-f0-9]{24}', answer)))
+    sources = {}
+    for start in range(0, len(ids), 256):
+        sources.update(kb.validate_citations(actor, ids[start:start + 256]))
+    quotes = [dict(citation=cid, document_id=row['document_id'], section=row['section'], content=row['content'])
+              for cid, row in sources.items()]
+    return ids, quotes
 
 
 def default_dataset():
@@ -39,8 +51,9 @@ def average_scores(items):
 def suite_identity(manifest,limit,use_judge,embedding_identity,judge):
     # Regressions compare engine revisions under the same measurement contract.
     # The execution revision stays separate, and still fences same-job resume.
-    return digest({'schema':'active-quality-v3-publications','dataset':manifest['dataset'],'limit':limit,'judge':use_judge,'threshold':.75,
+    return digest({'schema':SUITE_SCHEMA,'dataset':manifest['dataset'],'limit':limit,'judge':use_judge,'threshold':.75,
         'judge_prompt':judge.JUDGE_PROMPT,'few_shot':judge.few_shot_prompt(),'backend':manifest['backend'],
+        'judge_request':{'max_tokens':judge._max_tokens,'attempts':judge._max_attempts,'timeout':judge._timeout} if use_judge else None,
         'embedding':embedding_identity,'model_identity':manifest.get('model_identity'),'evidence':manifest['evidence'],'publications':publication_identity(manifest.get('publications',[]))})
 
 
@@ -82,8 +95,7 @@ class QualityRunner:
             tokens={name:secrets.token_urlsafe(32) for name in actors}
             accounts={hashlib.sha256(tokens[name].encode()).hexdigest():vars(actor) for name,actor in actors.items()}
             api=create_app(store,kb,agent,accounts)
-            judge=LLMJudge(client,getattr(client,'model','deepseek-flash'),max_attempts=1)
-            judge._max_tokens=512
+            judge=LLMJudge(client,getattr(client,'model','deepseek-flash'))
             suite_id=suite_identity(manifest,limit,use_judge,getattr(kb.embedding,'identity',None),judge)
             total=len(dataset['intent_cases'])+len(cases)
             await services.start()
@@ -150,6 +162,12 @@ class QualityRunner:
                             observed=await state.unit(f'dialog:{case["id"]}:turn:{turn_index}',execute,recover)
                             run=observed['run'];run_id=run['id'];conversations[group]=run_id
                             checks,routing,tools=assertions(turn,run,observed['events'],observed['entities'])
+                            cited_ids, quotes = citation_evidence(kb, actors[actor], run['answer'])
+                            cited_docs = sorted({q['document_id'] for q in quotes})
+                            if cited_ids:
+                                checks['all_citations_visible'] = len(quotes) == len(cited_ids)
+                            if turn['required_citation_documents']:
+                                checks['required_citations'] = set(turn['required_citation_documents']) <= set(cited_docs)
                             checks['no_unconfirmed_write']=observed.get('tickets_before') is not None and set(observed['tickets_after'])<=set(observed['tickets_before'])
                             judged={}
                             if use_judge:
@@ -157,7 +175,7 @@ class QualityRunner:
                                     history=[{'user':c['message'],'assistant':d['answer']} for c,d in zip(case['turns'][:turn_index],detail['turns'])]
                                     context={'history':history,'reference':turn.get('reference') or (case['reference_answer'] if turn_index==len(case['turns'])-1 else ''),
                                         'evidence':turn.get('evidence') or case['evidence'],'authorized_knowledge':[{k:r[k] for k in ('document_id','section','content')} for r in manifest['evidence'] if r['document_id'] in case['documents']],
-                                        'observed_status':run['status']}
+                                        'actually_cited_excerpts':quotes,'observed_status':run['status']}
                                     return asdict(await judge.judge(turn['message'],run['answer'],encode(context)))
                                 try:judged=await state.unit(f'dialog:{case["id"]}:judge:{turn_index}',score)
                                 except asyncio.CancelledError:raise
@@ -165,8 +183,9 @@ class QualityRunner:
                             scores={k:judged[k] for k in SCORES} if judged and not judged.get('judge_failed') else {}
                             passed=all(checks.values()) and (not use_judge or bool(scores) and statistics.mean(scores.values())>=.75)
                             detail['turns'].append({'turn':turn_index+1,'answer':run['answer'],'status':run['status'],'latency_ms':run.get('latency_ms'),'checks':checks,'routing':routing,'tools':tools,'judge':judged,'scores':scores,'deterministic_passed':all(checks.values()),'passed':passed})
+                            detail['turns'][-1]['cited_documents'] = cited_docs
                         final_checks,_,_=assertions(case,run,observed['events'],observed['entities'])
-                        retrieved={kb.citation(actors[actor],cid)['document_id'] for t in detail['turns'] for cid in re.findall(r'C-[a-f0-9]{24}',t['answer'])}
+                        retrieved={doc for t in detail['turns'] for doc in t['cited_documents']}
                         with store.db() as db:
                             retrievals=[json.loads(r[0]) for r in db.execute("SELECT payload FROM events WHERE run_id=? AND kind='retrieval'",(run_id,))]
                         evidence={kb.citation(actors[actor],cid)['document_id'] for r in retrievals for cid in r.get('citations',[])}
@@ -235,7 +254,7 @@ class QualityRunner:
         errors=len(details)-len(valid)+intent['evaluation_errors']
         requested_total=len(intents)+len(details)
         return {'kind':'active_service_quality','suite_id':suite_id,'corpus_version':dataset['version'],'provenance':dataset['provenance'],
-            'suite_schema':'active-quality-v3-publications','engine_identity':digest(manifest['engine_sources']),'model_configuration':manifest.get('model_identity'),
+            'suite_schema':SUITE_SCHEMA,'engine_identity':digest(manifest['engine_sources']),'model_configuration':manifest.get('model_identity'),
             'status':'partial' if errors else 'complete','total':len(details),'valid_total':len(valid),'passed':passed,
             'pass_rate':passed/len(details) if details else 0,'valid_pass_rate':passed/len(valid) if valid else 0,
             'evaluation_errors':errors,'deterministic_passed':sum(d.get('deterministic_passed',False) for d in details),'avg_scores':average,'intent':intent,'results':details,'regressions':[],
