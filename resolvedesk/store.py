@@ -87,6 +87,8 @@ class Store:
             """)
             for column, declaration in (("execution_owner","TEXT"),("execution_epoch","INTEGER NOT NULL DEFAULT 0"),("lease_until","DOUBLE PRECISION NOT NULL DEFAULT 0")):
                 if not db.has_column("runs",column): db.execute("ALTER TABLE runs ADD COLUMN "+column+" "+declaration)
+            if not db.has_column("runs", "deleted_at"):
+                db.execute("ALTER TABLE runs ADD COLUMN deleted_at DOUBLE PRECISION")
             from resolvedesk.business import initialize
             initialize(db)
             from resolvedesk.metrics import initialize as initialize_metrics
@@ -116,11 +118,11 @@ class Store:
                    (run_id, kind, encode(scrub(payload)), time.time()))
 
     @staticmethod
-    def _run(db, principal, run_id):
+    def _run(db, principal, run_id, *, include_deleted=False):
         # Runs and confirmations always belong to the requester, even for support staff.
         row = db.execute(db.locked("SELECT * FROM runs WHERE id=? AND tenant=? AND owner=?"),
                          (run_id, principal.tenant, principal.user)).fetchone()
-        if row is None:
+        if row is None or (row["deleted_at"] is not None and not include_deleted):
             raise KeyError("Run not found")
         token = _execution.get()
         if token and token.run_id == run_id and db.write and row["status"] == "running":
@@ -132,7 +134,7 @@ class Store:
     def _public(row):
         item = dict(row)
         item["draft"] = json.loads(item["draft"]) if item["draft"] else None
-        for key in ("execution_owner","execution_epoch","lease_until"): item.pop(key,None)
+        for key in ("execution_owner","execution_epoch","lease_until","deleted_at"): item.pop(key,None)
         if item["status"] != "awaiting_confirmation":
             item.pop("approval", None)
         return item
@@ -173,6 +175,8 @@ class Store:
             if not inserted.rowcount:
                 row = db.execute("SELECT * FROM runs WHERE tenant=? AND owner=? AND request_key=?",
                              (p.tenant, p.user, request_key)).fetchone()
+                if row["deleted_at"] is not None:
+                    raise ReceiptExpired("Conversation was deleted; start a new conversation")
                 if row["message"] != message:
                     raise Conflict("Idempotency key already used with a different message")
                 return self._turn(db,p,row["id"],request_key), False
@@ -202,8 +206,15 @@ class Store:
     def events(self, p, run_id, after=0):
         with self.db() as db:
             self._run(db, p, run_id)
-            return [dict(row, payload=json.loads(row["payload"])) for row in db.execute(
+            return [self.public_event(row) for row in db.execute(
                 "SELECT * FROM events WHERE run_id=? AND seq>? ORDER BY seq LIMIT 200", (run_id, after))]
+
+    @staticmethod
+    def public_event(row):
+        # Keep legacy SSE cursors valid without replaying unverified model text.
+        if row["kind"] == "answer_delta":
+            return dict(row, kind="model_generating", payload={})
+        return dict(row, payload=json.loads(row["payload"]))
 
     def event(self, p, run_id, kind, payload):
         with self.db(True) as db:
@@ -276,10 +287,15 @@ class Store:
             self._event(db, run_id, status, {"answer": answer, "error": error})
             self._receipt(db,self._run(db,p,run_id))
 
-    def history(self, p, run_id):
+    def history(self, p, run_id, *, through=None):
         with self.db() as db:
             self._run(db, p, run_id)
-            rows = db.execute("SELECT role,content FROM messages WHERE run_id=? ORDER BY seq DESC LIMIT 12", (run_id,)).fetchall()
+            sql = "SELECT role,content FROM messages WHERE run_id=?"
+            params = [run_id]
+            if through is not None:
+                sql += " AND seq<=?"
+                params.append(through)
+            rows = db.execute(sql + " ORDER BY seq DESC LIMIT 12", params).fetchall()
             return [dict(row) for row in reversed(rows)]
 
     def latest_user_seq(self,p,run_id):
@@ -303,7 +319,16 @@ class Store:
 
     def list_runs(self,p):
         with self.db() as db:
-            return [self._public(row) for row in db.execute("SELECT * FROM runs WHERE tenant=? AND owner=? ORDER BY updated DESC LIMIT 100",(p.tenant,p.user))]
+            return [self._public(row) for row in db.execute("SELECT * FROM runs WHERE tenant=? AND owner=? AND deleted_at IS NULL ORDER BY updated DESC LIMIT 100",(p.tenant,p.user))]
+
+    def delete_run(self, p, run_id):
+        with self.db(True) as db:
+            row = self._run(db, p, run_id, include_deleted=True)
+            if row["deleted_at"] is not None:
+                return
+            if row["status"] in {"queued", "running"}:
+                raise Conflict("请先暂停正在处理的对话，再删除")
+            db.execute("UPDATE runs SET deleted_at=? WHERE id=?", (db.now(), run_id))
 
     def reply(self, p, run_id, message, request_key=None):
         request_key = request_key or "internal-"+uuid.uuid4().hex
@@ -463,4 +488,4 @@ class Store:
             return [dict(row) for row in db.execute("""SELECT f.run_id,r.message AS question,r.answer,
                 f.rating,f.note FROM feedback f JOIN runs r ON f.run_id=r.id
                 WHERE f.tenant=? AND f.owner=? AND r.tenant=f.tenant AND r.owner=f.owner
-                AND f.rating='bad' ORDER BY f.created DESC LIMIT 100""", (p.tenant,p.user))]
+                AND r.deleted_at IS NULL AND f.rating='bad' ORDER BY f.created DESC LIMIT 100""", (p.tenant,p.user))]

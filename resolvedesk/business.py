@@ -16,6 +16,14 @@ LICENSES = [
     {"product": "VS Code", "available_seats": None, "approval": "按软件白名单安装；商业插件另行申请"},
 ]
 
+CATALOG_SECTIONS = ("resources", "licenses", "my_assets", "my_grants")
+CATALOG_INPUT = {
+    "section": {"type": "string", "enum": list(CATALOG_SECTIONS)},
+    "offset": {"type": "integer", "minimum": 0},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 25},
+    "version": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+}
+
 
 def initialize(db):
     from resolvedesk.licenses import initialize as initialize_licenses
@@ -46,7 +54,7 @@ def effective_grants(db,tenant,owner):
     for resource in sorted({r['resource'] for r in rows}):
         candidates=[r for r in rows if r['resource']==resource]
         level='write' if any(r['level']=='write' for r in candidates) else 'read'
-        chosen=max((r for r in candidates if r['level']==level),key=lambda r:r['expires'])
+        chosen=max((r for r in candidates if r['level']==level),key=lambda r:(r['expires'],r['ticket_id']))
         result.append({'resource':resource,'level':level,'expires':chosen['expires'],'source_ticket':chosen['ticket_id']})
     return result
 
@@ -118,10 +126,57 @@ class BusinessService:
         from resolvedesk.licenses import catalog
         with self.store.db() as db:
             license_catalog=catalog(db,p)
-            assets = [dict(r) for r in db.execute("SELECT * FROM desk_assets WHERE tenant=? AND owner=?", (p.tenant, p.user))]
+            assets = [dict(r) for r in db.execute("SELECT * FROM desk_assets WHERE tenant=? AND owner=? ORDER BY id", (p.tenant, p.user))]
             grants = effective_grants(db,p.tenant,p.user)
         return {"simulation": True, "notice": "模拟企业制度和本地业务系统，不会更改真实账号或设备。",
                 "resources": RESOURCES, "licenses": [license_catalog]+[entry for entry in LICENSES if entry['product']!=license_catalog['product']], "my_assets": assets, "my_grants": grants}
+
+    def read_catalog(self, p, *, section=None, offset=0, limit=10, version=None):
+        """Keep the original small catalog and offer scoped pages for larger catalogs."""
+        from resolvedesk.working_set import PAGE_BYTES, byte_length
+        catalog = self.context(p)
+        if section is None:
+            if offset or version is not None:
+                raise ValueError("分页请指定目录分区。")
+            if byte_length(encode(encode(catalog))) <= PAGE_BYTES:
+                return catalog
+            return {
+                "simulation": True, "notice": catalog["notice"],
+                "sections": {key: {"total": len(catalog[key]), "version": digest(catalog[key])[:16]}
+                             for key in CATALOG_SECTIONS},
+                "detail": "请指定 section 读取对应目录，继续分页时一并传入 version。",
+            }
+        rows = catalog[section]
+        current_version = digest(rows)[:16]
+        if (offset and version is None) or (version is not None and version != current_version):
+            raise ValueError("目录版本已变化或缺失，请从第一页重新读取。")
+        if not 0 <= offset <= len(rows):
+            raise ValueError("目录偏移越界。")
+        entries = sorted(rows.items()) if isinstance(rows, dict) else rows
+        end = min(offset + limit, len(entries))
+        items = entries[offset:end]
+        return {
+            "simulation": True, "notice": catalog["notice"], "section": section, "offset": offset,
+            "version": current_version, "total": len(rows), "next_offset": end if end < len(rows) else None,
+            "items": dict(items) if isinstance(rows, dict) else items,
+        }
+
+    @staticmethod
+    def intake_options(catalog, workflow):
+        if workflow == "access_request":
+            level_names = {"read": "只读", "write": "读写"}
+            resources = [f"- **{item['name']}**（{resource_id}）："
+                         + " / ".join(level_names.get(level, level) for level in item["levels"])
+                         + f"，最长 {item['max_days']} 天。"
+                         for resource_id, item in catalog["resources"].items()]
+            return "\n\n**可申请资源（模拟目录）**\n" + "\n".join(resources) if resources else ""
+        if workflow == "device_repair":
+            assets = [f"- **{asset['model']}**（{asset['id']}）" for asset in catalog["my_assets"] if asset["status"] == "available"]
+            return "\n\n**可报修的本人设备（模拟资产）**\n" + "\n".join(assets) if assets else ""
+        if workflow == "license_request":
+            seats = [f"- **{item['product']}**：当前可用 {item['available_seats']} 席。" for item in catalog["licenses"] if item["available_seats"] is not None]
+            return "\n\n**软件授权（模拟席位）**\n" + "\n".join(seats) if seats else ""
+        return ""
 
     @staticmethod
     def validate(db, p, fields):

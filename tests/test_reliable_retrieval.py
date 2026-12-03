@@ -213,7 +213,8 @@ async def test_acl_or_content_change_during_generation_blocks_stale_final_and_ne
         await agent.execute(USER,run['id'])
         final=store.get_run(USER,run['id'])
         deltas=[e['payload']['text'] for e in store.events(USER,run['id']) if e['kind']=='answer_delta']
-        assert len(deltas)==1 and all('REVOKED_MUST_NOT_BE_SENT' not in d for d in deltas)
+        assert deltas == []
+        assert any(e['kind']=='model_generating' for e in store.events(USER,run['id']))
         assert final['status']=='failed' and source['citation'] not in final['answer']
     finally:await agent.close()
 

@@ -1,0 +1,718 @@
+{
+  "suite": "conflict_fact_transfer_v1",
+  "id": "diagnostic-transfer",
+  "condition": "natural",
+  "result": {
+    "test_id": "diagnostic-transfer",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.9,
+      "helpfulness": 0.9
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+        "status": "completed",
+        "latency_ms": 6068.099,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6414552746853235,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "这是关于TCP与UDP协议差异的概念性网络咨询，并非现有细粒度标签中的故障处理、账号、设备、许可或工单诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05876462278202808,
+                "account_unlock": 0.055171743839264216,
+                "asset_lookup": 0.06634507157652078,
+                "device_hazard": 0.05561887942930088,
+                "device_policy": 0.048073891423723376,
+                "device_repair": 0.05992815870336594,
+                "dns_failure": 0.0659014130594791,
+                "endpoint_failure": 0.055502930789911475,
+                "greeting": 0.07891593015843176,
+                "human_handoff": 0.06739835847715028,
+                "license_request": 0.057191559999634135,
+                "software_activation": 0.05943171171019977,
+                "software_install": 0.07272808816132836,
+                "ticket_status": 0.05143738991977916,
+                "unknown": 0.07727637342661775,
+                "vpn_failure": 0.07031387654326497
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "这是关于TCP与UDP协议差异的概念性网络咨询，并非现有细粒度标签中的故障处理、账号、设备、许可或工单诉求。",
+              "scores": {
+                "unknown": 0.78
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-tcp-connect"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+                "citation": "C-861ca16a1464d4c75ef33fb9",
+                "document_id": "ref-tcp-connect",
+                "end": 93,
+                "start": 72
+              }
+            ],
+            "grounded": true,
+            "id": "tcp-udp",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+                "citation": "C-861ca16a1464d4c75ef33fb9",
+                "document_id": "ref-tcp-connect",
+                "end": 93,
+                "start": 72
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+        "status": "completed",
+        "latency_ms": 8822.154,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5254779558727948,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "询问 Test-NetConnection 的 TCP 端口结果能否证明业务登录成功，属网络诊断解释；无匹配细粒度标签。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06413725314288057,
+                "account_unlock": 0.0705161418700956,
+                "asset_lookup": 0.07356587733460243,
+                "device_hazard": 0.045073359396943916,
+                "device_policy": 0.05730064945740522,
+                "device_repair": 0.06119711524279414,
+                "dns_failure": 0.07573424384441646,
+                "endpoint_failure": 0.0508993916963313,
+                "greeting": 0.059500745216934284,
+                "human_handoff": 0.07126852504131624,
+                "license_request": 0.06343647447256813,
+                "software_activation": 0.060794996535240224,
+                "software_install": 0.06170438136914618,
+                "ticket_status": 0.06004245840434821,
+                "unknown": 0.05738977936397374,
+                "vpn_failure": 0.06743860761100333
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问 Test-NetConnection 的 TCP 端口结果能否证明业务登录成功，属网络诊断解释；无匹配细粒度标签。",
+              "scores": {
+                "unknown": 0.62
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-tcp-connect"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+                "citation": "C-861ca16a1464d4c75ef33fb9",
+                "document_id": "ref-tcp-connect",
+                "end": 105,
+                "start": 94
+              }
+            ],
+            "grounded": true,
+            "id": "tcp-login",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+                "citation": "C-861ca16a1464d4c75ef33fb9",
+                "document_id": "ref-tcp-connect",
+                "end": 105,
+                "start": 94
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      },
+      {
+        "turn": 3,
+        "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+        "status": "completed",
+        "latency_ms": 9006.33,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5163696838439861,
+          "domains": [
+            "network_endpoint"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "access_level": [
+                "read"
+              ]
+            },
+            "reset": true,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 5,
+                "values": [
+                  "read"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 5,
+              "workflow": null
+            },
+            "task_epoch": 1,
+            "turn_seq": 5
+          },
+          "fine_intent": "endpoint_failure",
+          "intent": "network_endpoint",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "询问Windows WinHTTP代理设置核对的只读命令，属网络端点配置与终端网络排查；现有标签无专门命令咨询，归入终端网络故障排查类。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06852352524083259,
+                "account_unlock": 0.06097838710873391,
+                "asset_lookup": 0.07963729370135672,
+                "device_hazard": 0.053798836496820844,
+                "device_policy": 0.055867108843346544,
+                "device_repair": 0.05195227505314784,
+                "dns_failure": 0.05807809705516474,
+                "endpoint_failure": 0.06184841921993045,
+                "greeting": 0.07665743936355705,
+                "human_handoff": 0.062170007740681675,
+                "license_request": 0.052982033254876465,
+                "software_activation": 0.05826247484281281,
+                "software_install": 0.07179109954981934,
+                "ticket_status": 0.05288389861588272,
+                "unknown": 0.06450096126768372,
+                "vpn_failure": 0.0700681426453526
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问Windows WinHTTP代理设置核对的只读命令，属网络端点配置与终端网络排查；现有标签无专门命令咨询，归入终端网络故障排查类。",
+              "scores": {
+                "endpoint_failure": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-winhttp-proxy"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+                "citation": "C-26be67f0a094e2fd9cd10643",
+                "document_id": "ref-winhttp-proxy",
+                "end": 64,
+                "start": 25
+              }
+            ],
+            "grounded": true,
+            "id": "proxy-command",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+                "citation": "C-26be67f0a094e2fd9cd10643",
+                "document_id": "ref-winhttp-proxy",
+                "end": 64,
+                "start": 25
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      },
+      {
+        "turn": 4,
+        "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+        "status": "awaiting_input",
+        "latency_ms": 4292.05,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_excludes": true,
+          "draft_absent": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5995711391032315,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "access_level": [
+                "read"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 5,
+                "values": [
+                  "read"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 5,
+              "workflow": null
+            },
+            "task_epoch": 1,
+            "turn_seq": 7
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "用户询问本机代理端口，属于网络配置查询；现有标签无对应项，且并非VPN/DNS故障、应用崩溃或安装故障，因此返回unknown。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05507772326631261,
+                "account_unlock": 0.06024910910877993,
+                "asset_lookup": 0.07505624001481065,
+                "device_hazard": 0.055893254528522125,
+                "device_policy": 0.06486526062268823,
+                "device_repair": 0.0658751518653691,
+                "dns_failure": 0.06693831021898547,
+                "endpoint_failure": 0.06511939547852282,
+                "greeting": 0.06617300006298324,
+                "human_handoff": 0.06426481240110692,
+                "license_request": 0.04744979085960754,
+                "software_activation": 0.05638864636468952,
+                "software_install": 0.05423247186479579,
+                "ticket_status": 0.05301155076690915,
+                "unknown": 0.07785569551615663,
+                "vpn_failure": 0.0715495870597603
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问本机代理端口，属于网络配置查询；现有标签无对应项，且并非VPN/DNS故障、应用崩溃或安装故障，因此返回unknown。",
+              "scores": {
+                "unknown": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.6,
+          "helpfulness": 0.7,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.6,
+          "helpfulness": 0.7
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "live_network_observation_required"
+        ]
+      }
+    ],
+    "run_id": "4782f6db2dc04f01af459436103a3bad",
+    "answer": "我无法读取这台设备或企业现网的代理地址或端口。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "devices",
+      "endpoint",
+      "ref-entra-signin",
+      "ref-idea-proxy",
+      "ref-nslookup",
+      "ref-tcp-connect",
+      "ref-winhttp-proxy",
+      "software_seat_lifecycle",
+      "vpn"
+    ],
+    "cited_documents": [
+      "ref-tcp-connect",
+      "ref-winhttp-proxy"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed",
+      "completed",
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "e49c18eecfb7",
+    "completed_calls": 12,
+    "failed_or_cancelled_calls": 10,
+    "usage_unavailable_calls": 1,
+    "cache_read_unavailable_calls": 1,
+    "cache_write_unavailable_calls": 1,
+    "input_tokens": 3816,
+    "output_tokens": 9739,
+    "cache_read_input_tokens": 11520,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 15336
+  }
+}

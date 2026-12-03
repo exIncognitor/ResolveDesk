@@ -10,11 +10,12 @@ from urllib.parse import urlsplit
 
 from cryptography.fernet import Fernet
 
-from core.model_client import ModelClient, model_identity
+from core.model_client import ModelClient, model_identity, token_usage, validated_context_window
 from resolvedesk.identity import IdentityService
 from resolvedesk.store import Conflict, encode
 
 MODEL_TABLES = {'model_profiles', 'model_tenants', 'model_usage'}
+PRICE_FIELDS = ('input', 'output', 'cached_input', 'cache_write_input')
 
 
 def validated_profile(value):
@@ -32,14 +33,40 @@ def validated_profile(value):
         raise ValueError('模型服务域名未加入服务端允许清单')
     if value['currency'] not in {'CNY','USD'}: raise ValueError('费用币种仅支持CNY或USD')
     prices = {}
-    for name in ('input','output','cached_input'):
+    for name in PRICE_FIELDS:
         raw = value.get('prices',{}).get(name)
         try:
             number = Decimal(str(raw)) if raw not in {None,''} else None
             if number is not None and (not number.is_finite() or not 0 <= number <= 100000): raise ValueError()
         except (InvalidOperation, ValueError): raise ValueError('单价需为有效非负数，单位为每百万Token') from None
         prices[name] = str(number) if number is not None else None
-    return dict(value, model=value['model'].strip(),base_url=value['base_url'].rstrip('/'),prices=prices)
+    return dict(value, model=value['model'].strip(),base_url=value['base_url'].rstrip('/'),prices=prices,
+                context_window_tokens=validated_context_window(value.get('context_window_tokens')))
+
+
+def _cost_estimate(counts, protocol, prices):
+    inputs, outputs, read, write, _ = counts
+    if inputs is None or outputs is None:
+        return None
+    if protocol == 'anthropic':
+        if read is None or write is None:
+            return None
+        uncached = inputs
+    else:
+        if read is None and inputs:
+            return None
+        read = read or 0
+        if write is None and inputs > read and prices.get('cache_write_input') is not None:
+            return None
+        # The base Chat Completions prompt counter includes cache usage. Without
+        # a separate write rate, the remaining prompt tokens use the input rate.
+        write = write or 0
+        uncached = inputs - read - write
+    amounts = dict(zip(PRICE_FIELDS, (uncached, outputs, read, write)))
+    if any(amount and prices.get(key) is None for key,amount in amounts.items()):
+        return None
+    return str(sum((Decimal(amount)*Decimal(prices[key]) for key,amount in amounts.items() if amount),
+                   Decimal(0))/Decimal(1000000))
 
 
 class ModelRegistry:
@@ -53,19 +80,29 @@ class ModelRegistry:
         with store.database.schema_transaction() as db:
             db.executescript('''
                 CREATE TABLE IF NOT EXISTS model_profiles(id TEXT PRIMARY KEY,tenant TEXT,name TEXT,protocol TEXT,
-                    model TEXT,base_url TEXT,key_cipher TEXT,currency TEXT,prices TEXT,revision INTEGER,created REAL,updated REAL);
+                    model TEXT,base_url TEXT,key_cipher TEXT,currency TEXT,prices TEXT,revision INTEGER,created REAL,updated REAL,
+                    context_window_tokens INTEGER);
                 CREATE INDEX IF NOT EXISTS model_profile_tenant ON model_profiles(tenant,created);
                 CREATE TABLE IF NOT EXISTS model_tenants(tenant TEXT PRIMARY KEY,active_profile TEXT,revision INTEGER);
                 CREATE TABLE IF NOT EXISTS model_usage(id TEXT PRIMARY KEY,tenant TEXT,owner TEXT,context TEXT,profile_id TEXT,
                     profile_revision INTEGER,model TEXT,currency TEXT,status TEXT,input_tokens INTEGER,output_tokens INTEGER,
-                    cached_tokens INTEGER,estimated_cost TEXT,prices TEXT,created REAL,finished REAL);
+                    cached_tokens INTEGER,estimated_cost TEXT,prices TEXT,created REAL,finished REAL,
+                    cache_write_tokens INTEGER,total_input_tokens BIGINT,token_accounting_version INTEGER);
                 CREATE INDEX IF NOT EXISTS model_usage_tenant ON model_usage(tenant,created);
             ''')
+            for table,column,declaration in (
+                ('model_profiles','context_window_tokens','INTEGER'),
+                ('model_usage','cache_write_tokens','INTEGER'),
+                ('model_usage','total_input_tokens','BIGINT'),
+                ('model_usage','token_accounting_version','INTEGER'),
+            ):
+                if not db.has_column(table,column):
+                    db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {declaration}')
 
     def _default(self):
         client = ModelClient()
         return {'id':'environment','revision':0,'name':'环境默认模型',**client.describe(),'key':client._key,
-                'currency':'CNY','prices':{'input':None,'output':None,'cached_input':None}}
+                'currency':'CNY','prices':dict.fromkeys(PRICE_FIELDS)}
 
     def active(self, p):
         with self.store.db() as db:
@@ -76,7 +113,10 @@ class ModelRegistry:
 
     @staticmethod
     def public(profile):
-        return {key:profile[key] for key in ('id','name','protocol','model','base_url','currency','prices','revision')} | {'configured':bool(profile.get('key') or profile.get('key_cipher'))}
+        return {key:profile[key] for key in ('id','name','protocol','model','base_url','currency','revision','context_window_tokens')} | {
+            'prices':{key:profile['prices'].get(key) for key in PRICE_FIELDS},
+            'configured':bool(profile.get('key') or profile.get('key_cipher')),
+        }
 
     def describe(self,p):
         return self.public(self.active(p))
@@ -87,10 +127,12 @@ class ModelRegistry:
             rows = [dict(row,prices=json.loads(row['prices'])) for row in db.execute('SELECT * FROM model_profiles WHERE tenant=? ORDER BY created',(p.tenant,))]
         active = self.active(p)
         return {'active':self.public(active),'profiles':[self.public(self._default())]+[self.public(row) for row in rows],
-                'pricing_note':'按每次调用时保存的单价和供应商返回的Token估算，不代表供应商账单或余额；未配置单价或缺少usage时不计为零。'}
+                'pricing_note':'费用按调用时的单价和供应商返回的Token估算。产生用量的项目缺少单价或用量口径不完整时，费用记为未知。'}
 
     def save(self,p,value,profile_id=None,revision=None):
         if p.role != 'support': raise PermissionError()
+        window_supplied = 'context_window_tokens' in value
+        write_price_supplied = 'cache_write_input' in value.get('prices', {})
         value = validated_profile(value)
         key = (value.get('api_key') or '').strip()
         if any(c.isspace() for c in key): raise ValueError('API Key不能包含空白字符')
@@ -105,10 +147,17 @@ class ModelRegistry:
             if not cipher: raise ValueError('首次保存请填写模型API Key')
             identity = profile_id or secrets.token_hex(16)
             rev = row['revision']+1 if row else 1
-            db.execute('''INSERT INTO model_profiles VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+            same_transport = row and all(row[name] == value[name] for name in ('protocol','base_url','model'))
+            window = row['context_window_tokens'] if same_transport and not window_supplied else value['context_window_tokens']
+            if same_transport and not write_price_supplied:
+                value['prices']['cache_write_input'] = json.loads(row['prices']).get('cache_write_input')
+            db.execute('''INSERT INTO model_profiles(id,tenant,name,protocol,model,base_url,key_cipher,currency,prices,revision,
+                created,updated,context_window_tokens) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
                 name=excluded.name,protocol=excluded.protocol,model=excluded.model,base_url=excluded.base_url,key_cipher=excluded.key_cipher,
-                currency=excluded.currency,prices=excluded.prices,revision=excluded.revision,updated=excluded.updated''',
-                (identity,p.tenant,value['name'],value['protocol'],value['model'],value['base_url'],cipher,value['currency'],encode(value['prices']),rev,db.now(),db.now()))
+                currency=excluded.currency,prices=excluded.prices,revision=excluded.revision,updated=excluded.updated,
+                context_window_tokens=excluded.context_window_tokens''',
+                (identity,p.tenant,value['name'],value['protocol'],value['model'],value['base_url'],cipher,value['currency'],
+                 encode(value['prices']),rev,db.now(),db.now(),window))
             IdentityService.audit(db,p,'model.update' if row else 'model.create',identity,{'model':value['model'],'revision':rev})
         return {'id':identity,'revision':rev}
 
@@ -132,7 +181,10 @@ class ModelRegistry:
     def for_actor(self,p,context):
         profile = self.active(p)
         observer = UsageRecorder(self.store,p,context,profile,getattr(self,'identity',None))
-        return ModelClient(protocol=profile['protocol'],model=profile['model'],base_url=profile['base_url'],api_key=profile['key'],usage_observer=observer,timeout=25)
+        return ModelClient(protocol=profile['protocol'],model=profile['model'],base_url=profile['base_url'],
+                           api_key=profile['key'],usage_observer=observer,timeout=25,
+                           context_window_tokens=profile['context_window_tokens'],
+                           profile_revision=(profile['id'], profile['revision']))
 
     def usage(self,p,days=30):
         if p.role != 'support': raise PermissionError()
@@ -144,11 +196,22 @@ class ModelRegistry:
         for row in rows:
             if row['estimated_cost'] is not None:
                 currencies[row['currency']] = str(Decimal(currencies.get(row['currency'],'0'))+Decimal(row['estimated_cost']))
+        cache_read_missing = sum(row['cached_tokens'] is None or (
+            row['token_accounting_version'] is None and row['cached_tokens'] == 0
+        ) for row in rows)
         return {'days':days,'calls':total,'observed_calls':len(rows),'truncated':total>len(rows),
                 'estimated_costs':currencies,'unknown_cost_calls':sum(row['estimated_cost'] is None for row in rows),
+                'usage_unavailable_calls':sum(row['input_tokens'] is None or row['output_tokens'] is None for row in rows),
+                'legacy_usage_calls':sum(row['token_accounting_version'] is None for row in rows),
+                'cache_read_unavailable_calls':cache_read_missing,
+                'cache_write_unavailable_calls':sum(row['cache_write_tokens'] is None for row in rows),
                 'input_tokens':sum(row['input_tokens'] or 0 for row in rows),'output_tokens':sum(row['output_tokens'] or 0 for row in rows),
-                'cached_tokens':sum(row['cached_tokens'] or 0 for row in rows),'recent':[{k:v for k,v in row.items() if k!='prices'} for row in rows[:100]],
-                'note':'持久化调用记录；费用为估算，不是供应商账单。缺失usage、失败或未配置单价的调用费用未知。最多汇总最近10000条，超出时明确标记截断。'}
+                'total_input_tokens':sum(row['total_input_tokens'] or 0 for row in rows),
+                'total_input_unavailable_calls':sum(row['total_input_tokens'] is None for row in rows),
+                'cached_tokens':sum(row['cached_tokens'] or 0 for row in rows),
+                'cache_write_tokens':sum(row['cache_write_tokens'] or 0 for row in rows),
+                'recent':[{k:v for k,v in row.items() if k!='prices'} for row in rows[:100]],
+                'note':'费用按已记录用量估算，部分失败调用也可能有用量。Token 合计仅含已观测项目。历史费用保留原估算；旧记录中缓存读取为零时无法区分未上报。最多汇总最近10000条。'}
 
 
 class UsageRecorder:
@@ -162,24 +225,24 @@ class UsageRecorder:
             if not account or not account['enabled']: raise PermissionError('账号已停用，不能继续调用模型')
         identity = secrets.token_hex(16)
         with self.store.db(True) as db:
-            db.execute('INSERT INTO model_usage VALUES(?,?,?,?,?,?,?,?,?,NULL,NULL,NULL,NULL,?,?,NULL)',
-                       (identity,self.p.tenant,self.p.user,self.context,self.profile['id'],self.profile['revision'],self.profile['model'],self.profile['currency'],'started',encode(self.profile['prices']),db.now()))
+            db.execute('''INSERT INTO model_usage(id,tenant,owner,context,profile_id,profile_revision,model,currency,status,
+                prices,created,token_accounting_version) VALUES(?,?,?,?,?,?,?,?,?,?,?,1)''',
+                (identity,self.p.tenant,self.p.user,self.context,self.profile['id'],self.profile['revision'],
+                 self.profile['model'],self.profile['currency'],'started',encode(self.profile['prices']),db.now()))
         return identity
 
-    def finish(self,identity,response=None):
-        usage = getattr(response,'usage',None)
-        inputs,outputs = getattr(usage,'input_tokens',None),getattr(usage,'output_tokens',None)
-        cached = getattr(usage,'cache_read_input_tokens',0) or 0
-        valid = all(type(n) is int and n>=0 for n in (inputs,outputs,cached))
-        cost = None
-        prices = self.profile['prices']
-        if valid and not getattr(usage,'cache_creation_input_tokens',0) and all(prices.get(k) is not None for k in ('input','output','cached_input')):
-            # Anthropic input excludes cache hits; OpenAI prompt_tokens includes them.
-            uncached = max(0,inputs-cached) if self.profile['protocol']=='openai' else inputs
-            cost = str((Decimal(uncached)*Decimal(prices['input'])+Decimal(outputs)*Decimal(prices['output'])+Decimal(cached)*Decimal(prices['cached_input']))/Decimal(1000000))
+    def finish(self,identity,response=None,*,usage=None,failed=None):
+        if response is not None:
+            usage = response.usage
+        if failed is None:
+            failed = response is None and usage is None
+        counts = token_usage(usage,self.profile['protocol'])
+        cost = (_cost_estimate(counts,self.profile['protocol'],self.profile['prices'])
+                if getattr(usage,'cache_breakdown_valid',True) else None)
         with self.store.db(True) as db:
-            db.execute('UPDATE model_usage SET status=?,input_tokens=?,output_tokens=?,cached_tokens=?,estimated_cost=?,finished=? WHERE id=?',
-                       ('completed' if response is not None else 'failed',inputs if valid else None,outputs if valid else None,cached if valid else None,cost,db.now(),identity))
+            db.execute('''UPDATE model_usage SET status=?,input_tokens=?,output_tokens=?,cached_tokens=?,cache_write_tokens=?,
+                total_input_tokens=?,estimated_cost=?,finished=? WHERE id=? AND tenant=? AND status='started' ''',
+                ('failed' if failed else 'completed',*counts,cost,db.now(),identity,self.p.tenant))
 
 
 class ManagedModelClient:
@@ -195,6 +258,14 @@ class ManagedModelClient:
     def _current(self): return self._bound.get() or ModelClient()
 
     def model_identity(self): return model_identity(self._current())
+
+    @property
+    def profile_revision(self):
+        return getattr(self._bound.get(), "profile_revision", None)
+
+    @property
+    def context_window_tokens(self):
+        return self._current().context_window_tokens
 
     def describe(self): return self._current().describe()
 

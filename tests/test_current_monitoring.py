@@ -150,7 +150,8 @@ async def test_latency_penalty_changes_actual_routing_and_fast_probe_recovers(en
             from test_resolvedesk import response
             return response('合成只读建议。')
         for agent in svc.roles._pool[next(k for k in svc.roles._pool if k.value=='technical')]:agent._client=SimpleNamespace(messages=SimpleNamespace(create=fast))
-        svc.routing_health[(USER.tenant,'technical')]['retry_at']=time.monotonic()-1
+        with store.db(True) as db:
+            db.execute("UPDATE role_recovery SET deadline=0 WHERE tenant=? AND role='technical'",(USER.tenant,))
         probe=await svc.route(USER,run['id'],run['message'],[],{})
         assert probe['primary']=='technical' and probe['recovery_probe']
         await svc.consult(USER,run['id'],run['message'],[],{'evidence':[]},probe)

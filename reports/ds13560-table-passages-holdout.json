@@ -1,0 +1,530 @@
+{
+  "suite_sha256": "5084174af124cbbcee1c3dbb45e60978cc35aabd163c9a41a933b89cdf7d028e",
+  "source_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "experiment_sha256": "0e84d0c547887c5d6958a02d57a638ca4c229a567892565f5cbc03eeabb60ea9",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "chunks": 1116,
+  "changed_chunks": 456,
+  "whole_rows_linearized": 1334,
+  "method": "Exact cosine and BM25 on identical chunk boundaries, reciprocal-rank fusion, original offsets for scoring. Only index representation varies. No service latency or generation comparison.",
+  "original": {
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        3
+      ],
+      "hit_at_1": 4,
+      "hit_at_5": 8,
+      "mrr_at_5": 0.7083333333333334,
+      "questions": 8
+    },
+    "rows": [
+      {
+        "id": "hsi16_30",
+        "hits": [
+          {
+            "start": 358444,
+            "end": 359142,
+            "matched_alternative": 0
+          },
+          {
+            "start": 286339,
+            "end": 287026,
+            "matched_alternative": null
+          },
+          {
+            "start": 359142,
+            "end": 359742,
+            "matched_alternative": null
+          },
+          {
+            "start": 361815,
+            "end": 362373,
+            "matched_alternative": null
+          },
+          {
+            "start": 391987,
+            "end": 392665,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "iwdg_div16",
+        "hits": [
+          {
+            "start": 51470,
+            "end": 52091,
+            "matched_alternative": null
+          },
+          {
+            "start": 462377,
+            "end": 463035,
+            "matched_alternative": 0
+          },
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": null
+          },
+          {
+            "start": 327292,
+            "end": 327976,
+            "matched_alternative": null
+          },
+          {
+            "start": 16240,
+            "end": 16796,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "reset_pullup",
+        "hits": [
+          {
+            "start": 397335,
+            "end": 397891,
+            "matched_alternative": null
+          },
+          {
+            "start": 396687,
+            "end": 397335,
+            "matched_alternative": 0
+          },
+          {
+            "start": 383999,
+            "end": 384535,
+            "matched_alternative": null
+          },
+          {
+            "start": 395662,
+            "end": 396028,
+            "matched_alternative": null
+          },
+          {
+            "start": 286339,
+            "end": 287026,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "reset_filter",
+        "hits": [
+          {
+            "start": 396687,
+            "end": 397335,
+            "matched_alternative": 0
+          },
+          {
+            "start": 396028,
+            "end": 396687,
+            "matched_alternative": null
+          },
+          {
+            "start": 395662,
+            "end": 396028,
+            "matched_alternative": null
+          },
+          {
+            "start": 397335,
+            "end": 397891,
+            "matched_alternative": null
+          },
+          {
+            "start": 397891,
+            "end": 397955,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "battery_divider",
+        "hits": [
+          {
+            "start": 139460,
+            "end": 139862,
+            "matched_alternative": 0
+          },
+          {
+            "start": 459675,
+            "end": 460126,
+            "matched_alternative": null
+          },
+          {
+            "start": 332881,
+            "end": 333449,
+            "matched_alternative": null
+          },
+          {
+            "start": 333449,
+            "end": 334017,
+            "matched_alternative": null
+          },
+          {
+            "start": 334017,
+            "end": 334445,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "uart_wakeup",
+        "hits": [
+          {
+            "start": 156064,
+            "end": 156546,
+            "matched_alternative": null
+          },
+          {
+            "start": 348480,
+            "end": 349128,
+            "matched_alternative": null
+          },
+          {
+            "start": 156546,
+            "end": 156904,
+            "matched_alternative": 0
+          },
+          {
+            "start": 153624,
+            "end": 154324,
+            "matched_alternative": null
+          },
+          {
+            "start": 135448,
+            "end": 135850,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "debug_port",
+        "hits": [
+          {
+            "start": 161103,
+            "end": 161269,
+            "matched_alternative": 0
+          },
+          {
+            "start": 105291,
+            "end": 105514,
+            "matched_alternative": null
+          },
+          {
+            "start": 104231,
+            "end": 104765,
+            "matched_alternative": null
+          },
+          {
+            "start": 159079,
+            "end": 159406,
+            "matched_alternative": null
+          },
+          {
+            "start": 153624,
+            "end": 154324,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "dac_architecture",
+        "hits": [
+          {
+            "start": 442177,
+            "end": 442876,
+            "matched_alternative": null
+          },
+          {
+            "start": 440293,
+            "end": 440803,
+            "matched_alternative": null
+          },
+          {
+            "start": 139862,
+            "end": 140220,
+            "matched_alternative": 0
+          },
+          {
+            "start": 439345,
+            "end": 439715,
+            "matched_alternative": null
+          },
+          {
+            "start": 438977,
+            "end": 439345,
+            "matched_alternative": null
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "hit_at_1": 5,
+      "hit_at_5": 8,
+      "mrr_at_5": 0.7916666666666666,
+      "questions": 8
+    },
+    "rows": [
+      {
+        "id": "hsi16_30",
+        "hits": [
+          {
+            "start": 358444,
+            "end": 359142,
+            "matched_alternative": 0
+          },
+          {
+            "start": 286339,
+            "end": 287026,
+            "matched_alternative": null
+          },
+          {
+            "start": 359142,
+            "end": 359742,
+            "matched_alternative": null
+          },
+          {
+            "start": 361815,
+            "end": 362373,
+            "matched_alternative": null
+          },
+          {
+            "start": 303217,
+            "end": 303791,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "iwdg_div16",
+        "hits": [
+          {
+            "start": 51470,
+            "end": 52091,
+            "matched_alternative": null
+          },
+          {
+            "start": 462377,
+            "end": 463035,
+            "matched_alternative": 0
+          },
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": null
+          },
+          {
+            "start": 327292,
+            "end": 327976,
+            "matched_alternative": null
+          },
+          {
+            "start": 16240,
+            "end": 16796,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "reset_pullup",
+        "hits": [
+          {
+            "start": 397335,
+            "end": 397891,
+            "matched_alternative": null
+          },
+          {
+            "start": 396687,
+            "end": 397335,
+            "matched_alternative": 0
+          },
+          {
+            "start": 383999,
+            "end": 384535,
+            "matched_alternative": null
+          },
+          {
+            "start": 372541,
+            "end": 373014,
+            "matched_alternative": null
+          },
+          {
+            "start": 395662,
+            "end": 396028,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "reset_filter",
+        "hits": [
+          {
+            "start": 396687,
+            "end": 397335,
+            "matched_alternative": 0
+          },
+          {
+            "start": 396028,
+            "end": 396687,
+            "matched_alternative": null
+          },
+          {
+            "start": 395662,
+            "end": 396028,
+            "matched_alternative": null
+          },
+          {
+            "start": 397335,
+            "end": 397891,
+            "matched_alternative": null
+          },
+          {
+            "start": 477126,
+            "end": 477822,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "battery_divider",
+        "hits": [
+          {
+            "start": 139460,
+            "end": 139862,
+            "matched_alternative": 0
+          },
+          {
+            "start": 332881,
+            "end": 333449,
+            "matched_alternative": null
+          },
+          {
+            "start": 459675,
+            "end": 460126,
+            "matched_alternative": null
+          },
+          {
+            "start": 333449,
+            "end": 334017,
+            "matched_alternative": null
+          },
+          {
+            "start": 334017,
+            "end": 334445,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "uart_wakeup",
+        "hits": [
+          {
+            "start": 156064,
+            "end": 156546,
+            "matched_alternative": null
+          },
+          {
+            "start": 348480,
+            "end": 349128,
+            "matched_alternative": null
+          },
+          {
+            "start": 156546,
+            "end": 156904,
+            "matched_alternative": 0
+          },
+          {
+            "start": 153624,
+            "end": 154324,
+            "matched_alternative": null
+          },
+          {
+            "start": 135448,
+            "end": 135850,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "debug_port",
+        "hits": [
+          {
+            "start": 161103,
+            "end": 161269,
+            "matched_alternative": 0
+          },
+          {
+            "start": 105291,
+            "end": 105514,
+            "matched_alternative": null
+          },
+          {
+            "start": 104231,
+            "end": 104765,
+            "matched_alternative": null
+          },
+          {
+            "start": 153624,
+            "end": 154324,
+            "matched_alternative": null
+          },
+          {
+            "start": 159079,
+            "end": 159406,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "dac_architecture",
+        "hits": [
+          {
+            "start": 139862,
+            "end": 140220,
+            "matched_alternative": 0
+          },
+          {
+            "start": 440293,
+            "end": 440803,
+            "matched_alternative": null
+          },
+          {
+            "start": 442177,
+            "end": 442876,
+            "matched_alternative": null
+          },
+          {
+            "start": 438609,
+            "end": 438977,
+            "matched_alternative": null
+          },
+          {
+            "start": 140220,
+            "end": 140734,
+            "matched_alternative": null
+          }
+        ]
+      }
+    ]
+  }
+}

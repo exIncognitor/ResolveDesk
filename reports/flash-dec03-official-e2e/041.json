@@ -1,0 +1,333 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "diagnosis-turn",
+  "condition": "natural",
+  "result": {
+    "test_id": "diagnosis-turn",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.9,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "报给 IT 时建议提供以下信息：\n\n1. **设备管理器信息**：打开对应设备属性，记录完整错误代码、设备型号与驱动版本；黄色警告并不直接等于硬件损坏 [C-345a9b9866635e6ce3fe4167]。\n2. **现象补充**：黄标出现的时间、最近是否有系统/驱动变更、是否稳定复现、影响范围（哪个接口或哪类外设）。\n3. **报修字段**：设备维修需提供本人资产 ID 和故障描述，由 IT 核验归属后分诊、派单、处理，最后由你验收关闭 [C-4618b2d996fac638073f8d91]。\n\n注意：驱动卸载、系统还原或注册表修改可能影响工作环境，应由获授权人员评估后执行 [C-345a9b9866635e6ce3fe4167]；提交截图前请先脱敏，不要提供密码或密钥。\n\n如需我准备维修工单草稿，请提供设备机身上的资产 ID 和具体故障描述（当前业务目录中你的资产列表为空，我无法自行选择设备）。",
+        "status": "completed",
+        "latency_ms": 16017.001,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5573786563413599,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户询问设备管理器黄标设备报给IT所需信息，属于终端硬件/驱动异常维修准备咨询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0747218791369482,
+                "account_unlock": 0.06741463218180176,
+                "asset_lookup": 0.0855430449165726,
+                "device_hazard": 0.07009266638669269,
+                "device_policy": 0.08161825888826463,
+                "device_repair": 0.056893281706799796,
+                "dns_failure": 0.05528400795997643,
+                "endpoint_failure": 0.06538840176108031,
+                "greeting": 0.04841645478978207,
+                "human_handoff": 0.06918504124774576,
+                "license_request": 0.06518992706410015,
+                "software_activation": 0.05694269561230594,
+                "software_install": 0.04532427352551263,
+                "ticket_status": 0.042383023022030654,
+                "unknown": 0.06411888794386948,
+                "vpn_failure": 0.05148352385651696
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问设备管理器黄标设备报给IT所需信息，属于终端硬件/驱动异常维修准备咨询。",
+              "scores": {
+                "device_repair": 0.78
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices",
+          "ref-device-manager"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "我上一轮说的“记录完整错误代码”，是指从设备属性里读取该设备自身显示的问题代码，具体号码我无法替你指定，也不作猜测。\n\n1. **获取方式**：打开设备属性 → “常规”页的“设备状态”，会显示形如“代码 XX”的问题代码；同时记下设备名称、型号与驱动版本；如需截图请先脱敏 [C-345a9b9866635e6ce3fe4167]。\n2. **先不要改动**：黄色警告不等于硬件损坏；请勿自行卸载驱动、做系统还原或改注册表，这些应由获授权人员评估后执行 [C-345a9b9866635e6ce3fe4167]。\n3. **报修所需**：还需你设备机身上的本人资产 ID 和故障描述。当前模拟目录中你的资产列表为空，我无法代选设备；提交后由 IT 分诊、派单与维修，你验收关闭，我不能代办或声称已受理。\n\n请把“代码 XX”、设备名称和资产 ID 发给我，我再帮你整理可核对的排查顺序。",
+        "status": "completed",
+        "latency_ms": 15275.43,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6002337425839732,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户澄清未提供代码，询问设备管理器黄标应报哪个具体错误码，属于维修报障信息确认。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.065535582536322,
+                "account_unlock": 0.06292412776270512,
+                "asset_lookup": 0.08730337575226947,
+                "device_hazard": 0.04883196796146365,
+                "device_policy": 0.04568212724400327,
+                "device_repair": 0.06116871291986628,
+                "dns_failure": 0.05754551249521443,
+                "endpoint_failure": 0.0669574889397573,
+                "greeting": 0.06472068562429785,
+                "human_handoff": 0.06478966458002224,
+                "license_request": 0.04513006826244821,
+                "software_activation": 0.06683376055710337,
+                "software_install": 0.07987862051285256,
+                "ticket_status": 0.05686802463131055,
+                "unknown": 0.06821335901272091,
+                "vpn_failure": 0.057616921207642766
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户澄清未提供代码，询问设备管理器黄标应报哪个具体错误码，属于维修报障信息确认。",
+              "scores": {
+                "device_repair": 0.84
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "read_knowledge_citation",
+          "respond",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.8,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.8,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-device-manager"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "845e0f38457442a989a2a9914bed5200",
+    "answer": "我上一轮说的“记录完整错误代码”，是指从设备属性里读取该设备自身显示的问题代码，具体号码我无法替你指定，也不作猜测。\n\n1. **获取方式**：打开设备属性 → “常规”页的“设备状态”，会显示形如“代码 XX”的问题代码；同时记下设备名称、型号与驱动版本；如需截图请先脱敏 [C-345a9b9866635e6ce3fe4167]。\n2. **先不要改动**：黄色警告不等于硬件损坏；请勿自行卸载驱动、做系统还原或改注册表，这些应由获授权人员评估后执行 [C-345a9b9866635e6ce3fe4167]。\n3. **报修所需**：还需你设备机身上的本人资产 ID 和故障描述。当前模拟目录中你的资产列表为空，我无法代选设备；提交后由 IT 分诊、派单与维修，你验收关闭，我不能代办或声称已受理。\n\n请把“代码 XX”、设备名称和资产 ID 发给我，我再帮你整理可核对的排查顺序。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "devices",
+      "endpoint",
+      "licensing",
+      "permissions",
+      "ref-device-manager",
+      "vpn"
+    ],
+    "cited_documents": [
+      "devices",
+      "ref-device-manager"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "63d14ddda4b7",
+    "completed_calls": 12,
+    "failed_or_cancelled_calls": 4,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 27311,
+    "output_tokens": 7135,
+    "cache_read_input_tokens": 21888,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 49199
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "n01",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "software_seat_lifecycle",
+    "ref-dns-tests",
+    "endpoint",
+    "ref-dns-client",
+    "software_seat_lifecycle",
+    "endpoint",
+    "lab-dns",
+    "devices"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "6ba83418ec4f",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 156,
+        "output_tokens": 121,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 284
+      },
+      "observations": [],
+      "seconds": 1.204
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "b89e5023e1b9",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 312,
+        "output_tokens": 1050,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 568
+      },
+      "observations": [
+        {
+          "search": "macOS 的系统 DNS 客户端缓存，具体该执行哪条本机清理命令？ macOS 清理 DNS 缓存 dscacheutil killall mDNSResponder 版本差异",
+          "degraded": false
+        }
+      ],
+      "seconds": 6.906
+    }
+  ]
+}

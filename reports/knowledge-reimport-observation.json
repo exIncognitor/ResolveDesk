@@ -1,0 +1,23 @@
+{
+  "reference_source_sha256": "7851805a9b636a27f1aa9f05dfdd370a9881270b5f2a2683617cba452e57429a",
+  "scenario": "Same principal, document ID, title, text and metadata. One sequential replay. Current project uses isolated SQLite and local E5. Reference uses its original add_documents with ephemeral Chroma and the same E5.",
+  "reference": {
+    "chunks_before": 1,
+    "chunks_after": 1,
+    "unchanged_ids": true
+  },
+  "resolvedesk": {
+    "before": {
+      "state": "published",
+      "revision": 2,
+      "version": "e2fbb09c4c80f141",
+      "visible_chunks": 2
+    },
+    "after": {
+      "state": "draft",
+      "revision": 3,
+      "version": "e2fbb09c4c80f141",
+      "visible_chunks": 0
+    }
+  }
+}

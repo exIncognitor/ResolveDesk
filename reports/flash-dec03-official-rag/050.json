@@ -1,0 +1,81 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "signin-event",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-entra-signin"
+  ],
+  "initial_documents": [
+    "ref-entra-signin",
+    "access",
+    "ref-entra-sspr",
+    "ref-entra-conditional",
+    "endpoint",
+    "ref-entra-revoke",
+    "permissions",
+    "lab-agent"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "28ff6d1ad258",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 368,
+        "output_tokens": 103,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 624
+      },
+      "observations": [],
+      "seconds": 1.297
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5932b7224534",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 609,
+        "output_tokens": 343,
+        "cache_read_input_tokens": 640,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1249
+      },
+      "observations": [
+        {
+          "search": "微软 Entra 登录失败，服务台想定位对应日志，我可以提供什么标识？ Microsoft Entra 登录失败 日志 关联 ID 请求 ID correlation ID",
+          "degraded": false
+        }
+      ],
+      "seconds": 3.063
+    }
+  ]
+}

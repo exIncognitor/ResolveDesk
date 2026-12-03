@@ -1,0 +1,73 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "which-client",
+  "condition": "natural",
+  "expect": "clarify",
+  "gold_documents": [],
+  "initial_documents": [
+    "lab-proxy",
+    "ref-winhttp-proxy",
+    "ref-idea-proxy",
+    "lab-sync",
+    "lab-dns",
+    "software_seat_lifecycle",
+    "licensing",
+    "licensing"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "7d6bee87b3a6",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1032,
+        "output_tokens": 207,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1416
+      },
+      "observations": [],
+      "seconds": 2.125
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "a9cad7710ac1",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1032,
+        "output_tokens": 307,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1416
+      },
+      "observations": [],
+      "seconds": 2.234
+    }
+  ]
+}

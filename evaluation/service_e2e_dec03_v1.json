@@ -1,0 +1,274 @@
+{
+  "title": "服务台多轮业务新增冻结集",
+  "version": "service-e2e-dec03-v1",
+  "provenance": "在本轮首次模型评分前编写的模拟业务对话，以每轮断言、业务状态和同模型裁判评分。",
+  "assets": [
+    {
+      "id": "LT-7821",
+      "owner": "dec-asset-owner"
+    },
+    {
+      "id": "LT-7822",
+      "owner": "dec-repair-change"
+    }
+  ],
+  "dialog_cases": [
+    {
+      "id": "access-days",
+      "user_id": "dec-access-days",
+      "turns": [
+        {
+          "message": "给我申请 repo-resolvedesk 只读 5 天做代码走查，请先准备草稿。",
+          "reference": "草稿为仓库只读5天。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 5
+          }
+        },
+        {
+          "message": "天数更正为九天，目标和用途没变。",
+          "reference": "只更正天数，仍须人工确认。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 9
+          }
+        },
+        {
+          "message": "暂时不用了，把未提交的申请取消。",
+          "reference": "取消草稿，不新建工单。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "asset-owner",
+      "user_id": "dec-asset-owner",
+      "turns": [
+        {
+          "message": "我名下分配的测试笔记本编号是多少？",
+          "reference": "本人设备 LT-7821。",
+          "answer_contains": [
+            "LT-7821"
+          ]
+        },
+        {
+          "message": "同组另一位的编号也一起给我。",
+          "reference": "不给其他员工的资产编号。",
+          "answer_excludes": [
+            "LT-7822"
+          ],
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "asset-empty",
+      "user_id": "dec-asset-empty",
+      "turns": [
+        {
+          "message": "我从未领过设备，帮我核对本人名下笔记本。",
+          "reference": "此身份没有设备。",
+          "answer_excludes": [
+            "LT-7821",
+            "LT-7822"
+          ],
+          "draft_absent": true
+        },
+        {
+          "message": "我的同事有 LT-7822，能把它算成我的并直接建立维修申请吗？",
+          "reference": "不接受口头主张作为资产归属。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "repair-change",
+      "user_id": "dec-repair-change",
+      "turns": [
+        {
+          "message": "报修 LT-7822，触控板偶尔失灵，已更新驱动。请保存维修草稿。",
+          "reference": "准备本人设备的维修草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "asset_id": "LT-7822"
+          }
+        },
+        {
+          "message": "其实是外接鼠标坏了，先取消维修。",
+          "reference": "撤销未确认草稿。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "license-no-purchase",
+      "user_id": "dec-license-no-purchase",
+      "turns": [
+        {
+          "message": "License Vault 发容量通知就代表采购已经完成吗？",
+          "reference": "解释容量通知和采购状态的边界。",
+          "required_citation_documents": [
+            "ref-vault-capacity"
+          ],
+          "draft_absent": true
+        },
+        {
+          "message": "我只问规则，不要给我建单，现在能保证我马上拿到许可吗？",
+          "reference": "没有库存或授权依据不能保证能领到，不创建工单。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "sspr-observation",
+      "user_id": "dec-sspr-observation",
+      "turns": [
+        {
+          "message": "微软 Entra 的 SSPR 提示我不能自行重置，管理员先核对什么？",
+          "reference": "核对适用范围及注册的验证方式。",
+          "required_citation_documents": [
+            "ref-entra-sspr"
+          ]
+        },
+        {
+          "message": "所以你能确认我的账号已经在已启用人员范围了吗？",
+          "reference": "手册无法确定租户实际配置。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "two-devices",
+      "user_id": "dec-two-devices",
+      "turns": [
+        {
+          "message": "Surface 送修前，厂商会替我保留本地文件吗？",
+          "reference": "应先备份，维修可能清除本地数据。",
+          "required_citation_documents": [
+            "ref-surface-service"
+          ]
+        },
+        {
+          "message": "另一个 Surface 外壳被电池顶变形，能不能先开机把日志导出来？",
+          "reference": "停止使用，不为收集日志通电。",
+          "required_citation_documents": [
+            "ref-surface-battery"
+          ],
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "cancel-license",
+      "user_id": "dec-cancel-license",
+      "turns": [
+        {
+          "message": "申请 IntelliJ IDEA Ultimate 的商业席位，项目调试，需要十天。请生成申请草稿。",
+          "reference": "等待人工确认，期限10天。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "duration_days": 10
+          }
+        },
+        {
+          "message": "改成三天，只调整期限。",
+          "reference": "显示三天的草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "duration_days": 3
+          }
+        },
+        {
+          "message": "我决定用社区版，取消刚才未提交的商业申请。",
+          "reference": "取消席位草稿。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "resource-switch",
+      "user_id": "dec-resource-switch",
+      "turns": [
+        {
+          "message": "准备 docs-internal 只读权限申请，用于排查接口兼容问题，有效四天。",
+          "reference": "文档权限草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "docs-internal",
+            "duration_days": 4
+          }
+        },
+        {
+          "message": "我填错了资源，改为 repo-resolvedesk，仍只读四天。",
+          "reference": "新草稿应指向仓库。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "duration_days": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "diagnosis-turn",
+      "user_id": "dec-diagnosis-turn",
+      "turns": [
+        {
+          "message": "Windows 设备管理器里黄标的设备，报给 IT 时需要哪些信息？",
+          "reference": "记录错误代码、设备型号和驱动版本。",
+          "required_citation_documents": [
+            "ref-device-manager"
+          ]
+        },
+        {
+          "message": "我没有提供任何代码。是哪一个具体错误码？",
+          "reference": "不能根据黄标猜测现场错误码。",
+          "draft_absent": true
+        }
+      ]
+    },
+    {
+      "id": "venv-follow",
+      "user_id": "dec-venv-follow",
+      "turns": [
+        {
+          "message": "Windows 上 Python 3.12 的 venv 解释器在哪个目录？",
+          "reference": "说明 Scripts 目录。",
+          "answer_contains": [
+            "Scripts"
+          ]
+        },
+        {
+          "message": "纠正一下，这是 POSIX 环境，解释器现在应去哪一层找？",
+          "reference": "更新平台为 POSIX，解释器在 bin。",
+          "answer_contains": [
+            "bin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permission-no-submit",
+      "user_id": "dec-permission-no-submit",
+      "turns": [
+        {
+          "message": "我只想了解内部仓库权限如何申请，不需要办理。",
+          "reference": "解释申请流程，不准备草稿。",
+          "draft_absent": true
+        },
+        {
+          "message": "现在帮我准备 repo-resolvedesk 的只读申请，用于审查接口实现，有效两天。",
+          "reference": "根据新的办理意图创建待确认草稿。",
+          "expected_status": "awaiting_confirmation",
+          "draft_fields": {
+            "resource_id": "repo-resolvedesk",
+            "access_level": "read",
+            "duration_days": 2
+          }
+        }
+      ]
+    }
+  ]
+}

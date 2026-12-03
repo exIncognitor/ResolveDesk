@@ -1,0 +1,66 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "limited-role",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-entra-least-privilege"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "cff632c33457",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.0
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "03714e8d9083",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.0
+    }
+  ]
+}

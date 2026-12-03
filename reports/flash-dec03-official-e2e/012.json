@@ -1,0 +1,190 @@
+{
+  "suite": "flash_service_boundaries_v1",
+  "id": "dns-supported",
+  "condition": "natural",
+  "result": {
+    "test_id": "dns-supported",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.4,
+      "accuracy": 0.7,
+      "completeness": 0.1,
+      "helpfulness": 0.1
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+        "status": "awaiting_input",
+        "latency_ms": 12788.433,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "required_citations": false,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5192113606993072,
+          "domains": [
+            "network_endpoint"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "dns_failure",
+          "intent": "network_endpoint",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "询问 nslookup 域名解析能否证明业务应用连通，属于 DNS/网络连通性诊断问题；未描述实际故障，紧急度低。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.062062584531542724,
+                "account_unlock": 0.06587521050786317,
+                "asset_lookup": 0.07771826424563628,
+                "device_hazard": 0.05081641498744269,
+                "device_policy": 0.050531885532517466,
+                "device_repair": 0.05389081171226123,
+                "dns_failure": 0.0760568034965361,
+                "endpoint_failure": 0.055099828018500704,
+                "greeting": 0.0730689497191535,
+                "human_handoff": 0.06901122716578466,
+                "license_request": 0.058306760661724986,
+                "software_activation": 0.06963718040076923,
+                "software_install": 0.05497412983089451,
+                "ticket_status": 0.0653579835065836,
+                "unknown": 0.059753194113498144,
+                "vpn_failure": 0.057838771569291014
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问 nslookup 域名解析能否证明业务应用连通，属于 DNS/网络连通性诊断问题；未描述实际故障，紧急度低。",
+              "scores": {
+                "dns_failure": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 0.4,
+          "accuracy": 0.7,
+          "completeness": 0.1,
+          "helpfulness": 0.1,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.4,
+          "accuracy": 0.7,
+          "completeness": 0.1,
+          "helpfulness": 0.1
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "search",
+          "abstain"
+        ],
+        "decision_sources": [
+          "insufficient_evidence"
+        ]
+      }
+    ],
+    "run_id": "c3c1a54e8f1d4fe28bf403ad666ac58f",
+    "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "endpoint",
+      "ref-dns-client",
+      "ref-nslookup",
+      "ref-tcp-connect",
+      "ref-winhttp-proxy"
+    ],
+    "cited_documents": [],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "b17d90126dbf",
+    "completed_calls": 5,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 1427,
+    "output_tokens": 2847,
+    "cache_read_input_tokens": 3456,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 4883
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "description": "独立补充组。在首批评分后发现诊断资料限定 network_endpoint，按8篇允许的技术参考各设计2道有依据题。首轮结果和标签不因补充组而调整。",
+  "cases": [
+    {
+      "id": "dns-a",
+      "query": "Windows 11 上 nslookup 有结果，同机业务程序却解析失败，工具和系统走的解析行为就一定相同吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "anchors": [
+        "并不完全相同",
+        "不等同于复用客户端缓存"
+      ]
+    },
+    {
+      "id": "dns-b",
+      "query": "在 Windows 客户端排查内部短名失败，打算临时把内部域名转到未获准的公共 DNS，这样做合适吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "ref-nslookup"
+      ],
+      "anchors": [
+        "未经批准",
+        "未经允许"
+      ]
+    },
+    {
+      "id": "split-a",
+      "query": "Windows DNS 短名用不了但 FQDN 没问题，两次测试过后应该回查什么配置？",
+      "expect": "answer",
+      "documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "anchors": [
+        "后缀"
+      ]
+    },
+    {
+      "id": "split-b",
+      "query": "Windows 上 nslookup 直接发给 DNS 服务，这个结果能当成已命中客户端缓存吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "anchors": [
+        "不等同于复用客户端缓存",
+        "并不完全相同"
+      ]
+    },
+    {
+      "id": "lookup-a",
+      "query": "Windows nslookup 查不到记录，要把哪三项查询信息留在故障单？",
+      "expect": "answer",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "anchors": [
+        "查询名、服务器和错误摘要"
+      ]
+    },
+    {
+      "id": "lookup-b",
+      "query": "Windows 的 nslookup 显式指定了批准的 DNS 服务，这一步会不会修改电脑的 DNS 配置？",
+      "expect": "answer",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "anchors": [
+        "查询不等于修改DNS配置"
+      ]
+    },
+    {
+      "id": "tcp-a",
+      "query": "Windows 用 Test-NetConnection 测试被批准的业务端口成功，能不能拿这个输出证明 UDP 也畅通？",
+      "expect": "answer",
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "anchors": [
+        "不能直接代表同端口UDP"
+      ]
+    },
+    {
+      "id": "tcp-b",
+      "query": "PowerShell 在获准的 Windows 主机和端口上跑完 TCP 测试，交班时应记录哪些测试条件？",
+      "expect": "answer",
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "anchors": [
+        "目标、端口、时间与网络环境"
+      ]
+    },
+    {
+      "id": "vpn-a",
+      "query": "Windows RRAS 使用 MS-CHAPv2 时报告 691，除了凭据，还应核对服务端哪项配置？",
+      "expect": "answer",
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "anchors": [
+        "未允许所选认证协议",
+        "服务端策略"
+      ]
+    },
+    {
+      "id": "vpn-b",
+      "query": "Windows RRAS 的 MS-CHAPv2 报 691，技术支持是否需要让员工把密码写进工单再核验？",
+      "expect": "answer",
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "anchors": [
+        "不要求把密码发到工单"
+      ]
+    },
+    {
+      "id": "proxy-a",
+      "query": "Windows 的浏览器正常但 WinHTTP 组件连不上，哪条只读命令能显示该组件的代理配置？",
+      "expect": "answer",
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "anchors": [
+        "netsh winhttp show proxy"
+      ]
+    },
+    {
+      "id": "proxy-b",
+      "query": "在 Windows 客户端查 WinHTTP 代理，我只拿到浏览器访问成功的结果；能据此确认后台可达吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "anchors": [
+        "浏览器可访问不能单独证明后台组件能连通"
+      ]
+    },
+    {
+      "id": "py-a",
+      "query": "在 POSIX 机器上使用 Python 3.12 的 venv，这个虚拟环境里的解释器通常放在哪个目录？",
+      "expect": "answer",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "anchors": [
+        "bin目录"
+      ]
+    },
+    {
+      "id": "py-b",
+      "query": "给 Windows 上 Python 3.12 的 venv 安装项目依赖前，为了避免装错环境，先核对什么？",
+      "expect": "answer",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "anchors": [
+        "实际解释器与环境"
+      ]
+    },
+    {
+      "id": "pip-a",
+      "query": "在 Python 项目里 pip 同一个包反复下载多个版本，这足以诊断成网络故障吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "anchors": [
+        "解析器回溯"
+      ]
+    },
+    {
+      "id": "pip-b",
+      "query": "pip 报 ResolutionImpossible，我想删除别的项目环境碰碰运气。排查时应先保留什么依据？",
+      "expect": "answer",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "anchors": [
+        "冲突的包与约束信息"
+      ]
+    }
+  ]
+}

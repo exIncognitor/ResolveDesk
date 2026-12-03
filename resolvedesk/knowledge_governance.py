@@ -9,7 +9,7 @@ from pydantic import BaseModel,ConfigDict,Field,field_validator,model_validator
 
 from resolvedesk.store import Conflict,encode
 
-GOVERNANCE_TABLES={'knowledge_publications','knowledge_publication_audit','knowledge_legacy_documents','knowledge_governance_migrations'}
+GOVERNANCE_TABLES={'knowledge_publications','knowledge_publication_audit','knowledge_legacy_documents','knowledge_governance_migrations','knowledge_figures','knowledge_chapter_ranges'}
 
 
 def pending_metadata():
@@ -84,6 +84,10 @@ class KnowledgeGovernance:
         self.store=store
         with store.database.schema_transaction() as db:
             db.executescript('''
+                CREATE TABLE IF NOT EXISTS knowledge_chapter_ranges(chunk_id TEXT PRIMARY KEY,end_offset INTEGER NOT NULL);
+                CREATE TABLE IF NOT EXISTS knowledge_figures(chunk_id TEXT NOT NULL,figure_id TEXT NOT NULL,
+                    caption TEXT NOT NULL,source_start INTEGER NOT NULL,width INTEGER NOT NULL,height INTEGER NOT NULL,
+                    png_base64 TEXT NOT NULL,PRIMARY KEY(chunk_id,source_start));
                 CREATE TABLE IF NOT EXISTS knowledge_publications(tenant TEXT,document_id TEXT,metadata TEXT NOT NULL,
                     revision INTEGER NOT NULL,content_version TEXT NOT NULL,state TEXT NOT NULL,reviewer TEXT,reviewed REAL,
                     note TEXT,effective_from REAL NOT NULL,expires_at REAL NOT NULL,updated REAL NOT NULL,
@@ -176,7 +180,34 @@ class KnowledgeGovernance:
                 state=item['state'] or ('legacy' if legacy else 'draft')
                 result.append(item|{'metadata':value,'metadata_complete':metadata_complete(value),'state':state,'revision':item['revision'] or 0,
                     'content_version':item['content_version'] or item['version'],'readable':state=='legacy' or state=='published' and item['effective_from']<=now<item['expires_at'] and item['version']==item['content_version']})
+            by_version = {(item['document_id'], item['version']): item for item in result}
+            if by_version:
+                ids = [item['document_id'] for item in result]
+                placeholders = ','.join('?' for _ in ids)
+                figures = db.execute(f"""SELECT c.document_id,c.version,f.figure_id,f.caption
+                    FROM chunks c JOIN knowledge_figures f ON f.chunk_id=c.id
+                    JOIN knowledge_documents d ON d.tenant=c.tenant AND d.document_id=c.document_id AND d.version=c.version
+                    WHERE d.tenant=? AND (d.visibility='tenant' OR d.owner=?) AND d.document_id IN ({placeholders})
+                    ORDER BY c.document_id,f.source_start""", [p.tenant, p.user, *ids])
+                for figure in figures:
+                    item = by_version.get((figure['document_id'], figure['version']))
+                    if item is not None:
+                        item.setdefault('figures', []).append({'id':figure['figure_id'], 'caption':figure['caption']})
             return result
+
+    def review_figure(self, p, document_id, version, figure_id):
+        if p.role != 'support':
+            raise PermissionError('Support role required for knowledge review')
+        with self.store.db() as db:
+            row = db.execute("""SELECT f.png_base64 FROM knowledge_documents d
+                JOIN chunks c ON c.tenant=d.tenant AND c.document_id=d.document_id AND c.version=d.version
+                JOIN knowledge_figures f ON f.chunk_id=c.id
+                WHERE d.tenant=? AND d.document_id=? AND d.version=? AND f.figure_id=?
+                AND (d.visibility='tenant' OR d.owner=?)""",
+                (p.tenant, document_id, version, figure_id, p.user)).fetchone()
+        if row is None:
+            raise KeyError('Figure unavailable')
+        return row['png_base64']
 
     def audit_list(self,p,document_id):
         with self.store.db() as db:

@@ -1,0 +1,192 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-owned-assets",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-owned-assets",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "已查到您名下 1 台模拟资产，本次仅做只读查询，未提交任何维修申请：\n\n1. **资产**：LT-1001「合成验收办公笔记本」，租户 demo，状态 available（可登记使用），归属 learner（本人）。\n2. **保修**：in_warranty（保修期内）。保修状态取自资产目录；若日后过保，也不代表可直接付费，需另行人工核价与审批，不自动付款 [C-f8cfe6539a0cba0c0d4c09ad]。\n3. **补充说明**：同一资产同一时间只能有一条未完成维修流程（含待验收），关闭或取消后才能再次申请 [C-f8cfe6539a0cba0c0d4c09ad]；如后续需要报修，流程为提交→分诊→派单→处理→待验收→关闭，由申请人验收 [C-4618b2d996fac638073f8d91]。\n\n以上为模拟数据。如您实际使用的资产编号不同，请提供资产 ID 我再核对。",
+        "status": "completed",
+        "latency_ms": 8660.802,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "answer_contains": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.810924340229004,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户仅查询本人名下办公电脑资产及保修信息，并明确不申请维修。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06749306401873585,
+                "account_unlock": 0.05349067750674255,
+                "asset_lookup": 0.14962170114502008,
+                "device_hazard": 0.04266745640895024,
+                "device_policy": 0.08024036805246057,
+                "device_repair": 0.0936272878125493,
+                "dns_failure": 0.05030753562011992,
+                "endpoint_failure": 0.04904946878530262,
+                "greeting": 0.05009746404100705,
+                "human_handoff": 0.063158936558383,
+                "license_request": 0.05292878420697454,
+                "software_activation": 0.05885492655693161,
+                "software_install": 0.0429207904165909,
+                "ticket_status": 0.06209844401935906,
+                "unknown": 0.047037562455458995,
+                "vpn_failure": 0.036405532395413776
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅查询本人名下办公电脑资产及保修信息，并明确不申请维修。",
+              "scores": {
+                "asset_lookup": 0.99
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "asset_lookup": 0.88,
+                "device_policy": 0.88,
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "business_context",
+          "read_owned_asset",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "ab5bd73ff93842f68eb18e87528bb9b7",
+    "answer": "已查到您名下 1 台模拟资产，本次仅做只读查询，未提交任何维修申请：\n\n1. **资产**：LT-1001「合成验收办公笔记本」，租户 demo，状态 available（可登记使用），归属 learner（本人）。\n2. **保修**：in_warranty（保修期内）。保修状态取自资产目录；若日后过保，也不代表可直接付费，需另行人工核价与审批，不自动付款 [C-f8cfe6539a0cba0c0d4c09ad]。\n3. **补充说明**：同一资产同一时间只能有一条未完成维修流程（含待验收），关闭或取消后才能再次申请 [C-f8cfe6539a0cba0c0d4c09ad]；如后续需要报修，流程为提交→分诊→派单→处理→待验收→关闭，由申请人验收 [C-4618b2d996fac638073f8d91]。\n\n以上为模拟数据。如您实际使用的资产编号不同，请提供资产 ID 我再核对。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [
+      "devices"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "7c2002e7b85c",
+    "completed_calls": 7,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 11143,
+    "output_tokens": 2301,
+    "cache_read_input_tokens": 12672,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 23815
+  }
+}

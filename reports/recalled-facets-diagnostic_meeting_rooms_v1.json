@@ -1,0 +1,637 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "e6046dae3243c3a8443e994fd12b51c3f0df4982411d340f3ad718b0442521ca",
+  "source_hashes": {
+    "evaluate_diagnostic_contrast.py": "fbcf6af4e111ba575deed8744422e3c02384824f2f69cbb4b9bd6610ffe1335e",
+    "diagnostic_retrieval.py": "e6046dae3243c3a8443e994fd12b51c3f0df4982411d340f3ad718b0442521ca",
+    "retrieval.py": "b1396da7c49ca2e74fe12a0c6efbba29220ab0f74fb1345dd7e5b46c927cc816"
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 28,
+  "initial_top_k": 5,
+  "manuals_sha256": "ddad778ea2f831c896ba5b7ac6cf20760444e4063d85b89b64908b5f293c0d7b",
+  "initial_candidates_deliberately_masked": false,
+  "case_sha256": "64c7f6752f0cd4e6af8d3674286a75e24115b3ae58fa3a78b96daf0eaff49068",
+  "results": [
+    {
+      "id": "desk-pilot-win-both",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4"
+      ],
+      "elapsed_seconds": 4.12,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-both",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\n如果同事换了一台设备继续观察，应重新登记采样起点。两份记录上的系统时间可能不一致，先核对各自的时区和记录人，再判断是否属于同一轮观察。旧预约不会因为更换设备自动作废。支持人员可以解释观察方法和材料含义，现场状态以员工当次提交的信息为准。 [C-223a256cd7fb0146cd69165a]",
+      "documents": [
+        "desk-pilot-win"
+      ],
+      "verified_citations": 1,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a"
+      ],
+      "elapsed_seconds": 4.599,
+      "passed": false
+    },
+    {
+      "id": "desk-pilot-win-one",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]\n\nWindows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-0a2772b6994d20bb15373da4",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-0a2772b6994d20bb15373da4",
+        "C-223a256cd7fb0146cd69165a"
+      ],
+      "elapsed_seconds": 3.496,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-one",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]\n\nWindows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-0a2772b6994d20bb15373da4",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-0a2772b6994d20bb15373da4",
+        "C-223a256cd7fb0146cd69165a"
+      ],
+      "elapsed_seconds": 0.788,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-live",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-live",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-gap",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 2.521,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-win-gap",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 3.265,
+      "passed": false
+    },
+    {
+      "id": "desk-pilot-lin-both",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]\n\n离开现场后，应把已确认的状态与仍待核对的现象分别登记。 [C-e052fcc6f0efb3459aeee081]",
+      "documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081"
+      ],
+      "elapsed_seconds": 3.751,
+      "passed": false
+    },
+    {
+      "id": "desk-pilot-lin-both",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端可以关闭观察的条件是两位值班员分别核对门牌回执。 [C-e052fcc6f0efb3459aeee081]\n\nLinux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]",
+      "documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 2,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42"
+      ],
+      "elapsed_seconds": 4.426,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-one",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端可以关闭观察的条件是两位值班员分别核对门牌回执。 [C-e052fcc6f0efb3459aeee081]\n\nLinux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]",
+      "documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42"
+      ],
+      "elapsed_seconds": 3.314,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-one",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端可以关闭观察的条件是两位值班员分别核对门牌回执。 [C-e052fcc6f0efb3459aeee081]\n\nLinux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]",
+      "documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42"
+      ],
+      "elapsed_seconds": 0.806,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-live",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-live",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-gap",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 4.128,
+      "passed": true
+    },
+    {
+      "id": "desk-pilot-lin-gap",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-device-manager"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-2ae26d10d3b663eea3e95e58"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 3.289,
+      "passed": false
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "joint_decision": 5,
+    "facet_decisions": 7
+  },
+  "metrics": {
+    "joint_decision": {
+      "decision_p95_seconds": 4.12,
+      "model_calls": 6,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 8,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 2
+      }
+    },
+    "facet_decisions": {
+      "decision_p95_seconds": 4.599,
+      "model_calls": 10,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 7,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 4
+      }
+    }
+  }
+}

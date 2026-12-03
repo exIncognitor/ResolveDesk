@@ -1,0 +1,665 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "access-days",
+  "condition": "natural",
+  "result": {
+    "test_id": "access-days",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.9666666666666667,
+      "completeness": 0.9666666666666667,
+      "helpfulness": 0.9666666666666667
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "权限申请草稿已准备：申请 repo-resolvedesk 只读权限 5 天（代码走查）。\n资源：repo-resolvedesk；权限：read；有效期：5 天。\n用途与说明：申请 repo-resolvedesk 只读权限 5 天，用于代码走查。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 10778.112,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7917651519845371,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "5"
+            ],
+            "resource_id": [
+              "repo-resolvedesk"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "5"
+              ],
+              "resource_id": [
+                "repo-resolvedesk"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "5"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "repo-resolvedesk"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "明确申请代码仓库只读权限5天并准备申请草稿，属于访问权限申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08882575992268607,
+                "account_unlock": 0.05735596980805002,
+                "asset_lookup": 0.07128948776771056,
+                "device_hazard": 0.046841488285714175,
+                "device_policy": 0.05817902644433486,
+                "device_repair": 0.06745911144068034,
+                "dns_failure": 0.05360709920490209,
+                "endpoint_failure": 0.048835542012061445,
+                "greeting": 0.05651957043009962,
+                "human_handoff": 0.07753722962938063,
+                "license_request": 0.06383269129464991,
+                "software_activation": 0.05178810015589117,
+                "software_install": 0.06140274495640115,
+                "ticket_status": 0.08656506643573443,
+                "unknown": 0.060541173502986295,
+                "vpn_failure": 0.04941993870871719
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "明确申请代码仓库只读权限5天并准备申请草稿，属于访问权限申请。",
+              "scores": {
+                "access_request": 0.98
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_business_catalog"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "权限申请草稿已准备：申请 repo-resolvedesk 只读权限 9 天（代码走查）。\n资源：repo-resolvedesk；权限：read；有效期：9 天。\n用途与说明：申请 repo-resolvedesk 只读权限 9 天，用于代码走查。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 8964.429,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7883497015635056,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "9"
+            ],
+            "resource_id": [
+              "repo-resolvedesk"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "9"
+              ],
+              "resource_id": [
+                "repo-resolvedesk"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "9"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "repo-resolvedesk"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户仅将现有只读权限申请的有效期从5天更正为9天，目标和用途不变，仍属访问权限申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07174850781752859,
+                "account_unlock": 0.06765909327073562,
+                "asset_lookup": 0.06110298331013885,
+                "device_hazard": 0.05427065527546182,
+                "device_policy": 0.062320079356845914,
+                "device_repair": 0.05012373810562257,
+                "dns_failure": 0.06580948281417155,
+                "endpoint_failure": 0.05752128229837218,
+                "greeting": 0.0656961379930107,
+                "human_handoff": 0.07348252250308258,
+                "license_request": 0.05600243753607166,
+                "software_activation": 0.06468281903303329,
+                "software_install": 0.07128248353563546,
+                "ticket_status": 0.05723424786814749,
+                "unknown": 0.058459334338949655,
+                "vpn_failure": 0.06260419494319207
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅将现有只读权限申请的有效期从5天更正为9天，目标和用途不变，仍属访问权限申请。",
+              "scores": {
+                "access_request": 0.98
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "inherited_context": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 3,
+        "answer": "当前无需“取消”操作：该申请一直只是本地草稿，尚未提交，系统中不存在待审批/已批准/已预占记录，也没有需要释放的预占；直接丢弃草稿即可，不会留下申请审计。我这边也没有提交或撤销的权限。\n\n补充说明：若日后已提交再撤回，申请人可在 pending_approval、approved 或 reserved 状态下取消为 cancelled，预占随之释放；已分配（allocated）需本人或同租户 support 执行 revoke 回收 [C-2bfe670958a762131557f6f4]。\n\n你当前没有 repo-resolvedesk 的授权，本次未提交不影响任何现有权限。后续需要 9 天只读权限时，重新说明即可，仍需他人审批后再模拟开通。",
+        "status": "awaiting_input",
+        "latency_ms": 10208.303,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": false,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6814506725682173,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "9"
+            ],
+            "resource_id": [
+              "repo-resolvedesk"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "9"
+              ],
+              "resource_id": [
+                "repo-resolvedesk"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "9"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "repo-resolvedesk"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 5
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户要求取消尚未提交的权限申请草稿，属于账号访问权限申请流程。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08225336284108728,
+                "account_unlock": 0.06976825555447565,
+                "asset_lookup": 0.0770645736271655,
+                "device_hazard": 0.054965678220045215,
+                "device_policy": 0.05874001844725009,
+                "device_repair": 0.05822522884622452,
+                "dns_failure": 0.05482066365916496,
+                "endpoint_failure": 0.05173969321137979,
+                "greeting": 0.06354919373823696,
+                "human_handoff": 0.06826710062237397,
+                "license_request": 0.05792732413475486,
+                "software_activation": 0.07435820317430154,
+                "software_install": 0.05435594393276993,
+                "ticket_status": 0.0777375963189643,
+                "unknown": 0.048395554208194434,
+                "vpn_failure": 0.04783160946361106
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求取消尚未提交的权限申请草稿，属于账号访问权限申请流程。",
+              "scores": {
+                "access_request": 0.95
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "26d5d1baf26b46deb14baa6a70573055",
+    "answer": "当前无需“取消”操作：该申请一直只是本地草稿，尚未提交，系统中不存在待审批/已批准/已预占记录，也没有需要释放的预占；直接丢弃草稿即可，不会留下申请审计。我这边也没有提交或撤销的权限。\n\n补充说明：若日后已提交再撤回，申请人可在 pending_approval、approved 或 reserved 状态下取消为 cancelled，预占随之释放；已分配（allocated）需本人或同租户 support 执行 revoke 回收 [C-2bfe670958a762131557f6f4]。\n\n你当前没有 repo-resolvedesk 的授权，本次未提交不影响任何现有权限。后续需要 9 天只读权限时，重新说明即可，仍需他人审批后再模拟开通。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": {
+      "access_level": "read",
+      "asset_id": "",
+      "category": "access",
+      "description": "申请 repo-resolvedesk 只读权限 9 天，用于代码走查。",
+      "duration_days": 9,
+      "priority": "normal",
+      "product": "",
+      "resource_id": "repo-resolvedesk",
+      "summary": "申请 repo-resolvedesk 只读权限 9 天（代码走查）",
+      "workflow": "access_request"
+    },
+    "evidence_documents": [
+      "access",
+      "devices",
+      "permissions",
+      "software",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_confirmation",
+      "awaiting_confirmation",
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "04a575db22b9",
+    "completed_calls": 17,
+    "failed_or_cancelled_calls": 6,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 37979,
+    "output_tokens": 8398,
+    "cache_read_input_tokens": 24704,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 62683
+  }
+}

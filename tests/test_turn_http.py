@@ -14,6 +14,36 @@ from test_database_backends import postgres_store
 from test_redis_coordination import cache
 
 
+def test_delete_own_history_preserves_ticket_and_forbids_replay(tmp_path):
+    from resolvedesk.store import Principal
+
+    store = Store(tmp_path / "delete.sqlite3")
+    kb = HybridKnowledge(store)
+    agent = DeskAgent(store, kb, client_with())
+    agent.schedule = lambda *args: None
+    support = Principal(USER.tenant, "another-user", "support")
+    accounts = {hashlib.sha256(token.encode()).hexdigest(): vars(person)
+                for token, person in (("employee", USER), ("support", support))}
+    with TestClient(create_app(store, kb, agent, accounts)) as client:
+        client.headers["Authorization"] = "Bearer employee"
+        body = {"message": "准备模拟设备报修", "request_key": "delete-demo"}
+        run = client.post("/runs", json=body).json()
+        path = f"/runs/{run['id']}"
+        assert client.delete(path).status_code == 409
+        assert client.delete(path, headers={"Authorization": "Bearer support"}).status_code == 404
+        assert store.claim(USER, run["id"])
+        store.prepare(USER, run["id"], {"summary": "Demo", "category": "hardware"}, [])
+        ticket = store.confirm(USER, run["id"], store.get_run(USER, run["id"])["approval"])
+        assert client.delete(path).status_code == 204
+        assert client.delete(path).status_code == 204
+        assert client.get("/runs").json() == []
+        for suffix in ("", "/messages", "/events", "/state", "/turns/delete-demo"):
+            assert client.get(path + suffix).status_code == 404
+        assert client.post("/runs", json=body).status_code == 410
+        assert store.get_ticket(USER, ticket["id"])["status"] == "open"
+    store.close()
+
+
 def test_http_requires_reply_key_and_limits_replay_to_original_turn(tmp_path):
     store = Store(tmp_path/"http.sqlite3")
     kb = HybridKnowledge(store)

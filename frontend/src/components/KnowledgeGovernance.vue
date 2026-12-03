@@ -12,6 +12,7 @@
       <p v-else>请先补齐材料类型、来源、适用范围和有效期。存量兼容材料保存后也将进入草稿。</p>
       <p v-for="url in document.metadata.source_urls" :key="url"><a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a></p>
       <p>审核人 {{ document.reviewer || '待审核' }} · {{ document.note }}</p>
+      <KnowledgeFigure v-for="figure in document.figures" :key="figure.id" :figure="figure" :review="document" :settings="settings" />
       <label>审核或变更说明<input v-model="notes[document.document_id]" maxlength="2000" placeholder="填写来源核对和适用范围，或撤回原因" /></label>
       <button :disabled="busy || !document.metadata_complete || !notes[document.document_id]?.trim()" @click="review(document, 'publish')">审核发布</button>
       <button :disabled="busy || document.state === 'legacy' || !notes[document.document_id]?.trim()" @click="review(document, 'withdraw')">撤回</button>
@@ -34,6 +35,7 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import KnowledgeFigure from './KnowledgeFigure.vue'
 import { deskRequest } from '../lib/resolvedesk'
 import { createRequestState } from '../lib/requestState'
 import { publicationLabel, reviewBody, publicationDraft, metadataBody } from '../lib/knowledgePublication'

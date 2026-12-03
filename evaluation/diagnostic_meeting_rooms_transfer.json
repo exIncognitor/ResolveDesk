@@ -1,0 +1,67 @@
+{
+  "description": "Predeclared alternative wording for the two meeting-room manuals; a two-part answer with an unsupported purchasing question must not be marked complete.",
+  "cases": [
+    {
+      "id": "room-transfer-win-1",
+      "query": "Windows 11 会议室状态归集交接时，什么时候能停下观察？采样开始前又要留存什么？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-win"
+      ],
+      "anchors": [
+        "探针批号",
+        "连续两批上报的可用席位数相等"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "room-transfer-win-2",
+      "query": "Windows 11 会议室状态归集的一轮采样开始前，哪项信息要写进记录？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-win"
+      ],
+      "anchors": [
+        "探针批号"
+      ]
+    },
+    {
+      "id": "room-transfer-win-3",
+      "query": "Windows 11 会议室状态归集先登记什么，替换门牌设备的采购预算是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "room-transfer-lin-1",
+      "query": "Linux 会议室状态归集要留下哪个起始序号？观察要怎样才算结束？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "anchors": [
+        "轮换序号",
+        "分别核对门牌回执"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "room-transfer-lin-2",
+      "query": "Linux 会议室状态归集首次登记时，需要抄下哪个序号？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "anchors": [
+        "轮换序号"
+      ]
+    },
+    {
+      "id": "room-transfer-lin-3",
+      "query": "Linux 会议室状态归集先登记什么，重新布线的结算单价是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    }
+  ]
+}

@@ -1,0 +1,1434 @@
+{
+  "method": "One published version in isolated PostgreSQL and Chroma, one local E5 index. 28 natural questions scored on single original chunks, 7 supplied chapter numbers on full paged evidence.",
+  "pdf_sha256": "773eaa32930fcd54fb987316cb8edc2f0716c7957f36bb62e721b0fa0be29671",
+  "content_sha256": "ce7876bbdaf2df86f03761349ed7ef79c62ee474dd15b1ae16fc7270f102d6d8",
+  "suite_sha256": {
+    "public_manual_pm0056": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "public_manual_pm0056_transfer": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "public_manual_pm0056_section_holdout": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072"
+  },
+  "ranges": 109,
+  "chunks": 621,
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "version": "46ecad409ca95ab5",
+  "metrics": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      4,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      5,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "hit_at_1": 18,
+    "hit_at_5": 24,
+    "mrr_at_5": 0.718452380952381,
+    "questions": 28
+  },
+  "readings": {
+    "rows": [
+      {
+        "number": "3.4.8",
+        "id": "exclusive_result",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.4.8 LDREX and STREX",
+        "section_pages_read": 1,
+        "chunks": 4,
+        "physical_pages": [
+          70,
+          71
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 137429,
+        "end": 140078,
+        "text_sha256": "0bc27d758e0885518d3d7b05a4cbc001ab5c853af5aeaed3f1f1070fd5dcbf6e"
+      },
+      {
+        "number": "3.5.4",
+        "id": "clz_zero",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.5.4 CLZ",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          77,
+          78
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 150709,
+        "end": 151332,
+        "text_sha256": "978aa5044abdbdfe3e09606768a7796b53c70da6288c1e47c92a930e7c9f6a2b"
+      },
+      {
+        "number": "3.6.3",
+        "id": "sdiv_round",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.6.3 SDIV and UDIV",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          86,
+          87
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 164451,
+        "end": 165393,
+        "text_sha256": "3e63133c09f0a46671582711294dc3ad4a47e848020360fde4f0c6bb7e744e7e"
+      },
+      {
+        "number": "3.8.6",
+        "id": "cbz_reach",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.8.6 CBZ and CBNZ",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          93,
+          94
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 176128,
+        "end": 177161,
+        "text_sha256": "361e43ff0dd74ceab6f92958c79987feb5fdbbe961dcd09312a7366c16d5df9d"
+      },
+      {
+        "number": "3.8.8",
+        "id": "byte_branch_offset",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.8.8 TBB and TBH",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          96
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 181504,
+        "end": 182719,
+        "text_sha256": "af1ebd52e52bfc52b68cf0e843ad762a71ffbd46b0764ec1b71e0db1ea7e4cbf"
+      },
+      {
+        "number": "3.9.4",
+        "id": "dsb_completion",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.9.4 DSB",
+        "section_pages_read": 1,
+        "chunks": 1,
+        "physical_pages": [
+          100
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 187299,
+        "end": 187817,
+        "text_sha256": "4d6b2d54658c2c0f2eaaf54704e89443535ecab636d8f155b71801ceaf65cddb"
+      },
+      {
+        "number": "3.9.11",
+        "id": "wfe_pending",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.9.11 WFE",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          103,
+          104
+        ],
+        "version": "46ecad409ca95ab5",
+        "start": 192324,
+        "end": 193228,
+        "text_sha256": "fd6b0ee1e60a2bdc2c1085ea1b0d44d38033eab6f0f7e2ac0a0b02508c7f1b6d"
+      }
+    ],
+    "complete": 7
+  },
+  "rows": [
+    {
+      "id": "clz_zero",
+      "hits": [
+        {
+          "id": "C-26d416fc9a680db39676a784",
+          "section": "PDF p. 77 / 3.5.4 CLZ",
+          "start": 150709,
+          "end": 151229,
+          "content_sha256": "849b8f8317094c3706467be9175c4167df55b1a4018060a83dc5cbb21f9d4264",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-c7eecfec36f9efda343b9ea5",
+          "section": "PDF p. 142 / Figure 20. CFSR subregisters",
+          "start": 257316,
+          "end": 257949,
+          "content_sha256": "31cebb648674425cbcd1085c432dfdc8a989d60a01220d81a3739da660137c99",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bc7af4c76cf7ed21287252c4",
+          "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+          "start": 176128,
+          "end": 176659,
+          "content_sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b67dfd806848cfa6a4d06ea4",
+          "section": "PDF p. 19",
+          "start": 42187,
+          "end": 42885,
+          "content_sha256": "38080c0e1e124cc034d32a26dc960b71a1f370aaf95fd659deb25d0c21988a11",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a34ae52d0070a1200d2a4ba8",
+          "section": "PDF p. 127",
+          "start": 231004,
+          "end": 231660,
+          "content_sha256": "ae297abe26a5a64dda36217547ad4a4b31fb65bf8881749f855f8132112796aa",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "wfe_pending",
+      "hits": [
+        {
+          "id": "C-f2d9c5fe9fd1c33944fad6dc",
+          "section": "PDF p. 104",
+          "start": 192493,
+          "end": 193191,
+          "content_sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-a4466dc1d2fb872f248f810b",
+          "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+          "start": 89248,
+          "end": 89879,
+          "content_sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2c63d01534f02b35b8ce650b",
+          "section": "PDF p. 43",
+          "start": 90959,
+          "end": 91657,
+          "content_sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7cfcaaf399361df5b69431e3",
+          "section": "PDF p. 43 / 2.5.3 The external event input",
+          "start": 91689,
+          "end": 92268,
+          "content_sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-beb6b3691d53c3c7fdf86f05",
+          "section": "PDF p. 104",
+          "start": 193191,
+          "end": 193228,
+          "content_sha256": "0fce6c4adf1fe123ae31d2dc48a88a2d074c7ca46756da8e11bff29d56be02d3",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exception_alignment",
+      "hits": [
+        {
+          "id": "C-2530dec4ccf32661dc5ab737",
+          "section": "PDF p. 137",
+          "start": 247930,
+          "end": 248605,
+          "content_sha256": "3babbf828f80b4099f6f7856fd9cb0c653ad867ab7c03bff523d45eadbfe9571",
+          "matched_alternative": 1
+        },
+        {
+          "id": "C-bd24fd78f4b29295ee3343d3",
+          "section": "PDF p. 38",
+          "start": 79799,
+          "end": 80463,
+          "content_sha256": "891b91bf0b69e88adc93cb357464ea55ca2249b4d174b1ef2bab17aca145847a",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-4fedd6d247db9293a98b56a9",
+          "section": "PDF p. 38",
+          "start": 80463,
+          "end": 81122,
+          "content_sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a9ad4bad3248e940a5b9340e",
+          "section": "PDF p. 40 / 2.4.2 Fault escalation and hard faults",
+          "start": 85055,
+          "end": 85444,
+          "content_sha256": "3a3e8b36357c9daf636f9e295ae04b2dcd077b8eb70c533b34f29af6e3ede1cf",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-59229fc3c7b247fdd8475778",
+          "section": "PDF p. 55 / 3.3.5 Address alignment",
+          "start": 111845,
+          "end": 112303,
+          "content_sha256": "465f8f0f04eaa5025dfd77a5299ade97e07a7b480eaea1c3c3a54d8ecff4cbba",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "sdiv_round",
+      "hits": [
+        {
+          "id": "C-8851fe220c6b2c44aa269c9d",
+          "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+          "start": 164451,
+          "end": 165131,
+          "content_sha256": "8b89a6ed5775998091c34e2c5dea2684c07d7ec5c1d703af25e2eeb81aff97dd",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-6fdfb5868ad839370a4a7895",
+          "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+          "start": 165131,
+          "end": 165314,
+          "content_sha256": "0ed8bd39acce701890d5110357059088062689e5fed9f67f628aa127156330f6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-68bf5630412896d7c0405ca7",
+          "section": "PDF p. 4",
+          "start": 8827,
+          "end": 9460,
+          "content_sha256": "bd6f89a73c3bdfb64ef0cd7e2db2edf28afa2873c1111e2639f27a2e01b28780",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-87a166bd23561ed3b0047d45",
+          "section": "PDF p. 83 / Table 28. Multiply and divide instructions",
+          "start": 160386,
+          "end": 161054,
+          "content_sha256": "306e1ea24d72121cca1cda591cb7ec020f59e41fcf497673310d36904c3eb0e0",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-705e07cfddef5825fae1df2a",
+          "section": "PDF p. 48",
+          "start": 99310,
+          "end": 99965,
+          "content_sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "saturation_q",
+      "hits": [
+        {
+          "id": "C-ebe0e9a5e5c480d58b4074b8",
+          "section": "PDF p. 87 / 3.7.1 SSAT and USAT",
+          "start": 166836,
+          "end": 167415,
+          "content_sha256": "88530a50189d7f6b588596489d2302f27705bf519d888ce6d146ddaf806a2e32",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-ddaac986e92608fa49fe424b",
+          "section": "PDF p. 17 / Table 4. APSR bit definitions",
+          "start": 40671,
+          "end": 40927,
+          "content_sha256": "09edcd274e3cb5b9988ea64d53b28d2b7dfe0757341357c6da809b4e1e62bd5d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-049a9b7ba978fea76332ab4d",
+          "section": "PDF p. 88",
+          "start": 167415,
+          "end": 167991,
+          "content_sha256": "2a5ce956261b2fac20f518d38c540c0d175f129fd83f5f6fd787086ba3a1af32",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7c1e05c2785b5bacc4d2c1af",
+          "section": "PDF p. 17 / Table 4. APSR bit definitions",
+          "start": 40026,
+          "end": 40671,
+          "content_sha256": "fe469e6a11a0b0ee1870417f3131b41501c852fb1d14fa8065048ee97713c947",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4632446f674766d50dc1b8b1",
+          "section": "PDF p. 101",
+          "start": 188436,
+          "end": 189086,
+          "content_sha256": "05d50612081696fd0062f5fefbf2d2fd80165df53b26e545dc4e41190ee54712",
+          "matched_alternative": 0
+        }
+      ]
+    },
+    {
+      "id": "little_endian",
+      "hits": [
+        {
+          "id": "C-4c2fc5f0c9d9329230cc67db",
+          "section": "PDF p. 30 / Figure 11. Little-endian example",
+          "start": 63260,
+          "end": 63296,
+          "content_sha256": "875edc28417f3bd56346055cf8486824b494551276ccf71b612e73893a1a5bae",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a9b4c1bd330505fa48fb6fd4",
+          "section": "PDF p. 29 / 2.2.6 Memory endianness",
+          "start": 62324,
+          "end": 63004,
+          "content_sha256": "cbc1eef574d210d54d1e31daaf096062d3fe74a3fca3dab86a9c884007bd9945",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-b502a624e7e0518dfa4a43b6",
+          "section": "PDF p. 64",
+          "start": 127463,
+          "end": 128102,
+          "content_sha256": "0818f75a147688b0e188d428914c1b5b2fe87f60dffe7bfaa1bf7bc4347f631e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-51ca4ab99d39298a9015c125",
+          "section": "PDF p. 63",
+          "start": 126089,
+          "end": 126230,
+          "content_sha256": "ee7a31a591262b978f70cb0b4932e2224708d8653c0004e0450ea81de1eab962",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8ab63a2760834fb1cd983759",
+          "section": "PDF p. 63",
+          "start": 125435,
+          "end": 126089,
+          "content_sha256": "933705078a06238c432e2239a9a1b0620bd1f4073072ecd5cc36c1663653da64",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "prigroup",
+      "hits": [
+        {
+          "id": "C-c4161e2517c7e56528a95949",
+          "section": "PDF p. 135",
+          "start": 244899,
+          "end": 245365,
+          "content_sha256": "e9a1ad299e87022bc1273fbbac017c0a92144f11aa16580366e1508bc64da0df",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-e4a1e8e9c73d6ae02ba004e6",
+          "section": "PDF p. 134",
+          "start": 243600,
+          "end": 244297,
+          "content_sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-52d18fa79174191af9a0525a",
+          "section": "PDF p. 134",
+          "start": 243129,
+          "end": 243600,
+          "content_sha256": "ff07881383fda081bbc0cd830a5df6acec3d77640e1c23d35e63c89a77bbd735",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-cde1c42a5448d1af1a3d1bd1",
+          "section": "PDF p. 135 / Table 45. Priority grouping",
+          "start": 245365,
+          "end": 245832,
+          "content_sha256": "2982f451830b77017499dbd1c2513e30b31acaafd01df451bcbb0e350b512811",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-07fb5c8f40828c4364fa5c22",
+          "section": "PDF p. 36 / 2.3.6 Interrupt priority grouping",
+          "start": 76089,
+          "end": 76740,
+          "content_sha256": "0960537ae1b1a1f2b4f23238377d8fdf58d1b22801eb66b83924776df349415c",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "rbit",
+      "hits": [
+        {
+          "id": "C-cd07ff7a218202f04814eeee",
+          "section": "PDF p. 81 / 3.5.8 REV, REV16, REVSH, and RBIT",
+          "start": 156256,
+          "end": 156921,
+          "content_sha256": "e1836bde2d930efca918d5815be2a8b792c55c6e96610e3e71961d8fd969279a",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-47ba37156f1fca26b5ccccc4",
+          "section": "PDF p. 72 / Table 27. Data processing instructions",
+          "start": 141593,
+          "end": 142285,
+          "content_sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e5411166a5d928c63603f993",
+          "section": "PDF p. 82",
+          "start": 157441,
+          "end": 157681,
+          "content_sha256": "4ae6da8444c095acf0041d7fffc5b2ee7e257edcbc3a92c96c8b19e4f4e4a597",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-68702bb3a99892565407ea53",
+          "section": "PDF p. 75",
+          "start": 147164,
+          "end": 147825,
+          "content_sha256": "d13ce14475ff84a72534c031cb836aafef3c1c62c334a242f37276320e730c80",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ceea009c0ad75c23e03792b5",
+          "section": "PDF p. 44 / 3.1 Instruction set summary",
+          "start": 92634,
+          "end": 93171,
+          "content_sha256": "d08b7da09fff8371ce47a10ff6c457b77deb6c1c3cdbf6be395962d8a9f35ad6",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "sleeponexit",
+      "hits": [
+        {
+          "id": "C-c5705534b52602bdf5e9f83a",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 246547,
+          "end": 247233,
+          "content_sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-98f3eb4bdb661a743ba8be23",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 247233,
+          "end": 247347,
+          "content_sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-612cf06616f46e340ea9c36c",
+          "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+          "start": 88591,
+          "end": 89248,
+          "content_sha256": "ec7e2d7878198569ee69cc9e27b625b05c798042e3d9761b1bad8888428b4a03",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e370de61019937ff8f2978aa",
+          "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+          "start": 89879,
+          "end": 90312,
+          "content_sha256": "7b7fe99d80d0ed7470dd2ece1f2b194797f7ef425bb4e0d517969ddfbc4d5092",
+          "matched_alternative": 1
+        },
+        {
+          "id": "C-1a646589bc620bc14bbc2c9a",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 245894,
+          "end": 246547,
+          "content_sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "countflag",
+      "hits": [
+        {
+          "id": "C-012b7f7faa974f2e0b4e583d",
+          "section": "PDF p. 151",
+          "start": 272696,
+          "end": 273334,
+          "content_sha256": "24ed75f5d9689e7c3dff583e1577eb6cb868229d8755a0e7503f53e1582298c5",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5c65534980461cb105233784",
+          "section": "PDF p. 152",
+          "start": 273969,
+          "end": 274636,
+          "content_sha256": "cfaae2902eb6c61bc688b76a30121374fb229ec7ec30c72fafd01cd909589347",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-aa405338ca9ec75a465a2bc6",
+          "section": "PDF p. 153 / 4.5.3 SysTick current value register (STK_VAL)",
+          "start": 275057,
+          "end": 275748,
+          "content_sha256": "a2e63577950729dcb234bebf1734221a755374500b76f947b40ea92f49379f73",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-cdc96c7fc99a278486991eb7",
+          "section": "PDF p. 151",
+          "start": 272000,
+          "end": 272696,
+          "content_sha256": "0d7ab135d412bf2e695b4659fe6d841c25f55d5e1132dc054c4b3b52ec2159d9",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-f1317577d996cb8b735bac6e",
+          "section": "PDF p. 154 / Table 49. SysTick register map and reset values",
+          "start": 277078,
+          "end": 277566,
+          "content_sha256": "a268e3296bddee56312d93f4e8a243d1bcf6673b429fc0bdfcbd5b31d080fa09",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "upper_halfword",
+      "hits": [
+        {
+          "id": "C-eef8629d1cd61c1c6fef6bf8",
+          "section": "PDF p. 80 / 3.5.7 MOVT",
+          "start": 155527,
+          "end": 155970,
+          "content_sha256": "05ecb617f75b49f1329340a03ac15103d1f87fcb5b0e104bc9178f9cf246a16a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b47e701374d3fcc9a5401721",
+          "section": "PDF p. 46",
+          "start": 96128,
+          "end": 96767,
+          "content_sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7e4d5bf317e027d1c5001ef5",
+          "section": "PDF p. 139",
+          "start": 251350,
+          "end": 252019,
+          "content_sha256": "148bb92be031cb4fffcea246e9e0da9412f037b3bbd2c1e0f44af2b3ad137859",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e25325f47862bf6b9a73aefd",
+          "section": "PDF p. 121",
+          "start": 222367,
+          "end": 223055,
+          "content_sha256": "ec867ad7b54b1b1785a901c318c8f5fca0d33f477ca278c798df3b7d5d3a14dd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e854736dd6f76aa405b66b85",
+          "section": "PDF p. 33 / Table 16. Properties of the different exception types",
+          "start": 70828,
+          "end": 71429,
+          "content_sha256": "733f128520499fd47016953d85431a5e919375f2de541f968d586ba9427eda3a",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "events_local",
+      "hits": [
+        {
+          "id": "C-8c8b2f8d03f02d9ef7f832a7",
+          "section": "PDF p. 103",
+          "start": 191332,
+          "end": 191706,
+          "content_sha256": "eb4d4752e789fcf91612474075a3b96f77711c0ae09f56501b684ff156142f49",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-8c53fd6f853d1a6bfaa8d883",
+          "section": "PDF p. 102 / 3.9.9 SEV",
+          "start": 191205,
+          "end": 191332,
+          "content_sha256": "cd61c1ba5770b17575b454e0e1cbc0a45d9b41c386f1d4569f5d899ea8b2251a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-37afd8a9419cfe276ab64341",
+          "section": "PDF p. 98 / 3.9.2 CPS",
+          "start": 185324,
+          "end": 185607,
+          "content_sha256": "99c92ae1a78f31fa2ceda02c52884542df42a4c2c73ce0d87ce9c5e825724aac",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-f2d9c5fe9fd1c33944fad6dc",
+          "section": "PDF p. 104",
+          "start": 192493,
+          "end": 193191,
+          "content_sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2c63d01534f02b35b8ce650b",
+          "section": "PDF p. 43",
+          "start": 90959,
+          "end": 91657,
+          "content_sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exclusive_result",
+      "hits": [
+        {
+          "id": "C-c0b2b46b4adfd6021e049cb3",
+          "section": "PDF p. 71 / 3.4.9 CLREX",
+          "start": 140078,
+          "end": 140718,
+          "content_sha256": "870f2de278df515f395217a2661c41962a6a087a01e0296e03cee381945d7d16",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e2bb11176a54daecbaf936ed",
+          "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+          "start": 138822,
+          "end": 139431,
+          "content_sha256": "122e59f02799178895d3cbd05e27214507d2209e3f574c6580b97c670e8b048b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-330996d78b6a6394c80a7cb6",
+          "section": "PDF p. 31",
+          "start": 65137,
+          "end": 65775,
+          "content_sha256": "115cb65d99e105cbfd8b376776bc9672f19267ff04184a9cfc5893bf3f3f5404",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-50b12ce3ccb31c2562de752d",
+          "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+          "start": 138127,
+          "end": 138822,
+          "content_sha256": "6407ffffb5f4bbc49b91ac1c630c8dc379c81859abc71f5903728993b927038e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bf9ce6cb35c4966894b8fa7e",
+          "section": "PDF p. 31",
+          "start": 65775,
+          "end": 66460,
+          "content_sha256": "d07afd249e28414a2c3ed0d4aa56721114d45f13d8060e4bfda128f1231906f6",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "pipeline_refetch",
+      "hits": [
+        {
+          "id": "C-ef36c93307f01eda451d5ec7",
+          "section": "PDF p. 100 / 3.9.5 ISB",
+          "start": 187817,
+          "end": 188322,
+          "content_sha256": "a69ac57e417cd8994df745097dfa4f9ed205620d867cf26b88f100a917aa4c38",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-6a1663ff5cd0bade4233ff55",
+          "section": "PDF p. 22",
+          "start": 47352,
+          "end": 47565,
+          "content_sha256": "4476f63f991d09dd346a256aad957b266eb845c4033df1f0ed6494e26014c8da",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1fce0c9039497f01052e0735",
+          "section": "PDF p. 27 / 2.2.5 Bit-banding",
+          "start": 58512,
+          "end": 58862,
+          "content_sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6915f0688d7b3cadfd2199f3",
+          "section": "PDF p. 27",
+          "start": 56289,
+          "end": 56926,
+          "content_sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ba9563758da8176fb248c09b",
+          "section": "PDF p. 109",
+          "start": 201789,
+          "end": 202465,
+          "content_sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "debug_immediate",
+      "hits": [
+        {
+          "id": "C-02d50b7eaf941694cc8b48d8",
+          "section": "PDF p. 98 / 3.9.1 BKPT",
+          "start": 184509,
+          "end": 185170,
+          "content_sha256": "afce0c987ef65d0a714526d1d4d696648fc80d9a7502627020b38f248ac31aac",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-e4acfb174c6969c7b4aabe98",
+          "section": "PDF p. 98 / 3.9.1 BKPT",
+          "start": 185170,
+          "end": 185324,
+          "content_sha256": "736411cd4090832270d74dfa39557a1496dfb2a7bfab0518bfd5cdad551a7cdb",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-3ae8b08f9ad5918303d1990e",
+          "section": "PDF p. 4",
+          "start": 10115,
+          "end": 10786,
+          "content_sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b4606c4b428260188f2a07a7",
+          "section": "PDF p. 140 / 4.4.9 System handler control and state register (SCB_SHCSR)",
+          "start": 253572,
+          "end": 253748,
+          "content_sha256": "57460618eb20d65a492a2dfec633bd796423786a5f6a77f8393a90d93428542b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-225ac044be99cff016434782",
+          "section": "PDF p. 97 / Table 32. Miscellaneous instructions",
+          "start": 183910,
+          "end": 184435,
+          "content_sha256": "aaf381a075e7b83ecac8eae450b3aeac5c404765489f5a9031b8ac1d71eb14af",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "deep_mode",
+      "hits": [
+        {
+          "id": "C-443811ad19b3ad75a2e889e2",
+          "section": "PDF p. 41 / 2.5 Power management",
+          "start": 87193,
+          "end": 87846,
+          "content_sha256": "393eeb2562b846ee4315dc02f867d6ae637b07726f1b165eaebb7741a96efac8",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c5705534b52602bdf5e9f83a",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 246547,
+          "end": 247233,
+          "content_sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-4b730edce8b01e8b3e9019a0",
+          "section": "PDF p. 11 / Figure 1. STM32 Cortex-M3 implementation",
+          "start": 29857,
+          "end": 30018,
+          "content_sha256": "5a801abdc1e1dec4106aee207cdf6fd3f5f9a64a204f3f2a3dc19013b65031be",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-98f3eb4bdb661a743ba8be23",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 247233,
+          "end": 247347,
+          "content_sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a4466dc1d2fb872f248f810b",
+          "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+          "start": 89248,
+          "end": 89879,
+          "content_sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "thread_entry",
+      "hits": [
+        {
+          "id": "C-03c56a0cbcd76c5e8c1cfd4f",
+          "section": "PDF p. 138",
+          "start": 250392,
+          "end": 250636,
+          "content_sha256": "0e9b24b3119a7d2e0510bd035aab15aa34b74d700b85842c666d82b1cab571c4",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-c0b8fac9918a68efde0fad67",
+          "section": "PDF p. 39 / Table 17. Exception return behavior",
+          "start": 83173,
+          "end": 83613,
+          "content_sha256": "29019ace5ba31761e885ed3209a7db1cef9461fff843a3dda5528a75a0acab30",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-55e25f45ee6d5414540f7a12",
+          "section": "PDF p. 37 / 2.3.7 Exception entry and return",
+          "start": 77169,
+          "end": 77849,
+          "content_sha256": "81713bf2c79f335eb39e162a8744b306a0c01770f183ba1beaa2718b551e4cb4",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a48b204d16123a5dca6f9d7b",
+          "section": "PDF p. 13 / 2.1 Programmers model",
+          "start": 33352,
+          "end": 33799,
+          "content_sha256": "e92166bb1a2c626be31a236c04ad08e552d223f7ea021648163973ff2b4ac6ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b923b8f0b5bf5c42dc9ef78f",
+          "section": "PDF p. 22",
+          "start": 46697,
+          "end": 47352,
+          "content_sha256": "16785dde60c7f718523792fa2e25eee15a0e0fc083f3fdc2a6b879154648202e",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "operand_complement",
+      "hits": [
+        {
+          "id": "C-b47e701374d3fcc9a5401721",
+          "section": "PDF p. 46",
+          "start": 96128,
+          "end": 96767,
+          "content_sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9cb6bc9fc718d938149afb66",
+          "section": "PDF p. 79 / 3.5.6 MOV and MVN",
+          "start": 152447,
+          "end": 153068,
+          "content_sha256": "4ed39328887f44c51fc312bb38c0342381d0e19c3d697f8737e6a6d9d2a7e1b4",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-47ba37156f1fca26b5ccccc4",
+          "section": "PDF p. 72 / Table 27. Data processing instructions",
+          "start": 141593,
+          "end": 142285,
+          "content_sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e14ddccdf52411d32fddbb15",
+          "section": "PDF p. 128 / 4.3.11 NVIC register map",
+          "start": 233924,
+          "end": 233969,
+          "content_sha256": "326d2501a3a9773c835b6dd38a46aee4f764d4846f553f43f14fcee1dbf38b55",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a2101859122bc358d112f155",
+          "section": "PDF p. 128 / Table 44. NVIC register map and reset values",
+          "start": 233969,
+          "end": 234617,
+          "content_sha256": "667c7b396b8fabdf744e54702cc05c177438a1bcc5f60e23c64a38c6a993f8b9",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "lockup_nmi",
+      "hits": [
+        {
+          "id": "C-b0029c79e4b8733cbdb3de55",
+          "section": "PDF p. 41 / 2.4.4 Lockup",
+          "start": 86797,
+          "end": 87193,
+          "content_sha256": "0f6a7fd43e597574e3c41ae93f0e74f4e920d6cbd7511c93c4dc921ed9e69df2",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-2601779abd50355a7945b68b",
+          "section": "PDF p. 41",
+          "start": 86282,
+          "end": 86797,
+          "content_sha256": "84f65ad476d7cdb41937657338194ad8789e6b71b892928d824329220b3450cc",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-611fcf24195591f66419195c",
+          "section": "PDF p. 132",
+          "start": 239348,
+          "end": 240038,
+          "content_sha256": "d8abc1c79609afb7f9a27c1b9d2b0eb71f815ecacd2c9c521620b2b085fc75aa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-628bf8ae0060757349486908",
+          "section": "PDF p. 35 / 2.3.5 Exception priorities",
+          "start": 74047,
+          "end": 74716,
+          "content_sha256": "041b331b52c2404a43c2f1e2eec07cc413e681b95b3d583e414ac515ddb8d63b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1475ea8ad9a556f975fe476a",
+          "section": "PDF p. 21",
+          "start": 45147,
+          "end": 45675,
+          "content_sha256": "b5dc45284258894e4921e06e18564570fa4f327ba48c9df9c122006547e9fcbd",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "vector_thumb",
+      "hits": [
+        {
+          "id": "C-422a6c44428ce534fbb1210d",
+          "section": "PDF p. 146",
+          "start": 265615,
+          "end": 266134,
+          "content_sha256": "098087d64aa79520d0e5a772b64c9153c3d86b32fecc14d60833f977dd60bc8e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4fedd6d247db9293a98b56a9",
+          "section": "PDF p. 38",
+          "start": 80463,
+          "end": 81122,
+          "content_sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-03d1a4c51fc09d06d4c5215d",
+          "section": "PDF p. 119",
+          "start": 219392,
+          "end": 220056,
+          "content_sha256": "238db0ad1471d3b0618387dcc9b7bdca9bb3b188ee82b1c21efeb3f63bb863fa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6915f0688d7b3cadfd2199f3",
+          "section": "PDF p. 27",
+          "start": 56289,
+          "end": 56926,
+          "content_sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c4a062ee46242eaf7d19fc2d",
+          "section": "PDF p. 35 / 2.3.4 Vector table",
+          "start": 73376,
+          "end": 73738,
+          "content_sha256": "e2efeec50beec92d26b95ff7b5c90b06b4a93afd36d4705c43404d4dcf9bb723",
+          "matched_alternative": 0
+        }
+      ]
+    },
+    {
+      "id": "dsb_completion",
+      "hits": [
+        {
+          "id": "C-d946de472e4f50db636d8ead",
+          "section": "PDF p. 27",
+          "start": 56926,
+          "end": 57558,
+          "content_sha256": "37a187082b4337080beca74e265066ffda519721ca6c4ddd1cfabc1d21569437",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1fce0c9039497f01052e0735",
+          "section": "PDF p. 27 / 2.2.5 Bit-banding",
+          "start": 58512,
+          "end": 58862,
+          "content_sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ae386d66250543daacd322ee",
+          "section": "PDF p. 100 / 3.9.4 DSB",
+          "start": 187299,
+          "end": 187817,
+          "content_sha256": "4d6b2d54658c2c0f2eaaf54704e89443535ecab636d8f155b71801ceaf65cddb",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-ba9563758da8176fb248c09b",
+          "section": "PDF p. 109",
+          "start": 201789,
+          "end": 202465,
+          "content_sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-78e859b2480ec5058c9d8cf3",
+          "section": "PDF p. 4",
+          "start": 10786,
+          "end": 11486,
+          "content_sha256": "9b5da55a09828c4e4d03e11bfbd063e2aae45d9f9ed4c29118e2450f1bfbcc63",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "cbz_reach",
+      "hits": [
+        {
+          "id": "C-bc7af4c76cf7ed21287252c4",
+          "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+          "start": 176128,
+          "end": 176659,
+          "content_sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5fdf25905b53323d40e213af",
+          "section": "PDF p. 56 / 3.3.7 Conditional execution",
+          "start": 114585,
+          "end": 115028,
+          "content_sha256": "54a2f2a82bd8e35979d80dcbeb0fcfb946516d5c7e572df8e83fe29307b249cc",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-acf37129c5c0a513572710a1",
+          "section": "PDF p. 94",
+          "start": 176659,
+          "end": 177161,
+          "content_sha256": "1408ad07f8e56100135e0d207bfb4e8d644245d22bebd125ca335a7b385777d0",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-921b9be238a8eb3eebfe4815",
+          "section": "PDF p. 95",
+          "start": 179677,
+          "end": 180120,
+          "content_sha256": "370ff148c5bc2398db02226634ffe8a704da39c6f519375effdd5d05d67e209d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-56cee3447f322b10fcd1e9d1",
+          "section": "PDF p. 95",
+          "start": 178982,
+          "end": 179677,
+          "content_sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "stack_aliases",
+      "hits": [
+        {
+          "id": "C-f2d15bd0f5b9df89618af2e4",
+          "section": "PDF p. 68 / 3.4.7 PUSH and POP",
+          "start": 135563,
+          "end": 136227,
+          "content_sha256": "beb5276cf960dcfe24375584724ffa91d094c0993232a2bfe69aae15e287a91a",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-bdfb631e3ce50f1deedcd7d6",
+          "section": "PDF p. 59 / Table 24. Memory access instructions",
+          "start": 120197,
+          "end": 120639,
+          "content_sha256": "1d15748f170ba0a766b66023f9be022e4d8a4b2d29a19096d186db061a252753",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-496e3b24463873cabbe9d9fa",
+          "section": "PDF p. 68",
+          "start": 134587,
+          "end": 135204,
+          "content_sha256": "3019121c258ddca8ba0ee819c34ce4a165a2350b22c40e33bfc0d0953dc9834f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-83e236bbf6300ac236cbe609",
+          "section": "PDF p. 69",
+          "start": 136227,
+          "end": 136914,
+          "content_sha256": "e52900ed9e3cee17ca91eabdd9deb3252bfd2121f79a5e0966abe0bee546e448",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9c7b2faba55849e57a4e6cd9",
+          "section": "PDF p. 47",
+          "start": 97038,
+          "end": 97695,
+          "content_sha256": "4cb2c366b2cb15c0c537baa1271cb06ebca3b272314ad525f83a89d6271e55bb",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "extract_name",
+      "hits": [
+        {
+          "id": "C-e487dfd55c0292330c8bd463",
+          "section": "PDF p. 89 / 3.8.2 SBFX and UBFX",
+          "start": 169813,
+          "end": 169964,
+          "content_sha256": "2342ea257bbe8b19d370192e6c06a42cdc6f5e650674f9e0f41f91884f3c6e63",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-5a0681ecc73092e54eee48dd",
+          "section": "PDF p. 88 / Table 29. Packing and unpacking instructions",
+          "start": 168128,
+          "end": 168602,
+          "content_sha256": "da8ce3750a60784a68755b3b52066c620a322b07c5d845a6eab126a83c75d4ae",
+          "matched_alternative": 1
+        },
+        {
+          "id": "C-97cd5be1de19384be2ebb84d",
+          "section": "PDF p. 90",
+          "start": 170645,
+          "end": 171065,
+          "content_sha256": "6ac1e4330b6f5c360d6eca019457d27b14ae8c7e6d380e7fcd048d627bb766f8",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-14533d5068c521d382bd5267",
+          "section": "PDF p. 4",
+          "start": 9460,
+          "end": 10115,
+          "content_sha256": "d681d786d1434ca13b075189775a92979f36c854a9b83d3034ecf97a453f2835",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9cd4589bb370116b8d109fa1",
+          "section": "PDF p. 90",
+          "start": 169964,
+          "end": 170645,
+          "content_sha256": "df3665d37d68b5a72c230dc87aa08b74143ccc8fabb0221dce6b322b6d343b37",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "byte_branch_offset",
+      "hits": [
+        {
+          "id": "C-2daa4dfd4c889a6d789d2054",
+          "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+          "start": 182176,
+          "end": 182719,
+          "content_sha256": "b7b84d455f1d62ff39e0cfbba5e204e3388c3deca085ef8027cc2c60fb207347",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-705e07cfddef5825fae1df2a",
+          "section": "PDF p. 48",
+          "start": 99310,
+          "end": 99965,
+          "content_sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-71647f828785e72a6d23912a",
+          "section": "PDF p. 91 / Table 30. Branch and control instructions",
+          "start": 172728,
+          "end": 173244,
+          "content_sha256": "80072102f314c5e95ee900b1c7965a8bd5eefb5b96138f01a3a5d08e420b938c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6bfc2ca48df115b807a52cc2",
+          "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+          "start": 181504,
+          "end": 182176,
+          "content_sha256": "9be55f33d190e677ee89c09589586b75532bf10cf5d04488477836c79a72a863",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-3ae8b08f9ad5918303d1990e",
+          "section": "PDF p. 4",
+          "start": 10115,
+          "end": 10786,
+          "content_sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exti_sources",
+      "hits": [
+        {
+          "id": "C-7cfcaaf399361df5b69431e3",
+          "section": "PDF p. 43 / 2.5.3 The external event input",
+          "start": 91689,
+          "end": 92268,
+          "content_sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-2c63d01534f02b35b8ce650b",
+          "section": "PDF p. 43",
+          "start": 90959,
+          "end": 91657,
+          "content_sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1a646589bc620bc14bbc2c9a",
+          "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+          "start": 245894,
+          "end": 246547,
+          "content_sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bc9b4e8625a46d3303a30548",
+          "section": "PDF p. 12 / 1.3.2 Integrated configurable debug",
+          "start": 31995,
+          "end": 32687,
+          "content_sha256": "1d4b46734b0bbc8763b22606f3d94e1194f0770cc62107809fcd006d5bd2ef43",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-f2d9c5fe9fd1c33944fad6dc",
+          "section": "PDF p. 104",
+          "start": 192493,
+          "end": 193191,
+          "content_sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "push_order",
+      "hits": [
+        {
+          "id": "C-eae819c1ba6c83803c7d46d4",
+          "section": "PDF p. 155 / 5 Revision history",
+          "start": 277632,
+          "end": 277676,
+          "content_sha256": "2fd80fa3bb3a8ace0985d6fd7b866d9e99ec71705635204cea6e2a465cdbc5ad",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-24f0dff9557dc4c334913904",
+          "section": "PDF p. 43",
+          "start": 91657,
+          "end": 91689,
+          "content_sha256": "acde62a38d93043263e25898e45e5eed77b82970c08faf124cafd758e408f82e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9af075d2e5559d65d2dd1673",
+          "section": "PDF p. 14 / 2.1.3 Core registers",
+          "start": 35231,
+          "end": 35255,
+          "content_sha256": "cd18ee73b34f97e217ae86f99429028734c05865f6b0ff7c9916d58612177c58",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-d7b797be554f2e202f24f243",
+          "section": "PDF p. 139",
+          "start": 252019,
+          "end": 252060,
+          "content_sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bcb71e9497022a6819f79c85",
+          "section": "PDF p. 31",
+          "start": 66460,
+          "end": 66537,
+          "content_sha256": "16661f54c00840448bdf2d0bf6029c9b193330f7a7ecb416a7b9cad80d14a902",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "nop_time",
+      "hits": [
+        {
+          "id": "C-8c12846d005fc3537702649f",
+          "section": "PDF p. 102 / 3.9.8 NOP",
+          "start": 190730,
+          "end": 191205,
+          "content_sha256": "fd4df38921f038b7c380a43849a6b3b5dbcb370163dfda64a43fd4afa881df78",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-d7b797be554f2e202f24f243",
+          "section": "PDF p. 139",
+          "start": 252019,
+          "end": 252060,
+          "content_sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e62731b9d944b2e7c2e18dce",
+          "section": "PDF p. 33",
+          "start": 69289,
+          "end": 69971,
+          "content_sha256": "56d9260e65ffa1c5bd7961da6c96ecae188d5623a42e7480ed71a031dbd041dc",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-56cee3447f322b10fcd1e9d1",
+          "section": "PDF p. 95",
+          "start": 178982,
+          "end": 179677,
+          "content_sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c2d57c673a4b5c216fc9e51b",
+          "section": "PDF p. 53 / Figure 13. ASR#3",
+          "start": 108757,
+          "end": 108829,
+          "content_sha256": "3ec44091370b7a264311364ca1f732cc6113fbd29af313ac4550892573de2e46",
+          "matched_alternative": null
+        }
+      ]
+    }
+  ]
+}

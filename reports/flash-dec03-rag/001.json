@@ -1,0 +1,80 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "p02",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-dns-tests",
+    "ref-dns-client"
+  ],
+  "initial_documents": [
+    "ref-dns-client",
+    "ref-dns-tests",
+    "endpoint",
+    "ref-nslookup",
+    "vpn",
+    "ref-idea-proxy",
+    "ref-winhttp-proxy",
+    "lab-dns"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-dns-tests"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "83beb23db5d1",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 1639,
+        "output_tokens": 114,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1639
+      },
+      "observations": [],
+      "seconds": 9.407
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-dns-tests"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "b13cbab374b9",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 1647,
+        "output_tokens": 94,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1647
+      },
+      "observations": [],
+      "seconds": 12.734
+    }
+  ]
+}

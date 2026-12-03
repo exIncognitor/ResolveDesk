@@ -1,0 +1,1345 @@
+{
+  "method": "Natural queries without section numbers supplied. Same PDF, encoder and SQL/Chroma hybrid search as the frozen page-bookmark run. Each hit must contain the literal fact set.",
+  "pdf_sha256": "773eaa32930fcd54fb987316cb8edc2f0716c7957f36bb62e721b0fa0be29671",
+  "suite_sha256": {
+    "public_manual_pm0056": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "public_manual_pm0056_transfer": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "public_manual_pm0056_section_holdout": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072"
+  },
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "page_bookmarks": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      5,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "hit_at_1": 19,
+    "hit_at_5": 24,
+    "mrr_at_5": 0.7363095238095239,
+    "questions": 28
+  },
+  "numbered_chapters": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      0,
+      1,
+      0,
+      3,
+      3,
+      1,
+      1,
+      0,
+      1,
+      5,
+      5,
+      1,
+      1,
+      3,
+      2,
+      1,
+      0,
+      1
+    ],
+    "hit_at_1": 16,
+    "hit_at_5": 23,
+    "mrr_at_5": 0.6482142857142856,
+    "questions": 28
+  },
+  "rows": [
+    {
+      "id": "clz_zero",
+      "hits": [
+        {
+          "id": "C-f43185d6fd823af328cdf78c",
+          "section": "3.5.4 CLZ / PDF p. 77",
+          "start": 151232,
+          "end": 151752,
+          "content_sha256": "f4eb94239ce6115fb6612694a8e16bc4336403fe569b7bc02f18e641ecb3e02c",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-a851be0406de35caebd42f26",
+          "section": "4.4.10 Configurable fault status register (SCB_CFSR) / PDF p. 142",
+          "start": 258510,
+          "end": 259143,
+          "content_sha256": "31cebb648674425cbcd1085c432dfdc8a989d60a01220d81a3739da660137c99",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e2bd1635d916feb6740a22fd",
+          "section": "3.8.6 CBZ and CBNZ / PDF p. 93",
+          "start": 176884,
+          "end": 177406,
+          "content_sha256": "f90599b5d755a7bc64ba95f14964e8adacd5321722e75241584d741e1893863a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ed158945f3a10a05972b4af8",
+          "section": "4.4.10 Configurable fault status register (SCB_CFSR) / PDF p. 143",
+          "start": 262041,
+          "end": 262221,
+          "content_sha256": "694ba9764e519bf3bf34fe8a12ea0b44de042b7525f1168d13d364c12ed8ab8e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-133596870e9fb97ec38bdf5b",
+          "section": "PDF p. 127",
+          "start": 232085,
+          "end": 232741,
+          "content_sha256": "ae297abe26a5a64dda36217547ad4a4b31fb65bf8881749f855f8132112796aa",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "wfe_pending",
+      "hits": [
+        {
+          "id": "C-0013e7fc80632da45e37fb04",
+          "section": "3.9.11 WFE / PDF p. 104",
+          "start": 193410,
+          "end": 194109,
+          "content_sha256": "58a7c94816eced477576c647b937fbac2ca8079f6f54600dd402a3c6b5e6f0e6",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-cb525559cf059c072b2b118b",
+          "section": "2.5.1 Entering sleep mode / PDF p. 42",
+          "start": 89468,
+          "end": 90099,
+          "content_sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bc6a4e7bd981f89f48b646cd",
+          "section": "3.9.11 WFE / PDF p. 104",
+          "start": 194109,
+          "end": 194146,
+          "content_sha256": "0fce6c4adf1fe123ae31d2dc48a88a2d074c7ca46756da8e11bff29d56be02d3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-dd70284be520b9f088b975d0",
+          "section": "2.5.3 The external event input / PDF p. 43",
+          "start": 91955,
+          "end": 92513,
+          "content_sha256": "4d71aca5e7f26cb5616af24e026284cdcfba72a4a065ef526edd91419ef79ade",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ad7b9568cc3df21dc694da68",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 247094,
+          "end": 247718,
+          "content_sha256": "e2c294e3b10f2d2cbd04886f99b500b4a2d9f02ce1fb28ad2b14ebed71a8b8e3",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exception_alignment",
+      "hits": [
+        {
+          "id": "C-6d2fd7693d0b50a7a24c02ba",
+          "section": "PDF p. 137",
+          "start": 249101,
+          "end": 249776,
+          "content_sha256": "3babbf828f80b4099f6f7856fd9cb0c653ad867ab7c03bff523d45eadbfe9571",
+          "matched_alternative": 1
+        },
+        {
+          "id": "C-90bc4709358a22e9afecafb2",
+          "section": "2.3.7 Exception entry and return / PDF p. 38",
+          "start": 79980,
+          "end": 80645,
+          "content_sha256": "2c9ef10315879107a8ce4620b8399074791f3df762ef2574a8f82828dfe7dc15",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-06a2572b5cf8c13fe22067e3",
+          "section": "3.3.5 Address alignment / PDF p. 55",
+          "start": 112168,
+          "end": 112626,
+          "content_sha256": "465f8f0f04eaa5025dfd77a5299ade97e07a7b480eaea1c3c3a54d8ecff4cbba",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e04cc4141646a2f0141ef8ca",
+          "section": "2.3.7 Exception entry and return / PDF p. 38",
+          "start": 80645,
+          "end": 81304,
+          "content_sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-43e64d40eeda86acde0dc9d2",
+          "section": "2.4.2 Fault escalation and hard faults / PDF p. 40",
+          "start": 85273,
+          "end": 85954,
+          "content_sha256": "e60c87c0f4d147f2beaa67893c6efa088fe3de09c0b6df7e42506fb3341295e7",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "sdiv_round",
+      "hits": [
+        {
+          "id": "C-c0efbfb2241d096cece68494",
+          "section": "3.6.3 SDIV and UDIV",
+          "start": 165077,
+          "end": 165099,
+          "content_sha256": "1b2e9f715a69dd9338b6bbe2a49b0dba23cfa442c2fc3a9c23e0799f722553ea",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1bc1d58406e724343bb73884",
+          "section": "3.6.3 SDIV and UDIV / PDF p. 87",
+          "start": 165952,
+          "end": 166032,
+          "content_sha256": "73fd81735da8b87e766c35ffb9d84b93e8bc9725fbd052f38656f018c33e916f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-cb10fa99f157e420edb7bb82",
+          "section": "3.6.3 SDIV and UDIV / PDF p. 86",
+          "start": 165797,
+          "end": 165952,
+          "content_sha256": "4a741ce1b34d979f65bfb4c0f424783d77a44110cc91e9e86cc961ed3ab28bb9",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2d7ce782b675a02bc9f61251",
+          "section": "3.9.4 DSB",
+          "start": 188109,
+          "end": 188121,
+          "content_sha256": "f0cef747ca5608d0b0957a3163ac919c81e9f7b9bd0f5e7552b782835c850231",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2ccc82741d62f7cc038484a3",
+          "section": "PDF p. 48",
+          "start": 99562,
+          "end": 100217,
+          "content_sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "saturation_q",
+      "hits": [
+        {
+          "id": "C-66c7553f7bb07668eff25a75",
+          "section": "3.7.1 SSAT and USAT / PDF p. 87",
+          "start": 167499,
+          "end": 168078,
+          "content_sha256": "88530a50189d7f6b588596489d2302f27705bf519d888ce6d146ddaf806a2e32",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-780b76db912ad09f0aa6a38b",
+          "section": "3.7.1 SSAT and USAT / PDF p. 88",
+          "start": 168078,
+          "end": 168655,
+          "content_sha256": "c4801f92584a755274a1b87f033e548ea5f694e4b4abf6a1bcc90e3d207a0ad6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-f8cb4deed5ea9589eade3501",
+          "section": "2.1.3 Core registers / PDF p. 17",
+          "start": 40334,
+          "end": 40921,
+          "content_sha256": "45e0fd3bef8aafab92ddb6c9fba822061238e26d0479dcadc39500482fa407b1",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5434df4a2c790fabecfc10c5",
+          "section": "3.5.9 TST and TEQ / PDF p. 82",
+          "start": 159631,
+          "end": 160036,
+          "content_sha256": "23d52beee0234e3632cec9d6406d6638019395e47ff84721189365a36f1e7a6f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8a66cd3031bbf29042bcf1fd",
+          "section": "3.3.7 Conditional execution / PDF p. 56",
+          "start": 113614,
+          "end": 114280,
+          "content_sha256": "d7712f0705c836aacb4b003026b91c03be99835767ecf0d5cab1d362ad35e21a",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "little_endian",
+      "hits": [
+        {
+          "id": "C-1f2518290e005e2d479f87d3",
+          "section": "2.2.6 Memory endianness / PDF p. 29",
+          "start": 62415,
+          "end": 63081,
+          "content_sha256": "99c21a5c3da8af7b2a97aa0251a6e8a88869eff0d6bcdcfad2a4fd176cd75d86",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-e76aa557246a57a8f70a7bdc",
+          "section": "3.9.11 WFE",
+          "start": 193228,
+          "end": 193241,
+          "content_sha256": "d0726111edeb8cee48636d0ba477fa440ac49cd7981ae285f159b0ab17dccb7d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-249478f814628efc83578b50",
+          "section": "2.2.6 Memory endianness / PDF p. 29",
+          "start": 63081,
+          "end": 63269,
+          "content_sha256": "0a816bd8f6fa4c520f18531068811ec909117e3818a59c5aee23ec984f2c044d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-30be1ac52315d09e7ba9f6a3",
+          "section": "3.5.8 REV, REV16, REVSH, and RBIT / PDF p. 81",
+          "start": 156855,
+          "end": 157496,
+          "content_sha256": "c46163ace8228b03f7a5fc0db3e115d222005ffb84d49a074c6ff64b038a066b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7fe8099ae83b9b39715448a4",
+          "section": "2.2.6 Memory endianness",
+          "start": 62389,
+          "end": 62415,
+          "content_sha256": "9826a7cf14cadc8c66830c75e247abc2184bfd5642f56ba6f7488ecac306e47d",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "prigroup",
+      "hits": [
+        {
+          "id": "C-38311cf9efd3539c638fea5d",
+          "section": "PDF p. 135",
+          "start": 246059,
+          "end": 246755,
+          "content_sha256": "59e8b478903bac3a0d742d061721941e32f830621318fb0cff76e516fc2fe2dd",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-aa29d677d46dd2fad260e6ef",
+          "section": "PDF p. 134",
+          "start": 244760,
+          "end": 245457,
+          "content_sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-629ca3e07bc0b5a99fdef2c2",
+          "section": "PDF p. 134",
+          "start": 244289,
+          "end": 244760,
+          "content_sha256": "ff07881383fda081bbc0cd830a5df6acec3d77640e1c23d35e63c89a77bbd735",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9cbf8134dd4f0b30518f3374",
+          "section": "2.1.3 Core registers / PDF p. 21",
+          "start": 46293,
+          "end": 46673,
+          "content_sha256": "6d3515d16b3c1b2ca5c1cba0bb238e6984737a39c5350d813c813525c478ff38",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6e064dfe51f421d450cad68b",
+          "section": "2.3.6 Interrupt priority grouping / PDF p. 36",
+          "start": 76281,
+          "end": 76908,
+          "content_sha256": "56f13ef9a1e1b05af7b1a50978f7bd8ebb1a00188501133e590d448e517f5c78",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "rbit",
+      "hits": [
+        {
+          "id": "C-30be1ac52315d09e7ba9f6a3",
+          "section": "3.5.8 REV, REV16, REVSH, and RBIT / PDF p. 81",
+          "start": 156855,
+          "end": 157496,
+          "content_sha256": "c46163ace8228b03f7a5fc0db3e115d222005ffb84d49a074c6ff64b038a066b",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-8f557f50ee0092eac7a18a25",
+          "section": "3.5.8 REV, REV16, REVSH, and RBIT / PDF p. 82",
+          "start": 158016,
+          "end": 158257,
+          "content_sha256": "74a06e1f0b844da249b3dd2a9d0009c569a0b7ea75348ba1a652ea7a7aec7398",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-535e7417a193c5c37311e2d7",
+          "section": "3.5.8 REV, REV16, REVSH, and RBIT",
+          "start": 156819,
+          "end": 156855,
+          "content_sha256": "61954e96128d649e354b7a6cc9da07f8436440405b5b91963886fbfe9b450c4f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4e222bff3bd87af31db19a93",
+          "section": "PDF p. 72",
+          "start": 141897,
+          "end": 142547,
+          "content_sha256": "7228384087b782ae96ac4d5424d311883bdc5cacbba68edc9b57885102137c88",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-3960a51453c43fbfc952c268",
+          "section": "PDF p. 75",
+          "start": 147662,
+          "end": 148323,
+          "content_sha256": "d13ce14475ff84a72534c031cb836aafef3c1c62c334a242f37276320e730c80",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "sleeponexit",
+      "hits": [
+        {
+          "id": "C-c9c1a30dbceeb03cd1c558e3",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 247718,
+          "end": 248404,
+          "content_sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-68077066fd4d9670568cfad7",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 248404,
+          "end": 248518,
+          "content_sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ab70baade66f20c18f6970bf",
+          "section": "2.5.1 Entering sleep mode / PDF p. 42",
+          "start": 88827,
+          "end": 89468,
+          "content_sha256": "c7f76409fb9a3c874d7bb0f36a9fa002ce1e6c830b77e6551e3672d82b4a267f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e8cc56f036a69aef55accfcf",
+          "section": "2.5.1 Entering sleep mode / PDF p. 42",
+          "start": 90099,
+          "end": 90532,
+          "content_sha256": "7b7fe99d80d0ed7470dd2ece1f2b194797f7ef425bb4e0d517969ddfbc4d5092",
+          "matched_alternative": 1
+        },
+        {
+          "id": "C-cb525559cf059c072b2b118b",
+          "section": "2.5.1 Entering sleep mode / PDF p. 42",
+          "start": 89468,
+          "end": 90099,
+          "content_sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "countflag",
+      "hits": [
+        {
+          "id": "C-cf22df018ff723d7118de454",
+          "section": "PDF p. 151",
+          "start": 273912,
+          "end": 274550,
+          "content_sha256": "24ed75f5d9689e7c3dff583e1577eb6cb868229d8755a0e7503f53e1582298c5",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5fe5d69e109e9050f73e5819",
+          "section": "PDF p. 152",
+          "start": 275185,
+          "end": 275852,
+          "content_sha256": "cfaae2902eb6c61bc688b76a30121374fb229ec7ec30c72fafd01cd909589347",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c1aaa91bbf2cb0c5b02fbb12",
+          "section": "PDF p. 153",
+          "start": 276270,
+          "end": 276961,
+          "content_sha256": "a2e63577950729dcb234bebf1734221a755374500b76f947b40ea92f49379f73",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-113a87f6b0ca62658c522b01",
+          "section": "PDF p. 151",
+          "start": 273216,
+          "end": 273912,
+          "content_sha256": "0d7ab135d412bf2e695b4659fe6d841c25f55d5e1132dc054c4b3b52ec2159d9",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-76847fba937f5430c081f0b0",
+          "section": "4.5.6 SysTick register map / PDF p. 154",
+          "start": 278067,
+          "end": 278721,
+          "content_sha256": "308b54b7b70900c1fc68e2c27a4d9f952282a7adac8d09970c9ebfb40efb35f9",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "upper_halfword",
+      "hits": [
+        {
+          "id": "C-d51bea02ecda9f1be3f20756",
+          "section": "3.5.7 MOVT / PDF p. 80",
+          "start": 156090,
+          "end": 156532,
+          "content_sha256": "9d9a829b93c670c73821cedf51218ede790119e46248cbc9ee42f2f80b2048d0",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-48c042d388c8e15386744098",
+          "section": "3.5.7 MOVT",
+          "start": 156077,
+          "end": 156090,
+          "content_sha256": "c55a8ca8616e75285e711f5adc7b804a62979f5cbe27e713f666ab65df909331",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-94a3cb5f5bcfc0bb59681792",
+          "section": "PDF p. 46",
+          "start": 96380,
+          "end": 97019,
+          "content_sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-fa764d8548745930d449b49c",
+          "section": "PDF p. 121",
+          "start": 223416,
+          "end": 224104,
+          "content_sha256": "ec867ad7b54b1b1785a901c318c8f5fca0d33f477ca278c798df3b7d5d3a14dd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a90aa9d40e80ffefa7be2ff9",
+          "section": "PDF p. 148",
+          "start": 270574,
+          "end": 270790,
+          "content_sha256": "a33eee16095028d06c64e98d453559b459ff101184218f78a9b1e7160e9b38b9",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "events_local",
+      "hits": [
+        {
+          "id": "C-efcf8bf97d0d8194fa57448a",
+          "section": "3.9.9 SEV / PDF p. 103",
+          "start": 192222,
+          "end": 192597,
+          "content_sha256": "9b7fed35175a70a006db72f7c33cc5afb6cae330725506b758565d438eb97f91",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-630a6babb2df152249ed58df",
+          "section": "3.9.9 SEV / PDF p. 102",
+          "start": 192094,
+          "end": 192222,
+          "content_sha256": "90345d441858849659efd012931f7bebbfec2c3d2d89c027411543dc00823b6c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8f284192f65bbb30a865b905",
+          "section": "3.9.2 CPS / PDF p. 98",
+          "start": 186120,
+          "end": 186403,
+          "content_sha256": "157bd26453ba62d58f43581fff47799e5586f1774b69c83cd2188a486f079011",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-0013e7fc80632da45e37fb04",
+          "section": "3.9.11 WFE / PDF p. 104",
+          "start": 193410,
+          "end": 194109,
+          "content_sha256": "58a7c94816eced477576c647b937fbac2ca8079f6f54600dd402a3c6b5e6f0e6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b1c635f719cfdbda3f6774a5",
+          "section": "3.9.9 SEV",
+          "start": 192082,
+          "end": 192094,
+          "content_sha256": "04f33f75e2d4759191e895e82150bd789ad3c9f067db980eb1522d8e6f31669b",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exclusive_result",
+      "hits": [
+        {
+          "id": "C-a3a70d7fd159de0f64422a2b",
+          "section": "3.4.9 CLREX / PDF p. 71",
+          "start": 140567,
+          "end": 141205,
+          "content_sha256": "49725e4596c460ead62f7058a2b6381ba62513cb3a70dbeb009710996b455ac0",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-0488e468968d64342f7084db",
+          "section": "PDF p. 31",
+          "start": 65224,
+          "end": 65862,
+          "content_sha256": "115cb65d99e105cbfd8b376776bc9672f19267ff04184a9cfc5893bf3f3f5404",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6217dbd4e670c1f3ddfdd7e1",
+          "section": "3.4.8 LDREX and STREX / PDF p. 70",
+          "start": 139296,
+          "end": 139905,
+          "content_sha256": "122e59f02799178895d3cbd05e27214507d2209e3f574c6580b97c670e8b048b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e7d7a6f3d258b9d33e30b4cb",
+          "section": "3.4.8 LDREX and STREX / PDF p. 70",
+          "start": 138601,
+          "end": 139296,
+          "content_sha256": "6407ffffb5f4bbc49b91ac1c630c8dc379c81859abc71f5903728993b927038e",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b862cbbb9b6afe7cc356b04a",
+          "section": "PDF p. 31",
+          "start": 65862,
+          "end": 66547,
+          "content_sha256": "d07afd249e28414a2c3ed0d4aa56721114d45f13d8060e4bfda128f1231906f6",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "pipeline_refetch",
+      "hits": [
+        {
+          "id": "C-235c103d8ad19d26ed787e64",
+          "section": "2.1.3 Core registers / PDF p. 22",
+          "start": 47329,
+          "end": 47542,
+          "content_sha256": "4476f63f991d09dd346a256aad957b266eb845c4033df1f0ed6494e26014c8da",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4da36cd32cdbba231a166028",
+          "section": "2.2.5 Bit-banding / PDF p. 27",
+          "start": 58581,
+          "end": 58931,
+          "content_sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b7491c39341ebc24bc896653",
+          "section": "3.9.5 ISB / PDF p. 100",
+          "start": 188652,
+          "end": 189158,
+          "content_sha256": "a063f84433d6eb873596b883c24626ba57722b54b7010d7b53e41cd42d4bd55f",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-a4dc1ca41db9ae90fbbf5759",
+          "section": "2.2.4 Software ordering of memory accesses / PDF p. 27",
+          "start": 56345,
+          "end": 56983,
+          "content_sha256": "d9f67ad0eb6c56c3c6ffb5deb028384cfe186782a321a4fc9944fbf3c1952824",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b8332291b6bb709e504c27b5",
+          "section": "4.2.3 Updating an MPU region / PDF p. 109",
+          "start": 202793,
+          "end": 203469,
+          "content_sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "debug_immediate",
+      "hits": [
+        {
+          "id": "C-4e1d0dc0a621add0b65136eb",
+          "section": "3.9.1 BKPT",
+          "start": 185281,
+          "end": 185294,
+          "content_sha256": "c5fb4bb917ed0c82a92c2f439fe4b62aa32c0076f9aa31e565870c252463097a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5cc7f8e745e2a4368a61d37c",
+          "section": "3.9.1 BKPT / PDF p. 98",
+          "start": 185954,
+          "end": 186108,
+          "content_sha256": "736411cd4090832270d74dfa39557a1496dfb2a7bfab0518bfd5cdad551a7cdb",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ded7a9ce3290736b9f703908",
+          "section": "3.9.1 BKPT / PDF p. 98",
+          "start": 185294,
+          "end": 185954,
+          "content_sha256": "a1057393d70435c064a3587b85deab17a3f9936a4db31a7f6b73746023265864",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-0bf98cab43839650db7741b6",
+          "section": "4.2.2 MPU mismatch",
+          "start": 200061,
+          "end": 200082,
+          "content_sha256": "bbf675e74aa13cf5978d02ec3751064d0289d184cbdc10bab414cd14cf8bf556",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-3a009543763de93d3682c519",
+          "section": "2.2.5 Bit-banding",
+          "start": 57898,
+          "end": 57918,
+          "content_sha256": "061af231be2acea4ddb9c740c42930bd51a483c4e3811ea1a075fbd98861ba0a",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "deep_mode",
+      "hits": [
+        {
+          "id": "C-c9c1a30dbceeb03cd1c558e3",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 247718,
+          "end": 248404,
+          "content_sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-8271769057bc8c9619243952",
+          "section": "PDF p. 11",
+          "start": 29716,
+          "end": 30009,
+          "content_sha256": "df813f30cebf480691275cf849f1940d7e77b838dfbefac19ba49e2a8ff20a6d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c148e310e99f1cf3c6e9c3d2",
+          "section": "PDF p. 41",
+          "start": 87685,
+          "end": 88344,
+          "content_sha256": "660420815c39d5e989aa38f4754de20c81a554ee16e4f7bc0f1beb797df0b9db",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-68077066fd4d9670568cfad7",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 248404,
+          "end": 248518,
+          "content_sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-349e3a412afc9ff66e0ce03f",
+          "section": "PDF p. 41",
+          "start": 87013,
+          "end": 87685,
+          "content_sha256": "2ac7f6f7ab70bcfca1d6db052a0b4a373da3458b0ba58c96b9387620221aee3e",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "thread_entry",
+      "hits": [
+        {
+          "id": "C-76db6d1d34e66d904ebe647e",
+          "section": "PDF p. 138",
+          "start": 251563,
+          "end": 252161,
+          "content_sha256": "2963fa09d7f0cd41d1bbdd9d5d9b289b7c8893c2953527f944e40284b86fa41b",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-874e67f417e9ab4cc408c1d9",
+          "section": "2.1.3 Core registers / PDF p. 22",
+          "start": 46673,
+          "end": 47329,
+          "content_sha256": "37f6e89a895a742ff8f9fbe31ae9bb36b3072cfe60fc9af4156154fb89aa199a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-f43b280d3f2346dca32ad44f",
+          "section": "2.3.7 Exception entry and return / PDF p. 37",
+          "start": 77373,
+          "end": 78030,
+          "content_sha256": "fbfc7b828a9a17f8f0ef1acf9b49f2b10c5b5b55b2bfca46239e5da98b03be3f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8600ae118dfd2e977c84b0e7",
+          "section": "PDF p. 133",
+          "start": 242840,
+          "end": 243496,
+          "content_sha256": "bbd462ba41995dc608b88a6e4b05b1b2b4240e253eadeba5fd62777e761fa7f9",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7fd0bf3d8074b4b865eb344c",
+          "section": "2.1.5 Data types / PDF p. 22",
+          "start": 48796,
+          "end": 48869,
+          "content_sha256": "942c21193272a302473d7e62c2a1266cc6b5f7363cacd05e08c82822d96d2e90",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "operand_complement",
+      "hits": [
+        {
+          "id": "C-dd8d67169a5589489b80802d",
+          "section": "3.5.6 MOV and MVN",
+          "start": 152984,
+          "end": 153004,
+          "content_sha256": "f8dddb5b2c0318a24032495ea22808b0e80376544df1a1aa687fe9d8e4127f8c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-44bf24371050d52d70d93866",
+          "section": "3.5.6 MOV and MVN / PDF p. 80",
+          "start": 155937,
+          "end": 156077,
+          "content_sha256": "cf327ed5a6f193aa363fd40ab398a06aec6c7399fb84366a226251ecda07ad80",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-94a3cb5f5bcfc0bb59681792",
+          "section": "PDF p. 46",
+          "start": 96380,
+          "end": 97019,
+          "content_sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4e222bff3bd87af31db19a93",
+          "section": "PDF p. 72",
+          "start": 141897,
+          "end": 142547,
+          "content_sha256": "7228384087b782ae96ac4d5424d311883bdc5cacbba68edc9b57885102137c88",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b72821f3fb557944891c9729",
+          "section": "4.3.11 NVIC register map / PDF p. 128",
+          "start": 235721,
+          "end": 236309,
+          "content_sha256": "aa4ed9c58c6c00ec4627292b16028f60377c7a4478475b499e7c4d3b33543ae2",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "lockup_nmi",
+      "hits": [
+        {
+          "id": "C-349e3a412afc9ff66e0ce03f",
+          "section": "PDF p. 41",
+          "start": 87013,
+          "end": 87685,
+          "content_sha256": "2ac7f6f7ab70bcfca1d6db052a0b4a373da3458b0ba58c96b9387620221aee3e",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-358467bb8c6264ace79b1120",
+          "section": "2.3.5 Exception priorities / PDF p. 35",
+          "start": 74219,
+          "end": 74871,
+          "content_sha256": "1b55cba353d3049b568fabf77e4204432e25e7927334f95bd3156fdd90bbeb57",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-f1a4b1644e5920a4c940f562",
+          "section": "PDF p. 41",
+          "start": 86498,
+          "end": 87013,
+          "content_sha256": "84f65ad476d7cdb41937657338194ad8789e6b71b892928d824329220b3450cc",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2f8a56deeb8db5ec242cb41b",
+          "section": "4.4.3 Interrupt control and state register (SCB_ICSR) / PDF p. 132",
+          "start": 240507,
+          "end": 241198,
+          "content_sha256": "9b869f349b24a09ef3d3042c9f35143d905aff65e33fa319d1f253a9ed42be94",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-cd6e8c416ca5439b0715584c",
+          "section": "3.9.3 DMB",
+          "start": 187434,
+          "end": 187446,
+          "content_sha256": "4b614f18bca24cce660a5e6c62fda12ebe02943f783180df7a8fd9fad30ca071",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "vector_thumb",
+      "hits": [
+        {
+          "id": "C-e04cc4141646a2f0141ef8ca",
+          "section": "2.3.7 Exception entry and return / PDF p. 38",
+          "start": 80645,
+          "end": 81304,
+          "content_sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-98d2e5afeb3b7b3c3f57d03b",
+          "section": "4.4.11 Hard fault status register (SCB_HFSR) / PDF p. 146",
+          "start": 266825,
+          "end": 267345,
+          "content_sha256": "5e882961838cea4fbca506438e4d603c4e53996aba6bd37690278beaa41c8784",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-d6d57e34b9a76e977cb43da7",
+          "section": "2.5.2 Wakeup from sleep mode / PDF p. 42",
+          "start": 90563,
+          "end": 91191,
+          "content_sha256": "f9cbfb8446f3710383c00ac424188c86dd9200a7d62befa3f1d72eef83d19773",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-97f47c0e0e6eb921eb584ef1",
+          "section": "PDF p. 119",
+          "start": 220430,
+          "end": 221094,
+          "content_sha256": "238db0ad1471d3b0618387dcc9b7bdca9bb3b188ee82b1c21efeb3f63bb863fa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-78b6301f5a9af34ef632065d",
+          "section": "2.3.4 Vector table / PDF p. 35",
+          "start": 73531,
+          "end": 74190,
+          "content_sha256": "92e1c6ce4469711d5571ed3f0b16a7e5d6deaefe11c20897f98aa06138488ed8",
+          "matched_alternative": 0
+        }
+      ]
+    },
+    {
+      "id": "dsb_completion",
+      "hits": [
+        {
+          "id": "C-2d7ce782b675a02bc9f61251",
+          "section": "3.9.4 DSB",
+          "start": 188109,
+          "end": 188121,
+          "content_sha256": "f0cef747ca5608d0b0957a3163ac919c81e9f7b9bd0f5e7552b782835c850231",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-313ee243b95bd3126229190c",
+          "section": "2.2.4 Software ordering of memory accesses / PDF p. 27",
+          "start": 56983,
+          "end": 57615,
+          "content_sha256": "37a187082b4337080beca74e265066ffda519721ca6c4ddd1cfabc1d21569437",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-4da36cd32cdbba231a166028",
+          "section": "2.2.5 Bit-banding / PDF p. 27",
+          "start": 58581,
+          "end": 58931,
+          "content_sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b8332291b6bb709e504c27b5",
+          "section": "4.2.3 Updating an MPU region / PDF p. 109",
+          "start": 202793,
+          "end": 203469,
+          "content_sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6b6ffc50fcc68a01b57edbd6",
+          "section": "3.9.4 DSB / PDF p. 100",
+          "start": 188121,
+          "end": 188640,
+          "content_sha256": "c095d989c11e10698707b86f70f86e337c46b36376be92177b2429fd1526f6e8",
+          "matched_alternative": 0
+        }
+      ]
+    },
+    {
+      "id": "cbz_reach",
+      "hits": [
+        {
+          "id": "C-8070dc4409f9835f4bec5946",
+          "section": "3.8.6 CBZ and CBNZ / PDF p. 94",
+          "start": 177406,
+          "end": 177909,
+          "content_sha256": "6064d02a68e5979795f76e42f960a9260c37cf682e673a4273df0f1a64946f6c",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-e2bd1635d916feb6740a22fd",
+          "section": "3.8.6 CBZ and CBNZ / PDF p. 93",
+          "start": 176884,
+          "end": 177406,
+          "content_sha256": "f90599b5d755a7bc64ba95f14964e8adacd5321722e75241584d741e1893863a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-9be7b24ec40ec7317af4dd24",
+          "section": "3.3.7 Conditional execution / PDF p. 56",
+          "start": 114933,
+          "end": 115376,
+          "content_sha256": "54a2f2a82bd8e35979d80dcbeb0fcfb946516d5c7e572df8e83fe29307b249cc",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-d3a4efd71f194b23031bd5d6",
+          "section": "3.8.6 CBZ and CBNZ",
+          "start": 176863,
+          "end": 176884,
+          "content_sha256": "fc5cc85e74722e3ad95a0af6329d0cc8f8f7fbbea28a8cf052707d93bc8b8143",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-0220207e0d7198722356cbdb",
+          "section": "3.8.7 IT / PDF p. 95",
+          "start": 180438,
+          "end": 180881,
+          "content_sha256": "370ff148c5bc2398db02226634ffe8a704da39c6f519375effdd5d05d67e209d",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "stack_aliases",
+      "hits": [
+        {
+          "id": "C-2e1396b1439340784958c99d",
+          "section": "3.4.7 PUSH and POP / PDF p. 68",
+          "start": 136032,
+          "end": 136687,
+          "content_sha256": "70da7173b89a3aefc8defb7f19d6a2e558f02c76031dac4093336e8d1b4e307d",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-a2fc21ccb6c7600d1745041b",
+          "section": "3.4.7 PUSH and POP",
+          "start": 136011,
+          "end": 136032,
+          "content_sha256": "99b695e48415eecaf86ad741b6d69f66f9b7b2434f2d870e057d3cea75dd7651",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8a64387b7f73ac47580e9ebf",
+          "section": "3.4 Memory access instructions / PDF p. 59",
+          "start": 120515,
+          "end": 121010,
+          "content_sha256": "22edafa614874650c02685d3693c70a0ad1d66f3d142aa6bc73b9b22806d1bf1",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-fa8315fb4f79d0198ae125c5",
+          "section": "3.4.7 PUSH and POP / PDF p. 69",
+          "start": 136687,
+          "end": 137375,
+          "content_sha256": "182db5a5950491ed2367612a46b4104f9cd0bcd3506ac250d54a0e6db333e897",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-276213a1e48203eaa6124f18",
+          "section": "3.4.6 LDM and STM / PDF p. 68",
+          "start": 135034,
+          "end": 135652,
+          "content_sha256": "f42a839696af8af700038e8455ca0d98224dd742ec902fc844ae063fcf94a816",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "extract_name",
+      "hits": [
+        {
+          "id": "C-16a75e9d6e5f02459c0b71da",
+          "section": "3.8.2 SBFX and UBFX",
+          "start": 170500,
+          "end": 170522,
+          "content_sha256": "9a66fc4a142c25d7a97ea4e77ef61bc6774bc6167c7e1db7727944d17af975ef",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-1eb56c313fa915a2111aa83b",
+          "section": "3.8.2 SBFX and UBFX / PDF p. 90",
+          "start": 171345,
+          "end": 171765,
+          "content_sha256": "6ac1e4330b6f5c360d6eca019457d27b14ae8c7e6d380e7fcd048d627bb766f8",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-5846513768d57295c9158431",
+          "section": "3.8.2 SBFX and UBFX / PDF p. 89",
+          "start": 170522,
+          "end": 170663,
+          "content_sha256": "521e86db23f7aae203a3f3fc0502692026f5ed2f8784266d4037407b5aaa88a7",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-31eaa3857129dad2bb6e60c8",
+          "section": "3.8.2 SBFX and UBFX / PDF p. 90",
+          "start": 170663,
+          "end": 171345,
+          "content_sha256": "2aaf05466554719e2e54f86865c02a424ae1dd793099e9cdcd3ce7dd7c8aa9c1",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7ab062b0f96d25fe5d8189da",
+          "section": "3.8 Bitfield instructions / PDF p. 88",
+          "start": 168683,
+          "end": 169276,
+          "content_sha256": "ae1618d3253ad8663f13fe8d67771938cc53dc0898ad3478b7d9f2a5ee9ac16d",
+          "matched_alternative": 1
+        }
+      ]
+    },
+    {
+      "id": "byte_branch_offset",
+      "hits": [
+        {
+          "id": "C-1eeb03c5e45952ddc2f823c1",
+          "section": "3.8.8 TBB and TBH",
+          "start": 182266,
+          "end": 182286,
+          "content_sha256": "21efd8fa93d8874a59795de19bf456c1e022935a4a2f6ae0c1c565a98f8a4029",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-a05d8f296e4bd3991f5d80d3",
+          "section": "3.8.8 TBB and TBH / PDF p. 96",
+          "start": 182950,
+          "end": 183493,
+          "content_sha256": "b7b84d455f1d62ff39e0cfbba5e204e3388c3deca085ef8027cc2c60fb207347",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-2ccc82741d62f7cc038484a3",
+          "section": "PDF p. 48",
+          "start": 99562,
+          "end": 100217,
+          "content_sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-be1209a7915730cd8cc24abb",
+          "section": "2.3.4 Vector table",
+          "start": 73510,
+          "end": 73531,
+          "content_sha256": "dceb908b1e968e2f7dd02ac882ef4812b768d45be3b4de542176045c638b23fa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-e703ef4894d393eb32f3eb23",
+          "section": "3.8.8 TBB and TBH / PDF p. 96",
+          "start": 182286,
+          "end": 182950,
+          "content_sha256": "3a449b0869ec5e13203dbdb5cd752b966c389ba6e64e6456df00d7b96ae3a96a",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exti_sources",
+      "hits": [
+        {
+          "id": "C-dd70284be520b9f088b975d0",
+          "section": "2.5.3 The external event input / PDF p. 43",
+          "start": 91955,
+          "end": 92513,
+          "content_sha256": "4d71aca5e7f26cb5616af24e026284cdcfba72a4a065ef526edd91419ef79ade",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-ad7b9568cc3df21dc694da68",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 247094,
+          "end": 247718,
+          "content_sha256": "e2c294e3b10f2d2cbd04886f99b500b4a2d9f02ce1fb28ad2b14ebed71a8b8e3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8d352c14fc7214f0ff2318e6",
+          "section": "PDF p. 12",
+          "start": 31873,
+          "end": 32553,
+          "content_sha256": "86041c439fa0736fc62d9bffc8d30a84b0ef1c34e4e4d63be2032f1edabf3595",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ded2c29a5196e7f9967116f3",
+          "section": "2.5.2 Wakeup from sleep mode / PDF p. 43",
+          "start": 91191,
+          "end": 91890,
+          "content_sha256": "fe04868fdcf09720038d52984c8318f0ad61bf73ad7fc0673cad09918df07a74",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c9c1a30dbceeb03cd1c558e3",
+          "section": "4.4.6 System control register (SCB_SCR) / PDF p. 136",
+          "start": 247718,
+          "end": 248404,
+          "content_sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "push_order",
+      "hits": [
+        {
+          "id": "C-03dc3d4b8eced720352206e6",
+          "section": "3.8.7 IT",
+          "start": 177909,
+          "end": 177920,
+          "content_sha256": "56936b90fb637fd74a0fcb21b3c5540d824776d0c8e9f6edb80a5bb2259556b3",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2d7ce782b675a02bc9f61251",
+          "section": "3.9.4 DSB",
+          "start": 188109,
+          "end": 188121,
+          "content_sha256": "f0cef747ca5608d0b0957a3163ac919c81e9f7b9bd0f5e7552b782835c850231",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-48c042d388c8e15386744098",
+          "section": "3.5.7 MOVT",
+          "start": 156077,
+          "end": 156090,
+          "content_sha256": "c55a8ca8616e75285e711f5adc7b804a62979f5cbe27e713f666ab65df909331",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-cd6e8c416ca5439b0715584c",
+          "section": "3.9.3 DMB",
+          "start": 187434,
+          "end": 187446,
+          "content_sha256": "4b614f18bca24cce660a5e6c62fda12ebe02943f783180df7a8fd9fad30ca071",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-0bf98cab43839650db7741b6",
+          "section": "4.2.2 MPU mismatch",
+          "start": 200061,
+          "end": 200082,
+          "content_sha256": "bbf675e74aa13cf5978d02ec3751064d0289d184cbdc10bab414cd14cf8bf556",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "nop_time",
+      "hits": [
+        {
+          "id": "C-cc8fb21d2db0f769a01c9c43",
+          "section": "3.9.8 NOP / PDF p. 102",
+          "start": 191606,
+          "end": 192082,
+          "content_sha256": "73a844dde92cc1c23a485b31b9869a7295cc57f64594397dc883f51552409016",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-abf5a7c604b2ec85815a8398",
+          "section": "3.9.8 NOP",
+          "start": 191594,
+          "end": 191606,
+          "content_sha256": "ec590dbee63673f8afb071215b395120f835afc19219d017c22508e8aa512cfb",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-26bbc4e36ea35d963f7b7c0d",
+          "section": "2.1.3 Core registers / PDF p. 19",
+          "start": 43577,
+          "end": 43883,
+          "content_sha256": "591172368401572884f8767e51435912a7c7e7f8d2d69f59433e1087f37dfb78",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-12f6d713b08eb8d172f312f8",
+          "section": "2.3.2 Exception types / PDF p. 33",
+          "start": 69410,
+          "end": 70093,
+          "content_sha256": "e4219aa60c5ba511fef4de91796625cdd4e744b4e43414ed31ef1cb3b2e806fa",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b9db7f262216e8fb3321aa35",
+          "section": "PDF p. 139",
+          "start": 253188,
+          "end": 253229,
+          "content_sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+          "matched_alternative": null
+        }
+      ]
+    }
+  ],
+  "chunks": 687
+}

@@ -1,0 +1,82 @@
+{
+  "condition": "top1",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-sync"
+  ],
+  "initial_documents": [
+    "lab-sync"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+      "steps": [
+        "check_two_questions",
+        "facet_0_no_support",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-sync"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "43747b02100f",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 0.016
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-77e715083edf740b83cdd1f9]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-sync",
+        "lab-sync"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "05973fc3833f",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [
+        {
+          "read_context": "C-d9859158741b5d1d0163cbfa"
+        }
+      ],
+      "seconds": 0.109
+    }
+  ],
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "qinghe-both",
+  "first_k": 1
+}

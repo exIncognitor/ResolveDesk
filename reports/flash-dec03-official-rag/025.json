@@ -1,0 +1,73 @@
+{
+  "suite": "diagnostic_transfer_v1",
+  "id": "t06",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "licensing",
+    "vpn",
+    "access",
+    "endpoint",
+    "vpn",
+    "licensing",
+    "licensing",
+    "ref-vpn-691"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "a265ff8cabbc",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 158,
+        "output_tokens": 205,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 286
+      },
+      "observations": [],
+      "seconds": 1.75
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "7d05eaed8733",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 158,
+        "output_tokens": 117,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 286
+      },
+      "observations": [],
+      "seconds": 1.343
+    }
+  ]
+}

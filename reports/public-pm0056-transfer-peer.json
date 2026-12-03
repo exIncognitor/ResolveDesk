@@ -1,0 +1,656 @@
+{
+  "suite_sha256": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+  "captured_at": "2026-11-27T03:47:46.036087+00:00",
+  "generation": 1,
+  "source_sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "rows": [
+    {
+      "id": "upper_halfword",
+      "hits": [
+        {
+          "id": "08c822915701d8a7f00c813a3efb25e3ef01f5a4dd899cf543f8346c0e11a18e",
+          "page": 80,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8372"
+          ],
+          "content_sha256": "16d8053c91d22a789532b4f64deebc94207c0548ac57e96aca8e95e3e24d22c2",
+          "matched_alternative": 0
+        },
+        {
+          "id": "7ba984d6cf64ed0060e69a37a079431dcf55a05d0c7e1d4abb733ebd690f3e42",
+          "page": 72,
+          "section": "3.5 General data processing instructions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 13（RRF×权重 0.0154）",
+            "召回：BM25 第 5",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.3796"
+          ],
+          "content_sha256": "cbfb1da41a59663a7adaca3d174455753d5b366db7d987baa83ecfe16c7eb226",
+          "matched_alternative": null
+        },
+        {
+          "id": "83b22bd5f1ad8ba1438bae43b1c4550e837b73b3a597252fa3854835bc25a5cf",
+          "page": 46,
+          "section": "3.1 Instruction set summary",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 4（RRF×权重 0.0294）",
+            "召回：向量第 14",
+            "召回：BM25 第 3",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1974"
+          ],
+          "content_sha256": "afe4877338ef2d127b84f74edc3cb6bbcdda7871ff0a93bcd5c662acc475ee37",
+          "matched_alternative": null
+        },
+        {
+          "id": "78bf099f97ea825a8a6a09a2328cc74c1d68c8ef90568a43da1c1fe45cf2f8cf",
+          "page": 80,
+          "section": "where:",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 11（RRF×权重 0.0156）",
+            "召回：向量第 4",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0324"
+          ],
+          "content_sha256": "628099450af4b9bd70f7b08cbc36f241d13d655c3fcd511796dfadc3c197723a",
+          "matched_alternative": null
+        },
+        {
+          "id": "5c876fbbe3754c00e8f1ad7f3d0ed96d343c8e0036748d5cacd3b9efe6508579",
+          "page": 80,
+          "section": "Syntax",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 2（RRF×权重 0.0318）",
+            "召回：向量第 2",
+            "召回：BM25 第 4",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0319"
+          ],
+          "content_sha256": "5c8bdec7b1cd5441b5f63a5cf03b6f80b3fe07f1ea2a198201af3c5d32618911",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "events_local",
+      "hits": [
+        {
+          "id": "c547bae46fc7b1f81167ab81ac87b3014fadcdb31340606d8d33b4fd15bba326",
+          "page": 103,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 13（RRF×权重 0.0318）",
+            "召回：向量第 2",
+            "召回：BM25 第 4",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8318"
+          ],
+          "content_sha256": "9ff095b39fc90c5dd527a3ffd9ef198ca3833a705e5af6695db98ddd8e617998",
+          "matched_alternative": 0
+        },
+        {
+          "id": "6721071633b5a4b914bf5c59b9e04f92416c91216fd320ba0ee6fe3bf66332f8",
+          "page": 97,
+          "section": "3.9 Miscellaneous instructions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0450）",
+            "召回：向量第 9",
+            "召回：BM25 第 1",
+            "召回：标识符第 11（命中 1 个）",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.2535"
+          ],
+          "content_sha256": "6049fd1592c4c19e9e0b18dfd3b30ce7538ca023098bce7958925d7e201d8b63",
+          "matched_alternative": null
+        },
+        {
+          "id": "4b460263aa88e05d824e712c8abae1d23cf17c4f31eddd6d851a5dabf5d9ef4c",
+          "page": 102,
+          "section": "3.9.9 SEV",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 15（RRF×权重 0.0294）",
+            "召回：向量第 1",
+            "召回：BM25 第 17",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.2354"
+          ],
+          "content_sha256": "7019dbbbfca5ced126a61ddab87262b503f18eec28905a1798ed466076864da3",
+          "matched_alternative": null
+        },
+        {
+          "id": "405003b6610e53264a95df2b0434bbf4f9bd72da2618d8fcca6a841a30ccb291",
+          "page": 136,
+          "section": "Bit 4 SEVEONPEND Send Event on Pending bit",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 14（RRF×权重 0.0296）",
+            "召回：向量第 7",
+            "召回：BM25 第 8",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.1073"
+          ],
+          "content_sha256": "5991ecaf64fd1211df98e142f9de3066e41e57d4bd442797df3cb2cfc45affa5",
+          "matched_alternative": null
+        },
+        {
+          "id": "28f098bf593813250a4719323da28b43237bc364c63d99876c09dca57299ee92",
+          "page": 30,
+          "section": "2.2.7 Synchronization primitives",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 5（RRF×权重 0.0418）",
+            "召回：向量第 8",
+            "召回：BM25 第 29",
+            "召回：标识符第 3（命中 1 个）",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0952"
+          ],
+          "content_sha256": "c9c1320617d0eda1c4f0a98de90de70fe365e9ce3c9e5ccf8f3dccfd40bf468f",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exclusive_result",
+      "hits": [
+        {
+          "id": "5e042a493e4796a2ff3de7afbfad5db0eb4e394c8108a3f1f915cc6ebcb3bb3d",
+          "page": 71,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 2（RRF×权重 0.0323）",
+            "召回：向量第 1",
+            "召回：BM25 第 3",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.3087"
+          ],
+          "content_sha256": "e647520bea05b4c2863463e68745af52068fa7de9b3ce199a791cfc776138136",
+          "matched_alternative": null
+        },
+        {
+          "id": "bcf87810bac67452790ea0303ab8f06dcd3b8606c978cfd3c61f4fc0e0630e61",
+          "page": 31,
+          "section": "2.2.7 Synchronization primitives",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 3（RRF×权重 0.0308）",
+            "召回：向量第 8",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.1319"
+          ],
+          "content_sha256": "e09e1ba17a6c3ad79f0949256160c86e0f0d1b9fd725f00438da20e79af1b742",
+          "matched_alternative": null
+        },
+        {
+          "id": "c57ec8a3da910d1cd77e3d42bfbe452a6ad35926eaadcc57cccd778faaca9e57",
+          "page": 70,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0325）",
+            "召回：向量第 2",
+            "召回：BM25 第 1",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0880"
+          ],
+          "content_sha256": "5cf156f7cf4432eda0e57489bcb1bfd88e7134bdbafd7da294d0fe01676c0973",
+          "matched_alternative": 0
+        },
+        {
+          "id": "6651a8a03c0ffa36518cf628197078c0fe3b5961076f6002ce40bc06b4170d7f",
+          "page": 48,
+          "section": "3.1 Instruction set summary",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 4（RRF×权重 0.0274）",
+            "召回：向量第 11",
+            "召回：BM25 第 15",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0196"
+          ],
+          "content_sha256": "4cef8bfe819c24a7c9660b1ddeabd9c1e52a00164c73544e53fd8738a5d325ec",
+          "matched_alternative": null
+        },
+        {
+          "id": "28f098bf593813250a4719323da28b43237bc364c63d99876c09dca57299ee92",
+          "page": 30,
+          "section": "2.2.7 Synchronization primitives",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 11（RRF×权重 0.0156）",
+            "召回：BM25 第 4",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0179"
+          ],
+          "content_sha256": "c9c1320617d0eda1c4f0a98de90de70fe365e9ce3c9e5ccf8f3dccfd40bf468f",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "pipeline_refetch",
+      "hits": [
+        {
+          "id": "2bbef256ca9088999609520f6b95223e5e9d5e2b54f6f471e7390f9a78b69f0d",
+          "page": 100,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.9872"
+          ],
+          "content_sha256": "7d9edaaf1752157a7b389a5c585a633dece75a1ba5b2fa7468f076d683443fa9",
+          "matched_alternative": 0
+        },
+        {
+          "id": "0ee7fff6258fccf5b00052aa282d105f0e4fd4a6e19af75b6bd137366918e97e",
+          "page": 26,
+          "section": "2.2.4 Software ordering of memory accesses",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 3（RRF×权重 0.0306）",
+            "召回：向量第 9",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.4467"
+          ],
+          "content_sha256": "580406909ce42f92e43405bbcaf66cb4ccfde33976f8414cd770551a1d5026ca",
+          "matched_alternative": null
+        },
+        {
+          "id": "cd55f96b152ec3888e000543120855999cc9940601d82e22a550ae12ea6a4d80",
+          "page": 27,
+          "section": "2.2.4 Software ordering of memory accesses",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 6（RRF×权重 0.0281）",
+            "召回：向量第 20",
+            "召回：BM25 第 4",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.4456"
+          ],
+          "content_sha256": "7a27dbebbd64d07adba1229816f0ed3a463fcc0a0c952e5a8cfc37d959cf62ea",
+          "matched_alternative": null
+        },
+        {
+          "id": "e738737cae264b89d693677f4610c3c80749c41cc26bf621f4e94c6c5b9cf35c",
+          "page": 49,
+          "section": "3.2 Intrinsic functions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 16（RRF×权重 0.0141）",
+            "召回：BM25 第 11",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0571"
+          ],
+          "content_sha256": "b1755304366abc95b7d898a0dc985e405e1af5c9b4526d624acec3b5128f7c44",
+          "matched_alternative": null
+        },
+        {
+          "id": "286ed9a5d7d481141361d1f5413be1207271c1ff7516bf26ef22cd9698f63a86",
+          "page": 21,
+          "section": "CONTROL register",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 13（RRF×权重 0.0143）",
+            "召回：BM25 第 10",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0502"
+          ],
+          "content_sha256": "6665d6d2620b58998e7ec9fab683a05e622db6189f84d6b62b40725ad13d9eeb",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "debug_immediate",
+      "hits": [
+        {
+          "id": "fb6ee13ae5cff191423456ded51b5ed3daf422488e3347837955d1d17f5e3969",
+          "page": 98,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0323）",
+            "召回：向量第 1",
+            "召回：BM25 第 3",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.6914"
+          ],
+          "content_sha256": "ddb23bbf276afec4a484e3026f3fd458e3e5052e1f9babe34d316743149f024d",
+          "matched_alternative": 0
+        },
+        {
+          "id": "1985eec1342884ba65a46a6ee14056a222ee9fed00e3d811c7c350709ea98461",
+          "page": 98,
+          "section": "Examples",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 4（RRF×权重 0.0310）",
+            "召回：向量第 3",
+            "召回：BM25 第 6",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.2647"
+          ],
+          "content_sha256": "29e1ce3c8d93b631f51069347a403b68fc7bfb2ea35bf579054700a9b02b4537",
+          "matched_alternative": null
+        },
+        {
+          "id": "e4b181ade531735ccdd80b02ce48c6fea9c44e49bce50836bcb4ea8d20b2b683",
+          "page": 94,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 7（RRF×权重 0.0301）",
+            "召回：向量第 6",
+            "召回：BM25 第 7",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0998"
+          ],
+          "content_sha256": "57d8db9285670cb5f4902bd2aa8dafdec2c28b8b3ec835c780602895313a5feb",
+          "matched_alternative": null
+        },
+        {
+          "id": "6721071633b5a4b914bf5c59b9e04f92416c91216fd320ba0ee6fe3bf66332f8",
+          "page": 97,
+          "section": "3.9 Miscellaneous instructions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 5（RRF×权重 0.0308）",
+            "召回：向量第 5",
+            "召回：BM25 第 5",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0985"
+          ],
+          "content_sha256": "6049fd1592c4c19e9e0b18dfd3b30ce7538ca023098bce7958925d7e201d8b63",
+          "matched_alternative": null
+        },
+        {
+          "id": "083a608a00b168284464dbd49ccc22def470434fa5f2c2d2456dc9d997679853",
+          "page": 44,
+          "section": "3.1 Instruction set summary",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 6（RRF×权重 0.0303）",
+            "召回：向量第 12",
+            "召回：BM25 第 1",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0521"
+          ],
+          "content_sha256": "2a5006e02623c56f56ceb0245bb1692f25841852a700e92aa7d78ac11316f3e5",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "deep_mode",
+      "hits": [
+        {
+          "id": "50ca45e71e71756d681d52f726dc6713d788d74272d03addf03eaa0307edbfb9",
+          "page": 136,
+          "section": "Bit 2 SLEEPDEEP",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0325）",
+            "召回：向量第 1",
+            "召回：BM25 第 2",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8645"
+          ],
+          "content_sha256": "fbe6538e33cbf470c3083ab4df02642571de61f23cb7f4233b186c76dd0a7f62",
+          "matched_alternative": 0
+        },
+        {
+          "id": "ea82d42c094913f957de60caebf86847855f04fc5cce345a5aa9e1f850b576bc",
+          "page": 41,
+          "section": "2.5 Power management",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 2（RRF×权重 0.0325）",
+            "召回：向量第 2",
+            "召回：BM25 第 1",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.5553"
+          ],
+          "content_sha256": "32452c4f1661aa7cc0a9c3a7a0b8707372f34f69e2ccc73bf663ebb1dd342cc9",
+          "matched_alternative": null
+        },
+        {
+          "id": "8f0119a6d1869ddda23d85b1db78d2925510c38e11e72e8d3ee2dd7de9c7a8cb",
+          "page": 136,
+          "section": "4.4.6 System control register (SCB_SCR)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 5（RRF×权重 0.0296）",
+            "召回：向量第 9",
+            "召回：BM25 第 6",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1413"
+          ],
+          "content_sha256": "182bd03af25da619facb5695cf6e8fd687fe5b063ffefab56fc4b36735715aae",
+          "matched_alternative": null
+        },
+        {
+          "id": "9ccbfd171de3d7532341391b538e636f120871b5444f9bb95572d6e89eef4a02",
+          "page": 136,
+          "section": "Bit 1 SLEEPONEXIT",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 3（RRF×权重 0.0317）",
+            "召回：向量第 3",
+            "召回：BM25 第 3",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0315"
+          ],
+          "content_sha256": "8d9c0bc996a1f2ae3416f7a9cec1dcfee4d4a2a2a7c33d8c144839cd6a421f83",
+          "matched_alternative": null
+        },
+        {
+          "id": "839283ecd70ce117c59254e6112c078eda4afd4a101b1feb25d54df7ebbad203",
+          "page": 10,
+          "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 14（RRF×权重 0.0156）",
+            "召回：BM25 第 4",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0149"
+          ],
+          "content_sha256": "97d45c985f3cb51747a5386daa9c60cb0f2a328bbda20b4a55292a7ec3b2c22a",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "thread_entry",
+      "hits": [
+        {
+          "id": "9b71cd2d413c0d75ef7deee8661ed3b0f3d6bd980c1dcc88a96166d41e231e61",
+          "page": 138,
+          "section": "Bit 0 NONBASETHRDENA",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.6016"
+          ],
+          "content_sha256": "b480fdacbba0461711de6c57472f6cba79cb0d6e89dda0c4358b84b16925422f",
+          "matched_alternative": 0
+        },
+        {
+          "id": "aa45d67d686e2fbe5b4419fd0f26e6834a4df6e727214132abcabc2ec8eb08d4",
+          "page": 38,
+          "section": "Exception return",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 3（RRF×权重 0.0308）",
+            "召回：向量第 8",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0417"
+          ],
+          "content_sha256": "03285794a4bdc8baab62c5bb0ebef6a5c846b958c9d37e427b4a5531e996d38e",
+          "matched_alternative": null
+        },
+        {
+          "id": "d9ebca5c9b7ab1bc26c865f9d3ac84e0c652345b253dc660f67f414059506615",
+          "page": 13,
+          "section": "2.1.1 Processor mode and privilege levels for software execution",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 6（RRF×权重 0.0294）",
+            "召回：向量第 6",
+            "召回：BM25 第 10",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0407"
+          ],
+          "content_sha256": "f4fc254ab5c7496591f1b825d7b0abdd4c410267774a208478deb79e07793377",
+          "matched_alternative": null
+        },
+        {
+          "id": "0035577c9b76e24fce56da6560f961007df4c3b256ecf061052d53df7501e746",
+          "page": 32,
+          "section": "2.3.2 Exception types",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 4（RRF×权重 0.0301）",
+            "召回：向量第 5",
+            "召回：BM25 第 8",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0122"
+          ],
+          "content_sha256": "ca089716932461db972de4b58ebb464a3c864135661a32d9b3bee35b64e89075",
+          "matched_alternative": null
+        },
+        {
+          "id": "9ccbfd171de3d7532341391b538e636f120871b5444f9bb95572d6e89eef4a02",
+          "page": 136,
+          "section": "Bit 1 SLEEPONEXIT",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 2（RRF×权重 0.0320）",
+            "召回：向量第 2",
+            "召回：BM25 第 3",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0097"
+          ],
+          "content_sha256": "8d9c0bc996a1f2ae3416f7a9cec1dcfee4d4a2a2a7c33d8c144839cd6a421f83",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "operand_complement",
+      "hits": [
+        {
+          "id": "eaf1c839760e79cae4a4ab366e41c229edda5fa7c15dda3dba0269295d82c17a",
+          "page": 79,
+          "section": "Operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 1（RRF×权重 0.0318）",
+            "召回：向量第 1",
+            "召回：BM25 第 5",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.3438"
+          ],
+          "content_sha256": "5b14420d905c8ef134e7e541d5c70676d1946f9bae38c3280282f87e5f371c3c",
+          "matched_alternative": 0
+        },
+        {
+          "id": "7ba984d6cf64ed0060e69a37a079431dcf55a05d0c7e1d4abb733ebd690f3e42",
+          "page": 72,
+          "section": "3.5 General data processing instructions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 4（RRF×权重 0.0161）",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0433"
+          ],
+          "content_sha256": "cbfb1da41a59663a7adaca3d174455753d5b366db7d987baa83ecfe16c7eb226",
+          "matched_alternative": null
+        },
+        {
+          "id": "83b22bd5f1ad8ba1438bae43b1c4550e837b73b3a597252fa3854835bc25a5cf",
+          "page": 46,
+          "section": "3.1 Instruction set summary",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 5（RRF×权重 0.0159）",
+            "召回：BM25 第 3",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0217"
+          ],
+          "content_sha256": "afe4877338ef2d127b84f74edc3cb6bbcdda7871ff0a93bcd5c662acc475ee37",
+          "matched_alternative": null
+        },
+        {
+          "id": "83b6e0bdbc8d9f4a2f979ccbc894e45804fba654017d147674b3dbf725ea6e6c",
+          "page": 79,
+          "section": "Syntax",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 6（RRF×权重 0.0156）",
+            "召回：BM25 第 4",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0164"
+          ],
+          "content_sha256": "3dd50734d3b25df4a1bdf9daf7ad0e66d09c472f2eb67ed797b12bd99579eb47",
+          "matched_alternative": null
+        },
+        {
+          "id": "674c379061015656962d1084d6e66a697c33f799b2c6e49aa2895282b020defa",
+          "page": 80,
+          "section": "Example",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-pm0056",
+            "融合：第 8（RRF×权重 0.0152）",
+            "召回：向量第 6",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0057"
+          ],
+          "content_sha256": "15a508a0dade67abbc179b477a151f40f46ccc0e44bc4d9c84e7514b055d15de",
+          "matched_alternative": null
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_at_1": 7,
+    "hit_at_5": 8,
+    "mrr_at_5": 0.9166666666666666,
+    "questions": 8
+  }
+}

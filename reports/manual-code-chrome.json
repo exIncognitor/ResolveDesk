@@ -1,0 +1,9 @@
+{
+  "browser": "158.0.8127.37",
+  "environment": "isolated FastAPI, SQLite, controlled embedding",
+  "effective_mode": "definition_directory",
+  "scoped_search_results": 1,
+  "ambiguous_paths": 2,
+  "chosen_definition": "SQLITE_IOERR_READ",
+  "withdrawal_blocked": true
+}

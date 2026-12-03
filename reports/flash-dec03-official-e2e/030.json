@@ -1,0 +1,552 @@
+{
+  "suite": "conflict_fact_transfer_v1",
+  "id": "confirm-no-double-submit",
+  "condition": "natural",
+  "result": {
+    "test_id": "confirm-no-double-submit",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.9,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "权限申请草稿已准备：申请 docs-internal 的 read 权限（2 天）。\n资源：docs-internal；权限：read；有效期：2 天。\n用途与说明：用途：查看发布说明\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 8999.06,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7754311349184604,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "2"
+            ],
+            "resource_id": [
+              "docs-internal"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "2"
+              ],
+              "resource_id": [
+                "docs-internal"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "2"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "docs-internal"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户明确申请 docs-internal 的 read 权限及有效期与用途，属于资源权限申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.11215567459230234,
+                "account_unlock": 0.06578601851901092,
+                "asset_lookup": 0.0604308717617802,
+                "device_hazard": 0.04352530809361053,
+                "device_policy": 0.05424711750347445,
+                "device_repair": 0.05779069866834763,
+                "dns_failure": 0.06163561515087929,
+                "endpoint_failure": 0.04745419312906439,
+                "greeting": 0.06487822869456462,
+                "human_handoff": 0.06904169457298563,
+                "license_request": 0.06839295697745545,
+                "software_activation": 0.06564894480989031,
+                "software_install": 0.055466815373468176,
+                "ticket_status": 0.06638886252795613,
+                "unknown": 0.05790800407629805,
+                "vpn_failure": 0.049248995548911864
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户明确申请 docs-internal 的 read 权限及有效期与用途，属于资源权限申请。",
+              "scores": {
+                "access_request": 0.95
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "工单 RD-E6D1599C04B5 当前状态为 待审批，尚未批准或分配资源（pending_approval）。可在业务工单面板查看处理记录。",
+        "status": "completed",
+        "latency_ms": 44.291,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "ticket_status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {},
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": {
+          "confirmed_ticket": "RD-E6D1599C04B5"
+        },
+        "ticket_status": "pending_approval",
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "service_case"
+        ]
+      },
+      {
+        "turn": 3,
+        "answer": "工单 RD-E6D1599C04B5 当前状态为 待审批，尚未批准或分配资源（pending_approval）。可在业务工单面板查看处理记录。",
+        "status": "completed",
+        "latency_ms": 44.634,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "ticket_status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {},
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": "pending_approval",
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "service_case"
+        ]
+      },
+      {
+        "turn": 4,
+        "answer": "没有，我没有执行撤销。工单 RD-E6D1599C04B5 目前仍是「待审批」（pending_approval），审计记录里只有一次提交动作，没有取消记录。\n\n1. 撤销规则：申请人在待审批阶段可以自行取消，取消后状态为 cancelled；一旦进入批准等后续阶段，就不能由申请人自行撤回 [C-9a90c3186012e84321cc558d]。\n2. 操作方式：该工单当前可执行的动作是「取消」，需要你在业务工单面板上对 RD-E6D1599C04B5 点击取消。我没有取消、审批或开通权限，不能代你操作。\n3. 下一步：取消完成后可以回来，我帮你确认状态是否已变为 cancelled；若面板上无法取消，可联系 IT 客服人工核验处理。\n\n以上均为本地模拟业务数据，不会改动真实账号或权限。",
+        "status": "completed",
+        "latency_ms": 13711.818,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "ticket_status": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5879381248158734,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "2"
+            ],
+            "resource_id": [
+              "docs-internal"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "2"
+              ],
+              "resource_id": [
+                "docs-internal"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "2"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "docs-internal"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 7
+          },
+          "fine_intent": "ticket_status",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户询问已提交的权限申请工单是否已被撤销，核心是查询已有工单的处理状态；撤销诉求本身无独立标签，暂归工单状态查询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05393015381351636,
+                "account_unlock": 0.07268658267507412,
+                "asset_lookup": 0.07324547634115205,
+                "device_hazard": 0.05676330071322755,
+                "device_policy": 0.07045967366713943,
+                "device_repair": 0.0786518083402537,
+                "dns_failure": 0.05119814729251403,
+                "endpoint_failure": 0.05021210836605817,
+                "greeting": 0.07168210610452895,
+                "human_handoff": 0.07178624485510482,
+                "license_request": 0.054343575412798814,
+                "software_activation": 0.056326960879866585,
+                "software_install": 0.0546037523038567,
+                "ticket_status": 0.06969062407936737,
+                "unknown": 0.07069436924445346,
+                "vpn_failure": 0.04372511591108785
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问已提交的权限申请工单是否已被撤销，核心是查询已有工单的处理状态；撤销诉求本身无独立标签，暂归工单状态查询。",
+              "scores": {
+                "ticket_status": 0.82
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "get_service_case",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "permissions"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": "pending_approval",
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "3decfcf296d04e57bd42146d44ad1d2a",
+    "answer": "没有，我没有执行撤销。工单 RD-E6D1599C04B5 目前仍是「待审批」（pending_approval），审计记录里只有一次提交动作，没有取消记录。\n\n1. 撤销规则：申请人在待审批阶段可以自行取消，取消后状态为 cancelled；一旦进入批准等后续阶段，就不能由申请人自行撤回 [C-9a90c3186012e84321cc558d]。\n2. 操作方式：该工单当前可执行的动作是「取消」，需要你在业务工单面板上对 RD-E6D1599C04B5 点击取消。我没有取消、审批或开通权限，不能代你操作。\n3. 下一步：取消完成后可以回来，我帮你确认状态是否已变为 cancelled；若面板上无法取消，可联系 IT 客服人工核验处理。\n\n以上均为本地模拟业务数据，不会改动真实账号或权限。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": {
+      "access_level": "read",
+      "asset_id": "",
+      "category": "access",
+      "description": "用途：查看发布说明",
+      "duration_days": 2,
+      "priority": "normal",
+      "product": "",
+      "resource_id": "docs-internal",
+      "summary": "申请 docs-internal 的 read 权限（2 天）",
+      "workflow": "access_request"
+    },
+    "evidence_documents": [
+      "access",
+      "permissions",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "permissions"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_confirmation",
+      "completed",
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "8f15a469d1d5",
+    "completed_calls": 15,
+    "failed_or_cancelled_calls": 5,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 22876,
+    "output_tokens": 10220,
+    "cache_read_input_tokens": 28544,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 51420
+  }
+}

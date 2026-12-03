@@ -1,0 +1,81 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "battery-report",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-battery-report"
+  ],
+  "initial_documents": [
+    "ref-battery-report",
+    "devices",
+    "software_seat_lifecycle",
+    "lab-dns",
+    "access",
+    "licensing",
+    "software",
+    "software_seat_lifecycle"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "0f2151bf5229",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 241,
+        "output_tokens": 172,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 625
+      },
+      "observations": [],
+      "seconds": 1.625
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "d6990fcc1b73",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 482,
+        "output_tokens": 333,
+        "cache_read_input_tokens": 768,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1250
+      },
+      "observations": [
+        {
+          "search": "Windows 11 笔记本续航短，没有鼓包，如何生成用量报告留给技术支持？ Windows 11 电池使用情况报告 powercfg /batteryreport 生成方法",
+          "degraded": false
+        }
+      ],
+      "seconds": 2.969
+    }
+  ]
+}

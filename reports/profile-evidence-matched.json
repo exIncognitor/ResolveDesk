@@ -1,0 +1,29 @@
+{
+  "conversation": [
+    "处理工单时，我偏好先给命令再解释。",
+    "我还可以只给英文回复。"
+  ],
+  "proposed": [
+    "先给命令再解释",
+    "只给英文回复",
+    "周报用表格"
+  ],
+  "supported": [
+    "先给命令再解释"
+  ],
+  "scope": "Controlled proposals in each native model schema. Reference captures the actual Chroma upsert payload, ResolveDesk reads the stored preferences from isolated SQL. Measures acceptance of these three proposed facts, not average extraction quality or concurrent writes.",
+  "reference": {
+    "accepted": [
+      "先给命令再解释",
+      "只给英文回复",
+      "周报用表格"
+    ],
+    "module_sha256": "c4f91dbde1a0b5e033736d1eabb231a3ccf09ef8bf1497e60cae96a10c2f2355"
+  },
+  "resolvedesk": {
+    "accepted": [
+      "先给命令再解释"
+    ],
+    "module_sha256": "dca9f3fac414796e9c607de04a19b9abbcc86697cc03c117b1cbc5bf3e504bae"
+  }
+}

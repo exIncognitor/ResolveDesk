@@ -1,0 +1,17 @@
+{
+  "source": "http://47.122.110.137:8301/artifacts/parsed/GENERAL/PM0056.md",
+  "sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "document": "PM0056",
+  "peer_generation": 1,
+  "method": "Same-manual transfer. Eight additional questions and literal evidence groups fixed from other sections after the parent-index implementation, before any scored searches on these questions. Synthetic, single-annotator evidence matching; both backends keep their native chunking.",
+  "cases": [
+    {"id":"upper_halfword","query":"用 MOVT 装载常数会改变目的寄存器的低 16 位吗？","alternatives":[["MOVT","does not affect Rd [15:0]"],["MOVT","lower","unchanged"]]},
+    {"id":"events_local","query":"SEV broadcasts an event on Cortex-M3. What does it write locally?","alternatives":[["sets the local event register to 1"],["local event register","set to 1"]]},
+    {"id":"exclusive_result","query":"How can firmware distinguish a successful exclusive store from a failed one in the destination register?","alternatives":[["performs the store","writes 0","writes 1"],["0 if","successful","1 if"]]},
+    {"id":"pipeline_refetch","query":"When an ISB completes, where do the subsequent instructions get fetched from?","alternatives":[["flushes the pipeline","fetched from cache or memory again"]]},
+    {"id":"debug_immediate","query":"BKPT 指令的立即数由处理器还是调试器解释？","alternatives":[["imm is ignored by the processor","debugger can use it"]]},
+    {"id":"deep_mode","query":"Which setting of SLEEPDEEP selects ordinary sleep, and which selects deep sleep?","alternatives":[["0: Sleep","1: Deep sleep"]]},
+    {"id":"thread_entry","query":"With NONBASETHRDENA cleared, when is a return to Thread mode permitted?","alternatives":[["0: Processor can enter Thread mode only when no exception is active"]]},
+    {"id":"operand_complement","query":"MVN 把操作数怎么处理之后写入目的寄存器？","alternatives":[["MVN","bitwise logical NOT","result into Rd"]]}
+  ]
+}

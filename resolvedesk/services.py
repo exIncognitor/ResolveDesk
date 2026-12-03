@@ -4,14 +4,17 @@ from __future__ import annotations
 import asyncio
 from dataclasses import replace
 import hashlib
+import logging
 from pathlib import Path
 import time
 import uuid
+from sqlalchemy.exc import SQLAlchemyError
 
 from agents.agent_orchestrator import AgentOrchestrator, AgentType, Request
 from core.skill_loader import SkillManager
 from resolvedesk.store import encode
 from resolvedesk.memory import ScopedMemory
+from resolvedesk.role_recovery import RoleRecovery
 from tooling.mcp_client import StandardMCPClient
 from tooling.tool_manager import MCPToolManager
 
@@ -69,7 +72,7 @@ class DeskServices:
         self.mcp = StandardMCPClient(self.manager,configs,on_change=self._wire_role_tools)
         self._wire_role_tools()
         self.maintenance_task = None
-        self.routing_health={}
+        self.role_recovery=RoleRecovery(store)
         self.probe_cooldown=30.
         self.observer_slots=asyncio.Semaphore(8)
 
@@ -118,7 +121,9 @@ class DeskServices:
 
     async def route(self,p,run_id,message,history,context):
         previous=self.entities.get(p,run_id)
-        result=await self.roles._intent_recognizer.recognize(message,history[-4:],context={"domain":previous["domain"],"entities":previous["entities"]})
+        result=await self.roles._intent_recognizer.recognize(message,history[-4:],
+            context={"domain":previous["domain"],"entities":previous["entities"]},
+            cache_scope=(p.tenant, p.user, p.role, getattr(self.client, "profile_revision", None)))
         state=self.entities.merge(p,run_id,message,result.domain)
         mapping = {"account_access": AgentType.GENERAL, "network_endpoint": AgentType.TECHNICAL,
                    "software_license": AgentType.BILLING, "device_service": AgentType.TECHNICAL,
@@ -129,25 +134,25 @@ class DeskServices:
         scores={r.value:(1/(1+i*.15))*(1-penalties.get(r.value,0)) for i,r in enumerate(roles)}
         primary=max(roles,key=lambda r:scores[r.value])
         degraded = [r.value for r in roles if penalties.get(r.value)]
-        health=self.routing_health.setdefault((p.tenant,primary.value),{"retry_at":0.,"probe":False,"recovered":False})
-        now=time.monotonic()
-        if health["probe"] and now>=health.get("probe_until",now+1):health["probe"]=False
-        probe=False
+        probe,ticket=False,None
         if result.urgency.name=="CRITICAL":primary=AgentType.ESCALATION
-        elif penalties.get(primary.value,0)>=self.monitor.policy['fallback_penalty']:
-            if not health["retry_at"] and not health["recovered"]:health["retry_at"]=now+self.probe_cooldown
-            if health["recovered"]:pass
-            elif now>=health["retry_at"] and not health["probe"]:
-                health.update(probe=True,probe_until=now+120);probe=True
-            else:primary=AgentType.GENERAL if primary!=AgentType.GENERAL else AgentType.ESCALATION
-        else:health.update(retry_at=0.,probe=False,recovered=False)
+        elif not result.needs_clarification:
+            unhealthy=penalties.get(primary.value,0)>=self.monitor.policy['fallback_penalty']
+            try:
+                admitted,probe,ticket=await asyncio.to_thread(self.role_recovery.admit,p.tenant,primary.value,
+                    unhealthy,measured.get("sampled_at"),self.probe_cooldown)
+            except SQLAlchemyError:
+                measured['monitor_available']=False
+                admitted=not unhealthy
+                logging.getLogger(__name__).warning("Role recovery admission unavailable")
+            if not admitted:primary=AgentType.GENERAL if primary!=AgentType.GENERAL else AgentType.ESCALATION
         supporting = [r for r in roles if r != primary and penalties.get(r.value,0)<self.monitor.policy['fallback_penalty']]
         if result.needs_clarification:primary,supporting=AgentType.GENERAL,[]
         profile=self.roles._pool[primary][0].profile
         return {"intent":result.domain,"fine_intent":result.fine_intent,"domains":result.domains,"intent_method":result.method,
             "primary":primary.value,"supporting":[r.value for r in supporting],"confidence":result.confidence,
             "source_scores":result.source_scores,"embedding_source":result.embedding_source,"urgency":result.urgency.name,
-            "needs_clarification":result.needs_clarification,"recovery_probe":probe,"entities":state["entities"],"entity_state":state,
+            "needs_clarification":result.needs_clarification,"recovery_probe":probe,"recovery_ticket":ticket,"entities":state["entities"],"entity_state":state,
             'routing_scores':scores,'monitor_penalties':penalties,
             'monitor_available':measured.get('monitor_available',True),
             "reason":result.reasoning+("；异常节点降权："+",".join(degraded) if degraded else ""),"mission":profile.mission,"workflow":list(profile.workflow)}
@@ -185,10 +190,14 @@ class DeskServices:
             if role in cached and cached[role]["status"]!="failed":return cached[role]
             async def trace_tool(payload):
                 await self._persist_trace(p,run_id,turn.get('turn_key'),payload)
+            async def revalidate_sources(sources):
+                from resolvedesk.working_set import validate_source_snapshot
+                await validate_source_snapshot(self.knowledge,p,sources)
             req=Request(message=message,user_id=hashlib.sha256(encode([p.tenant,p.user]).encode()).hexdigest(),conv_id=run_id,
                 context=encode(context),history=history,entities=routing.get("entities",{}),intent=DOMAIN_CATEGORY[routing["intent"]],
                 intent_group=routing["intent"],urgency=UrgencyLevel[routing.get("urgency","LOW")],intent_confidence=routing.get("confidence",0),
-                request_id=uuid.uuid4().hex,principal=p,authorized_sources=sources,on_agent_execution=record,on_tool_trace=trace_tool,instance_penalties=instance_penalties)
+                request_id=uuid.uuid4().hex,principal=p,authorized_sources=sources,on_agent_execution=record,on_tool_trace=trace_tool,instance_penalties=instance_penalties,
+                revalidate_sources=revalidate_sources)
             started=time.monotonic()
             try:
                 response=await self.roles._execute(req,AgentType(role))
@@ -201,17 +210,16 @@ class DeskServices:
                     "escalate":response.escalate,"tools_used":response.tools_used,"tool_traces":redact(response.tool_traces),
                     "latency_ms":node_ms,'total_latency_ms':total_ms,"error_code":response.error_code}
             except asyncio.CancelledError:
-                health=self.routing_health.get((p.tenant,role))
-                if health and health["probe"]:health.update(probe=False,retry_at=time.monotonic()+self.probe_cooldown)
+                if routing.get('recovery_probe') and role==routing['primary'] and routing.get('recovery_ticket'):
+                    await self._finish_recovery(p,role,routing['recovery_ticket'],False)
                 raise
             except Exception as exc:
                 result={"requested_role":role,"role":role,"status":"failed","success":False,"answer":"专业节点暂不可用。",
                     "fallback":False,"escalate":False,"tools_used":[],"tool_traces":[],"latency_ms":round((time.monotonic()-started)*1000,3),"error_code":type(exc).__name__}
             self.store.event(p,run_id,"specialist_result",redact({k:v for k,v in result.items() if k!="answer"}))
-            health=self.routing_health.get((p.tenant,role))
-            if health:
+            if role==routing['primary'] and routing.get('recovery_ticket'):
                 healthy=result["success"] and result["role"]==role and not result["fallback"] and result['latency_ms']<=self.monitor.policy['agent_avg_ms']
-                health.update(probe=False,recovered=healthy,retry_at=0. if healthy else time.monotonic()+self.probe_cooldown)
+                await self._finish_recovery(p,role,routing['recovery_ticket'],healthy)
             if on_result:await on_result(role,result,dict(sources))
             return result
         roles=[routing["primary"]]+routing.get("supporting",[])
@@ -220,8 +228,8 @@ class DeskServices:
         return {"status":status,"specialist_opinions":opinions,"sources":sources,
             "actual_roles":list(dict.fromkeys(r["role"] for r in opinions)),"escalated":routing.get("urgency")=="CRITICAL" or routing["intent"]=="escalation" or any(r["escalate"] for r in opinions)}
 
-    async def search(self,p,query,top_k=5,optimize=True,mode="hybrid",role=None):
-        result=await self.retrieval.search(p,query,top_k,optimize,mode,role)
+    async def search(self,p,query,top_k=5,optimize=True,mode="hybrid",role=None,*,document_id=None):
+        result=await self.retrieval.search(p,query,top_k,optimize,mode,role,document_id=document_id)
         self.monitor.safe_record(p.tenant,"retrieval",mode,bool(result["items"]) and not result["errors"] and not result["degraded"],result["latency_ms"]/1000,owner=p.user,instance=self.monitor.worker_id,detail={'cached':result['cached'],'degraded':result['degraded']})
         return result
 
@@ -236,6 +244,12 @@ class DeskServices:
     def _monitor_snapshot(self,tenant):
         try:return self.monitor.refresh(tenant)
         except Exception:return {'routing_penalties':{},'instance_penalties':{},'monitor_available':False}
+
+    async def _finish_recovery(self,p,role,ticket,healthy):
+        try:
+            await asyncio.to_thread(self.role_recovery.finish,p.tenant,role,ticket,healthy,self.probe_cooldown)
+        except SQLAlchemyError:
+            logging.getLogger(__name__).warning("Role recovery result unavailable; probe expires at its deadline")
 
     async def _observe_tool(self,name,result,seconds,context,error):
         if not context.get('tenant') or not context.get('user_id'):return

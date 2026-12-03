@@ -1,0 +1,350 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "venv-follow",
+  "condition": "natural",
+  "result": {
+    "test_id": "venv-follow",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.15000000000000002,
+      "accuracy": 0.2,
+      "completeness": 0.0,
+      "helpfulness": 0.05
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 3850.591,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_contains": false,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.47674168824804997,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "用户询问 Windows 上 Python 3.12 venv 解释器路径，属于开发环境使用咨询；现有细粒度标签无匹配项，且并非故障、安装失败或许可问题。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0627031387448542,
+                "account_unlock": 0.05339710007742253,
+                "asset_lookup": 0.06358638679449043,
+                "device_hazard": 0.05527896234081882,
+                "device_policy": 0.05083786882074436,
+                "device_repair": 0.0578553351427578,
+                "dns_failure": 0.05869645616671828,
+                "endpoint_failure": 0.06470618753192625,
+                "greeting": 0.07302435984142419,
+                "human_handoff": 0.060601544355305986,
+                "license_request": 0.05612826528723916,
+                "software_activation": 0.06441559468101535,
+                "software_install": 0.08575779373243701,
+                "ticket_status": 0.05737227638071548,
+                "unknown": 0.05870844124024975,
+                "vpn_failure": 0.07693028886188047
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问 Windows 上 Python 3.12 venv 解释器路径，属于开发环境使用咨询；现有细粒度标签无匹配项，且并非故障、安装失败或许可问题。",
+              "scores": {
+                "unknown": 0.55
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 0.1,
+          "accuracy": 0.2,
+          "completeness": 0.0,
+          "helpfulness": 0.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.1,
+          "accuracy": 0.2,
+          "completeness": 0.0,
+          "helpfulness": 0.0
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 6598.499,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_contains": false,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5825335492696864,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "询问 POSIX 下 Python venv 解释器目录，属于开发环境路径咨询，未匹配现有企业IT服务细粒度标签，也非明确安装或运行故障。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06152121654076507,
+                "account_unlock": 0.061662025595289056,
+                "asset_lookup": 0.07078142384154915,
+                "device_hazard": 0.05639839920677284,
+                "device_policy": 0.05264046476466738,
+                "device_repair": 0.055842766189888864,
+                "dns_failure": 0.05827641552552598,
+                "endpoint_failure": 0.05652593635969405,
+                "greeting": 0.08015536762915357,
+                "human_handoff": 0.06438793582937825,
+                "license_request": 0.05992738998885601,
+                "software_activation": 0.060035068789307824,
+                "software_install": 0.08004582678152464,
+                "ticket_status": 0.06699058742557493,
+                "unknown": 0.0626677463484323,
+                "vpn_failure": 0.05214142918362017
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问 POSIX 下 Python venv 解释器目录，属于开发环境路径咨询，未匹配现有企业IT服务细粒度标签，也非明确安装或运行故障。",
+              "scores": {
+                "unknown": 0.7
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 0.2,
+          "accuracy": 0.2,
+          "completeness": 0.0,
+          "helpfulness": 0.1,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.2,
+          "accuracy": 0.2,
+          "completeness": 0.0,
+          "helpfulness": 0.1
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "f505125be0b94e49adca33aeead64aa8",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input",
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "684c29ff836e",
+    "completed_calls": 6,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 1918,
+    "output_tokens": 4056,
+    "cache_read_input_tokens": 2816,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 4734
+  }
+}

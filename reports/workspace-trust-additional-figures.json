@@ -1,0 +1,241 @@
+{
+  "source": "https://raw.githubusercontent.com/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/workspace-trust.md",
+  "markdown_sha256": "1f2be5ff40254c774a18f72e74cbeaaa738f6a7b8683db60d1995c54614f7e3d",
+  "chunks": 61,
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "attachments": {
+    "Workspace Trust Restricted Mode tasks dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/restricted-mode-tasks-dialog.png",
+      "size": [
+        505,
+        272
+      ],
+      "png_sha256": "d000bce14c9d2f294eb8883cfb2a8ff8df0f5d0ae7702e4ffb26c46d070b7934",
+      "rgba_sha256": "db56e33569ac0b90b8255fe2586877611ac060c047cc5c210dc88b8eb9dc63a2"
+    },
+    "Workspace Trust Restricted Mode debugging dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/restricted-mode-debugging-dialog.png",
+      "size": [
+        505,
+        273
+      ],
+      "png_sha256": "01bfae9d70666b70949afb4d17603f4aeb812939864515e97b2b2853c3231717",
+      "rgba_sha256": "11ec0ebff63f939560dcd18d1493b60fa17241f7743aed61bfaa61d58e59126b"
+    },
+    "Workspace Trust editor Trusted Folders and Workspaces list": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/trusted-folders-workspaces-list.png",
+      "size": [
+        1668,
+        1426
+      ],
+      "png_sha256": "3d7cda5e78d7b24a571ab4a7a3d397c406ee4c7a48ec010b040385453f3ecd18",
+      "rgba_sha256": "af8ef58ac883d684b254e359dd228030c696227407523ba79423c6052a098692"
+    },
+    "Trust this folder dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-dialog.png",
+      "size": [
+        783,
+        559
+      ],
+      "png_sha256": "bfb97a29e9cffedec940aed5e9a6b3097ab6c16ee88f20c66258e464afbc8445",
+      "rgba_sha256": "e1ae2f17e6f7bcb95778e2cea71812ba66a0b3e367ffbeca9514d44facd45feb"
+    },
+    "Workspace Trust editor": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-editor.png",
+      "size": [
+        1680,
+        1050
+      ],
+      "png_sha256": "91cbced0f13308e21cfdd07d08cae9e9c90eac4b083c8a770b5d17e807c11d33",
+      "rgba_sha256": "6c171807038fbd80a61be896bd17d45468aabeb67b94ce11746c5930c589ac0f"
+    },
+    "Workspace Trust editor workspace settings link": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-settings-link.png",
+      "size": [
+        505,
+        401
+      ],
+      "png_sha256": "9597ab2b1f0d01632ca17b2fe583d5f22ac7557c8c49855b9d5726f4229f143e",
+      "rgba_sha256": "e57aa63561140e7de3f2d688afbf151fe63773b443c64dff89229e0e46cde858"
+    },
+    "PHP extension limited in Restricted Mode hover": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/php-limited-hover.png",
+      "size": [
+        2245,
+        397
+      ],
+      "png_sha256": "adb23f66608f2fe8923021e7b854908b055036aa786b943f723b7d83490095a7",
+      "rgba_sha256": "10ffae143cf0ade8a3b98983d1e46e4ce65667d240cc4d101cb6ebd2851b0491"
+    },
+    "Workspace Trust install an extension in Restricted Mode dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-install-extension.png",
+      "size": [
+        505,
+        254
+      ],
+      "png_sha256": "96ed4ffd757e375923a12d49a4977172880bd3091a4e83d153aa60ffda1be041",
+      "rgba_sha256": "2794f70492312110a273e26024ec6399faf267f1c5cdc02e82776e401e0bbad8"
+    },
+    "Workspace Trust editor Trust button": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-buttons-v2.png",
+      "size": [
+        1434,
+        814
+      ],
+      "png_sha256": "0e06256114068b5a11696ac838c5c7bea5074c702a42f0d34e176366b0cea68b",
+      "rgba_sha256": "9f2ef2562f48656bd419e72b980f36ac2dc4a8816140023295a4d5852252aa4c"
+    },
+    "Extension support": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/extensions-support-untrusted.png",
+      "size": [
+        1665,
+        558
+      ],
+      "png_sha256": "9f859ce88fca7a5a1abc5e2a67d552ea89f967a1c9519034bf97ea2b7d532126",
+      "rgba_sha256": "4ceb7cab684d7fc4372f1642ae92e8ea2bf7aa421c7066199ecee7db185346ef"
+    },
+    "Untrusted files dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/untrusted-file-dialog.png",
+      "size": [
+        505,
+        302
+      ],
+      "png_sha256": "99c6dc91d8de59e41fe4b8ec90d9782d0b68687d599ce2d2e5bae3f86112db71",
+      "rgba_sha256": "fb9401ddab19d8f251acf56e4c32a0b6be14203ab3703ee7240dfa306170cfd6"
+    },
+    "Untrusted folder dialog": {
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/untrusted-folder-dialog.png",
+      "size": [
+        506,
+        207
+      ],
+      "png_sha256": "0a4148c3a509d7144b2fb8ee3e21f37d27ea1b7ee347adc0d8cf3d6626acf27b",
+      "rgba_sha256": "add119c50d10a858b2fc52ee47fde1f91d57ec897dd520b0d5310a01b0a3e14b"
+    }
+  },
+  "rows": [
+    {
+      "query": "Which link helps me find settings that do not take effect in restricted mode?",
+      "caption": "Workspace Trust editor workspace settings link",
+      "figure_only": false,
+      "rank": 2,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-settings-link.png",
+      "size": [
+        505,
+        401
+      ],
+      "png_sha256": "9597ab2b1f0d01632ca17b2fe583d5f22ac7557c8c49855b9d5726f4229f143e",
+      "rgba_sha256": "e57aa63561140e7de3f2d688afbf151fe63773b443c64dff89229e0e46cde858"
+    },
+    {
+      "query": "鼠标停在哪能看到 PHP 插件在受限模式下只支持部分功能？",
+      "caption": "PHP extension limited in Restricted Mode hover",
+      "figure_only": false,
+      "rank": 1,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/php-limited-hover.png",
+      "size": [
+        2245,
+        397
+      ],
+      "png_sha256": "adb23f66608f2fe8923021e7b854908b055036aa786b943f723b7d83490095a7",
+      "rgba_sha256": "10ffae143cf0ade8a3b98983d1e46e4ce65667d240cc4d101cb6ebd2851b0491"
+    },
+    {
+      "query": "Show the warning when adding an extension to an untrusted project.",
+      "caption": "Workspace Trust install an extension in Restricted Mode dialog",
+      "figure_only": false,
+      "rank": 2,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-install-extension.png",
+      "size": [
+        505,
+        254
+      ],
+      "png_sha256": "96ed4ffd757e375923a12d49a4977172880bd3091a4e83d153aa60ffda1be041",
+      "rgba_sha256": "2794f70492312110a273e26024ec6399faf267f1c5cdc02e82776e401e0bbad8"
+    },
+    {
+      "query": "已信任的窗口里另开一个外部文件时，界面会给我哪些选项？",
+      "caption": "Untrusted files dialog",
+      "figure_only": false,
+      "rank": 3,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/untrusted-file-dialog.png",
+      "size": [
+        505,
+        302
+      ],
+      "png_sha256": "99c6dc91d8de59e41fe4b8ec90d9782d0b68687d599ce2d2e5bae3f86112db71",
+      "rgba_sha256": "fb9401ddab19d8f251acf56e4c32a0b6be14203ab3703ee7240dfa306170cfd6"
+    },
+    {
+      "query": "Which link helps me find settings that do not take effect in restricted mode?",
+      "caption": "Workspace Trust editor workspace settings link",
+      "figure_only": true,
+      "rank": 1,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-settings-link.png",
+      "size": [
+        505,
+        401
+      ],
+      "png_sha256": "9597ab2b1f0d01632ca17b2fe583d5f22ac7557c8c49855b9d5726f4229f143e",
+      "rgba_sha256": "e57aa63561140e7de3f2d688afbf151fe63773b443c64dff89229e0e46cde858"
+    },
+    {
+      "query": "鼠标停在哪能看到 PHP 插件在受限模式下只支持部分功能？",
+      "caption": "PHP extension limited in Restricted Mode hover",
+      "figure_only": true,
+      "rank": 1,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/php-limited-hover.png",
+      "size": [
+        2245,
+        397
+      ],
+      "png_sha256": "adb23f66608f2fe8923021e7b854908b055036aa786b943f723b7d83490095a7",
+      "rgba_sha256": "10ffae143cf0ade8a3b98983d1e46e4ce65667d240cc4d101cb6ebd2851b0491"
+    },
+    {
+      "query": "Show the warning when adding an extension to an untrusted project.",
+      "caption": "Workspace Trust install an extension in Restricted Mode dialog",
+      "figure_only": true,
+      "rank": 1,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-install-extension.png",
+      "size": [
+        505,
+        254
+      ],
+      "png_sha256": "96ed4ffd757e375923a12d49a4977172880bd3091a4e83d153aa60ffda1be041",
+      "rgba_sha256": "2794f70492312110a273e26024ec6399faf267f1c5cdc02e82776e401e0bbad8"
+    },
+    {
+      "query": "已信任的窗口里另开一个外部文件时，界面会给我哪些选项？",
+      "caption": "Untrusted files dialog",
+      "figure_only": true,
+      "rank": 1,
+      "same_pixels": true,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/untrusted-file-dialog.png",
+      "size": [
+        505,
+        302
+      ],
+      "png_sha256": "99c6dc91d8de59e41fe4b8ec90d9782d0b68687d599ce2d2e5bae3f86112db71",
+      "rgba_sha256": "fb9401ddab19d8f251acf56e4c32a0b6be14203ab3703ee7240dfa306170cfd6"
+    }
+  ],
+  "metrics": {
+    "text": {
+      "top1": 1,
+      "top5": 4
+    },
+    "figure": {
+      "top1": 4,
+      "top5": 4
+    }
+  },
+  "scope": "Full pinned manual. Rank is the first text chunk carrying the target figure. Pixel equality is checked only for retrieved targets. No vision model or peer service."
+}

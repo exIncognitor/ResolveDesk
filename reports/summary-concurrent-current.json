@@ -1,0 +1,69 @@
+{
+  "initial_turns": [
+    [
+      "最初错误码是 AUTH-691",
+      "收到最初现象。"
+    ],
+    [
+      "第 2 次核对终端",
+      "已记录第 2 次结果"
+    ],
+    [
+      "第 3 次核对终端",
+      "已记录第 3 次结果"
+    ],
+    [
+      "第 4 次核对终端",
+      "已记录第 4 次结果"
+    ],
+    [
+      "第 5 次核对终端",
+      "已记录第 5 次结果"
+    ],
+    [
+      "第 6 次核对终端",
+      "已记录第 6 次结果"
+    ],
+    [
+      "第 7 次核对终端",
+      "已记录第 7 次结果"
+    ],
+    [
+      "第 8 次核对终端",
+      "已记录第 8 次结果"
+    ]
+  ],
+  "concurrent_turn": [
+    "刚刚换了网络，仍报 AUTH-812",
+    "已收到新错误码。"
+  ],
+  "scope": "Same controlled summary and two evidence markers. Actual reference Redis compression and ResolveDesk SQL worker. Only the memory fragment for the prompt is observed. No Chroma recall, profile enrichment, final answer generation or latency measurement.",
+  "reference": {
+    "during_generation": {
+      "initial_error_visible": false,
+      "new_error_visible": true,
+      "recent_record_count": 18
+    },
+    "after_snapshot_commit": {
+      "initial_error_visible": true,
+      "new_error_visible": true,
+      "recent_record_count": 7
+    },
+    "module_sha256": "c4f91dbde1a0b5e033736d1eabb231a3ccf09ef8bf1497e60cae96a10c2f2355"
+  },
+  "resolvedesk": {
+    "during_generation": {
+      "initial_error_visible": true,
+      "new_error_visible": true,
+      "recent_record_count": 6,
+      "summary_upto": 0
+    },
+    "after_snapshot_commit": {
+      "initial_error_visible": true,
+      "new_error_visible": true,
+      "recent_record_count": 6,
+      "summary_upto": 10
+    },
+    "module_sha256": "f74bff8ab9a4f6c4ef954102edab274de3a113ecd9a22ff1564048d5eae1002f"
+  }
+}

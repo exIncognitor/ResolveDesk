@@ -1,0 +1,15 @@
+{
+  "browser": "158.0.8127.37",
+  "backend": "Real injected FastAPI and temporary SQLite, controlled embedding, independent support/employee sessions. No paid model.",
+  "upload_form": true,
+  "draft_review": [
+    5,
+    3
+  ],
+  "employee_before_publish": false,
+  "employee_search_read": [
+    5,
+    3
+  ],
+  "employee_read_after_withdrawal": false
+}

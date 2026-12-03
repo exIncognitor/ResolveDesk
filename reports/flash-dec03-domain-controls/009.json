@@ -1,0 +1,75 @@
+{
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-nslookup"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+      "steps": [
+        "search",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-nslookup"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ee983c36ce6f",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 293,
+        "output_tokens": 317,
+        "cache_read_input_tokens": 1280,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1573
+      },
+      "observations": [
+        {
+          "search": "Windows nslookup 查不到记录，要把哪三项查询信息留在故障单？ nslookup 故障单 DNS 查询记录 三项 查询信息",
+          "degraded": false
+        }
+      ],
+      "seconds": 2.64
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "56a14f408dc4",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 155,
+        "output_tokens": 143,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 283
+      },
+      "observations": [],
+      "seconds": 1.407
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "lookup-a",
+  "first_k": 8
+}

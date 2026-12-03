@@ -1,0 +1,511 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "98179d4bca19b801d61026429e45b476490f32d9b803ac13be5477f560c6cb92",
+  "source_hashes": {
+    "evaluate_diagnostic_contrast.py": "8cf04e67c189eeb733725cf08bbc25b6c40116fb4a8d4982cd70f59ed50d1aad",
+    "diagnostic_retrieval.py": "98179d4bca19b801d61026429e45b476490f32d9b803ac13be5477f560c6cb92",
+    "retrieval.py": "b1396da7c49ca2e74fe12a0c6efbba29220ab0f74fb1345dd7e5b46c927cc816"
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 28,
+  "initial_top_k": 5,
+  "manuals_sha256": "ddad778ea2f831c896ba5b7ac6cf20760444e4063d85b89b64908b5f293c0d7b",
+  "initial_candidates_deliberately_masked": false,
+  "case_sha256": "cdc48785bd9e9be02c03873fa181680a09992f19a81e69a44e4e44fce45724d3",
+  "results": [
+    {
+      "id": "room-transfer-win-1",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-dns-client"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae4866f4847b4e74dba0966"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4"
+      ],
+      "elapsed_seconds": 1.875,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-win-1",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "ref-dns-client"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-2ae4866f4847b4e74dba0966"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4"
+      ],
+      "elapsed_seconds": 0.002,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-win-2",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4"
+      ],
+      "elapsed_seconds": 1.076,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-win-2",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "Windows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。 [C-223a256cd7fb0146cd69165a]\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。 [C-0a2772b6994d20bb15373da4]",
+      "documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4"
+      ],
+      "elapsed_seconds": 0.001,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-win-3",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-vault-capacity"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-cfbde6791def7ceabdb1e0ae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.67,
+      "passed": false
+    },
+    {
+      "id": "room-transfer-win-3",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_joint_decision",
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-vault-capacity"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-win",
+        "desk-pilot-win"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 3,
+      "replayed_first_decision": true,
+      "physical_model_calls": 2,
+      "initial_citations": [
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-0a2772b6994d20bb15373da4",
+        "C-cfbde6791def7ceabdb1e0ae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.104,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-lin-1",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_joint_decision",
+        "use_recalled_section",
+        "check_two_questions",
+        "insufficient_facet_support",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-revoke"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 3,
+      "replayed_first_decision": false,
+      "physical_model_calls": 3,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-b32dffa34329aa852d467641"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 1.052,
+      "passed": false
+    },
+    {
+      "id": "room-transfer-lin-1",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-revoke"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-b32dffa34329aa852d467641"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.002,
+      "passed": false
+    },
+    {
+      "id": "room-transfer-lin-2",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-revoke"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-b32dffa34329aa852d467641"
+      ],
+      "delivered_citations": [
+        "C-f23534a5d633c60e6d0b2c42"
+      ],
+      "elapsed_seconds": 0.687,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-lin-2",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "ref-entra-revoke"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "Linux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。 [C-f23534a5d633c60e6d0b2c42]",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-223a256cd7fb0146cd69165a",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-0a2772b6994d20bb15373da4",
+        "C-b32dffa34329aa852d467641"
+      ],
+      "delivered_citations": [
+        "C-f23534a5d633c60e6d0b2c42"
+      ],
+      "elapsed_seconds": 0.001,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-lin-3",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.405,
+      "passed": true
+    },
+    {
+      "id": "room-transfer-lin-3",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin",
+        "desk-pilot-win",
+        "desk-pilot-win",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "desk-pilot-lin",
+        "desk-pilot-lin"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-f23534a5d633c60e6d0b2c42",
+        "C-e052fcc6f0efb3459aeee081",
+        "C-223a256cd7fb0146cd69165a",
+        "C-0a2772b6994d20bb15373da4",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.002,
+      "passed": true
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "joint_decision": 4,
+    "facet_decisions": 5
+  },
+  "paired_decisions": "Within each question, reuse the first real joint response when the entire request matches. Further decisions run locally. Per-arm latency includes replay and cannot compare deployment latency.",
+  "metrics": {
+    "joint_decision": {
+      "decision_p95_seconds": 1.875,
+      "model_calls": 6,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 5,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 1
+      }
+    },
+    "facet_decisions": {
+      "decision_p95_seconds": 1.076,
+      "model_calls": 10,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 5,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 2
+      }
+    }
+  }
+}

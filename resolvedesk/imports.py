@@ -8,6 +8,8 @@ from pydantic import BaseModel,ConfigDict,Field,ValidationError
 from starlette.datastructures import UploadFile
 from starlette.formparsers import MultiPartException,MultiPartParser
 from resolvedesk.knowledge_governance import KnowledgeMetadata
+from resolvedesk.manual_sections import ChapterRange, MAX_CHAPTERS
+from resolvedesk.knowledge_figures import FigureInput, MAX_FIGURES
 
 MAX_IMPORT_BYTES=10*1024*1024
 MAX_IMPORT_DOCUMENTS=100
@@ -39,6 +41,8 @@ class ImportDocument(BaseModel):
     content:str=Field(min_length=1,max_length=MAX_IMPORT_BYTES)
     visibility:str=Field(default='tenant',pattern='^(tenant|private)$')
     metadata:KnowledgeMetadata|None=None
+    chapter_ranges: list[ChapterRange] = Field(default_factory=list, max_length=MAX_CHAPTERS)
+    figures:list[FigureInput]=Field(default_factory=list,max_length=MAX_FIGURES)
 
 
 class ImportBatch(BaseModel):

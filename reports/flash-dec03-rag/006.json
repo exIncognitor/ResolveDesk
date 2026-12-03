@@ -1,0 +1,77 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "p07",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-python-venv"
+  ],
+  "initial_documents": [
+    "ref-python-venv",
+    "software",
+    "endpoint",
+    "lab-dns",
+    "software_seat_lifecycle",
+    "lab-proxy",
+    "access",
+    "ref-pip-resolver"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-python-venv"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "06be307e941c",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 1117,
+        "output_tokens": 70,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1117
+      },
+      "observations": [],
+      "seconds": 17.156
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "6a43482fe3de",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.0
+    }
+  ]
+}

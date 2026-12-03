@@ -11,8 +11,11 @@
     <div v-if="catalog.total > catalog.limit" class="library-pagination"><button class="quiet-button" :disabled="loading || !catalog.offset" @click="load(catalog.offset-catalog.limit)">上一页文档</button><span>{{ catalog.offset+1 }}–{{ Math.min(catalog.offset+catalog.limit,catalog.total) }} / {{ catalog.total }}</span><button class="quiet-button" :disabled="loading || catalog.offset+catalog.limit>=catalog.total" @click="load(catalog.offset+catalog.limit)">下一页文档</button></div>
     <section v-if="selected" class="document-preview" aria-label="文档正文预览">
       <div class="card-heading"><h3>{{ selected.title }}</h3><button class="text-button" @click="closePreview">关闭预览</button></div>
+      <button v-if="preview" type="button" class="quiet-button" :disabled="searchBusy" @click="$emit('search-document', selected)">在这份文档中搜索</button>
       <p v-if="previewLoading" role="status">正在加载正文…</p>
-      <template v-if="preview"><p class="muted">按原文片段显示；长文档可继续翻页。</p><div class="document-sections"><article v-for="(section,index) in preview.items" :key="`${preview.offset}-${index}`"><h4>{{ section.section || '正文' }}</h4><p>{{ section.content }}</p></article></div><div v-if="preview.total>preview.limit" class="library-pagination"><button class="quiet-button" :disabled="previewLoading || !preview.offset" @click="open(selected,preview.offset-preview.limit)">前一组片段</button><span>{{ preview.offset+1 }}–{{ Math.min(preview.offset+preview.limit,preview.total) }} / {{ preview.total }} 个片段</span><button class="quiet-button" :disabled="previewLoading || preview.offset+preview.limit>=preview.total" @click="open(selected,preview.offset+preview.limit)">后一组片段</button></div></template>
+      <ManualDirectory v-if="preview?.items.length" :key="selected.document_id + ':' + preview.items[0].version"
+        :document-id="selected.document_id" :version="preview.items[0].version" :settings="settings" @read="$emit('open-section', $event)" />
+      <template v-if="preview"><p class="muted">按原文片段显示；长文档可继续翻页。</p><div class="document-sections"><article v-for="(section,index) in preview.items" :key="`${preview.offset}-${index}`"><h4>{{ section.section || '正文' }}</h4><RichText :text="section.content" /><KnowledgeFigure v-for="fig in section.figures" :key="fig.id" :figure="fig" :settings="settings" /></article></div><div v-if="preview.total>preview.limit" class="library-pagination"><button class="quiet-button" :disabled="previewLoading || !preview.offset" @click="open(selected,preview.offset-preview.limit)">前一组片段</button><span>{{ preview.offset+1 }}–{{ Math.min(preview.offset+preview.limit,preview.total) }} / {{ preview.total }} 个片段</span><button class="quiet-button" :disabled="previewLoading || preview.offset+preview.limit>=preview.total" @click="open(selected,preview.offset+preview.limit)">后一组片段</button></div></template>
     </section>
   </section>
 </template>
@@ -20,9 +23,13 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
+import RichText from './RichText.vue'
+import KnowledgeFigure from './KnowledgeFigure.vue'
+import ManualDirectory from './ManualDirectory.vue'
 import { deskRequest } from '../lib/resolvedesk'
 import { createRequestState } from '../lib/requestState'
-const props=defineProps({settings:{type:Object,required:true}})
+defineEmits(['search-document', 'open-section'])
+const props=defineProps({settings:{type:Object,required:true},searchBusy:Boolean})
 const requests=createRequestState(props.settings)
 const catalog=ref({items:[],total:0,limit:6,offset:0}),selected=ref(null),preview=ref(null)
 const loading=ref(false),previewLoading=ref(false),error=ref('')

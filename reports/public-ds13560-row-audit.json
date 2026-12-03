@@ -1,0 +1,47 @@
+{
+  "method": "Post-hoc complete-row audit. Same 3 table questions and same candidate bytes as the primary ranking. Full row identity and all column values must match the authoritative table. Separate from primary metrics.",
+  "source_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "local_report_sha256": "47e77e60afd50d155011bba0fecbd25ab32308fb0d7f54e3ad18e2ff5aec2c89",
+  "peer_capture_sha256": "58f3cd1b922f934f38d8f5f4037228336023360bc4a08f0d15c373cc9cb1e7f3",
+  "rows": [
+    {
+      "id": "ts_cal2",
+      "row_key": "TS_CAL2",
+      "columns": [
+        "Calibration value name",
+        "Description",
+        "Memory address"
+      ],
+      "peer_complete_row_rank": 1,
+      "local_complete_row_rank": 1
+    },
+    {
+      "id": "io_supply",
+      "row_key": "V DDIO2",
+      "columns": [
+        "Symbol",
+        "Parameter",
+        "Conditions",
+        "Min",
+        "Max",
+        "Unit"
+      ],
+      "peer_complete_row_rank": 2,
+      "local_complete_row_rank": 4
+    },
+    {
+      "id": "ahb_limit",
+      "row_key": "f HCLK",
+      "columns": [
+        "Symbol",
+        "Parameter",
+        "Conditions",
+        "Min",
+        "Max",
+        "Unit"
+      ],
+      "peer_complete_row_rank": 1,
+      "local_complete_row_rank": 3
+    }
+  ]
+}

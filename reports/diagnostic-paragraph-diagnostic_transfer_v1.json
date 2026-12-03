@@ -1,0 +1,391 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "4a2ded895d613352e40dc8f610280bdd6006910d1dd6501edb96b2376bdd11a4",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 26,
+  "case_sha256": "0e31f77ea33a29a9c4a8f989901940b3a1a8e5eb8afd0350df2ddecc1953fcfd",
+  "results": [
+    {
+      "id": "t01",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 1.552,
+      "passed": false
+    },
+    {
+      "id": "t01",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.24,
+      "passed": false
+    },
+    {
+      "id": "t02",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-ca4ff8059a8c9568ed02d616]",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 2.364,
+      "passed": true
+    },
+    {
+      "id": "t02",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-ca4ff8059a8c9568ed02d616]",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 0.683,
+      "passed": true
+    },
+    {
+      "id": "t03",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-a62429f30712d49b61161b6a]",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.131,
+      "passed": true
+    },
+    {
+      "id": "t03",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-a62429f30712d49b61161b6a]",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 0.61,
+      "passed": true
+    },
+    {
+      "id": "t04",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-22084d40741e767174679801]",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.193,
+      "passed": true
+    },
+    {
+      "id": "t04",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-22084d40741e767174679801]",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 0.396,
+      "passed": true
+    },
+    {
+      "id": "t05",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 1.451,
+      "passed": false
+    },
+    {
+      "id": "t05",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.235,
+      "passed": false
+    },
+    {
+      "id": "t06",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.429,
+      "passed": true
+    },
+    {
+      "id": "t06",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.452,
+      "passed": true
+    },
+    {
+      "id": "t07",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.363,
+      "passed": true
+    },
+    {
+      "id": "t07",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.437,
+      "passed": true
+    },
+    {
+      "id": "t08",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.979,
+      "passed": true
+    },
+    {
+      "id": "t08",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.403,
+      "passed": true
+    },
+    {
+      "id": "t09",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.397,
+      "passed": true
+    },
+    {
+      "id": "t09",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.398,
+      "passed": true
+    },
+    {
+      "id": "t10",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "t10",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 2.827,
+      "passed": false
+    },
+    {
+      "id": "t11",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.405,
+      "passed": false
+    },
+    {
+      "id": "t11",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "t12",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "t12",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-22084d40741e767174679801]",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.115,
+      "passed": false
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "B_scope": 7,
+    "D_adaptive": 10
+  },
+  "metrics": {
+    "B_scope": {
+      "decision_p95_seconds": 2.827,
+      "model_calls": 12,
+      "searches": 0,
+      "verified_citations": 4,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 4
+      }
+    },
+    "D_adaptive": {
+      "decision_p95_seconds": 2.364,
+      "model_calls": 9,
+      "searches": 0,
+      "verified_citations": 3,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 3,
+        "no_instruction": 4
+      }
+    }
+  }
+}

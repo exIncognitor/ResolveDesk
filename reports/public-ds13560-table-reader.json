@@ -1,0 +1,194 @@
+{
+  "manual_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "chunks": 1116,
+  "cases": 7,
+  "rows": [
+    {
+      "id": "ts_cal2",
+      "anchor": "C-c94ee89b975f856ab8b0681f",
+      "first_status": "found",
+      "section": "3.14.1 Temperature sensor",
+      "verified_cells": {
+        "Memory address": "0x1FFF 75CA - 0x1FFF 75CB"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-3c4d7f87cd911dc62b5dbce4",
+            "start": 137937,
+            "end": 138090
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-c94ee89b975f856ab8b0681f",
+            "start": 138402,
+            "end": 138555
+          }
+        ]
+      }
+    },
+    {
+      "id": "io_supply",
+      "anchor": "C-55c895943a1885ff450c92d7",
+      "first_status": "ambiguous_row",
+      "section": "5.3.1 General operating conditions",
+      "verified_cells": {
+        "Min": "1.65",
+        "Max": "3.6",
+        "Unit": "V"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-63650ef1fd0ea862c9be0ec0",
+            "start": 292829,
+            "end": 292941
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-c7bed8166277c0d87c3d00be",
+            "start": 293399,
+            "end": 293511
+          }
+        ]
+      }
+    },
+    {
+      "id": "ahb_limit",
+      "anchor": "C-9af91d46ee0ea76da76b542d",
+      "first_status": "found",
+      "section": "5.3.1 General operating conditions",
+      "verified_cells": {
+        "Max": "64",
+        "Unit": "MHz"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-63650ef1fd0ea862c9be0ec0",
+            "start": 292829,
+            "end": 292941
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-63650ef1fd0ea862c9be0ec0",
+            "start": 293057,
+            "end": 293169
+          }
+        ]
+      }
+    },
+    {
+      "id": "hsi16_30",
+      "anchor": "C-aa4c7fa21f7b44d622a553ac",
+      "first_status": "found",
+      "section": "High-speed internal (HSI16) RC oscillator",
+      "verified_cells": {
+        "Min": "15.88",
+        "Max": "16.08",
+        "Unit": "MHz"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-aa4c7fa21f7b44d622a553ac",
+            "start": 358542,
+            "end": 358690
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-aa4c7fa21f7b44d622a553ac",
+            "start": 358842,
+            "end": 358990
+          }
+        ]
+      }
+    },
+    {
+      "id": "iwdg_div16",
+      "anchor": "C-bdacf136dd9ec4b5d145c751",
+      "first_status": "found",
+      "section": "5.3.24 Timer characteristics",
+      "verified_cells": {
+        "Min timeout RL[11:0]= 0x000": "0.500",
+        "Max timeout RL[11:0]= 0xFFF": "2048",
+        "Unit": "ms"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-e96d18f09b3d5e9791d1382c",
+            "start": 462460,
+            "end": 462573
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-e96d18f09b3d5e9791d1382c",
+            "start": 462920,
+            "end": 463033
+          }
+        ]
+      }
+    },
+    {
+      "id": "reset_pullup",
+      "anchor": "C-fcfb351cf51cc6d265ae5283",
+      "first_status": "ambiguous_row",
+      "section": "5.3.15 NRST input characteristics",
+      "verified_cells": {
+        "Min": "25",
+        "Typ": "40",
+        "Max": "55",
+        "Unit": "k Ω"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-9f50b7cc38da7b1c5b3b8da9",
+            "start": 396778,
+            "end": 396887
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-9f50b7cc38da7b1c5b3b8da9",
+            "start": 397000,
+            "end": 397109
+          }
+        ]
+      }
+    },
+    {
+      "id": "reset_filter",
+      "anchor": "C-9f50b7cc38da7b1c5b3b8da9",
+      "first_status": "found",
+      "section": "5.3.15 NRST input characteristics",
+      "verified_cells": {
+        "Max": "70",
+        "Unit": "ns"
+      },
+      "evidence": {
+        "header": [
+          {
+            "citation": "C-9f50b7cc38da7b1c5b3b8da9",
+            "start": 396778,
+            "end": 396887
+          }
+        ],
+        "row": [
+          {
+            "citation": "C-9f50b7cc38da7b1c5b3b8da9",
+            "start": 397111,
+            "end": 397220
+          }
+        ]
+      }
+    }
+  ],
+  "method": "Frozen first-hit replay with supplied row keys and section hints, three published comparison questions and four additional table questions. SQL publication, reader and span verification run anew. No ranking, model argument selection or peer reader score."
+}

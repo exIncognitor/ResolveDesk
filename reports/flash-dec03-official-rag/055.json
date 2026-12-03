@@ -1,0 +1,72 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "policy-block",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-entra-conditional"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "f61f54d62e8c",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 358,
+        "output_tokens": 366,
+        "cache_read_input_tokens": 640,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 998
+      },
+      "observations": [
+        {
+          "search": "Entra 条件访问把客户端挡住，支持人员先怎么核对命中策略？ Entra ID 登录日志 条件访问 策略评估 命中 报告",
+          "degraded": false
+        }
+      ],
+      "seconds": 3.219
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ef115d4c9640",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 154,
+        "output_tokens": 257,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 282
+      },
+      "observations": [],
+      "seconds": 2.219
+    }
+  ]
+}

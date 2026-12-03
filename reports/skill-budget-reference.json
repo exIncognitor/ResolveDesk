@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "source_sha256": "26618d02cde5592955bd45b7a6752e6fbfa3e06de76ed325658f5257f142aaaf",
+    "rows": [
+      {
+        "budget_chars": 0,
+        "role": "technical",
+        "emitted_chars": 68,
+        "within_budget": false,
+        "long_present": false,
+        "long_condition_present": false,
+        "short_complete": false
+      },
+      {
+        "budget_chars": 140,
+        "role": "technical",
+        "emitted_chars": 208,
+        "within_budget": false,
+        "long_present": true,
+        "long_condition_present": false,
+        "short_complete": false
+      },
+      {
+        "budget_chars": 1000,
+        "role": null,
+        "emitted_chars": 368,
+        "within_budget": true,
+        "long_present": true,
+        "long_condition_present": true,
+        "short_complete": true
+      },
+      {
+        "budget_chars": 1000,
+        "role": "technical",
+        "emitted_chars": 368,
+        "within_budget": true,
+        "long_present": true,
+        "long_condition_present": true,
+        "short_complete": true
+      }
+    ]
+  },
+  "resolvedesk": {
+    "source_sha256": "e42ca5551450648060d752d8d550d2f8b1625274610e40eea0dd3f813f59f348",
+    "rows": [
+      {
+        "budget_chars": 0,
+        "role": "technical",
+        "emitted_chars": 0,
+        "within_budget": true,
+        "long_present": false,
+        "long_condition_present": false,
+        "short_complete": false
+      },
+      {
+        "budget_chars": 140,
+        "role": "technical",
+        "emitted_chars": 83,
+        "within_budget": true,
+        "long_present": false,
+        "long_condition_present": false,
+        "short_complete": true
+      },
+      {
+        "budget_chars": 1000,
+        "role": null,
+        "emitted_chars": 83,
+        "within_budget": true,
+        "long_present": false,
+        "long_condition_present": false,
+        "short_complete": true
+      },
+      {
+        "budget_chars": 1000,
+        "role": "technical",
+        "emitted_chars": 371,
+        "within_budget": true,
+        "long_present": true,
+        "long_condition_present": true,
+        "short_complete": true
+      }
+    ]
+  }
+}

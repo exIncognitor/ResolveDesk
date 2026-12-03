@@ -1,0 +1,177 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-unsupported-policy",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-unsupported-policy",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.4,
+      "helpfulness": 0.6
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 1025.96,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7113719492880366,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "咨询下季度出租车报销额度标准，属财务费用政策，不在现有账号、设备、网络、软件许可、人工升级等任一域标签内，无可识别IT诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06788525545950802,
+                "account_unlock": 0.08269562997504708,
+                "asset_lookup": 0.06337702612805379,
+                "device_hazard": 0.06031973072646511,
+                "device_policy": 0.06595656527620582,
+                "device_repair": 0.06400065623292087,
+                "dns_failure": 0.05990111154764125,
+                "endpoint_failure": 0.04536414753723034,
+                "greeting": 0.05753199412791373,
+                "human_handoff": 0.07691963912046572,
+                "license_request": 0.06429104755611846,
+                "software_activation": 0.058745693349674694,
+                "software_install": 0.04472033272878071,
+                "ticket_status": 0.05603347615936754,
+                "unknown": 0.07685974644018334,
+                "vpn_failure": 0.05539794763442358
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "咨询下季度出租车报销额度标准，属财务费用政策，不在现有账号、设备、网络、软件许可、人工升级等任一域标签内，无可识别IT诉求。",
+              "scores": {
+                "unknown": 0.88
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.4,
+          "helpfulness": 0.6,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.4,
+          "helpfulness": 0.6
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "76dbd3bfc5c045ff814a11c24e102151",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "c10e17263fd6",
+    "completed_calls": 3,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 540,
+    "output_tokens": 909,
+    "cache_read_input_tokens": 1788,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 2328
+  }
+}

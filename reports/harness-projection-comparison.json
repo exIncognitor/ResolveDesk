@@ -1,0 +1,18 @@
+{
+  "scope": "projection only; both functions given identical internal prompts, messages and current tool schemas; full-run task is separately recorded in harness-service-replay.xml",
+  "prior_source": "b51514699c66389f8761f9ba509bce00aa088727:resolvedesk/harness.py",
+  "prior_sha256": "3aef2054942aa969a9ef0957254193cc6af03556395e4128372ec87325e4f1bb",
+  "current_source_sha256": "3024e7665d3d56b6c205b922cacdfd5007f37329808e39d4b7e51b1549666985",
+  "fixture": "tests/test_harness_service_replay.py::test_two_large_logs_located_by_employee_error_code",
+  "model": "none",
+  "window": 16384,
+  "identity_sha256": "2d499eb615ab21ed7a95d02063f59a1a02323afcbdbec0884c9261c2acce3ed9",
+  "original_bytes": 260499,
+  "prior": "ContextTooLarge",
+  "current": "admitted",
+  "current_sent_bytes": 10011,
+  "page_count": 2,
+  "cache_read_tokens": null,
+  "provider_latency_ms": null,
+  "provider_cost": null
+}

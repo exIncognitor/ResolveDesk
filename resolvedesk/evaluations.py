@@ -9,6 +9,7 @@ from resolvedesk.store import encode, Conflict
 from resolvedesk.eval_models import EvalDataset,EvaluationOptions
 from resolvedesk.eval_data import EvalDatasets
 from resolvedesk.eval_state import EvalState
+from resolvedesk.retrieval import evidence_sufficient
 
 
 class EvaluationService:
@@ -140,7 +141,7 @@ class EvaluationService:
         with self.store.db(True) as db:
             row = db.execute("""SELECT r.message FROM runs r JOIN feedback f ON r.id=f.run_id
                 WHERE r.id=? AND f.tenant=? AND f.owner=? AND r.tenant=f.tenant AND r.owner=f.owner
-                AND f.rating='bad'""",(run_id,p.tenant,p.user)).fetchone()
+                AND r.deleted_at IS NULL AND f.rating='bad'""",(run_id,p.tenant,p.user)).fetchone()
             if row is None:raise KeyError("Negative feedback not found")
             from resolvedesk.knowledge_governance import readable
             if not db.execute("SELECT 1 FROM chunks c WHERE tenant=? AND document_id=? AND section LIKE ? AND (visibility='tenant' OR owner=?) AND "+readable(db),(p.tenant,document,"%"+section+"%",p.user)).fetchone():
@@ -219,15 +220,24 @@ class EvaluationService:
             async def measure():
                 result=await asyncio.to_thread(self.knowledge.search,p,case['query'],5,'hybrid')
                 rank=next((i for i,item in enumerate(result['items'],1) if item['document_id']==case['document'] and case['section'] in item['section']),None)
-                return {'test_id':case['id'],'question':case['query'],'rank':rank,'passed':rank is not None,'degraded':result['degraded'],'metadata':{}}
+                witnesses=[{'rank':position,'citation':item['citation'],'document':item['document_id'],'section':item['section']}
+                           for position,item in enumerate(result['items'],1) if evidence_sufficient(case['query'],[item])]
+                supported=any(w['document']==case['document'] and case['section'] in w['section'] for w in witnesses)
+                evidence={'expected_document':case['document'],'expected_section':case['section'],'witnesses':witnesses,
+                          'status':'target' if supported else 'other_only' if witnesses else 'none'}
+                return {'test_id':case['id'],'question':case['query'],'rank':rank,'passed':rank is not None,
+                        'degraded':result['degraded'],'evidence':evidence,'metadata':{}}
             try:detail=await state.unit('retrieval:'+str(index),measure)
             except asyncio.CancelledError:raise
             except Exception as exc:detail={'test_id':case['id'],'rank':None,'passed':False,'metadata':{'execution_error':type(exc).__name__}}
             details.append(detail);progress(index+1,len(cases))
         n=len(details);passed=sum(d['passed'] for d in details);errors=sum(bool(d['metadata']) for d in details)
+        witness_counts={'target':0,'other_only':0,'none':0,'unmeasured':0}
+        for row in details:
+            witness_counts[row.get('evidence',{}).get('status','unmeasured')]+=1
         return {'status':'partial' if errors else 'complete','kind':'retrieval_and_reviewed_regression','total':n,'valid_total':n-errors,'passed':passed,'pass_rate':passed/n if n else 0,
             'evaluation_errors':errors,'avg_scores':{'recall_at_5':passed/n if n else 0,'hit_at_1':sum(d['rank']==1 for d in details)/n if n else 0,'mrr_at_5':sum(1/d['rank'] for d in details if d['rank'])/n if n else 0},
-            'results':details,'regressions':[d for d in details if not d['passed']],
+            'results':details,'evidence_counts':witness_counts,'regressions':[d for d in details if not d['passed']],
             'regression_note':'固定示例题与人工审核的负反馈案例；不包含 LLM Judge 或生产质量评分。','recommendations':['小样本不能证明生产效果。','负反馈需人工指定期望文档和章节后才进入回归集。']}
 
     async def close(self):

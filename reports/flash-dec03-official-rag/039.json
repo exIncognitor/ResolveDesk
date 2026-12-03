@@ -1,0 +1,85 @@
+{
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "bailu-both",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-proxy"
+  ],
+  "initial_documents": [
+    "lab-proxy",
+    "lab-proxy",
+    "lab-dns",
+    "lab-agent",
+    "devices",
+    "permissions",
+    "lab-sync",
+    "ref-winhttp-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-proxy",
+        "lab-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "87b39f33d687",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 189,
+        "output_tokens": 79,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 189
+      },
+      "observations": [],
+      "seconds": 0.937
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-proxy",
+        "lab-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "7d0e4442127a",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 189,
+        "output_tokens": 77,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 189
+      },
+      "observations": [],
+      "seconds": 1.172
+    }
+  ]
+}

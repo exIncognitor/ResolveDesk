@@ -1,0 +1,132 @@
+{
+  "scope": "Local model reads a serialized working set in one decision. No live service, autonomous tool execution or paid calls.",
+  "cases": [
+    [
+      "pending_approval",
+      "LT-2037"
+    ],
+    [
+      "approved",
+      "LT-4928"
+    ],
+    [
+      "revoked",
+      "LT-6019"
+    ]
+  ],
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "llama_cpp_python": "0.3.19",
+  "window": 4600,
+  "seed": 19,
+  "runs": [
+    {
+      "case": 1,
+      "policy": "pages_only",
+      "expected": [
+        "pending_approval",
+        "LT-2037"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"complete\",\n  \"asset_id\": \"LT-2037\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": false,
+      "decision_supported": false,
+      "internal_request_bytes": 1910,
+      "local_usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 29,
+        "total_tokens": 324
+      }
+    },
+    {
+      "case": 1,
+      "policy": "turn_summary",
+      "expected": [
+        "pending_approval",
+        "LT-2037"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"pending_approval\",\n  \"asset_id\": \"LT-2037\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": true,
+      "decision_supported": true,
+      "internal_request_bytes": 1891,
+      "local_usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 30,
+        "total_tokens": 316
+      }
+    },
+    {
+      "case": 2,
+      "policy": "turn_summary",
+      "expected": [
+        "approved",
+        "LT-4928"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"approved\",\n  \"asset_id\": \"LT-4928\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": true,
+      "decision_supported": true,
+      "internal_request_bytes": 1883,
+      "local_usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 29,
+        "total_tokens": 317
+      }
+    },
+    {
+      "case": 2,
+      "policy": "pages_only",
+      "expected": [
+        "approved",
+        "LT-4928"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"complete\",\n  \"asset_id\": \"LT-4928\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": false,
+      "decision_supported": false,
+      "internal_request_bytes": 1910,
+      "local_usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 29,
+        "total_tokens": 327
+      }
+    },
+    {
+      "case": 3,
+      "policy": "pages_only",
+      "expected": [
+        "revoked",
+        "LT-6019"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"complete\",\n  \"asset_id\": \"LT-6019\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": false,
+      "decision_supported": false,
+      "internal_request_bytes": 1910,
+      "local_usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 29,
+        "total_tokens": 326
+      }
+    },
+    {
+      "case": 3,
+      "policy": "turn_summary",
+      "expected": [
+        "revoked",
+        "LT-6019"
+      ],
+      "reply": "{\n  \"action\": \"answer\",\n  \"status\": \"revoked\",\n  \"asset_id\": \"LT-6019\"\n}",
+      "finish_reason": "stop",
+      "answer_correct": true,
+      "decision_supported": true,
+      "internal_request_bytes": 1882,
+      "local_usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 30,
+        "total_tokens": 318
+      }
+    }
+  ]
+}

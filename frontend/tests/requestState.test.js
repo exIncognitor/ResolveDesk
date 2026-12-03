@@ -103,6 +103,7 @@ for(const name of ['loadOperations','loadCandidates']){
   const pending=new Promise(a=>resolve=a)
   const context=vm.createContext({settings,requestState:requests,isSupport:{value:true},deskRequest:()=>pending,showToast:()=>assert.fail('stale toast'),
     runList:{value:'current'},memoryData:{value:'current'},mcpData:{value:'current'},candidates:{value:'current'}})
+  if(name==='loadOperations')loadFunction('loadHistory',context)
   loadFunction(name,context)
   const task=context[name]()
   requests.invalidate();settings.pythonToken='new-token'

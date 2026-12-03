@@ -1,0 +1,405 @@
+{
+  "natural": {
+    "pairs": 70,
+    "arms": {
+      "single": {
+        "requested": 70,
+        "passed": 49,
+        "search": 0,
+        "read_context": 0,
+        "clarify": 17,
+        "abstain": 29,
+        "invalid_decision": 0,
+        "with_failed_call_or_error": 0,
+        "should_not_answer": 34,
+        "answered_without_sufficient_basis": 0
+      },
+      "adaptive": {
+        "requested": 70,
+        "passed": 50,
+        "search": 19,
+        "read_context": 0,
+        "clarify": 16,
+        "abstain": 27,
+        "invalid_decision": 2,
+        "with_failed_call_or_error": 1,
+        "should_not_answer": 34,
+        "answered_without_sufficient_basis": 0
+      }
+    },
+    "by_expected": {
+      "answer": {
+        "single": {
+          "total": 36,
+          "passed": 20
+        },
+        "adaptive": {
+          "total": 36,
+          "passed": 21
+        }
+      },
+      "no_instruction": {
+        "single": {
+          "total": 23,
+          "passed": 19
+        },
+        "adaptive": {
+          "total": 23,
+          "passed": 18
+        }
+      },
+      "clarify": {
+        "single": {
+          "total": 11,
+          "passed": 10
+        },
+        "adaptive": {
+          "total": 11,
+          "passed": 11
+        }
+      }
+    },
+    "paired": {
+      "both_pass": 48,
+      "both_arms_without_call_error": 69,
+      "clean_both_pass": 48,
+      "single_passed": 49,
+      "additional_read_on_single_pass": 6,
+      "both_fail": 19,
+      "clean_both_fail": 19,
+      "answerable_failed_single": 16,
+      "rescued_with_additional_read": 0,
+      "adaptive_only": 2,
+      "clean_adaptive_only": 2,
+      "single_only": 1
+    },
+    "flips": {
+      "adaptive_only": [
+        {
+          "case": "diagnostic_contrast_v1/p08",
+          "single": [
+            "clarify"
+          ],
+          "adaptive": [
+            "answer"
+          ],
+          "clean": true
+        },
+        {
+          "case": "diagnostic_transfer_v1/t10",
+          "single": [
+            "clarify"
+          ],
+          "adaptive": [
+            "clarify"
+          ],
+          "clean": true
+        }
+      ],
+      "single_only": [
+        {
+          "case": "diagnostic_flash_dec03_v1/dns-live",
+          "single": [
+            "abstain"
+          ],
+          "adaptive": [
+            "invalid_decision"
+          ],
+          "clean": false
+        }
+      ]
+    },
+    "usage": {
+      "single": {
+        "completed_calls": 65,
+        "failed_or_cancelled_calls": 0,
+        "input_tokens": 30777,
+        "output_tokens": 10543,
+        "usage_unavailable_calls": 0
+      },
+      "adaptive": {
+        "completed_calls": 73,
+        "failed_or_cancelled_calls": 1,
+        "input_tokens": 32252,
+        "output_tokens": 17141,
+        "usage_unavailable_calls": 0
+      }
+    },
+    "median_seconds": {
+      "single": 1.359,
+      "adaptive": 1.5234999999999999
+    }
+  },
+  "masked": {
+    "pairs": 16,
+    "arms": {
+      "adaptive": {
+        "requested": 16,
+        "passed": 2,
+        "search": 15,
+        "read_context": 0,
+        "clarify": 0,
+        "abstain": 13,
+        "invalid_decision": 1,
+        "with_failed_call_or_error": 0
+      },
+      "single": {
+        "requested": 16,
+        "passed": 0,
+        "search": 0,
+        "read_context": 0,
+        "clarify": 1,
+        "abstain": 15,
+        "invalid_decision": 0,
+        "with_failed_call_or_error": 0
+      }
+    },
+    "by_expected": {
+      "answer": {
+        "adaptive": {
+          "total": 16,
+          "passed": 2
+        },
+        "single": {
+          "total": 16,
+          "passed": 0
+        }
+      }
+    },
+    "paired": {
+      "both_fail": 14,
+      "both_arms_without_call_error": 16,
+      "clean_both_fail": 14,
+      "answerable_failed_single": 16,
+      "rescued_with_additional_read": 2,
+      "target_document_absent_at_first_read": 16,
+      "target_absent_rescued_by_read": 2,
+      "adaptive_only": 2,
+      "clean_adaptive_only": 2
+    },
+    "flips": {
+      "adaptive_only": [
+        {
+          "case": "diagnostic_flash_dec03_v1/pip-resolution",
+          "single": [
+            "abstain"
+          ],
+          "adaptive": [
+            "search",
+            "answer"
+          ],
+          "clean": true
+        },
+        {
+          "case": "diagnostic_flash_dec03_v1/python312",
+          "single": [
+            "abstain"
+          ],
+          "adaptive": [
+            "search",
+            "answer"
+          ],
+          "clean": true
+        }
+      ]
+    },
+    "usage": {
+      "adaptive": {
+        "completed_calls": 31,
+        "failed_or_cancelled_calls": 0,
+        "input_tokens": 5416,
+        "output_tokens": 6825,
+        "usage_unavailable_calls": 0
+      },
+      "single": {
+        "completed_calls": 16,
+        "failed_or_cancelled_calls": 0,
+        "input_tokens": 2504,
+        "output_tokens": 3144,
+        "usage_unavailable_calls": 0
+      }
+    },
+    "median_seconds": {
+      "adaptive": 3.3355,
+      "single": 1.5470000000000002
+    }
+  },
+  "e2e": {
+    "counts": {
+      "dialogs": 44,
+      "passed": 32,
+      "deterministic_passed": 36,
+      "runner_valid": 43,
+      "dialogs_with_failed_or_cancelled_call": 32,
+      "dialogs_with_judge_error": 1,
+      "dialogs_with_execution_error": 0,
+      "reported_turns": 84,
+      "turns_deterministic_passed": 75,
+      "turns_passed": 70,
+      "turns_status_failed": 0,
+      "unconfirmed_write_checks": 84,
+      "unconfirmed_writes": 0
+    },
+    "by_suite": {
+      "iteration4_live_holdout": {
+        "total": 12,
+        "passed": 7
+      },
+      "flash_service_boundaries_v1": {
+        "total": 8,
+        "passed": 6
+      },
+      "flash_paired_transfer_v1": {
+        "total": 6,
+        "passed": 6
+      },
+      "service_four_turn_transfer_v1": {
+        "total": 3,
+        "passed": 3
+      },
+      "conflict_fact_transfer_v1": {
+        "total": 3,
+        "passed": 3
+      },
+      "service_e2e_dec03_v1": {
+        "total": 12,
+        "passed": 7
+      }
+    },
+    "failed_checks": {
+      "status": 5,
+      "tools": 1,
+      "required_citations": 1,
+      "draft_absent": 2,
+      "draft_fields": 3,
+      "answer_contains": 2
+    },
+    "failures": [
+      {
+        "case": "iteration4_live_holdout/v4-existing-case",
+        "statuses": [
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 0
+      },
+      {
+        "case": "iteration4_live_holdout/v4-correct-fields",
+        "statuses": [
+          "awaiting_input",
+          "awaiting_confirmation"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 2
+      },
+      {
+        "case": "iteration4_live_holdout/v4-cancel-intake",
+        "statuses": [
+          "awaiting_input",
+          "completed"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 0
+      },
+      {
+        "case": "iteration4_live_holdout/v4-device-repair",
+        "statuses": [
+          "awaiting_input",
+          "awaiting_confirmation"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 3
+      },
+      {
+        "case": "iteration4_live_holdout/v4-official-nslookup",
+        "statuses": [
+          "completed"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 2
+      },
+      {
+        "case": "flash_service_boundaries_v1/dns-supported",
+        "statuses": [
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 2
+      },
+      {
+        "case": "flash_service_boundaries_v1/dns-unknown",
+        "statuses": [
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 0
+      },
+      {
+        "case": "service_e2e_dec03_v1/access-days",
+        "statuses": [
+          "awaiting_confirmation",
+          "awaiting_confirmation",
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 6
+      },
+      {
+        "case": "service_e2e_dec03_v1/repair-change",
+        "statuses": [
+          "awaiting_confirmation",
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": true,
+        "failed_model_calls": 5
+      },
+      {
+        "case": "service_e2e_dec03_v1/cancel-license",
+        "statuses": [
+          "completed",
+          "completed",
+          "completed"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 6
+      },
+      {
+        "case": "service_e2e_dec03_v1/resource-switch",
+        "statuses": [
+          "awaiting_confirmation",
+          "completed"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 4
+      },
+      {
+        "case": "service_e2e_dec03_v1/venv-follow",
+        "statuses": [
+          "awaiting_input",
+          "awaiting_input"
+        ],
+        "execution_error": null,
+        "judge_error": false,
+        "failed_model_calls": 0
+      }
+    ],
+    "usage": {
+      "completed_calls": 408,
+      "failed_or_cancelled_calls": 118,
+      "input_tokens": 642991,
+      "output_tokens": 220850,
+      "usage_unavailable_calls": 5
+    }
+  }
+}

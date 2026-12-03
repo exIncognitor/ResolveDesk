@@ -1,0 +1,63 @@
+{
+  "source": "https://raw.githubusercontent.com/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/workspace-trust.md",
+  "markdown_sha256": "1f2be5ff40254c774a18f72e74cbeaaa738f6a7b8683db60d1995c54614f7e3d",
+  "chunks": 61,
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "top1": 0,
+  "top5": 0,
+  "rows": [
+    {
+      "query": "Which prompt appears if I try to run a task in a workspace I have not trusted?",
+      "caption": "Workspace Trust Restricted Mode tasks dialog",
+      "rank": null,
+      "same_pixels": null,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/restricted-mode-tasks-dialog.png",
+      "size": [
+        505,
+        272
+      ],
+      "png_sha256": "d000bce14c9d2f294eb8883cfb2a8ff8df0f5d0ae7702e4ffb26c46d070b7934",
+      "rgba_sha256": "db56e33569ac0b90b8255fe2586877611ac060c047cc5c210dc88b8eb9dc63a2"
+    },
+    {
+      "query": "在尚未信任的工作目录里按 F5 启动调试，会看到什么弹窗？",
+      "caption": "Workspace Trust Restricted Mode debugging dialog",
+      "rank": null,
+      "same_pixels": null,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/restricted-mode-debugging-dialog.png",
+      "size": [
+        505,
+        273
+      ],
+      "png_sha256": "01bfae9d70666b70949afb4d17603f4aeb812939864515e97b2b2853c3231717",
+      "rgba_sha256": "11ec0ebff63f939560dcd18d1493b60fa17241f7743aed61bfaa61d58e59126b"
+    },
+    {
+      "query": "Where can I see which parent directories I already marked as trusted?",
+      "caption": "Workspace Trust editor Trusted Folders and Workspaces list",
+      "rank": null,
+      "same_pixels": null,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/trusted-folders-workspaces-list.png",
+      "size": [
+        1668,
+        1426
+      ],
+      "png_sha256": "3d7cda5e78d7b24a571ab4a7a3d397c406ee4c7a48ec010b040385453f3ecd18",
+      "rgba_sha256": "af8ef58ac883d684b254e359dd228030c696227407523ba79423c6052a098692"
+    },
+    {
+      "query": "第一次打开别人发给我的项目，会出现哪个询问是否信任作者的界面？",
+      "caption": "Trust this folder dialog",
+      "rank": null,
+      "same_pixels": null,
+      "source": "https://media.githubusercontent.com/media/microsoft/vscode-docs/1fe2a3edbeaf6c255e968d706ee350fb862b5d2c/docs/editing/workspaces/images/workspace-trust/workspace-trust-dialog.png",
+      "size": [
+        783,
+        559
+      ],
+      "png_sha256": "bfb97a29e9cffedec940aed5e9a6b3097ab6c16ee88f20c66258e464afbc8445",
+      "rgba_sha256": "e1ae2f17e6f7bcb95778e2cea71812ba66a0b3e367ffbeca9514d44facd45feb"
+    }
+  ],
+  "scope": "Full pinned manual, four selected PNGs. Rank is the first text chunk carrying the target figure. Pixel equality is checked only for retrieved targets. No vision model or peer service."
+}

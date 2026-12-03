@@ -1,0 +1,1087 @@
+{
+  "design": "Document ranking only. Reference add_documents/search methods with the same local E5; reference default encoder, model rewrites, generation and timed performance are outside this comparison.",
+  "reference_source_sha256": "7851805a9b636a27f1aa9f05dfdd370a9881270b5f2a2683617cba452e57429a",
+  "contract_sha256": "88a1f9388ecfac6731fed0ebb00d98af5b5d22187c6b6f524e0bb8f644d9bd8f",
+  "current_report_sha256": "41b6480225a31febea271268b3cd619a8b3defe508b964137af85ed5c458c838",
+  "documents_sha256": {
+    "ref-entra-sspr": "3e81dc7ef9045d5beda14fc09a2302828207beb7f0ce69e3f188da2e8e09df66",
+    "ref-entra-mfa": "eff54fb1b7978a22d224e2ef647034b2ef469310faf1fe6763604b4b25b73f95",
+    "ref-entra-signin": "e440837067b2be93d546970d7e7f819f0ddcfd4fea903bd93c9864e95a834b45",
+    "ref-entra-conditional": "d1e15d8fc9127877921e00762eba1fbb2461dc4d2696e5c8a312af9946059a5b",
+    "ref-entra-least-privilege": "fa8f5b666ef407d021f3b1db32091251021b17ed87375079835d4b24130522ce",
+    "ref-entra-revoke": "1fb117f5d619b5ed70596cdfe5d4952d9ce1301ca048814b7b4006d371e04d21",
+    "ref-dns-client": "6530a27bfb8dc4eb4c4f05358699861d6d93927ebeb7d8c3c2331fe26dad62d6",
+    "ref-dns-tests": "630c66e35fa325a28caec553968e9041ee69521fe0fd95409dee41cf1d96986a",
+    "ref-nslookup": "47c94806e4968ed3b114172172e174f1567f6976f1e9760a4119407b116e4a14",
+    "ref-tcp-connect": "1857041c3d2746c87579c04d2de87dccc3042a5e78740b4a7cd17c9e608e6e84",
+    "ref-vpn-691": "4e0a670dbb5d3422cde2cd9a09b6c2a462e49827cbec70235c8d0923c5faceb3",
+    "ref-winhttp-proxy": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+    "ref-idea-register": "95cc44f926e96400ed5f5bd023e8ee30ea4eed8ecc17e973f4a9cd73ef28f399",
+    "ref-idea-plugins": "4eab56efe27087efd28ddeab799d0a9cf86cfaf222c9a9f5b489ba6fbf949fb0",
+    "ref-idea-proxy": "3f8562f236926e6873bb6dc8ce687925da8a18e75ca2240a6351f64f23789a3a",
+    "ref-vault-requirements": "64ce70f40462768dd51ed8539304dd69fbf655e365387cd177cfcec64f74fdea",
+    "ref-vault-revoke": "e4afe6c6a43eb7079f169a2e926144ab558eb3c76aedca500fc22df19d731670",
+    "ref-vault-capacity": "66d1552d9748004c04c6c8409db131c92fc86c52cd7bf910d50596a4217be976",
+    "ref-surface-battery": "50b8b63a6c8d4bed12cd2a0e4eeadefacf2903657285a28345968914fb9b5a71",
+    "ref-battery-report": "177cc72a9a4de6c25b1fa8838570eda7d2f59e20e803d133ccc8938939422b88",
+    "ref-bitlocker-key": "bdad71f8d23b51ef60ea7394a0442166939e17b0f974c5f9e67c96c009a7c775",
+    "ref-surface-service": "b00572869ac14066013bd25ad9b7dd6b7467021939b2fc8b09068a8d8c1cb4a3",
+    "ref-device-manager": "d0c6668dc53021d8263e0865f47c05f39434f6d53bc7b53ba4ae64365ef8b778",
+    "ref-surface-startup": "b916590f9565d8e43f934fd3b10b5fc075c62dbc384bde1f04def8d0bf14698a",
+    "ref-python-venv": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+    "ref-pip-resolver": "7b39ed030bd637420c482b25246a9540246d335678756df7d891cbf172fe1b57"
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "documents": 26,
+  "positive": 78,
+  "reference": {
+    "recall_at_5": 0.9871794871794872,
+    "mrr_at_5": 0.9134615384615384
+  },
+  "resolvedesk": {
+    "recall_at_5": 1.0,
+    "mrr_at_5": 0.9572649572649573
+  },
+  "rows": [
+    {
+      "id": "kb-1-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-sspr",
+        "ref-entra-mfa",
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-entra-conditional"
+      ]
+    },
+    {
+      "id": "kb-1-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-sspr",
+        "ref-entra-least-privilege",
+        "ref-surface-service",
+        "ref-idea-proxy",
+        "ref-surface-startup"
+      ]
+    },
+    {
+      "id": "kb-1-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-sspr",
+        "ref-entra-mfa",
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-vpn-691"
+      ]
+    },
+    {
+      "id": "kb-2-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-mfa",
+        "ref-entra-revoke",
+        "ref-entra-sspr",
+        "ref-entra-signin",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-2-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-mfa",
+        "ref-entra-revoke",
+        "ref-vpn-691",
+        "ref-idea-register",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-2-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-mfa",
+        "ref-entra-sspr",
+        "ref-entra-revoke",
+        "ref-vpn-691",
+        "ref-idea-register"
+      ]
+    },
+    {
+      "id": "kb-3-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-signin",
+        "ref-entra-sspr",
+        "ref-entra-mfa",
+        "ref-entra-conditional",
+        "ref-entra-revoke"
+      ]
+    },
+    {
+      "id": "kb-3-2",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-entra-sspr",
+        "ref-entra-conditional",
+        "ref-entra-mfa"
+      ]
+    },
+    {
+      "id": "kb-3-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 2,
+      "reference_top5": [
+        "ref-entra-sspr",
+        "ref-entra-signin",
+        "ref-vpn-691",
+        "ref-surface-startup",
+        "ref-entra-conditional"
+      ]
+    },
+    {
+      "id": "kb-4-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-conditional",
+        "ref-entra-signin",
+        "ref-entra-sspr",
+        "ref-entra-mfa",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-4-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-conditional",
+        "ref-entra-least-privilege",
+        "ref-idea-plugins",
+        "ref-entra-sspr",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-4-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-conditional",
+        "ref-entra-signin",
+        "ref-entra-sspr",
+        "ref-vpn-691",
+        "ref-entra-revoke"
+      ]
+    },
+    {
+      "id": "kb-5-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-least-privilege",
+        "ref-vault-revoke",
+        "ref-entra-sspr",
+        "ref-entra-revoke",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-5-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-least-privilege",
+        "ref-vault-requirements",
+        "ref-entra-revoke",
+        "ref-vault-capacity",
+        "ref-vault-revoke"
+      ]
+    },
+    {
+      "id": "kb-5-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 3,
+      "reference_top5": [
+        "ref-vault-revoke",
+        "ref-entra-least-privilege",
+        "ref-vault-requirements",
+        "ref-entra-revoke",
+        "ref-surface-startup"
+      ]
+    },
+    {
+      "id": "kb-6-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-revoke",
+        "ref-entra-sspr",
+        "ref-entra-least-privilege",
+        "ref-entra-mfa",
+        "ref-entra-conditional"
+      ]
+    },
+    {
+      "id": "kb-6-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-revoke",
+        "ref-vault-revoke",
+        "ref-entra-mfa",
+        "ref-vault-requirements",
+        "ref-vault-capacity"
+      ]
+    },
+    {
+      "id": "kb-6-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-vault-capacity",
+        "ref-entra-mfa",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-7-1",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-surface-startup",
+        "ref-winhttp-proxy"
+      ]
+    },
+    {
+      "id": "kb-7-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-pip-resolver",
+        "ref-dns-tests",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-7-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-pip-resolver",
+        "ref-dns-tests",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-8-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-tcp-connect",
+        "ref-winhttp-proxy"
+      ]
+    },
+    {
+      "id": "kb-8-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-pip-resolver",
+        "ref-winhttp-proxy"
+      ]
+    },
+    {
+      "id": "kb-8-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 2,
+      "reference_top5": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "ref-nslookup",
+        "ref-winhttp-proxy",
+        "ref-tcp-connect"
+      ]
+    },
+    {
+      "id": "kb-9-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-nslookup",
+        "ref-dns-tests",
+        "ref-dns-client",
+        "ref-winhttp-proxy",
+        "ref-tcp-connect"
+      ]
+    },
+    {
+      "id": "kb-9-2",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-dns-tests",
+        "ref-pip-resolver",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-9-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-dns-client",
+        "ref-nslookup",
+        "ref-dns-tests",
+        "ref-winhttp-proxy",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-10-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-tcp-connect",
+        "ref-winhttp-proxy",
+        "ref-entra-sspr",
+        "ref-dns-tests",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-10-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-tcp-connect",
+        "ref-winhttp-proxy",
+        "ref-entra-sspr",
+        "ref-entra-signin",
+        "ref-idea-proxy"
+      ]
+    },
+    {
+      "id": "kb-10-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-tcp-connect",
+        "ref-nslookup",
+        "ref-winhttp-proxy",
+        "ref-entra-signin",
+        "ref-battery-report"
+      ]
+    },
+    {
+      "id": "kb-11-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vpn-691",
+        "ref-entra-sspr",
+        "ref-pip-resolver",
+        "ref-entra-mfa",
+        "ref-dns-client"
+      ]
+    },
+    {
+      "id": "kb-11-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vpn-691",
+        "ref-vault-capacity",
+        "ref-entra-least-privilege",
+        "ref-entra-sspr",
+        "ref-vault-requirements"
+      ]
+    },
+    {
+      "id": "kb-11-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vpn-691",
+        "ref-entra-sspr",
+        "ref-winhttp-proxy",
+        "ref-vault-capacity",
+        "ref-dns-client"
+      ]
+    },
+    {
+      "id": "kb-12-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-winhttp-proxy",
+        "ref-idea-proxy",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-12-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-winhttp-proxy",
+        "ref-idea-proxy",
+        "ref-entra-sspr",
+        "ref-tcp-connect",
+        "ref-dns-client"
+      ]
+    },
+    {
+      "id": "kb-12-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-proxy",
+        "ref-winhttp-proxy",
+        "ref-entra-sspr",
+        "ref-pip-resolver",
+        "ref-entra-revoke"
+      ]
+    },
+    {
+      "id": "kb-13-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-register",
+        "ref-idea-plugins",
+        "ref-idea-proxy",
+        "ref-vault-requirements",
+        "ref-vault-revoke"
+      ]
+    },
+    {
+      "id": "kb-13-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-register",
+        "ref-idea-plugins",
+        "ref-idea-proxy",
+        "ref-vault-requirements",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-13-3",
+      "positive": true,
+      "reference_rank": null,
+      "current_rank": 3,
+      "reference_top5": [
+        "ref-vault-requirements",
+        "ref-vault-revoke",
+        "ref-pip-resolver",
+        "ref-vault-capacity",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-14-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-plugins",
+        "ref-vault-requirements",
+        "ref-idea-proxy",
+        "ref-idea-register",
+        "ref-vault-revoke"
+      ]
+    },
+    {
+      "id": "kb-14-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-plugins",
+        "ref-idea-proxy",
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-pip-resolver"
+      ]
+    },
+    {
+      "id": "kb-14-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-plugins",
+        "ref-idea-proxy",
+        "ref-vault-requirements",
+        "ref-idea-register",
+        "ref-vault-capacity"
+      ]
+    },
+    {
+      "id": "kb-15-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-proxy",
+        "ref-idea-plugins",
+        "ref-vault-requirements",
+        "ref-idea-register",
+        "ref-pip-resolver"
+      ]
+    },
+    {
+      "id": "kb-15-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-proxy",
+        "ref-idea-plugins",
+        "ref-idea-register",
+        "ref-winhttp-proxy",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-15-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-idea-proxy",
+        "ref-entra-sspr",
+        "ref-winhttp-proxy",
+        "ref-surface-startup",
+        "ref-entra-revoke"
+      ]
+    },
+    {
+      "id": "kb-16-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-requirements",
+        "ref-vault-capacity",
+        "ref-vault-revoke",
+        "ref-entra-revoke",
+        "ref-idea-plugins"
+      ]
+    },
+    {
+      "id": "kb-16-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-requirements",
+        "ref-vault-revoke",
+        "ref-vault-capacity",
+        "ref-idea-plugins",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-16-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-capacity",
+        "ref-vault-requirements",
+        "ref-vault-revoke",
+        "ref-entra-revoke",
+        "ref-idea-proxy"
+      ]
+    },
+    {
+      "id": "kb-17-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "ref-vault-capacity",
+        "ref-entra-revoke",
+        "ref-idea-plugins"
+      ]
+    },
+    {
+      "id": "kb-17-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "ref-entra-revoke",
+        "ref-idea-proxy",
+        "ref-idea-plugins"
+      ]
+    },
+    {
+      "id": "kb-17-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "ref-vault-capacity",
+        "ref-entra-revoke",
+        "ref-pip-resolver"
+      ]
+    },
+    {
+      "id": "kb-18-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-capacity",
+        "ref-vault-requirements",
+        "ref-vault-revoke",
+        "ref-idea-plugins",
+        "ref-idea-proxy"
+      ]
+    },
+    {
+      "id": "kb-18-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-capacity",
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "ref-entra-least-privilege",
+        "ref-entra-revoke"
+      ]
+    },
+    {
+      "id": "kb-18-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-vault-capacity",
+        "ref-idea-plugins",
+        "ref-vault-requirements",
+        "ref-surface-startup",
+        "ref-battery-report"
+      ]
+    },
+    {
+      "id": "kb-19-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-battery",
+        "ref-surface-startup",
+        "ref-surface-service",
+        "ref-vault-revoke",
+        "ref-battery-report"
+      ]
+    },
+    {
+      "id": "kb-19-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-battery",
+        "ref-battery-report",
+        "ref-surface-startup",
+        "ref-pip-resolver",
+        "ref-surface-service"
+      ]
+    },
+    {
+      "id": "kb-19-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-battery",
+        "ref-battery-report",
+        "ref-surface-startup",
+        "ref-entra-revoke",
+        "ref-entra-mfa"
+      ]
+    },
+    {
+      "id": "kb-20-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-battery-report",
+        "ref-vault-capacity",
+        "ref-surface-battery",
+        "ref-entra-mfa",
+        "ref-idea-plugins"
+      ]
+    },
+    {
+      "id": "kb-20-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-battery-report",
+        "ref-surface-battery",
+        "ref-vault-capacity",
+        "ref-surface-startup",
+        "ref-idea-plugins"
+      ]
+    },
+    {
+      "id": "kb-20-3",
+      "positive": true,
+      "reference_rank": 2,
+      "current_rank": 2,
+      "reference_top5": [
+        "ref-surface-battery",
+        "ref-battery-report",
+        "ref-surface-startup",
+        "ref-vault-revoke",
+        "ref-vault-capacity"
+      ]
+    },
+    {
+      "id": "kb-21-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-bitlocker-key",
+        "ref-entra-signin",
+        "ref-entra-revoke",
+        "ref-entra-sspr",
+        "ref-idea-register"
+      ]
+    },
+    {
+      "id": "kb-21-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-bitlocker-key",
+        "ref-entra-revoke",
+        "ref-entra-mfa",
+        "ref-entra-conditional",
+        "ref-entra-least-privilege"
+      ]
+    },
+    {
+      "id": "kb-21-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-bitlocker-key",
+        "ref-entra-revoke",
+        "ref-entra-sspr",
+        "ref-entra-mfa",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-22-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-service",
+        "ref-surface-startup",
+        "ref-entra-least-privilege",
+        "ref-surface-battery",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-22-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-service",
+        "ref-surface-startup",
+        "ref-surface-battery",
+        "ref-entra-sspr",
+        "ref-device-manager"
+      ]
+    },
+    {
+      "id": "kb-22-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-service",
+        "ref-device-manager",
+        "ref-vault-revoke",
+        "ref-bitlocker-key",
+        "ref-vault-requirements"
+      ]
+    },
+    {
+      "id": "kb-23-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-device-manager",
+        "ref-surface-startup",
+        "ref-surface-battery",
+        "ref-entra-signin",
+        "ref-entra-conditional"
+      ]
+    },
+    {
+      "id": "kb-23-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-device-manager",
+        "ref-entra-conditional",
+        "ref-surface-startup",
+        "ref-battery-report",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-23-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-device-manager",
+        "ref-entra-sspr",
+        "ref-entra-conditional",
+        "ref-entra-signin",
+        "ref-surface-startup"
+      ]
+    },
+    {
+      "id": "kb-24-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-startup",
+        "ref-surface-battery",
+        "ref-surface-service",
+        "ref-pip-resolver",
+        "ref-vault-revoke"
+      ]
+    },
+    {
+      "id": "kb-24-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-surface-startup",
+        "ref-surface-service",
+        "ref-surface-battery",
+        "ref-device-manager",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-24-3",
+      "positive": true,
+      "reference_rank": 4,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-entra-least-privilege",
+        "ref-surface-service",
+        "ref-vault-requirements",
+        "ref-surface-startup",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-25-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-python-venv",
+        "ref-pip-resolver",
+        "ref-device-manager",
+        "ref-surface-startup",
+        "ref-dns-client"
+      ]
+    },
+    {
+      "id": "kb-25-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-python-venv",
+        "ref-dns-client",
+        "ref-entra-least-privilege",
+        "ref-pip-resolver",
+        "ref-vault-requirements"
+      ]
+    },
+    {
+      "id": "kb-25-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 2,
+      "reference_top5": [
+        "ref-python-venv",
+        "ref-pip-resolver",
+        "ref-idea-plugins",
+        "ref-vault-capacity",
+        "ref-entra-signin"
+      ]
+    },
+    {
+      "id": "kb-26-1",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-pip-resolver",
+        "ref-tcp-connect",
+        "ref-dns-client",
+        "ref-idea-plugins",
+        "ref-vpn-691"
+      ]
+    },
+    {
+      "id": "kb-26-2",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-pip-resolver",
+        "ref-entra-least-privilege",
+        "ref-vault-capacity",
+        "ref-vault-requirements",
+        "ref-vault-revoke"
+      ]
+    },
+    {
+      "id": "kb-26-3",
+      "positive": true,
+      "reference_rank": 1,
+      "current_rank": 1,
+      "reference_top5": [
+        "ref-pip-resolver",
+        "ref-idea-plugins",
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "ref-surface-startup"
+      ]
+    },
+    {
+      "id": "kb-outside-01",
+      "positive": false,
+      "reference_rank": null,
+      "current_rank": null,
+      "reference_top5": [
+        "ref-entra-least-privilege",
+        "ref-vault-capacity",
+        "ref-entra-signin",
+        "ref-vault-requirements",
+        "ref-entra-sspr"
+      ]
+    },
+    {
+      "id": "kb-outside-02",
+      "positive": false,
+      "reference_rank": null,
+      "current_rank": null,
+      "reference_top5": [
+        "ref-vault-capacity",
+        "ref-vault-requirements",
+        "ref-vault-revoke",
+        "ref-entra-revoke",
+        "ref-surface-battery"
+      ]
+    }
+  ]
+}

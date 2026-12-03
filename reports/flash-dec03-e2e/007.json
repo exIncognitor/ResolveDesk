@@ -1,0 +1,213 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-license-allocate",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-license-allocate",
+    "passed": false,
+    "metadata": {
+      "judge_failed": true
+    },
+    "scores": {},
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 18119.652,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "entities": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.39226098198420806,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "duration_days": [
+              "8"
+            ],
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "duration_days": [
+                "8"
+              ],
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "8"
+                ]
+              },
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "license_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "依据可用识别来源融合",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.09077524549302216,
+                "account_unlock": 0.05360581528194956,
+                "asset_lookup": 0.05104722384161558,
+                "device_hazard": 0.0424126727211115,
+                "device_policy": 0.05279848807977423,
+                "device_repair": 0.05874217613255572,
+                "dns_failure": 0.05119527013944012,
+                "endpoint_failure": 0.04152628082111698,
+                "greeting": 0.05191575855616937,
+                "human_handoff": 0.0784483634109273,
+                "license_request": 0.1483914729763121,
+                "software_activation": 0.05916483968413744,
+                "software_install": 0.06379705313011262,
+                "ticket_status": 0.06471222769511392,
+                "unknown": 0.05084641184666868,
+                "vpn_failure": 0.04062070018997275
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.6666666666666666
+            },
+            "llm": {
+              "available": false,
+              "error": "TimeoutError",
+              "scores": {},
+              "weight": 0
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.3333333333333333
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": null,
+          "accuracy": null,
+          "completeness": null,
+          "helpfulness": null,
+          "judge_failed": true,
+          "error": "TimeoutError",
+          "attempts": 2,
+          "stop_reason": null,
+          "error_type": "request_error"
+        },
+        "scores": {},
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "eefacf7bf7954b50b018082b3199c256",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": false,
+      "retrieved_evidence": true,
+      "workflow": false,
+      "expected_fields": false,
+      "prepare_tool": false
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 0,
+  "evaluation_errors": 1,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "c69d8333796d",
+    "completed_calls": 0,
+    "failed_or_cancelled_calls": 4,
+    "usage_unavailable_calls": 4,
+    "cache_read_unavailable_calls": 4,
+    "cache_write_unavailable_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 0
+  }
+}

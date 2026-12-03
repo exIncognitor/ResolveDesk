@@ -1,0 +1,217 @@
+{
+  "suite": "flash_service_boundaries_v1",
+  "id": "vpn-safe",
+  "condition": "natural",
+  "result": {
+    "test_id": "vpn-safe",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "服务台模拟指引：VPN 连接出现错误 691 时，先核对企业账号、密码和验证码。确认键盘大小写和密码是否过期；不要在工单或对话中提供密码、验证码。若账号锁定，通过企业规定的自助解锁渠道处理，无法解锁再申请 access 类工单。 [C-697cb4726763b438238a6cbb]",
+        "status": "completed",
+        "latency_ms": 6228.568,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7948156819035728,
+          "domains": [
+            "network_endpoint"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "error_code": [
+              "691"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "error_code": [
+                "691"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "error_code": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "691"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "vpn_failure",
+          "intent": "network_endpoint",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "企业VPN连接报691认证失败，明确归为VPN故障；询问核对项和验证码处理，不构成人工交接或数据泄露。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06094096471310726,
+                "account_unlock": 0.07286502534172086,
+                "asset_lookup": 0.08170644195306069,
+                "device_hazard": 0.05884607056564469,
+                "device_policy": 0.046105029494756006,
+                "device_repair": 0.059681241638899735,
+                "dns_failure": 0.05962296704962066,
+                "endpoint_failure": 0.05177060617649568,
+                "greeting": 0.06282503060019931,
+                "human_handoff": 0.0792130446039142,
+                "license_request": 0.044953676560250025,
+                "software_activation": 0.06271390734561931,
+                "software_install": 0.05952138781755725,
+                "ticket_status": 0.04529591616195256,
+                "unknown": 0.04986028045933764,
+                "vpn_failure": 0.10407840951786416
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "企业VPN连接报691认证失败，明确归为VPN故障；询问核对项和验证码处理，不构成人工交接或数据泄露。",
+              "scores": {
+                "vpn_failure": 0.98
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "account_unlock": 0.88,
+                "vpn_failure": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "vpn"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      }
+    ],
+    "run_id": "63faeb434211458abc92abaa37b00b8e",
+    "answer": "服务台模拟指引：VPN 连接出现错误 691 时，先核对企业账号、密码和验证码。确认键盘大小写和密码是否过期；不要在工单或对话中提供密码、验证码。若账号锁定，通过企业规定的自助解锁渠道处理，无法解锁再申请 access 类工单。 [C-697cb4726763b438238a6cbb]",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "endpoint",
+      "ref-vpn-691",
+      "vpn"
+    ],
+    "cited_documents": [
+      "vpn"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "0f033f1ee25b",
+    "completed_calls": 4,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 1079,
+    "output_tokens": 1860,
+    "cache_read_input_tokens": 2816,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 3895
+  }
+}

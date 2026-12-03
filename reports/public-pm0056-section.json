@@ -1,0 +1,840 @@
+{
+  "suite_sha256": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+  "manual_sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "capture_sha256": "9710276fbb856f33ff1eba2ec95d1fd2e0861b0573f151560c00ee34f98e670f",
+  "peer": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_at_1": 10,
+    "hit_at_5": 10,
+    "mrr_at_5": 1.0,
+    "questions": 10
+  },
+  "local": {
+    "chunks": 1106,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "rows": [
+      {
+        "id": "clz_zero",
+        "hits": [
+          {
+            "id": "C-79b3e576681ece151ef2d83c",
+            "section": "Operation",
+            "start": 191536,
+            "end": 191754,
+            "content_sha256": "2dc5fb4d184ce5bffe5372da375f98252b79b2a7528868c356085a6d818244b3",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-fa7dfda9fe30f21f3b480b93",
+            "section": "Execution program status register",
+            "start": 59181,
+            "end": 59542,
+            "content_sha256": "fa133f4aa26bbac2f0e1f6170bcb19e1e616d47268860c6974f24f0e9943da70",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-1c3307e997da0963fb9b6c68",
+            "section": "Bit 25 DIVBYZERO:",
+            "start": 345518,
+            "end": 345870,
+            "content_sha256": "6828da9fe438e78b68edf04b93bacc3bf211160bac71ca7a67656283ac64f1d6",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-eab89cc43978f85d745c3b87",
+            "section": "Application program status register",
+            "start": 55023,
+            "end": 55581,
+            "content_sha256": "3bddb294f7bdd0111d52673ea3c420ae9543491184f40299b5b7545af9a4c168",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-2a43a5000e1bdd172600823f",
+            "section": "3.5.4 CLZ",
+            "start": 191294,
+            "end": 191334,
+            "content_sha256": "a276ac39afb112363323ee60cebba562aff55c8f6d7aab1e73740e8eb6c9c173",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.5.4 CLZ",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-2a43a5000e1bdd172600823f",
+              "start": 191294,
+              "end": 191334,
+              "content_sha256": "a276ac39afb112363323ee60cebba562aff55c8f6d7aab1e73740e8eb6c9c173",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-d26ddb7353ff1ca634372516",
+              "start": 191334,
+              "end": 191367,
+              "content_sha256": "2bcf50cc0fb5e535c2e6d8c733d9dea248396fadd69693dd79a33f8b043e6df6",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-9ebab230a14f174a4ac63c87",
+              "start": 191367,
+              "end": 191536,
+              "content_sha256": "cafedbc99f46a515a0ec038536a4411305172ccf04b88284802bb3d997db2e48",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-79b3e576681ece151ef2d83c",
+              "start": 191536,
+              "end": 191754,
+              "content_sha256": "2dc5fb4d184ce5bffe5372da375f98252b79b2a7528868c356085a6d818244b3",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-d432425876cb7b3be6197d16",
+              "start": 191754,
+              "end": 191804,
+              "content_sha256": "fdb6b8b4af6915f77b5d0206899806e76d4838124f71acc9f10c76085f7baf31",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c2a0aa3cae5012bc59fc0843",
+              "start": 191804,
+              "end": 191880,
+              "content_sha256": "c3cee4c02a0162b749e7667dea08bc17b5bf4b22882f8f40f455c21b8a79cacf",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "wfe_pending",
+        "hits": [
+          {
+            "id": "C-a320f98bcf64a9dc1b46b24d",
+            "section": "Wait for event",
+            "start": 117788,
+            "end": 118223,
+            "content_sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-67b3be59fe5d7a10e146ff1b",
+            "section": "Wakeup from WFE",
+            "start": 119733,
+            "end": 120254,
+            "content_sha256": "ed6fce42083b2c57626f16c48ba9172c0e2627d714ea7df7ab423902bb43cb68",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c0068a2c10d6fa3313b9a3be",
+            "section": "Wait for event",
+            "start": 118223,
+            "end": 118589,
+            "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-998afea930deb11a3457813a",
+            "section": "2.5.3 The external event input",
+            "start": 120254,
+            "end": 120837,
+            "content_sha256": "af79fd5c2b7a524cab07d46786e32518ec92decaa827ffec950f2c14456d8945",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-291ed94c2f4b68590a4f7f7b",
+            "section": "Operation",
+            "start": 235592,
+            "end": 236087,
+            "content_sha256": "3ef3699f6905e6494098b589c86ed5eb063134c43180368295a079c1f10ef38e",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Wait for event",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-a320f98bcf64a9dc1b46b24d",
+              "start": 117788,
+              "end": 118223,
+              "content_sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c0068a2c10d6fa3313b9a3be",
+              "start": 118223,
+              "end": 118589,
+              "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "exception_alignment",
+        "hits": [
+          {
+            "id": "C-8d6fc6e728abcb4cf09a095e",
+            "section": "Exception entry",
+            "start": 105590,
+            "end": 106126,
+            "content_sha256": "3e14f94a21b9d29183ca503188b074bcc472da092adb56948aab63bb842443c5",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-e00d6cfed74c16d18bab802b",
+            "section": "Bit 9 STKALIGN",
+            "start": 331926,
+            "end": 332232,
+            "content_sha256": "c0a5423a62dd75b65703650ec82f1776d1745919bda36b90d56cdf646e77f923",
+            "matched_alternative": 1
+          },
+          {
+            "id": "C-d02010608b7dd4ceb1c1961e",
+            "section": "Exception entry",
+            "start": 106126,
+            "end": 106784,
+            "content_sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-5f7f31d810175a23f9de69f0",
+            "section": "3.3.5 Address alignment",
+            "start": 147298,
+            "end": 147716,
+            "content_sha256": "4ef067c5dd9b80cb297a337f36884587783128a96b669f2b79a2aab13b5691b6",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-d753ca2bfbdb3e2f6705d8f6",
+            "section": "3.3.5 Address alignment",
+            "start": 147716,
+            "end": 148382,
+            "content_sha256": "234dbd9c370eed25e2ab87bcac9a1eee5e048fe6fcb152ccce6dbd1f2cfca0ba",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Exception entry",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-247cd644894420a4b00988ed",
+              "start": 103567,
+              "end": 103932,
+              "content_sha256": "a658aa7a3d4049a2514344f24ffe1b74327a076f7db7aa249f334c14d61f7551",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-488f72066454af2c79f47274",
+              "start": 103932,
+              "end": 104350,
+              "content_sha256": "100749d793c1618253765064f3eb51bb6d97b19eaef6100e7d0ad0363cc3eaef",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8b6ac9e1dff97b1603fa8025",
+              "start": 104350,
+              "end": 104919,
+              "content_sha256": "83119d18875fa7073a69cfef9502ee4dbfb1bcef0a984ffa29f271db8f75bf94",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-af2381face146bb8a3937720",
+              "start": 104919,
+              "end": 105590,
+              "content_sha256": "230ebb1b64b34fc2f85bca3a19aa54622fed8f6e686683745793d7debd4ad6bb",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8d6fc6e728abcb4cf09a095e",
+              "start": 105590,
+              "end": 106126,
+              "content_sha256": "3e14f94a21b9d29183ca503188b074bcc472da092adb56948aab63bb842443c5",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-d02010608b7dd4ceb1c1961e",
+              "start": 106126,
+              "end": 106784,
+              "content_sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "sdiv_round",
+        "hits": [
+          {
+            "id": "C-78fd7ba204e9656f73af246e",
+            "section": "3.6.3 SDIV and UDIV",
+            "start": 205987,
+            "end": 206051,
+            "content_sha256": "3b9279313aca286bdc461f5995789b30e4e8f7c2bd2de155eb527fae584c80a4",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-0254640b8b53e2bf95c0516e",
+            "section": "Syntax",
+            "start": 206051,
+            "end": 206125,
+            "content_sha256": "d6d0494527c30be473133b3a55a0313b579859e8a1b5764d78e38185f14e32ba",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-54c636cae0ee81a43807cc2a",
+            "section": "3.6 Multiply and divide instructions",
+            "start": 200987,
+            "end": 201597,
+            "content_sha256": "b4b83a84e660ddc77d925ed25387523ae4941d70f0896b1b6945b01f1243d2b5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-fbee320d612bb7b5cb9ce308",
+            "section": "Operation",
+            "start": 206413,
+            "end": 206717,
+            "content_sha256": "2d237c17615ef0b3091772fd7956ad966bf04b592132d805d3178ab97d20014d",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-72759d51610b11dd9cab4200",
+            "section": "Contents",
+            "start": 18314,
+            "end": 18984,
+            "content_sha256": "f3dcca57960eab60ca521c9d7b670630cf626997386e24836189ab8ded646f48",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.6.3 SDIV and UDIV",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-78fd7ba204e9656f73af246e",
+              "start": 205987,
+              "end": 206051,
+              "content_sha256": "3b9279313aca286bdc461f5995789b30e4e8f7c2bd2de155eb527fae584c80a4",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-0254640b8b53e2bf95c0516e",
+              "start": 206051,
+              "end": 206125,
+              "content_sha256": "d6d0494527c30be473133b3a55a0313b579859e8a1b5764d78e38185f14e32ba",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-76717e8c8e9bbce4b8eeaec2",
+              "start": 206125,
+              "end": 206413,
+              "content_sha256": "fe8f91841cbeca3334dbdcbade33ce182f4cfa320fd1e434cd1c67888140f3ca",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-fbee320d612bb7b5cb9ce308",
+              "start": 206413,
+              "end": 206717,
+              "content_sha256": "2d237c17615ef0b3091772fd7956ad966bf04b592132d805d3178ab97d20014d",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-1fc63664c826832741c1506d",
+              "start": 206717,
+              "end": 206768,
+              "content_sha256": "001470b889977dd4be33356391ef14a9ca1b5fa5c5e7879143d2551cd5239354",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-1badce101a2037bff79cb8ee",
+              "start": 206768,
+              "end": 206837,
+              "content_sha256": "4b84fc765933eff56857eaef3534e406b823c05a86e3df4467b8308e15c6713d",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "saturation_q",
+        "hits": [
+          {
+            "id": "C-fe3da4d020f9ae5585dc997f",
+            "section": "Operation",
+            "start": 208812,
+            "end": 209215,
+            "content_sha256": "e7a926a47e8ad91956de46cbe6dd3df5f779e170d3282767f25b1cee0272498d",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-eab89cc43978f85d745c3b87",
+            "section": "Application program status register",
+            "start": 55023,
+            "end": 55581,
+            "content_sha256": "3bddb294f7bdd0111d52673ea3c420ae9543491184f40299b5b7545af9a4c168",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-1e0eabad91d078b3dc52b383",
+            "section": "Operation",
+            "start": 231742,
+            "end": 232215,
+            "content_sha256": "13a3e21edb33efd69e2f9db2e59d9ee7897c848d752bd45f85a7df7c8fea9544",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-e85dfe8cb031afab57ff0e6d",
+            "section": "3.3.7 Conditional execution",
+            "start": 149260,
+            "end": 149705,
+            "content_sha256": "8bee407f8de49ed1d85192269d88b72bca4eec9957d84105bf8ca42f3f6e4e0f",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c4758103b6a9f0692ed210b8",
+            "section": "Condition flags",
+            "start": 209265,
+            "end": 209414,
+            "content_sha256": "b74b55d44961ccdf5a95bf59571f6954660c4ccb7bdb514a44ec2db43e8731d8",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.7.1 SSAT and USAT",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-97069ffde8b8a5d7c0065483",
+              "start": 207073,
+              "end": 207200,
+              "content_sha256": "4dac5398909dfd61817e014153afed0db08a7bc32b462bac1f9eb4451e438ea3",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8c1620038724bacd928b2650",
+              "start": 207200,
+              "end": 207259,
+              "content_sha256": "5da8ca712b7a3c132b24cc53ad49ca9f7372ad10dca8185cf32e03452ff1768f",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-fe1c9be7a66d102c42bdb70f",
+              "start": 207259,
+              "end": 207807,
+              "content_sha256": "6210d580cd88b0a59c47a71bf0afe9fc74539c3644b0c52b210d839fecc7f576",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8f4b3594976d5e1184c42a23",
+              "start": 207807,
+              "end": 207891,
+              "content_sha256": "d877c579f64da4a85c5948eba981c4a12e13e1d83e5aecb4ae931c73bf42eec4",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-033bbfa61f6c4c812242a5aa",
+              "start": 207891,
+              "end": 208258,
+              "content_sha256": "76b119af27e2bde94204e4109ec66248c7b9ad8407e9d8dc2a3f4896f89d2e69",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c55e61eb53a54d572cd0240c",
+              "start": 208258,
+              "end": 208812,
+              "content_sha256": "72c8fe18ed659cd3be9e32353465a392391f0e110d23b056304f080cd637196e",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "little_endian",
+        "hits": [
+          {
+            "id": "C-6ae9f9d43c1474e62d0760d4",
+            "section": "Little-endian format",
+            "start": 82853,
+            "end": 83145,
+            "content_sha256": "d0f32f02550028f4487e22a38ec99fdd1c60b31e598c8d84eaeb150432ef816c",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-5f7f31d810175a23f9de69f0",
+            "section": "3.3.5 Address alignment",
+            "start": 147298,
+            "end": 147716,
+            "content_sha256": "4ef067c5dd9b80cb297a337f36884587783128a96b669f2b79a2aab13b5691b6",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-e011711ff31292a73a85816b",
+            "section": "Bits 31:16 VECTKEYSTAT[15:0]/ VECTKEY[15:0] Register key",
+            "start": 325694,
+            "end": 326131,
+            "content_sha256": "e9a79bdcacd9dd5054c801a3ac0f5154ed69ff0d4692125e1bc7e4a39ef0a155",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-01e59ebed9810bff95977ff8",
+            "section": "When Rt is PC in a word load instruction:",
+            "start": 165739,
+            "end": 165992,
+            "content_sha256": "1be157c7a65cede9d815bd4bd970d6a0ee427059bfad1ea4019b25525e6dceaf",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-12c64dc5b3b4a29ccd3c969a",
+            "section": "Bit 3 UNALIGN\\_ TRP",
+            "start": 333142,
+            "end": 333496,
+            "content_sha256": "d95ac951ab260a4a04f9137653d74f1c3946be13a2d74621b01f67663fa418ac",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Little-endian format",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-6ae9f9d43c1474e62d0760d4",
+              "start": 82853,
+              "end": 83145,
+              "content_sha256": "d0f32f02550028f4487e22a38ec99fdd1c60b31e598c8d84eaeb150432ef816c",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "prigroup",
+        "hits": [
+          {
+            "id": "C-df6f7ad09839b263034db2a6",
+            "section": "Binary point",
+            "start": 326803,
+            "end": 327495,
+            "content_sha256": "38d69186894df68b7d4c1758b3f89bc7fa4c7da782450eb61310ef28f6293a07",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-7c6fb7d692fc5a28d71da39f",
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "start": 319880,
+            "end": 320295,
+            "content_sha256": "cbadf64b083c5c71e8d62ec12547c00b7e3c97a0b390249c4d506b674612d81e",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-627e674a6e1bc1b2ac97dcb3",
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "start": 324150,
+            "end": 324850,
+            "content_sha256": "ec7cd3fbb5becb9ab09790293662105f60ce970804a2ff8327475f52181cb0f3",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-d25131bec4afdec9f64d0c01",
+            "section": "4.3.7 Interrupt priority registers (NVIC\\_IPRx)",
+            "start": 287813,
+            "end": 288429,
+            "content_sha256": "85179ee4b53785412bdb9a216ae38aea68b6e884d2e7d43be82a20229660d62b",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c8959dbc3e3bf129eaa52ba0",
+            "section": "2.3.6 Interrupt priority grouping",
+            "start": 101887,
+            "end": 102453,
+            "content_sha256": "ca32cf5fe0798ad4a8f8919213273813284e6aabbda6ca3d946dfe565bbf6494",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Binary point",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-df6f7ad09839b263034db2a6",
+              "start": 326803,
+              "end": 327495,
+              "content_sha256": "38d69186894df68b7d4c1758b3f89bc7fa4c7da782450eb61310ef28f6293a07",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-2efb461cf3b193e66dbf2683",
+              "start": 327495,
+              "end": 328092,
+              "content_sha256": "9dc02dfc0c9cf2dc53ac234010cd3cf1949f19cce9e32f1cbb71ebc348dcf748",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-891ab8054f020fab71c439ac",
+              "start": 328092,
+              "end": 328691,
+              "content_sha256": "1fe54d3a6b4d6d757e1ede6d8602d5d5862c0ec7544180f5a4e7a80a4562b69f",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c363a20c7194ebd6d54dd3be",
+              "start": 328691,
+              "end": 328836,
+              "content_sha256": "df64991a4b06bd4c042f3093e9bba219b168313eb2350922c2283ca88b8c5ff4",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "rbit",
+        "hits": [
+          {
+            "id": "C-3f84c6319936b1b66275ee58",
+            "section": "where:",
+            "start": 197108,
+            "end": 197535,
+            "content_sha256": "555e07b7222703aea0031938c0e03d0b9202dd3dfca84c241fa65ce991dcb5e3",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-1f88d9f649fc85399c6d9338",
+            "section": "3.5.8 REV, REV16, REVSH, and RBIT",
+            "start": 197001,
+            "end": 197076,
+            "content_sha256": "7899b7e82eb791131c5586903ec18e165f377d4bde96437cfd10e3f32314af5e",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-87c483afc34b668c757173be",
+            "section": "Operation",
+            "start": 184298,
+            "end": 184700,
+            "content_sha256": "5a7c8d2d67ad161812b172c2655dd05266e5a759cbc92279c27d5817e37e9a17",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-da5f0c0297694f990f3078c0",
+            "section": "3.5 General data processing instructions",
+            "start": 181152,
+            "end": 181830,
+            "content_sha256": "a02334d452752a6a7e7ef7108925d624d05be559d17e54cf1bc566448f588d5c",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-6b03f190944c56c8336b1cf1",
+            "section": "3.1 Instruction set summary",
+            "start": 121161,
+            "end": 121620,
+            "content_sha256": "10aeb1e4c29f9006e06292e658b70d498209f2fb824d4f13544131290d4f0cb3",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.5.8 REV, REV16, REVSH, and RBIT",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-1f88d9f649fc85399c6d9338",
+              "start": 197001,
+              "end": 197076,
+              "content_sha256": "7899b7e82eb791131c5586903ec18e165f377d4bde96437cfd10e3f32314af5e",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-a76e8bed17510971eedf3d45",
+              "start": 197076,
+              "end": 197108,
+              "content_sha256": "22b8f4c347018a9a8aa0badf73a5a23a7a6b1b2d10f5e23fc64d5dd70c6277fa",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-3f84c6319936b1b66275ee58",
+              "start": 197108,
+              "end": 197535,
+              "content_sha256": "555e07b7222703aea0031938c0e03d0b9202dd3dfca84c241fa65ce991dcb5e3",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-9d4decd00eec405893003258",
+              "start": 197535,
+              "end": 198014,
+              "content_sha256": "bc2426b7aecab3026fbbb22df0332d90ad071615ab93e983bf2ffb310c119524",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-b5f408a8c329bb74b7e03bcb",
+              "start": 198014,
+              "end": 198064,
+              "content_sha256": "fdb6b8b4af6915f77b5d0206899806e76d4838124f71acc9f10c76085f7baf31",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-4db818d1aae993b69c6eebc7",
+              "start": 198064,
+              "end": 198133,
+              "content_sha256": "4b84fc765933eff56857eaef3534e406b823c05a86e3df4467b8308e15c6713d",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "sleeponexit",
+        "hits": [
+          {
+            "id": "C-b3ba83a6bdcfcd4307a30393",
+            "section": "Bit 1 SLEEPONEXIT",
+            "start": 330927,
+            "end": 331270,
+            "content_sha256": "298c8ca574a1d75b1d2e98f5694cb496c9b715638222745e1fda48af15f1971c",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-d3c30c94ae2db607c84893b6",
+            "section": "2.5 Power management",
+            "start": 116794,
+            "end": 117135,
+            "content_sha256": "57726cfc88ca33583b5dd9e33349c5514bd26b95feae487d3339923e30c95c8f",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a2a314b9860d4d9eb50490e6",
+            "section": "2.5.1 Entering sleep mode",
+            "start": 117135,
+            "end": 117538,
+            "content_sha256": "f9726c0e8708d0bde4198aa44b30c3b360ad9e63196ebf498c31fca20fb2600b",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-2ebbf7684cd82d9c98006e3d",
+            "section": "Sleep-on-exit",
+            "start": 118589,
+            "end": 118887,
+            "content_sha256": "e261f0f90922d01040192b4266c7d8d78b7dd7231dd5755a13edcd33751ab8db",
+            "matched_alternative": 1
+          },
+          {
+            "id": "C-7c6fb7d692fc5a28d71da39f",
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "start": 319880,
+            "end": 320295,
+            "content_sha256": "cbadf64b083c5c71e8d62ec12547c00b7e3c97a0b390249c4d506b674612d81e",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Bit 1 SLEEPONEXIT",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-b3ba83a6bdcfcd4307a30393",
+              "start": 330927,
+              "end": 331270,
+              "content_sha256": "298c8ca574a1d75b1d2e98f5694cb496c9b715638222745e1fda48af15f1971c",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "countflag",
+        "hits": [
+          {
+            "id": "C-dd6ad1b0182e9f2d81b7e5d6",
+            "section": "Bit 16 COUNTFLAG:",
+            "start": 366382,
+            "end": 366834,
+            "content_sha256": "9244de9324ef933f9f571d3567a61cf67a47216d34af8a69e1c553231f76e50b",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-77bffba06f11a6db12040ce1",
+            "section": "Bit 16 COUNTFLAG:",
+            "start": 366834,
+            "end": 366920,
+            "content_sha256": "7aa277bd9546486ac5171a114166b590bd266f7e4728680f81c2410b922906a4",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-9c69db427e6d11cb12cd534e",
+            "section": "Bit 0 ENABLE : Counter enable",
+            "start": 366920,
+            "end": 367303,
+            "content_sha256": "074def0bf2f719a2e39f316783b7929aed4a7ea02caeb565ff460d58371cd382",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-1859b56f5e862bc31489941b",
+            "section": "Bits 23:0 RELOAD[23:0]: RELOAD value",
+            "start": 369404,
+            "end": 369823,
+            "content_sha256": "3c1751741d39210b6388dd9364df68fb25f9eb286926b321ad551da738f6f996",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-7c45cd30a7b82009ddcb96a1",
+            "section": "Bits 23:0 CURRENT[23:0]: Current counter value",
+            "start": 372065,
+            "end": 372360,
+            "content_sha256": "827f792d64e912ff21593a33916f4549ce8ddce827812493df7d21f1e6cf3d92",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Bit 16 COUNTFLAG:",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-dd6ad1b0182e9f2d81b7e5d6",
+              "start": 366382,
+              "end": 366834,
+              "content_sha256": "9244de9324ef933f9f571d3567a61cf67a47216d34af8a69e1c553231f76e50b",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-77bffba06f11a6db12040ce1",
+              "start": 366834,
+              "end": 366920,
+              "content_sha256": "7aa277bd9546486ac5171a114166b590bd266f7e4728680f81c2410b922906a4",
+              "matched_alternative": null
+            }
+          ]
+        }
+      }
+    ],
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        0,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hit_at_1": 8,
+      "hit_at_5": 9,
+      "mrr_at_5": 0.825,
+      "questions": 10
+    }
+  },
+  "retrieval_sha256": "491f921ac04428eaba3569b0d7e19aaf7d03708de8df853c2d214116a0fb1ed1",
+  "section_reader_sha256": "a67bc626e83d3d37bf8926e2f32c5b1d972e26a19b9b6182e1effa4909d200df",
+  "scope": "Top 5 single-hit fact evidence. Public deployed search versus local native hybrid with published SQL scope and Chroma; no generation, no local LLM rewrite/rerank, no time comparison."
+}

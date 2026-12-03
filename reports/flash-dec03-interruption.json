@@ -1,0 +1,68 @@
+{
+  "scope": "Live paid official Flash main tool loop via employee HTTP; specialist routing disabled in this isolated harness probe; fixture pauses after first observed read and before the next dispatch, without altering model plans.",
+  "cases": [
+    {
+      "scenario": "continuous",
+      "model": "deepseek-flash",
+      "window": 12000,
+      "passed": false,
+      "error": "ExceptionGroup",
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "7ea8d4ff6e7c",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      }
+    },
+    {
+      "scenario": "approve",
+      "model": "deepseek-flash",
+      "window": 12000,
+      "passed": false,
+      "error": "ExceptionGroup",
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "f991108c3cf4",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      }
+    },
+    {
+      "scenario": "reject",
+      "model": "deepseek-flash",
+      "window": 12000,
+      "passed": false,
+      "error": "ExceptionGroup",
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "c524965eceb5",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      }
+    }
+  ]
+}

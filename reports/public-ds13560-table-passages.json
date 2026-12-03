@@ -1,0 +1,778 @@
+{
+  "suite_sha256": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+  "source_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "experiment_sha256": "0e84d0c547887c5d6958a02d57a638ca4c229a567892565f5cbc03eeabb60ea9",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "chunks": 1116,
+  "changed_chunks": 456,
+  "whole_rows_linearized": 1334,
+  "method": "Exact cosine and BM25 on identical chunk boundaries, reciprocal-rank fusion, original offsets for scoring. Only index representation varies. No service latency or generation comparison.",
+  "original": {
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ],
+      "hit_at_1": 9,
+      "hit_at_5": 12,
+      "mrr_at_5": 0.8472222222222222,
+      "questions": 12
+    },
+    "rows": [
+      {
+        "id": "empty_main_flash",
+        "hits": [
+          {
+            "start": 112461,
+            "end": 112950,
+            "matched_alternative": 0
+          },
+          {
+            "start": 305327,
+            "end": 305811,
+            "matched_alternative": null
+          },
+          {
+            "start": 69507,
+            "end": 70207,
+            "matched_alternative": null
+          },
+          {
+            "start": 345848,
+            "end": 346362,
+            "matched_alternative": null
+          },
+          {
+            "start": 367028,
+            "end": 367706,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "watchdog_clock",
+        "hits": [
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": 0
+          },
+          {
+            "start": 128570,
+            "end": 129193,
+            "matched_alternative": null
+          },
+          {
+            "start": 148635,
+            "end": 148960,
+            "matched_alternative": null
+          },
+          {
+            "start": 120066,
+            "end": 120565,
+            "matched_alternative": null
+          },
+          {
+            "start": 127334,
+            "end": 128000,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "temperature_trim",
+        "hits": [
+          {
+            "start": 0,
+            "end": 18,
+            "matched_alternative": null
+          },
+          {
+            "start": 137677,
+            "end": 138247,
+            "matched_alternative": 0
+          },
+          {
+            "start": 14512,
+            "end": 14530,
+            "matched_alternative": null
+          },
+          {
+            "start": 459059,
+            "end": 459276,
+            "matched_alternative": null
+          },
+          {
+            "start": 67205,
+            "end": 67905,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "backup_capacity",
+        "hits": [
+          {
+            "start": 149274,
+            "end": 149631,
+            "matched_alternative": 0
+          },
+          {
+            "start": 150767,
+            "end": 151383,
+            "matched_alternative": null
+          },
+          {
+            "start": 122176,
+            "end": 122561,
+            "matched_alternative": null
+          },
+          {
+            "start": 266492,
+            "end": 267133,
+            "matched_alternative": null
+          },
+          {
+            "start": 122561,
+            "end": 123010,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "shutdown_retention",
+        "hits": [
+          {
+            "start": 121661,
+            "end": 121936,
+            "matched_alternative": 0
+          },
+          {
+            "start": 331173,
+            "end": 331719,
+            "matched_alternative": null
+          },
+          {
+            "start": 331719,
+            "end": 332267,
+            "matched_alternative": null
+          },
+          {
+            "start": 314330,
+            "end": 314965,
+            "matched_alternative": null
+          },
+          {
+            "start": 329272,
+            "end": 329803,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "dma_trigger",
+        "hits": [
+          {
+            "start": 132024,
+            "end": 132424,
+            "matched_alternative": 0
+          },
+          {
+            "start": 10682,
+            "end": 11378,
+            "matched_alternative": null
+          },
+          {
+            "start": 130751,
+            "end": 131282,
+            "matched_alternative": null
+          },
+          {
+            "start": 131850,
+            "end": 132024,
+            "matched_alternative": null
+          },
+          {
+            "start": 132424,
+            "end": 132442,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "crc_config",
+        "hits": [
+          {
+            "start": 113507,
+            "end": 114103,
+            "matched_alternative": 0
+          },
+          {
+            "start": 6506,
+            "end": 7202,
+            "matched_alternative": null
+          },
+          {
+            "start": 114103,
+            "end": 114121,
+            "matched_alternative": null
+          },
+          {
+            "start": 160003,
+            "end": 160487,
+            "matched_alternative": null
+          },
+          {
+            "start": 157970,
+            "end": 158379,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "systick_underflow",
+        "hits": [
+          {
+            "start": 148960,
+            "end": 149274,
+            "matched_alternative": 0
+          },
+          {
+            "start": 117560,
+            "end": 117997,
+            "matched_alternative": null
+          },
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": null
+          },
+          {
+            "start": 148635,
+            "end": 148960,
+            "matched_alternative": null
+          },
+          {
+            "start": 133504,
+            "end": 134204,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "adc_typical",
+        "hits": [
+          {
+            "start": 287026,
+            "end": 287463,
+            "matched_alternative": 0
+          },
+          {
+            "start": 422524,
+            "end": 423182,
+            "matched_alternative": null
+          },
+          {
+            "start": 421992,
+            "end": 422524,
+            "matched_alternative": null
+          },
+          {
+            "start": 59375,
+            "end": 60047,
+            "matched_alternative": null
+          },
+          {
+            "start": 135850,
+            "end": 136248,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "ts_cal2",
+        "hits": [
+          {
+            "start": 138247,
+            "end": 138559,
+            "matched_alternative": 0
+          },
+          {
+            "start": 517914,
+            "end": 518607,
+            "matched_alternative": null
+          },
+          {
+            "start": 137677,
+            "end": 138247,
+            "matched_alternative": null
+          },
+          {
+            "start": 534249,
+            "end": 534907,
+            "matched_alternative": null
+          },
+          {
+            "start": 273817,
+            "end": 274429,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "io_supply",
+        "hits": [
+          {
+            "start": 115104,
+            "end": 115568,
+            "matched_alternative": null
+          },
+          {
+            "start": 114155,
+            "end": 114570,
+            "matched_alternative": null
+          },
+          {
+            "start": 293399,
+            "end": 293971,
+            "matched_alternative": 0
+          },
+          {
+            "start": 122561,
+            "end": 123010,
+            "matched_alternative": null
+          },
+          {
+            "start": 289092,
+            "end": 289705,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "ahb_limit",
+        "hits": [
+          {
+            "start": 129709,
+            "end": 129841,
+            "matched_alternative": null
+          },
+          {
+            "start": 338950,
+            "end": 339634,
+            "matched_alternative": null
+          },
+          {
+            "start": 292746,
+            "end": 293399,
+            "matched_alternative": 0
+          },
+          {
+            "start": 338266,
+            "end": 338950,
+            "matched_alternative": null
+          },
+          {
+            "start": 471234,
+            "end": 471934,
+            "matched_alternative": null
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2
+      ],
+      "hit_at_1": 9,
+      "hit_at_5": 12,
+      "mrr_at_5": 0.8611111111111112,
+      "questions": 12
+    },
+    "rows": [
+      {
+        "id": "empty_main_flash",
+        "hits": [
+          {
+            "start": 112461,
+            "end": 112950,
+            "matched_alternative": 0
+          },
+          {
+            "start": 305327,
+            "end": 305811,
+            "matched_alternative": null
+          },
+          {
+            "start": 69507,
+            "end": 70207,
+            "matched_alternative": null
+          },
+          {
+            "start": 346362,
+            "end": 346876,
+            "matched_alternative": null
+          },
+          {
+            "start": 368886,
+            "end": 369006,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "watchdog_clock",
+        "hits": [
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": 0
+          },
+          {
+            "start": 128570,
+            "end": 129193,
+            "matched_alternative": null
+          },
+          {
+            "start": 148635,
+            "end": 148960,
+            "matched_alternative": null
+          },
+          {
+            "start": 120066,
+            "end": 120565,
+            "matched_alternative": null
+          },
+          {
+            "start": 127334,
+            "end": 128000,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "temperature_trim",
+        "hits": [
+          {
+            "start": 0,
+            "end": 18,
+            "matched_alternative": null
+          },
+          {
+            "start": 137677,
+            "end": 138247,
+            "matched_alternative": 0
+          },
+          {
+            "start": 14512,
+            "end": 14530,
+            "matched_alternative": null
+          },
+          {
+            "start": 459059,
+            "end": 459276,
+            "matched_alternative": null
+          },
+          {
+            "start": 67205,
+            "end": 67905,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "backup_capacity",
+        "hits": [
+          {
+            "start": 149274,
+            "end": 149631,
+            "matched_alternative": 0
+          },
+          {
+            "start": 150767,
+            "end": 151383,
+            "matched_alternative": null
+          },
+          {
+            "start": 122176,
+            "end": 122561,
+            "matched_alternative": null
+          },
+          {
+            "start": 266492,
+            "end": 267133,
+            "matched_alternative": null
+          },
+          {
+            "start": 122561,
+            "end": 123010,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "shutdown_retention",
+        "hits": [
+          {
+            "start": 121661,
+            "end": 121936,
+            "matched_alternative": 0
+          },
+          {
+            "start": 121164,
+            "end": 121661,
+            "matched_alternative": null
+          },
+          {
+            "start": 329982,
+            "end": 330627,
+            "matched_alternative": null
+          },
+          {
+            "start": 331173,
+            "end": 331719,
+            "matched_alternative": null
+          },
+          {
+            "start": 314330,
+            "end": 314965,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "dma_trigger",
+        "hits": [
+          {
+            "start": 132024,
+            "end": 132424,
+            "matched_alternative": 0
+          },
+          {
+            "start": 10682,
+            "end": 11378,
+            "matched_alternative": null
+          },
+          {
+            "start": 130751,
+            "end": 131282,
+            "matched_alternative": null
+          },
+          {
+            "start": 131850,
+            "end": 132024,
+            "matched_alternative": null
+          },
+          {
+            "start": 132424,
+            "end": 132442,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "crc_config",
+        "hits": [
+          {
+            "start": 113507,
+            "end": 114103,
+            "matched_alternative": 0
+          },
+          {
+            "start": 6506,
+            "end": 7202,
+            "matched_alternative": null
+          },
+          {
+            "start": 114103,
+            "end": 114121,
+            "matched_alternative": null
+          },
+          {
+            "start": 160003,
+            "end": 160487,
+            "matched_alternative": null
+          },
+          {
+            "start": 157970,
+            "end": 158379,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "systick_underflow",
+        "hits": [
+          {
+            "start": 148960,
+            "end": 149274,
+            "matched_alternative": 0
+          },
+          {
+            "start": 117560,
+            "end": 117997,
+            "matched_alternative": null
+          },
+          {
+            "start": 148095,
+            "end": 148635,
+            "matched_alternative": null
+          },
+          {
+            "start": 148635,
+            "end": 148960,
+            "matched_alternative": null
+          },
+          {
+            "start": 133504,
+            "end": 134204,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "adc_typical",
+        "hits": [
+          {
+            "start": 287026,
+            "end": 287463,
+            "matched_alternative": 0
+          },
+          {
+            "start": 422524,
+            "end": 423182,
+            "matched_alternative": null
+          },
+          {
+            "start": 421992,
+            "end": 422524,
+            "matched_alternative": null
+          },
+          {
+            "start": 135850,
+            "end": 136248,
+            "matched_alternative": null
+          },
+          {
+            "start": 65681,
+            "end": 66054,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "ts_cal2",
+        "hits": [
+          {
+            "start": 138247,
+            "end": 138559,
+            "matched_alternative": 0
+          },
+          {
+            "start": 137677,
+            "end": 138247,
+            "matched_alternative": null
+          },
+          {
+            "start": 457861,
+            "end": 458561,
+            "matched_alternative": null
+          },
+          {
+            "start": 273817,
+            "end": 274429,
+            "matched_alternative": null
+          },
+          {
+            "start": 534249,
+            "end": 534907,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "io_supply",
+        "hits": [
+          {
+            "start": 115104,
+            "end": 115568,
+            "matched_alternative": null
+          },
+          {
+            "start": 114155,
+            "end": 114570,
+            "matched_alternative": null
+          },
+          {
+            "start": 293399,
+            "end": 293971,
+            "matched_alternative": 0
+          },
+          {
+            "start": 122561,
+            "end": 123010,
+            "matched_alternative": null
+          },
+          {
+            "start": 466626,
+            "end": 467059,
+            "matched_alternative": null
+          }
+        ]
+      },
+      {
+        "id": "ahb_limit",
+        "hits": [
+          {
+            "start": 129709,
+            "end": 129841,
+            "matched_alternative": null
+          },
+          {
+            "start": 292746,
+            "end": 293399,
+            "matched_alternative": 0
+          },
+          {
+            "start": 130751,
+            "end": 131282,
+            "matched_alternative": null
+          },
+          {
+            "start": 353302,
+            "end": 354002,
+            "matched_alternative": null
+          },
+          {
+            "start": 421324,
+            "end": 421992,
+            "matched_alternative": null
+          }
+        ]
+      }
+    ]
+  }
+}

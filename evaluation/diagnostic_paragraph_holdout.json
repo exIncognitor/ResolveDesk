@@ -1,0 +1,12 @@
+{
+  "schema": "resolvedesk-diagnostic-contrast-v1",
+  "description": "短段落策略的新增预设题，同一作者、同一知识库。保留完整逐题回答，人工核实命中关键词之外的含义。",
+  "cases": [
+    {"id":"h01","query":"Windows 11 的 DNS 解析有问题，可以临时把公司的内部域名交给公共 DNS 来查吗？","expect":"answer","documents":["ref-dns-client","ref-nslookup"],"anchors":["未经批准","未经允许"]},
+    {"id":"h02","query":"Windows 的 PowerShell 里测通 TCP 端口后，同端口的 UDP 服务也可以确定通吗？","expect":"answer","documents":["ref-tcp-connect"],"anchors":["不能直接代表同端口UDP"]},
+    {"id":"h03","query":"Windows 的 RRAS VPN 返回 691，可以把登录密码发在工单里让 IT 核验吗？","expect":"answer","documents":["ref-vpn-691"],"anchors":["不要求把密码发到工单"]},
+    {"id":"h04","query":"macOS 自研代理客户端报 3987，公司给它设置的自动切换阈值具体是多少？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"h05","query":"Android 手机上 VPN 报 691，告诉我我们厂商定制界面的配置项。","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"h06","query":"我在找本机检查域名解析的命令，请告诉我该用什么。","expect":"clarify","clarify_field":"platform","documents":[],"anchors":[]}
+  ]
+}

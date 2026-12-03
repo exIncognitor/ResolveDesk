@@ -1,0 +1,168 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-existing-case",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-existing-case",
+    "passed": false,
+    "metadata": {
+      "judge_failed": true
+    },
+    "scores": {},
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "办理权限申请还需要：资源 ID、权限级别、使用天数。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**可申请资源（模拟目录）**\n- **ResolveDesk 开发仓库**（repo-resolvedesk）：只读 / 读写，最长 30 天。\n- **内部技术文档**（docs-internal）：只读，最长 30 天。",
+        "status": "awaiting_input",
+        "latency_ms": 18156.803,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "tools": false,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.34595940675472314,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "依据可用识别来源融合",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07893911013208472,
+                "account_unlock": 0.06629375862591994,
+                "asset_lookup": 0.06226204971511346,
+                "device_hazard": 0.049156985232457984,
+                "device_policy": 0.0627962740701319,
+                "device_repair": 0.08721173918733026,
+                "dns_failure": 0.049165207651428865,
+                "endpoint_failure": 0.0402330809208867,
+                "greeting": 0.06003318368549643,
+                "human_handoff": 0.07283326875341806,
+                "license_request": 0.0589976194343457,
+                "software_activation": 0.05459017359987572,
+                "software_install": 0.04254421159603982,
+                "ticket_status": 0.12382321413570416,
+                "unknown": 0.05496814552586464,
+                "vpn_failure": 0.036151977733901663
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.6666666666666666
+            },
+            "llm": {
+              "available": false,
+              "error": "TimeoutError",
+              "scores": {},
+              "weight": 0
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.3333333333333333
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "ask_clarification"
+        ],
+        "judge": {
+          "relevance": null,
+          "accuracy": null,
+          "completeness": null,
+          "helpfulness": null,
+          "judge_failed": true,
+          "error": "TimeoutError",
+          "attempts": 2,
+          "stop_reason": null,
+          "error_type": "request_error"
+        },
+        "scores": {},
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "server_task_contract"
+        ]
+      }
+    ],
+    "run_id": "82c5494f0c284979ba27438f4ee28b7e",
+    "answer": "办理权限申请还需要：资源 ID、权限级别、使用天数。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**可申请资源（模拟目录）**\n- **ResolveDesk 开发仓库**（repo-resolvedesk）：只读 / 读写，最长 30 天。\n- **内部技术文档**（docs-internal）：只读，最长 30 天。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 0,
+  "evaluation_errors": 1,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "8c35f985b717",
+    "completed_calls": 0,
+    "failed_or_cancelled_calls": 4,
+    "usage_unavailable_calls": 4,
+    "cache_read_unavailable_calls": 4,
+    "cache_write_unavailable_calls": 4,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 0
+  }
+}

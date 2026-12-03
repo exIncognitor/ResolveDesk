@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "p04",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-tcp-connect"
+  ],
+  "initial_documents": [
+    "ref-tcp-connect",
+    "lab-agent",
+    "lab-dns",
+    "ref-winhttp-proxy",
+    "lab-proxy",
+    "lab-sync",
+    "ref-idea-proxy",
+    "endpoint"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "974d2c0d67b2",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1742,
+        "output_tokens": 59,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1870
+      },
+      "observations": [],
+      "seconds": 0.969
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "840027f65f03",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1742,
+        "output_tokens": 61,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1870
+      },
+      "observations": [],
+      "seconds": 0.688
+    }
+  ]
+}

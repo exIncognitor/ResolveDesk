@@ -1,0 +1,80 @@
+{
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-python-venv"
+  ],
+  "initial_documents": [
+    "ref-python-venv",
+    "software",
+    "endpoint",
+    "access",
+    "lab-dns",
+    "software_seat_lifecycle",
+    "software_seat_lifecycle",
+    "lab-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-python-venv"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "520ba37aea20",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 164,
+        "output_tokens": 72,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 420
+      },
+      "observations": [],
+      "seconds": 0.891
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-python-venv"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "b6fe27eac05d",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 164,
+        "output_tokens": 69,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 420
+      },
+      "observations": [],
+      "seconds": 1.015
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "py-a",
+  "first_k": 8
+}

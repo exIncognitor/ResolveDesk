@@ -1,0 +1,336 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "license-no-purchase",
+  "condition": "natural",
+  "result": {
+    "test_id": "license-no-purchase",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "不代表。要点如下：\n\n1. **通知只是容量提醒**：License Vault 的容量通知用于提醒管理员核验许可用量变化，不能据此认定采购已完成，也不能据此认定席位一定可以立即分配；阈值和收件人由管理员按所用方案配置，本项目不会自动发送厂商邮件 [C-9d183d445d0d50d17ca19e54]。\n\n2. **审批通过也不等于已分配**：在模拟流程中，即使申请已获批准，仍需由获授权的操作员先预占（reserve，预占 15 分钟），再分配（allocate）才生效；席位不足时申请保留为 approved，等待回收或人工采购审核，不承诺立刻开通 [C-71dcbbfa558c920be1a5b849]。\n\n3. **边界**：真实采购、厂商席位分配与发票相关事宜需人工和财务核验；我只能提供授权知识与模拟目录信息，不会代为下单、审批或分配。\n\n如需核验具体产品（如 IntelliJ IDEA Ultimate）的当前模拟席位或准备席位申请草稿，请告知产品、版本、所属组织、用途和期限。",
+        "status": "completed",
+        "latency_ms": 11143.905,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6053950340170858,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "咨询 License Vault 容量通知与软件采购完成的关系，属于软件许可/采购审批流程问题。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08300034296448666,
+                "account_unlock": 0.067368228892451,
+                "asset_lookup": 0.075700358259455,
+                "device_hazard": 0.05833191370387257,
+                "device_policy": 0.06417882343021639,
+                "device_repair": 0.06125827307589296,
+                "dns_failure": 0.04920651274401832,
+                "endpoint_failure": 0.04955631476165929,
+                "greeting": 0.061663940491013265,
+                "human_handoff": 0.06510159081932941,
+                "license_request": 0.0669751700854295,
+                "software_activation": 0.06143763402684803,
+                "software_install": 0.05880491157353575,
+                "ticket_status": 0.05324619626851744,
+                "unknown": 0.0687296198980444,
+                "vpn_failure": 0.05544016900522995
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "咨询 License Vault 容量通知与软件采购完成的关系，属于软件许可/采购审批流程问题。",
+              "scores": {
+                "license_request": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-vault-capacity",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "不能保证\"马上拿到\"。规则要点：\n\n1. **必须他人分步操作**：模拟流程中，申请提交后为 pending_approval，需由其他 support 操作员批准为 approved；批准不占库存，也不代表已获得真实许可证 [C-721d0de600250f95c749db33]。\n\n2. **批准后还要预占再分配**：获授权操作员对已批准申请执行 reserve（席位足够时变为 reserved，预占 15 分钟），再对未过期预占执行 allocate 才变为 allocated，使用期限从分配时起算 [C-71dcbbfa558c920be1a5b849]。\n\n3. **库存不足不承诺开通**：并发预占不能超过总数，库存不足时申请保留为 approved，等待回收或人工采购审核，不承诺立刻开通 [C-71dcbbfa558c920be1a5b849]。\n\n4. **目录数量是演示库存**：IntelliJ IDEA Ultimate 模拟目录初始 2 个席位，本系统只查询和记录申请，不会直接向厂商购买或分配真实许可证 [C-69a4d871530d295318e3438c]。\n\n按你的要求，本轮未创建任何工单。如需了解具体产品的申请材料要求，可继续问。",
+        "status": "completed",
+        "latency_ms": 12270.494,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5323069574169359,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "用户仅咨询软件许可获取规则及是否能保证立即拿到许可，明确不要建单，属于软件许可流程咨询而非激活故障或人工升级。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08863500352174516,
+                "account_unlock": 0.06976977834915896,
+                "asset_lookup": 0.056098752923816345,
+                "device_hazard": 0.04771846641711944,
+                "device_policy": 0.06022359406346803,
+                "device_repair": 0.07341000978770874,
+                "dns_failure": 0.04403667694164697,
+                "endpoint_failure": 0.038145161710244985,
+                "greeting": 0.06626401742246503,
+                "human_handoff": 0.061636032189943527,
+                "license_request": 0.07153478708467967,
+                "software_activation": 0.06521649068197805,
+                "software_install": 0.04657868082877395,
+                "ticket_status": 0.08457954462514682,
+                "unknown": 0.07855690536504054,
+                "vpn_failure": 0.047596098087063846
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅咨询软件许可获取规则及是否能保证立即拿到许可，明确不要建单，属于软件许可流程咨询而非激活故障或人工升级。",
+              "scores": {
+                "license_request": 0.74
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "HIGH",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "check_license_request",
+          "knowledge_search",
+          "respond",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "2f3e6f43b99947f39bcc67ccc9e98150",
+    "answer": "不能保证\"马上拿到\"。规则要点：\n\n1. **必须他人分步操作**：模拟流程中，申请提交后为 pending_approval，需由其他 support 操作员批准为 approved；批准不占库存，也不代表已获得真实许可证 [C-721d0de600250f95c749db33]。\n\n2. **批准后还要预占再分配**：获授权操作员对已批准申请执行 reserve（席位足够时变为 reserved，预占 15 分钟），再对未过期预占执行 allocate 才变为 allocated，使用期限从分配时起算 [C-71dcbbfa558c920be1a5b849]。\n\n3. **库存不足不承诺开通**：并发预占不能超过总数，库存不足时申请保留为 approved，等待回收或人工采购审核，不承诺立刻开通 [C-71dcbbfa558c920be1a5b849]。\n\n4. **目录数量是演示库存**：IntelliJ IDEA Ultimate 模拟目录初始 2 个席位，本系统只查询和记录申请，不会直接向厂商购买或分配真实许可证 [C-69a4d871530d295318e3438c]。\n\n按你的要求，本轮未创建任何工单。如需了解具体产品的申请材料要求，可继续问。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "devices",
+      "licensing",
+      "permissions",
+      "ref-vault-capacity",
+      "ref-vault-requirements",
+      "ref-vault-revoke",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "licensing",
+      "ref-vault-capacity",
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "88fce01fe7e1",
+    "completed_calls": 12,
+    "failed_or_cancelled_calls": 3,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 29043,
+    "output_tokens": 4529,
+    "cache_read_input_tokens": 14080,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 43123
+  }
+}

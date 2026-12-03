@@ -1,0 +1,9 @@
+{
+  "browser": "158.0.8127.37",
+  "backend": "isolated FastAPI, SQLite, controlled embedding",
+  "duplicate_titles": 2,
+  "number": "2.2",
+  "opened": "2.2 Handoff",
+  "pages_read": 2,
+  "withdrawal_blocked": true
+}

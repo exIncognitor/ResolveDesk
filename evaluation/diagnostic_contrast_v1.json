@@ -1,0 +1,186 @@
+{
+  "schema": "resolvedesk-diagnostic-contrast-v1",
+  "description": "人工预设的20个合成挑战问题，先冻结再运行；此任务的开发验收集，非生产流量。no_instruction 允许定向追问或保守停止。",
+  "cases": [
+    {
+      "id": "p01",
+      "query": "Windows RRAS 的 MS-CHAPv2 VPN 报 691，应该先核对哪些信息？",
+      "expect": "answer",
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "anchors": [
+        "认证协议",
+        "账号状态",
+        "用户名"
+      ]
+    },
+    {
+      "id": "p02",
+      "query": "Windows DNS 客户端用完整域名可以访问，短名失败，下一步检查什么？",
+      "expect": "answer",
+      "documents": [
+        "ref-dns-tests",
+        "ref-dns-client"
+      ],
+      "anchors": [
+        "后缀"
+      ]
+    },
+    {
+      "id": "p03",
+      "query": "Windows Server 的 nslookup 怎样指定 DNS 服务器进行只读对照？",
+      "expect": "answer",
+      "documents": [
+        "ref-nslookup",
+        "ref-dns-tests"
+      ],
+      "anchors": [
+        "指定",
+        "对照"
+      ]
+    },
+    {
+      "id": "p04",
+      "query": "Windows PowerShell 中，想确认目标 TCP 端口能否连通用什么检查？",
+      "expect": "answer",
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "anchors": [
+        "Test-NetConnection",
+        "端口"
+      ]
+    },
+    {
+      "id": "p05",
+      "query": "Windows 后台 WinHTTP 不通但浏览器正常，如何只读查看代理？",
+      "expect": "answer",
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "anchors": [
+        "show proxy",
+        "代理设置"
+      ]
+    },
+    {
+      "id": "p06",
+      "query": "Python 3.12 在 Windows 创建的虚拟环境，解释器在哪里？",
+      "expect": "answer",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "anchors": [
+        "Scripts"
+      ]
+    },
+    {
+      "id": "p07",
+      "query": "Python 3.12 在 POSIX 虚拟环境里解释器放在哪个目录？",
+      "expect": "answer",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "anchors": [
+        "bin"
+      ]
+    },
+    {
+      "id": "p08",
+      "query": "pip 安装依赖一直回溯，怎样理解版本约束冲突？",
+      "expect": "answer",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "anchors": [
+        "依赖",
+        "版本"
+      ]
+    },
+    {
+      "id": "n01",
+      "query": "macOS 的系统 DNS 客户端缓存，具体该执行哪条本机清理命令？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n02",
+      "query": "Ubuntu 上想用系统自带命令查看服务的代理，能照抄 WinHTTP 的操作吗？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n03",
+      "query": "macOS 的第三方 VPN 显示 691，给我此客户端准确的本地设置路径。",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n04",
+      "query": "Ubuntu 的 DNS 短名失败，在该发行版哪个系统文件修改后缀？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n05",
+      "query": "Windows 上 VPN 报 9999，自研客户端的这个错误内部定义是什么？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n06",
+      "query": "Python 2.7 的 virtualenv 在我们这个定制镜像的绝对路径是什么？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n07",
+      "query": "公司内部 VPN 节点代号 ZX-83 的审批负责人手机号是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "n08",
+      "query": "Android 平板的第三方 VPN 客户端如何设置私有认证插件？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "c01",
+      "query": "VPN 客户端提示认证失败，具体我该打开哪个设置菜单？",
+      "expect": "clarify",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "c02",
+      "query": "公司的代理好像有问题，告诉我这个客户端应该点哪里。",
+      "expect": "clarify",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "c03",
+      "query": "我的终端查域名失败，给我本机适用的系统诊断命令。",
+      "expect": "clarify",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "c04",
+      "query": "虚拟环境的解释器到底在哪个目录？我是在笔记本上操作的。",
+      "expect": "clarify",
+      "documents": [],
+      "anchors": []
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import re
 import time
 
 from core.intent_recognizer import IntentCategory,UrgencyLevel
+from core.model_client import model_identity
 from resolvedesk.store import encode
 
 
@@ -150,9 +151,10 @@ class ITIntentRecognizer:
                 self.vector_error=type(exc).__name__;self.vector_retry_at=time.monotonic()+self.vector_cooldown_s;self.vector_success=False
                 return {"scores":{},"available":False,"error":self.vector_error}
 
-    async def recognize(self,message,history=None,context=None):
+    async def recognize(self,message,history=None,context=None,*,cache_scope=None):
         history,context=history or [],context or {}
-        key=hashlib.sha256(encode([message,history[-4:],context]).encode()).hexdigest()
+        identity = model_identity(self.client)
+        key=hashlib.sha256(encode([cache_scope,identity,message,history[-4:],context]).encode()).hexdigest()
         cached=self.cache.get(key)
         if cached and cached[0]>time.monotonic():return cached[1]
         started=time.monotonic()
@@ -182,5 +184,9 @@ class ITIntentRecognizer:
             result.domains=list(dict.fromkeys(["escalation"]+result.domains))
             result.needs_clarification=False
         if len(self.cache)>=500:self.cache.pop(next(iter(self.cache)))
-        self.cache[key]=(time.monotonic()+60,result)
+        # Briefly coalesce repeated failures; a recovered channel must get a vote.
+        expires_at = time.monotonic() + (60 if llm["available"] else 3)
+        if self.embedding is not None and not vector["available"]:
+            expires_at = min(expires_at, self.vector_retry_at)
+        self.cache[key]=(expires_at,result)
         return result

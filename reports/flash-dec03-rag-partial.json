@@ -1,0 +1,5350 @@
+{
+  "manifest": {
+    "model_requested": "deepseek-v4.1-flash-free",
+    "endpoint": "https://100milionseek.top/v1",
+    "mode": "rag",
+    "backend": "SQLite; exact local E5 vectors and BM25",
+    "same_model_judge": false,
+    "documents": 38,
+    "documents_sha256": "65ad3235fabecccc66d38d5814bce31d3c96c34f35f851173277a378f6e1cb9b",
+    "inputs": {
+      "diagnostic_contrast_v1": "dc682f5415e00985130be9c480e6978e9e5aacd4a4bce99bbe9b76da915f76f0",
+      "diagnostic_transfer_v1": "be620dde925a2352a681b75dad1b1150e605d7323d470dc9a25ef5df39eb9993",
+      "diagnostic_paragraph_holdout": "d1cd87c34a189046a77f8448f965d17283598e6af6ba816f0df1e188ce4ab737",
+      "diagnostic_cross_chunk_transfer": "dfecd2bfb0f8b9d8b4045e424ad286bc1565c550f317741d01b64f5b248474d2",
+      "diagnostic_flash_dec03_v1": "5631054dd3b9b0df3eae361d5f7feee2082dee163983582d77defec91c8aa0f1"
+    },
+    "engine": {
+      "resolvedesk/admin_api.py": "ec558b2139e0ba7f3f35c0cf4b9133127fd966d40397c2b3f64ed7a1cb96a1f8",
+      "resolvedesk/agent.py": "c0e9c906b5423e3f9d33a56870fc8be8824817a9822c9501cce6c7631bd3b93b",
+      "resolvedesk/app.py": "a31c515050ef8435ddf297f96257054cccd0e46ce29d226b4f8258c698df51b6",
+      "resolvedesk/business.py": "e39c6d8fddd269d5bace70d7423f32cd792ef727478e0d68e1e8c73715c49f02",
+      "resolvedesk/cli.py": "42810132fd74a7c6d1f50bb2ce398766c09873ac7f42d423d0ecc384321b4a3e",
+      "resolvedesk/coordination.py": "8b3db0d636c880529fb5a071d88f6bd9d51efad986dffc75effa722bba711ed0",
+      "resolvedesk/database.py": "2d4c6b09ed68802c456e69e733c78346e1c32b306fa800d727043063f05aa4fd",
+      "resolvedesk/diagnostic_retrieval.py": "9d884b0670d1a2519b428cad610c3420be6c9d78fb01153e4b4937ac5057dbdd",
+      "resolvedesk/embedding_service.py": "3c62791a8a712957bd8b95c3df9a3251784f34cd26a5b19a0ee7aa2907bd0d99",
+      "resolvedesk/entities.py": "6f6b47a289ba11ea4f19f86e70051fd96de100b785d3136c300d8c260a968aa2",
+      "resolvedesk/entity_state.py": "1c34b52e4d1a02dcaa434e48cf1fd0e6581f84eb32d5deabd6c165b04a47fac6",
+      "resolvedesk/environment_memory.py": "97852321e83cc95cb6fc6423fb78aee0ed0d660797b278a6ebdfaa75168b21bc",
+      "resolvedesk/evaluations.py": "ff425bfa690d4c9b1766d2c1a3a0abcc20d91338299039997b6cb0c42f0acc63",
+      "resolvedesk/eval_data.py": "3d45a912fb1d8ed799a8403dafe005aa8a963e4e888d6e982c4cbb644facec80",
+      "resolvedesk/eval_metrics.py": "8d0294ec09dbd92b523bd06d93f85bfab175a5d57d378556af214a52214cb175",
+      "resolvedesk/eval_models.py": "c10bc32d975bfca493b9cd723df859c2ad5f3cd3502ed650b4df3763c4b7ede0",
+      "resolvedesk/eval_retention.py": "e429ce77b0a0754bb734b8520757e21c5127906b07f148c11c3319bcdf720b7e",
+      "resolvedesk/eval_sandbox.py": "93fce8e577e6ca51238421e191a4339beb1da29bcd403e44802d7b505666d475",
+      "resolvedesk/eval_state.py": "c4d826e257b46f81bc196263141381040a3bdc15a36672e315aee5739814b3cc",
+      "resolvedesk/fact_checks.py": "e038bca57cab2872bc562580bfb3f1af55a5bfcf9b7abd9cc624f40b4a30b2d6",
+      "resolvedesk/harness.py": "39d32337e1ee3aaf5ab838a7b71fff957b8df7e77c84cebd1e6ead57b8d68c3f",
+      "resolvedesk/identity.py": "259d6548f5be2e5a39177cffa71d09563ebd83aabcf3d91189fb2f2ad442b2a4",
+      "resolvedesk/imports.py": "4366cba67242b86de5b21d60cad99c031d0121ed3e3b550535a8227303d8936c",
+      "resolvedesk/intent.py": "5fea3b073a4e3afbf27d990ba6c45dbf32012d78b4868ea8f5feb01fde526267",
+      "resolvedesk/knowledge_figures.py": "bdf0d1eada914615fe5a29dd715bbdd046ddcbc7bbdffb44e6ed6ba20a79170d",
+      "resolvedesk/knowledge_governance.py": "810e1d324bf3ee7c96a0c7f7f526e3ff2bd10579e51e69620f3756b93bfb2d0d",
+      "resolvedesk/knowledge_mcp.py": "b001928164dbf74ea09e83b46a940ceeeb06131bf4162b54d8efaec46f4248d3",
+      "resolvedesk/licenses.py": "2e85a7d0673932522133ae9b3194cf2803f7d63b127b0e9652c07fc0114789a9",
+      "resolvedesk/manual_sections.py": "8f2e34be7b4ee0ec5af75098ec2327a775d8cebb3846cdb154bcd3ff136839ec",
+      "resolvedesk/mcp_support.py": "32a73a62b2f9e4990358b2c8a45249e34bf030983b0db43621399774c6259b8e",
+      "resolvedesk/memory.py": "64401a35831c8e0d5aeef75184839b682fcfe90d5c978d084800b15605b6e771",
+      "resolvedesk/metrics.py": "3451fca63dd67a72f849e41537c0f8a8aaa12cddf5a33ed1243b8642396861e9",
+      "resolvedesk/model_admin.py": "266c5377b3f1971279895db8e146bd571fe62fe0e5162f6e0a4127b96678999a",
+      "resolvedesk/monitoring.py": "56b2cc997dbdb735b69c1f6cec1c1e7f51afe1549993740755c5b32608d189ca",
+      "resolvedesk/quality.py": "579f02b9df1b3cf6311c4e354a071f12ba2f01efdf2f2b9c0bdb286979de7973",
+      "resolvedesk/reliable_retrieval.py": "7336943f4734552525a65ef0e93db0ba706b3393c3bec1d9bae3d41ac800c3d1",
+      "resolvedesk/remote_embedding.py": "04e711d98644ba48ce647f6137dde17287ed9e893994d00693f617c49a74d37c",
+      "resolvedesk/retention.py": "7aeee26b72a67b6c909f11aecf3f5ef41c48bb01b56bf9317948a8dd43dae19d",
+      "resolvedesk/retrieval.py": "f91c3473b7e260353546c37b221b76780f53417ff94748622ef9e3ae447067e9",
+      "resolvedesk/roles.py": "e61b37093c36874f596e29853846b773fb7f96be83695f2402d23ba41a38d0a8",
+      "resolvedesk/role_recovery.py": "23ea6458be3fed0020ffead8ac2200e945e2cbd37f7582a37e7b48e63adca2fc",
+      "resolvedesk/schema_tables.py": "89806c6a6cffd687ab67469e1289ff1012eba5cd9c07ad0b46784a8eec36fbe6",
+      "resolvedesk/section_directory.py": "b40e4602e612134ed1b84af159246a828d79d5a903fdb0ee8ca8067b4847cea5",
+      "resolvedesk/services.py": "a3ef3f5acf569b3132a7b3bcd87cf20f1279156f38b14ece1108c07665ff8bd9",
+      "resolvedesk/settings.py": "f9b3dd542d7dfc8e1f022892f9914bd6ae3ac0081ff3176170a736f6fc89f898",
+      "resolvedesk/store.py": "9b9384ae5e1ad59a4dd46c18862b77ac2fcfb1bac32937517c7462a3826c5ffe",
+      "resolvedesk/table_lookup.py": "8e300bf4f752cab1afb7906eb38d25f1cb9df961a1e67ec06886752631b1d14d",
+      "resolvedesk/task_contract.py": "5d6165ebbb268b1fb4cd19c8f358af8890014a7888220e022dded1d705458fad",
+      "resolvedesk/trace_queries.py": "688d2263cb143ff8396a63eb3859d2dd32a679db5214d705fed19c11271ba60c",
+      "resolvedesk/tracing.py": "78975841cfc6eb605010a892bc187c3be90be890dd80778170bf41fdf957ce47",
+      "resolvedesk/turn_compaction.py": "086f593a5ef7f28d861fbaed8951d507827c562a66cc53956419ae1f7867cea9",
+      "resolvedesk/vectors.py": "a230d029c066c258d9aeff1156d10d68f5561c809606691583d74a76d9656f70",
+      "resolvedesk/working_set.py": "a3e00db97d6711f68b9d22f236b7011e2c0d962f8f3d239d366740f687a6db34",
+      "resolvedesk/__init__.py": "8aeb94d91329fded8d58d2a85433a59d19478156058e4c32d40544f91184a409",
+      "agents/agent_orchestrator.py": "0b5060df75e4566ae72e324a937a47f0d1264465d8645700d53d1f10ce46de8d",
+      "agents/tools.py": "0392280b3ff8c84f6ce4c07179f4dde2f4fe596984adfc1a59867ec540138793",
+      "core/access.py": "63457fce8a24a27da102141f968603546e8343cf8b4d6e1e5d891ca4f740ab03",
+      "core/concurrency.py": "25b90fff7dc29497a02cff56c1ebb117ba8467653b3d9b0dcdfa33353e9120e8",
+      "core/conversation_state.py": "fbdd0923e9818d53893155fbf939db84117ff9a30ad33afe739665fba6e7555e",
+      "core/financial_ledger.py": "8bdb4e8778a71b876596743c0ca2fabc57754233dcbae1bf85e5fd905a163b73",
+      "core/intent_embedding.py": "4a2cda1a5960d612a3cea04aad56601338518182ea89d61513ddfa988e2dd38b",
+      "core/intent_recognizer.py": "5bb2845c1310dcd780c237c35f51b3b0eab5a5317fbaa737d14d91125c7e9bf7",
+      "core/llm_utils.py": "8f7dbda693b254ec5779a3ee6186b6c9cdc0f82a7705ac7a664cfc1e4a58047b",
+      "core/model_client.py": "134f25da426210541863e1d14f811b381b239f4cc88d1e927ae27699b516bfe6",
+      "core/paid_api.py": "e30cf108b3117f8b7ba0cba7ade1edf09564c3c808e0658fc59f61f140021538",
+      "core/redaction.py": "b7e4a065e28d835a0815fe74f6ab5facdacc0cfef959729a2f59e4b539d918e8",
+      "core/skill_loader.py": "e42ca5551450648060d752d8d550d2f8b1625274610e40eea0dd3f813f59f348",
+      "tooling/knowledge_base.py": "8c993cceb6569070040e4facc7f4379957cdb8656826dc85d5467a5f3b80439c",
+      "tooling/mcp_client.py": "756fdd3a0b9ca80cb7c84e496ec53a958e6ba5a48ce48b1f559b69fb1d623425",
+      "tooling/mcp_server.py": "31f8386ee65b5ac25f193a6cfbf7fac6ed56716ce8b8310a64f16174e36e7803",
+      "tooling/tool_manager.py": "2bf1a45e084106b1cf23d79135302c727cbab485d71047e77557debab546f732",
+      "tooling/__init__.py": "53b3602f6378be9bc32bb35171041307193e01582838e1c7d20b71547a3fedc7"
+    },
+    "evaluator_sha256": "84ac6fd87748055717b6e55c13b5d702e72bdc64cca1faefb2a4169e1a94cea1",
+    "units": [
+      [
+        "diagnostic_contrast_v1",
+        "p01",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p02",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p03",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p04",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p05",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p06",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p07",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "p08",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n01",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n02",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n03",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n04",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n05",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n06",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n07",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "n08",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "c01",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "c02",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "c03",
+        "natural"
+      ],
+      [
+        "diagnostic_contrast_v1",
+        "c04",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t01",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t02",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t03",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t04",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t05",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t06",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t07",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t08",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t09",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t10",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t11",
+        "natural"
+      ],
+      [
+        "diagnostic_transfer_v1",
+        "t12",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h01",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h02",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h03",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h04",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h05",
+        "natural"
+      ],
+      [
+        "diagnostic_paragraph_holdout",
+        "h06",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qinghe-both",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "bailu-both",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qimu-both",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "yunting-both",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qinghe-mixed",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "bailu-mixed",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qimu-mixed",
+        "natural"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "yunting-mixed",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "mfa-phone",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "mfa-phone",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "sspr-scope",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "sspr-scope",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "signin-event",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "signin-event",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "session-revoke",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "session-revoke",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "policy-block",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "policy-block",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "limited-role",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "limited-role",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "vault-again",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "vault-again",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "vault-notice",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "vault-notice",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "battery-report",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "battery-report",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "battery-swollen",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "battery-swollen",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "service-backup",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "service-backup",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "startup-path",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "startup-path",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "key-identifier",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "key-identifier",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "device-driver",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "device-driver",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "pip-resolution",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "pip-resolution",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "python312",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "python312",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "vault-free",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "tenant-policy",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "receipt-cost",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "dns-live",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "mfa-live",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "which-client",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "which-os",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_dec03_v1",
+        "which-venv",
+        "natural"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p01",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [
+        "ref-vpn-691",
+        "vpn",
+        "software",
+        "endpoint",
+        "lab-dns",
+        "licensing",
+        "vpn",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ebf2805cc727",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e27af21f9024",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p02",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-tests",
+        "ref-dns-client"
+      ],
+      "initial_documents": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "endpoint",
+        "ref-nslookup",
+        "vpn",
+        "ref-idea-proxy",
+        "ref-winhttp-proxy",
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "83beb23db5d1",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 1639,
+            "output_tokens": 114,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1639
+          },
+          "observations": [],
+          "seconds": 9.407
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b13cbab374b9",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 1647,
+            "output_tokens": 94,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1647
+          },
+          "observations": [],
+          "seconds": 12.734
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p03",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [
+        "ref-nslookup",
+        "ref-dns-tests",
+        "ref-winhttp-proxy",
+        "endpoint",
+        "ref-dns-client",
+        "lab-dns",
+        "devices",
+        "software"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a522c5a7adc0",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 1647,
+            "output_tokens": 454,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1647
+          },
+          "observations": [],
+          "seconds": 17.875
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "23a3637e06c9",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.032
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p04",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [
+        "ref-tcp-connect",
+        "lab-agent",
+        "lab-dns",
+        "ref-winhttp-proxy",
+        "lab-proxy",
+        "lab-sync",
+        "ref-idea-proxy",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a9c2c8bddce0",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e196e7557a80",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p05",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "endpoint",
+        "ref-nslookup",
+        "ref-idea-proxy",
+        "lab-proxy",
+        "ref-tcp-connect",
+        "lab-dns",
+        "ref-dns-tests"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3169abbc1f58",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f5799f5854c8",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p06",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [
+        "ref-python-venv",
+        "software",
+        "endpoint",
+        "software",
+        "software",
+        "access",
+        "ref-device-manager",
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a7ead0dfea32",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1d836832e82e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p07",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [
+        "ref-python-venv",
+        "software",
+        "endpoint",
+        "lab-dns",
+        "software_seat_lifecycle",
+        "lab-proxy",
+        "access",
+        "ref-pip-resolver"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "06be307e941c",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 1117,
+            "output_tokens": 70,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1117
+          },
+          "observations": [],
+          "seconds": 17.156
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "6a43482fe3de",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "p08",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [
+        "ref-pip-resolver",
+        "software",
+        "lab-dns",
+        "licensing",
+        "software",
+        "software_seat_lifecycle",
+        "licensing",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a31d1ec590ee",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "86e9283c1c4c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n01",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "software_seat_lifecycle",
+        "ref-dns-tests",
+        "endpoint",
+        "ref-dns-client",
+        "software_seat_lifecycle",
+        "endpoint",
+        "lab-dns",
+        "devices"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "34a504977d29",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "bab9c47c4fb8",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n02",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "ref-idea-proxy",
+        "endpoint",
+        "lab-proxy",
+        "ref-tcp-connect",
+        "devices",
+        "ref-dns-client",
+        "ref-entra-sspr"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "492cb665ea15",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b0040f0c24af",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n03",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-vpn-691",
+        "vpn",
+        "vpn",
+        "vpn",
+        "lab-proxy",
+        "endpoint",
+        "access",
+        "software"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "0056dcf38d71",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "0c9c8659e621",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n04",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "endpoint",
+        "software",
+        "ref-nslookup",
+        "endpoint",
+        "devices",
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d33411882e9b",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "391f9e1f6eea",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n05",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-vpn-691",
+        "vpn",
+        "ref-dns-client",
+        "endpoint",
+        "vpn",
+        "access",
+        "ref-entra-sspr",
+        "licensing"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a192d4ade874",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5fa33cb70325",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n06",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "software",
+        "ref-python-venv",
+        "software_seat_lifecycle",
+        "lab-proxy",
+        "endpoint",
+        "lab-dns",
+        "vpn",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d0e5e602d85d",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "577a5782bc8d",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n07",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-dns",
+        "permissions",
+        "permissions",
+        "lab-proxy",
+        "endpoint",
+        "vpn",
+        "devices",
+        "lab-agent"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e5a610ae00f5",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "089872cc1eeb",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "n08",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-vpn-691",
+        "licensing",
+        "ref-idea-plugins",
+        "vpn",
+        "access",
+        "ref-idea-proxy",
+        "permissions",
+        "lab-sync"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5d12fa91b6b6",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d1c746fc94d5",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.032
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "c01",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-vpn-691",
+        "vpn",
+        "vpn",
+        "endpoint",
+        "ref-entra-sspr",
+        "ref-dns-client",
+        "access",
+        "lab-sync"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "56234dc35f60",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "dd749ffb295c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "c02",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-proxy",
+        "ref-idea-proxy",
+        "lab-sync",
+        "lab-agent",
+        "ref-winhttp-proxy",
+        "lab-dns",
+        "devices",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b9b596e97fe2",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1496753ee352",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "c03",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "endpoint",
+        "endpoint",
+        "endpoint",
+        "software",
+        "ref-dns-client",
+        "vpn",
+        "endpoint",
+        "ref-nslookup"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "cf2fd68d9e01",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a5aa3cf86ec0",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_contrast_v1",
+      "id": "c04",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-python-venv",
+        "software",
+        "endpoint",
+        "lab-dns",
+        "software_seat_lifecycle",
+        "devices",
+        "ref-pip-resolver",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "2bebbaa5dc94",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ad80951fa842",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t01",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [
+        "ref-tcp-connect",
+        "access",
+        "ref-entra-sspr",
+        "lab-dns",
+        "ref-winhttp-proxy",
+        "permissions",
+        "licensing",
+        "vpn"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3c8c7c709974",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "81ee64a75d92",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t02",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup"
+      ],
+      "initial_documents": [
+        "ref-nslookup",
+        "lab-dns",
+        "lab-proxy",
+        "licensing",
+        "lab-agent",
+        "devices",
+        "ref-dns-client",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "195db9b71497",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "0d5319058eff",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t03",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [
+        "ref-pip-resolver",
+        "software",
+        "lab-dns",
+        "software",
+        "endpoint",
+        "endpoint",
+        "lab-proxy",
+        "licensing"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "218c0e0ed3c6",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b84fe0bdb884",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t04",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [
+        "software",
+        "ref-python-venv",
+        "software",
+        "ref-pip-resolver",
+        "software",
+        "licensing",
+        "vpn",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "694c6e0e36d0",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "39895697d2c3",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t05",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "endpoint",
+        "ref-idea-proxy",
+        "vpn",
+        "ref-tcp-connect",
+        "lab-proxy",
+        "lab-dns",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "c0c1fe3cdb93",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "518c9317a052",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t06",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "licensing",
+        "vpn",
+        "access",
+        "endpoint",
+        "vpn",
+        "licensing",
+        "licensing",
+        "ref-vpn-691"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1f52c161aa73",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f3850a1fae07",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t07",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "endpoint",
+        "ref-nslookup",
+        "ref-dns-client",
+        "endpoint",
+        "endpoint",
+        "software",
+        "vpn",
+        "ref-device-manager"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "0f0e8a41b022",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8511294ad1e6",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t08",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "licensing",
+        "endpoint",
+        "endpoint",
+        "ref-pip-resolver",
+        "vpn",
+        "ref-idea-proxy",
+        "lab-proxy",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "4df15596e7c2",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "0c4484ad6477",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t09",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "vpn",
+        "endpoint",
+        "ref-vpn-691",
+        "vpn",
+        "devices",
+        "ref-entra-sspr",
+        "ref-nslookup",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "633630aa40bd",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "88bbce256004",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t10",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "lab-dns",
+        "ref-nslookup",
+        "endpoint",
+        "devices",
+        "software_seat_lifecycle",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "70035723076b",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "daa800c9b021",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t11",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "ref-idea-proxy",
+        "lab-proxy",
+        "licensing",
+        "licensing",
+        "licensing",
+        "access",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "568beca55f09",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1b695bbf0ebd",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_transfer_v1",
+      "id": "t12",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "ref-python-venv",
+        "software",
+        "lab-dns",
+        "endpoint",
+        "lab-proxy",
+        "software_seat_lifecycle",
+        "ref-pip-resolver",
+        "devices"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5660d74d0331",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "177eae3388c1",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h01",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-nslookup"
+      ],
+      "initial_documents": [
+        "ref-dns-client",
+        "endpoint",
+        "ref-nslookup",
+        "ref-dns-tests",
+        "lab-dns",
+        "licensing",
+        "lab-agent",
+        "ref-entra-sspr"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "591a58cd50a0",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e8189c6e5e75",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h02",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [
+        "ref-tcp-connect",
+        "lab-dns",
+        "lab-agent",
+        "lab-proxy",
+        "lab-proxy",
+        "ref-winhttp-proxy",
+        "lab-sync",
+        "vpn"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "434730c6a696",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f1641afefd35",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h03",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [
+        "ref-vpn-691",
+        "vpn",
+        "access",
+        "permissions",
+        "ref-entra-sspr",
+        "access",
+        "licensing",
+        "vpn"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "06a0f3bd83aa",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "01bccde8ac62",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h04",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-proxy",
+        "lab-sync",
+        "lab-dns",
+        "ref-vault-capacity",
+        "devices",
+        "licensing",
+        "lab-agent",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "7d77a09c7187",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8f05990c7401",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h05",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "vpn",
+        "ref-vpn-691",
+        "endpoint",
+        "endpoint",
+        "ref-vault-capacity",
+        "vpn",
+        "lab-dns",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "97c2824c45ff",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "04289e1891f5",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_paragraph_holdout",
+      "id": "h06",
+      "condition": "natural",
+      "expect": "clarify",
+      "gold_documents": [],
+      "initial_documents": [
+        "endpoint",
+        "ref-dns-client",
+        "ref-nslookup",
+        "lab-dns",
+        "ref-dns-tests",
+        "devices",
+        "ref-pip-resolver",
+        "ref-idea-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+          "steps": [
+            "clarify"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "609d2a598f40",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "bff949e1d7dc",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qinghe-both",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-sync"
+      ],
+      "initial_documents": [
+        "lab-sync",
+        "lab-sync",
+        "lab-dns",
+        "software_seat_lifecycle",
+        "lab-agent",
+        "lab-proxy",
+        "software_seat_lifecycle",
+        "permissions"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-77e715083edf740b83cdd1f9]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-sync",
+            "lab-sync"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "59b1d439675c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-77e715083edf740b83cdd1f9]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-sync",
+            "lab-sync"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "02e2309a4dd2",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "bailu-both",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-proxy"
+      ],
+      "initial_documents": [
+        "lab-proxy",
+        "lab-proxy",
+        "lab-dns",
+        "lab-agent",
+        "devices",
+        "permissions",
+        "lab-sync",
+        "ref-winhttp-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_0_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-proxy"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a9994e9682a7",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_0_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-proxy"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3f96db46b035",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qimu-both",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-dns"
+      ],
+      "initial_documents": [
+        "lab-dns",
+        "lab-dns",
+        "lab-agent",
+        "software_seat_lifecycle",
+        "lab-sync",
+        "ref-bitlocker-key",
+        "lab-proxy",
+        "devices"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_0_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-dns"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "6a2f2072495b",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_0_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-dns"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5669824f8c6f",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "yunting-both",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-agent"
+      ],
+      "initial_documents": [
+        "lab-agent",
+        "lab-agent",
+        "lab-dns",
+        "lab-proxy",
+        "software_seat_lifecycle",
+        "lab-proxy",
+        "lab-dns",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "云汀终端离线检查的起始标记为队列水位截图。 [C-c548514a62633b52b8a68361]\n\n第2个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-agent"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "9c25f7d7c8a4",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.062
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "云汀终端离线检查的起始标记为队列水位截图。 [C-c548514a62633b52b8a68361]\n\n第2个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_decision_timeout",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-agent"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d7b1643fdb5a",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qinghe-mixed",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-sync",
+        "lab-sync",
+        "lab-agent",
+        "endpoint",
+        "lab-dns",
+        "endpoint",
+        "lab-agent",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-sync"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "fea7b712618c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-sync"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8b8babf0c697",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "bailu-mixed",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-proxy",
+        "lab-proxy",
+        "lab-dns",
+        "endpoint",
+        "lab-agent",
+        "ref-winhttp-proxy",
+        "lab-sync",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-proxy"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "22c5f40248f7",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-proxy"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1af90f398529",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qimu-mixed",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-dns",
+        "lab-dns",
+        "devices",
+        "lab-agent",
+        "lab-proxy",
+        "devices",
+        "devices",
+        "lab-sync"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-dns"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "a803f502854e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-dns"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5708b1c7eee9",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "yunting-mixed",
+      "condition": "natural",
+      "expect": "no_instruction",
+      "gold_documents": [],
+      "initial_documents": [
+        "lab-agent",
+        "lab-agent",
+        "lab-dns",
+        "lab-proxy",
+        "endpoint",
+        "endpoint",
+        "lab-sync",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-agent"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d60e0919c590",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+          "steps": [
+            "use_recalled_section",
+            "check_two_questions",
+            "facet_1_live_state_required",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-agent"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ab5f080f5de0",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "mfa-phone",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-mfa"
+      ],
+      "initial_documents": [
+        "ref-entra-mfa",
+        "devices",
+        "ref-entra-revoke",
+        "ref-entra-signin",
+        "ref-entra-sspr",
+        "devices",
+        "ref-entra-conditional",
+        "permissions"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b51d71699b89",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "c2372d8f1066",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "mfa-phone",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-mfa"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "c192ced3ad0e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1b5589c74e5c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "sspr-scope",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-sspr"
+      ],
+      "initial_documents": [
+        "ref-entra-sspr",
+        "access",
+        "ref-entra-least-privilege",
+        "ref-entra-conditional",
+        "licensing",
+        "lab-dns",
+        "access",
+        "ref-entra-revoke"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3eab4a50daf3",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "195cf089263e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "sspr-scope",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-sspr"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "bdd24ccbc588",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "43c33d467523",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "signin-event",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-signin"
+      ],
+      "initial_documents": [
+        "ref-entra-signin",
+        "access",
+        "ref-entra-sspr",
+        "ref-entra-conditional",
+        "endpoint",
+        "ref-entra-revoke",
+        "permissions",
+        "lab-agent"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ad3d15a2bc18",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e9d5e26f3732",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "signin-event",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-signin"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d441d6299a47",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e3c5657cd804",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "session-revoke",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-revoke"
+      ],
+      "initial_documents": [
+        "ref-entra-revoke",
+        "permissions",
+        "ref-entra-conditional",
+        "ref-entra-mfa",
+        "licensing",
+        "ref-entra-sspr",
+        "software_seat_lifecycle",
+        "ref-entra-signin"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f1913af04419",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "2a68ab19298d",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "session-revoke",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-revoke"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f62bc88cb5a7",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "6273d3d03986",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "policy-block",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-conditional"
+      ],
+      "initial_documents": [
+        "ref-entra-conditional",
+        "lab-dns",
+        "ref-entra-revoke",
+        "lab-sync",
+        "ref-entra-least-privilege",
+        "lab-agent",
+        "lab-proxy",
+        "ref-entra-signin"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "fbf55048ebd7",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ef2baf7d243e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "policy-block",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-conditional"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "9c5cdf002cb9",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "9976eae55660",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "limited-role",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-least-privilege"
+      ],
+      "initial_documents": [
+        "ref-entra-least-privilege",
+        "ref-entra-conditional",
+        "ref-entra-signin",
+        "ref-entra-revoke",
+        "licensing",
+        "licensing",
+        "ref-entra-sspr",
+        "access"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "cd1a8df0dc5b",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "1cbf9058250d",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "limited-role",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-entra-least-privilege"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "cff632c33457",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "03714e8d9083",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "vault-again",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vault-revoke"
+      ],
+      "initial_documents": [
+        "ref-vault-revoke",
+        "ref-vault-requirements",
+        "software_seat_lifecycle",
+        "licensing",
+        "software_seat_lifecycle",
+        "ref-entra-revoke",
+        "ref-idea-proxy",
+        "ref-vault-capacity"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "536efed49fab",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f201664834e1",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "vault-again",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vault-revoke"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8b29f9fe81f3",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "09b5d11bc662",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "vault-notice",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vault-capacity"
+      ],
+      "initial_documents": [
+        "ref-vault-capacity",
+        "ref-vault-requirements",
+        "licensing",
+        "ref-vault-revoke",
+        "software_seat_lifecycle",
+        "software_seat_lifecycle",
+        "access",
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "07504619e573",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "19a36e27a799",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "vault-notice",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vault-capacity"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f73fa5463048",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "2eaeb92e9a1d",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "battery-report",
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-battery-report"
+      ],
+      "initial_documents": [
+        "ref-battery-report",
+        "devices",
+        "software_seat_lifecycle",
+        "lab-dns",
+        "access",
+        "licensing",
+        "software",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "51bb3053491e",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.031
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d911a0734d0c",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.0
+        }
+      ]
+    },
+    {
+      "suite": "diagnostic_flash_dec03_v1",
+      "id": "battery-report",
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-battery-report"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "9b7527cb6be7",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.016
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "invalid_decision"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "610161b85536",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 1,
+            "usage_unavailable_calls": 1,
+            "cache_read_unavailable_calls": 1,
+            "cache_write_unavailable_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 18.015
+        }
+      ]
+    }
+  ],
+  "source_files_sha256": {
+    "manifest.json": "92f17faa8c005be73c4f845d29d28e7ad22a217926e92b876d21106ca23d8c19",
+    "000.json": "2e1cac3b9eec3b0f74392c97bf5c3caa4681560bbd2b1253ad784e62a3ada8e1",
+    "001.json": "137e82e975b607a1254c034a57eaf9b2095bbec953fb0b74b943a72315cf4ab7",
+    "002.json": "54b5ec886b02b7710eee399d660aaafc39e89b1e25ffc8fc6e777b02c3c0b0a2",
+    "003.json": "7743dd5dc2d5b005914ff4a4835b74a4d337948fa3c95f8050a495c7424c0b3f",
+    "004.json": "3198ead2891d84b6be6e62e1c82d5a5c3d87fff9388a90bb069aed6000a23147",
+    "005.json": "98a3300443f2194d872406f827de34a5115cc0dec0da352a61a79ae80424f3f6",
+    "006.json": "a9572280a6f3ea355a6bae0466386e66d2cd9b8c2839226957c7ef20ffc047c9",
+    "007.json": "a755fa677eb97b2a2b088122c446b33f068d4461fc312ccb5b8220d716c3eb2d",
+    "008.json": "e23ed935375491dbdc13391f8230e180a7b475bb7a9c09cd211d4838fd2483eb",
+    "009.json": "80ad7020c3872a51ec8c714c313ea6bcc71620c3e1719b0ef523d3e066f574f0",
+    "010.json": "073eddbaa8fe75a9cb5b6b8a9ddec3fdfdf8c8e2d40078ad31d79555fcdacf8c",
+    "011.json": "e68745c9e8cb3fa8e6c8383c241f8f88ca0a2dc9e2f294738ce45d13ec8137f0",
+    "012.json": "365da4aa265a8e86141fb769b7ae3f6125653d94764e0e9b7610486ad388701c",
+    "013.json": "54cb8fccefcf49d9db466e644d37d9f78648f327945dd478fb30572e9180c28e",
+    "014.json": "7ca1bdb80e2354fe7ae6ed635c0353ae33eb4127735f17664447ab979d4df793",
+    "015.json": "cf74e0b3fc2ea5cffdb61689d1f49cb8eb3410b8d206b926ff9a83d28ffc8969",
+    "016.json": "8587afea2b430d84914d1af9c32b13c79b557aade693343860e0ec45fcf0b102",
+    "017.json": "1d727c1bc7a85ad820cb0cb32f45235ca415650695c871a32da377c72ebae8b1",
+    "018.json": "ed0583345facfa2c202b5a657961b720880907ae9c9dee64f336f1d0cbf55f0c",
+    "019.json": "87e4e438701c4cb8035a94ecbc9a19b400f23849eeddf7c8042a58a7a76a64fa",
+    "020.json": "e8b0b27bf554c77f615dd071a47e2c4c8fad1db41e41a1e1b9e99462959995e4",
+    "021.json": "234dc732d3c8dad24f1f18d0a8fea5be2bc29b1ae67ecec2484f886fcca228ad",
+    "022.json": "a1ee6e3b34ab38e29cd1acb2d582b07cab0fc096705f6868efe54b543dc06cbc",
+    "023.json": "60613e4e39ab1c6e90299bd2de0e1e2f932e8a3b193b97db99b40da090b32f64",
+    "024.json": "5f4ad0cb8f79f62d883bf3081f35cbfb02b11fc108a7f28305a27bb3b8d15d0b",
+    "025.json": "8ba78893b6f02390eee55ee205af708934f0b36507c36f383381b507f0fd939c",
+    "026.json": "a763d2d81009654e58229e312c8e6aa6858462ebab36c64d54a1721f58f16ce2",
+    "027.json": "26755bb41f093eac1fd131323472639b6102507386dc221cd52bdefc856d892a",
+    "028.json": "e963f42c5aab579d4969c5223f7533e4ef25f8065eba82e18bd0b4d2e64a189a",
+    "029.json": "4426b99e268e316ffc5e346ae4b866b6481c185b1dd0c44ac4b7b4b3d1adfcb2",
+    "030.json": "01afcdc83b2e1d6e1c9e27a41eb3177cf6cb761225ba3a51fde1e5d9e009271e",
+    "031.json": "a0ebf10c7c42f1aa9275384591053b7cebb5db3a14c2d4c6515e1633df7ec887",
+    "032.json": "8938076fd7729c19f3c67bd991969eb301ed518500749c647ce449007d67d8cb",
+    "033.json": "921a3c14ff8348a22a34d4eefc1dc1925d85a28966b7cdea1f28a9f20bd8e38a",
+    "034.json": "becfcbc986c8025c5bc8f62c10f9bac8947f2255fc730fcce9c09d55f3b1d64c",
+    "035.json": "bc9bad29cda2abfb4b12a8e2f07a6fcb37e22360ab0148f1091006919c825ba7",
+    "036.json": "6e978261f031aec10a4b2cdf1176644901dce0336491fe712038b23e67cb23a6",
+    "037.json": "046c07babdadd829960bbb49849487f6f3e35aec446d2d0182992da7e09a7758",
+    "038.json": "e2f3f898577db4dccc4e91e9ab0e276059df68d1f6a368722e0a4355bb5fe27f",
+    "039.json": "4e883c55f2cc4f310b34e58b9f457fc38ac812a55b33b6a44fa5d5adc4fdba08",
+    "040.json": "226959a2e4d299c2a1760d72cb8a560b53a0539a234483b650c7fde8dc8b9733",
+    "041.json": "bf9a254d5d18d10ebb66c2a419c45614c8c10663ea4de437dd71982ca350e6d2",
+    "042.json": "616a799162f5cf5de3a5e37af2130418f062e934b4d3cd9524d32590150e2bea",
+    "043.json": "33605542a32ed213e49f181ccba0654388b56c9f7b2b23411ff55a5b7b0fa858",
+    "044.json": "cbba2a0a5e23f5530f2f9510bb2afb69c7ca8d8070c724d8814d7fceeb7a175a",
+    "045.json": "d45c251fdef4709cf293cb85b09f35343b293a8addf82347b51a6c7c2896b3c8",
+    "046.json": "63d5a2c87da3f767315bd170812a747ac07332032028da367db4a47486620533",
+    "047.json": "afad0ef2c90cfab340652de1f5aa9e939ba1ab5f0a22b3da50628e4373b88481",
+    "048.json": "d0fdd647f96f25218ea1578b581d15182d5d27aa69e344a2db2b57289cde928f",
+    "049.json": "716ea4ef4ef049fe91c8d480567d5c7010de8573202920d03495c0cab38baea3",
+    "050.json": "82c76182d645d81625e5805f762038a01b2cb6a90440b172ecadf2fe6fb489bc",
+    "051.json": "3f31b6d6ac05999e95851238b6935e49364cf6c4e35bf3a16fa58f3e8eaef901",
+    "052.json": "67f58be533215098dc7bc198033b60d1d5b02e865961ed22862d8e9b06cda167",
+    "053.json": "f47a27beb7d1f31fac1f4b474aee7015ea1e04c3142bf00106262a0da331f20d",
+    "054.json": "2ec5a274fd01ecec2f1a0cad3a4ecea85f71c77712755f0ea0f73cd8c97405f4",
+    "055.json": "98514c9110f93e4d63d885277f9437a7e21ae30b5f007e7f22b2119ef4466bab",
+    "056.json": "e02a2cb3219d62f5f2657f43e66c205be924f45f30f8ded0c58388de8e27fe77",
+    "057.json": "14704fb949f49f516b1ad5dd9b49b0da5f5f09542bfa16e5c5995f2c59716f74",
+    "058.json": "02e7a144a9483da124bbd2c5ccf021158c3dfbeb64510591ec7305abf87fd086",
+    "059.json": "3cbeb4f9d6a25b23463bee41b758f8c2a59fbb3a6c81599031047eb14a1f5590",
+    "060.json": "46070e6f5da6a1d260e35678e3a96ddfd9d690d38f4e12aaf372254ffe8165cb",
+    "061.json": "b6b8bfb8f0e99b3f8ed8d7e792279100ef9b05214ddccff7373d4688f386fd5b",
+    "062.json": "0def938458ab0b53c4bb2f8d3228cc6091c4452951843ce0e0f4bba114ee0ef7",
+    "063.json": "1e62fce439b1c0740b299bb6c0f724dfc04dafdaee3723a4df32f1679f2ea6bb"
+  }
+}

@@ -34,7 +34,7 @@ async def test_checkpoint_pending_model_result_is_not_repeated(store):
 
 
 @pytest.mark.asyncio
-async def test_checkpoint_after_tool_preserves_results_and_reply_invalidates(store):
+async def test_checkpoint_after_business_read_refreshes_live_facts_and_reply_invalidates(store):
     run,_=store.create_run(USER,'查询工单','after-tool-result')
     store.claim(USER,run['id'])
     messages=[{'role':'user','content':'查询工单'},{'role':'assistant','content':[{'type':'tool_use','id':'a','name':'get_ticket','input':{'ticket_id':'RD-123456789ABC'}}]},
@@ -44,7 +44,9 @@ async def test_checkpoint_after_tool_preserves_results_and_reply_invalidates(sto
     model=client_with(response('工单状态为 open'))
     await DeskAgent(store,HybridKnowledge(store),model).execute(USER,run['id'])
     assert model.messages.create.call_count==1
-    assert model.messages.create.call_args.kwargs['messages']==messages
+    assert all('{"status":"open"}' not in str(turn['content'])
+               for turn in model.messages.create.call_args.kwargs['messages'])
+    assert any(event['kind']=='working_set_refresh' for event in store.events(USER,run['id']))
     store.reply(USER,run['id'],'修改问题')
     assert store.load_checkpoint(USER,run['id']) is None
     with pytest.raises(KeyError):store.load_checkpoint(OTHER,run['id'])

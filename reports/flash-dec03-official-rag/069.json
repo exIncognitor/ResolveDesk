@@ -1,0 +1,72 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "startup-path",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-surface-startup"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "bbca36654bd6",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 362,
+        "output_tokens": 534,
+        "cache_read_input_tokens": 640,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1002
+      },
+      "observations": [
+        {
+          "search": "Surface 按电源后到标志就卡住，支持人员要先区分哪些启动现象？ Surface 开机卡在 Windows 徽标 启动现象 区分 无显示 旋转圆点 UEFI 恢复模式",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.453
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "49d0516579ec",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 156,
+        "output_tokens": 160,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 284
+      },
+      "observations": [],
+      "seconds": 1.516
+    }
+  ]
+}

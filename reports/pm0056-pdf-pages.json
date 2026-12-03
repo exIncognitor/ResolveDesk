@@ -1,0 +1,2767 @@
+{
+  "source": "https://raw.githubusercontent.com/s2nmt/STM32_Bare-metal_Tool_Series/a665cfd3775eca8b53104fc5dfd5ea67b4935d94/00_Docs/PM0056_cortexM3_programming_manual.pdf",
+  "pdf_sha256": "773eaa32930fcd54fb987316cb8edc2f0716c7957f36bb62e721b0fa0be29671",
+  "physical_pages": 156,
+  "pypdf_version": "7.0.0",
+  "suite_sha256": {
+    "public_manual_pm0056": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "public_manual_pm0056_transfer": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "public_manual_pm0056_section_holdout": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072"
+  },
+  "scope": "Within-PDF comparison. The peer used a different parsed document. Page oracle and single-span hits are scored separately.",
+  "pages_with_literal_evidence": {
+    "clz_zero": [
+      77
+    ],
+    "wfe_pending": [
+      104
+    ],
+    "exception_alignment": [
+      38,
+      137
+    ],
+    "sdiv_round": [
+      86
+    ],
+    "saturation_q": [
+      87,
+      101
+    ],
+    "little_endian": [
+      29
+    ],
+    "prigroup": [
+      36,
+      134,
+      135
+    ],
+    "rbit": [
+      81
+    ],
+    "sleeponexit": [
+      42,
+      136
+    ],
+    "countflag": [
+      151
+    ],
+    "upper_halfword": [
+      81
+    ],
+    "events_local": [
+      103
+    ],
+    "exclusive_result": [
+      70
+    ],
+    "pipeline_refetch": [
+      100
+    ],
+    "debug_immediate": [
+      98
+    ],
+    "deep_mode": [
+      136
+    ],
+    "thread_entry": [
+      138
+    ],
+    "operand_complement": [
+      79
+    ],
+    "lockup_nmi": [
+      41
+    ],
+    "vector_thumb": [
+      35
+    ],
+    "dsb_completion": [
+      100
+    ],
+    "cbz_reach": [
+      94
+    ],
+    "stack_aliases": [
+      68
+    ],
+    "extract_name": [
+      48,
+      88,
+      89
+    ],
+    "byte_branch_offset": [
+      96
+    ],
+    "exti_sources": [
+      43
+    ],
+    "push_order": [
+      13
+    ],
+    "nop_time": [
+      102
+    ]
+  },
+  "page_only": {
+    "metrics": {
+      "first_evidence_ranks": [
+        2,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "hit_at_1": 15,
+      "hit_at_5": 24,
+      "mrr_at_5": 0.6875,
+      "questions": 28
+    },
+    "chunks": 515,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "content_sha256": "fa60cb5196d58b747ad5141880915e97e1fb7888cd5b579bef05af42ebcff621",
+    "rows": [
+      {
+        "id": "clz_zero",
+        "hits": [
+          {
+            "section": "PDF p. 77",
+            "physical_page": 77,
+            "start": 150051,
+            "end": 150747,
+            "sha256": "741b872fae227f6ed5f7fb74bdcc918c0c2fc8b96329812039e5e6c0a7880679",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 77",
+            "physical_page": 77,
+            "start": 150747,
+            "end": 150957,
+            "sha256": "d896fc4cf0d9489ecc62249893320fc1a49989f490a5574daccc6c6d36410cdc",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 142",
+            "physical_page": 142,
+            "start": 256833,
+            "end": 257466,
+            "sha256": "31cebb648674425cbcd1085c432dfdc8a989d60a01220d81a3739da660137c99",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 93",
+            "physical_page": 93,
+            "start": 175626,
+            "end": 176325,
+            "sha256": "e380141648bcdb5dab18b8092b6397557236721db4611e2c01606c1dcf77f830",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 19",
+            "physical_page": 19,
+            "start": 42147,
+            "end": 42845,
+            "sha256": "38080c0e1e124cc034d32a26dc960b71a1f370aaf95fd659deb25d0c21988a11",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "wfe_pending",
+        "hits": [
+          {
+            "section": "PDF p. 42",
+            "physical_page": 42,
+            "start": 88938,
+            "end": 89631,
+            "sha256": "04a59586309893218c5cac3157e907e3ceeb3acfe132e2d565b64bbe46446af1",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192118,
+            "end": 192816,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 91494,
+            "end": 92143,
+            "sha256": "15d3a2609c0a6c999c1fb027b337b99833e51f8079bf6804280c2365a24183c4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 90796,
+            "end": 91494,
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245972,
+            "end": 246623,
+            "sha256": "9bb3d486ffccf3fea85dfbdff6e06cfd74eed37ea4e111a4210d859f7eb50a16",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exception_alignment",
+        "hits": [
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 79663,
+            "end": 80327,
+            "sha256": "891b91bf0b69e88adc93cb357464ea55ca2249b4d174b1ef2bab17aca145847a",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 137",
+            "physical_page": 137,
+            "start": 247458,
+            "end": 248133,
+            "sha256": "3babbf828f80b4099f6f7856fd9cb0c653ad867ab7c03bff523d45eadbfe9571",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 55",
+            "physical_page": 55,
+            "start": 110540,
+            "end": 111240,
+            "sha256": "77eb78f6a78743d54c7cd6325ada9bb9fefe491f22bd66252aaebcb8e017e627",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 40",
+            "physical_page": 40,
+            "start": 84782,
+            "end": 85434,
+            "sha256": "856b2ee275c8fccb70171a74179169ae0965acd2c02e6e0f9808516aab1fa0c5",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 80327,
+            "end": 80986,
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "sdiv_round",
+        "hits": [
+          {
+            "section": "PDF p. 86",
+            "physical_page": 86,
+            "start": 164079,
+            "end": 164701,
+            "sha256": "4e7fe5af34fb70fd9953fc52c9b98a04436b8d558cfc6a19be8358f0b6090956",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 83",
+            "physical_page": 83,
+            "start": 160412,
+            "end": 160848,
+            "sha256": "4d7cfc504d594d8a120688c871cfbe30627a80cf05cb9b91996c090163f799bd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 8827,
+            "end": 9460,
+            "sha256": "bd6f89a73c3bdfb64ef0cd7e2db2edf28afa2873c1111e2639f27a2e01b28780",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 48",
+            "physical_page": 48,
+            "start": 99136,
+            "end": 99791,
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 47",
+            "physical_page": 47,
+            "start": 97521,
+            "end": 98194,
+            "sha256": "99cfaecefadc692e8f4a881b0c7157bcf9c3e641368b8ff004e11c29876bf02e",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "saturation_q",
+        "hits": [
+          {
+            "section": "PDF p. 87",
+            "physical_page": 87,
+            "start": 166369,
+            "end": 167010,
+            "sha256": "03fbf3437d47adc9c2407c251fd180ac649ee612bfec9d461cbf9d740f15da2f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 87",
+            "physical_page": 87,
+            "start": 167010,
+            "end": 167108,
+            "sha256": "71c24372753f90b1245f4e45a17ec7f4244d20df5959b19d41e8fb32ed1c8556",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 17",
+            "physical_page": 17,
+            "start": 40302,
+            "end": 40889,
+            "sha256": "45e0fd3bef8aafab92ddb6c9fba822061238e26d0479dcadc39500482fa407b1",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 88",
+            "physical_page": 88,
+            "start": 167108,
+            "end": 167807,
+            "sha256": "97b7c2a986043fef41839b28475d6d42197b4ea197df82236b422880290948d3",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 17",
+            "physical_page": 17,
+            "start": 39679,
+            "end": 40302,
+            "sha256": "5fdddc43ebb1bd27ca860d5fa9b583760895987cff47abee053510875fbc5e74",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "little_endian",
+        "hits": [
+          {
+            "section": "PDF p. 29",
+            "physical_page": 29,
+            "start": 61897,
+            "end": 62565,
+            "sha256": "f48976b9cd619c2eaa92e3bb3408a5f2ce7fb877368b954dce2530d1c39cff34",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 64",
+            "physical_page": 64,
+            "start": 127222,
+            "end": 127861,
+            "sha256": "0818f75a147688b0e188d428914c1b5b2fe87f60dffe7bfaa1bf7bc4347f631e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 63",
+            "physical_page": 63,
+            "start": 125197,
+            "end": 125851,
+            "sha256": "933705078a06238c432e2239a9a1b0620bd1f4073072ecd5cc36c1663653da64",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 134",
+            "physical_page": 134,
+            "start": 243133,
+            "end": 243830,
+            "sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 28",
+            "physical_page": 28,
+            "start": 58772,
+            "end": 59417,
+            "sha256": "90ae517490be8456e460de84c57f62bcd37ae5d8dc9d004c3ae84ebbfe2173e8",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "prigroup",
+        "hits": [
+          {
+            "section": "PDF p. 135",
+            "physical_page": 135,
+            "start": 244432,
+            "end": 245128,
+            "sha256": "59e8b478903bac3a0d742d061721941e32f830621318fb0cff76e516fc2fe2dd",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 134",
+            "physical_page": 134,
+            "start": 242662,
+            "end": 243133,
+            "sha256": "ff07881383fda081bbc0cd830a5df6acec3d77640e1c23d35e63c89a77bbd735",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 134",
+            "physical_page": 134,
+            "start": 243133,
+            "end": 243830,
+            "sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 21",
+            "physical_page": 21,
+            "start": 46257,
+            "end": 46637,
+            "sha256": "6d3515d16b3c1b2ca5c1cba0bb238e6984737a39c5350d813c813525c478ff38",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 36",
+            "physical_page": 36,
+            "start": 76267,
+            "end": 76963,
+            "sha256": "bc3489daa45c7a9dd2f56e9a3eaef3b6cf7ed9b10f585504d9d5d6e4d6a53730",
+            "matched_alternative": 0
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "rbit",
+        "hits": [
+          {
+            "section": "PDF p. 82",
+            "physical_page": 82,
+            "start": 157157,
+            "end": 157849,
+            "sha256": "dfc5c279536f82a6079a5f8e7020beb6516a91f7b5d45d39d176ca858c18fbc4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 81",
+            "physical_page": 81,
+            "start": 155689,
+            "end": 156381,
+            "sha256": "4de2228474362e0369daead5498934f868958b9a360632ea65a28ed43f1f23ca",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 72",
+            "physical_page": 72,
+            "start": 141149,
+            "end": 141799,
+            "sha256": "7228384087b782ae96ac4d5424d311883bdc5cacbba68edc9b57885102137c88",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 75",
+            "physical_page": 75,
+            "start": 146898,
+            "end": 147559,
+            "sha256": "d13ce14475ff84a72534c031cb836aafef3c1c62c334a242f37276320e730c80",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 52",
+            "physical_page": 52,
+            "start": 106268,
+            "end": 106962,
+            "sha256": "818a1722b8f6007393381dd2cbc765651b2012076322a5d0bfe760040bf87ad1",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "sleeponexit",
+        "hits": [
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 246623,
+            "end": 246875,
+            "sha256": "4c612581b7631c07c60e43726e23ec543643e156c1fd64e3d8a547b6bd7b1e33",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245972,
+            "end": 246623,
+            "sha256": "9bb3d486ffccf3fea85dfbdff6e06cfd74eed37ea4e111a4210d859f7eb50a16",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 42",
+            "physical_page": 42,
+            "start": 88252,
+            "end": 88938,
+            "sha256": "8d253478af728f41fcf8b3909eb45466f54cb4021ee90fa844e76cb35dc2575b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42",
+            "physical_page": 42,
+            "start": 89631,
+            "end": 90317,
+            "sha256": "592e0db9eb13d44a3a61974a6574eeb87d2dd8e576db624421ac7711944c9809",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245363,
+            "end": 245972,
+            "sha256": "81f2a70137eea93b0953e5900d7bfbee955a98e68e7d62d3e94de91ecd048fc5",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "countflag",
+        "hits": [
+          {
+            "section": "PDF p. 151",
+            "physical_page": 151,
+            "start": 272199,
+            "end": 272837,
+            "sha256": "24ed75f5d9689e7c3dff583e1577eb6cb868229d8755a0e7503f53e1582298c5",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 151",
+            "physical_page": 151,
+            "start": 271503,
+            "end": 272199,
+            "sha256": "0d7ab135d412bf2e695b4659fe6d841c25f55d5e1132dc054c4b3b52ec2159d9",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 152",
+            "physical_page": 152,
+            "start": 273472,
+            "end": 274139,
+            "sha256": "cfaae2902eb6c61bc688b76a30121374fb229ec7ec30c72fafd01cd909589347",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 153",
+            "physical_page": 153,
+            "start": 274557,
+            "end": 275248,
+            "sha256": "a2e63577950729dcb234bebf1734221a755374500b76f947b40ea92f49379f73",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 154",
+            "physical_page": 154,
+            "start": 276520,
+            "end": 277058,
+            "sha256": "06c0627eb3119a3afa63791e3301bbb7789aaa1834b5cc8681d27dc74227093d",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "upper_halfword",
+        "hits": [
+          {
+            "section": "PDF p. 80",
+            "physical_page": 80,
+            "start": 155109,
+            "end": 155689,
+            "sha256": "aa32e01d65ee35163b16676fb18557b3099b5de5c7f9f99e825d501c21b85f95",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 46",
+            "physical_page": 46,
+            "start": 95954,
+            "end": 96593,
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 16",
+            "physical_page": 16,
+            "start": 39616,
+            "end": 39679,
+            "sha256": "be78ca85aa727d58a7787409877cb5b685d059596c1e08c68fb3357fce66d7f4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 140",
+            "physical_page": 140,
+            "start": 252915,
+            "end": 253271,
+            "sha256": "5e9cac14c34c24d33e91359a78bd1b4d0ce2723735eac412987aa1f30fb3abbe",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 139",
+            "physical_page": 139,
+            "start": 250876,
+            "end": 251545,
+            "sha256": "148bb92be031cb4fffcea246e9e0da9412f037b3bbd2c1e0f44af2b3ad137859",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "events_local",
+        "hits": [
+          {
+            "section": "PDF p. 103",
+            "physical_page": 103,
+            "start": 190963,
+            "end": 191612,
+            "sha256": "6fe22aa240e00a85b3a54b6f424e6d67d5295f895ce4129a99971270132efa83",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 98",
+            "physical_page": 98,
+            "start": 184772,
+            "end": 185259,
+            "sha256": "26a3c60c493e43f811d1da01cf84778bb905337b924081aa652c838ae9c4cc5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192118,
+            "end": 192816,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245972,
+            "end": 246623,
+            "sha256": "9bb3d486ffccf3fea85dfbdff6e06cfd74eed37ea4e111a4210d859f7eb50a16",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 47",
+            "physical_page": 47,
+            "start": 97521,
+            "end": 98194,
+            "sha256": "99cfaecefadc692e8f4a881b0c7157bcf9c3e641368b8ff004e11c29876bf02e",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exclusive_result",
+        "hits": [
+          {
+            "section": "PDF p. 70",
+            "physical_page": 70,
+            "start": 138463,
+            "end": 139104,
+            "sha256": "57c2f3f9be90ecde42afd8501ed9715b98bb0d19c88c34c0e3b53932d291c790",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 71",
+            "physical_page": 71,
+            "start": 139869,
+            "end": 140457,
+            "sha256": "85b1881384fbfcaff1a3876eb2edc6ecd07a9f88bf8e7c9178ba4861ea281b51",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 31",
+            "physical_page": 31,
+            "start": 65032,
+            "end": 65670,
+            "sha256": "115cb65d99e105cbfd8b376776bc9672f19267ff04184a9cfc5893bf3f3f5404",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 31",
+            "physical_page": 31,
+            "start": 65670,
+            "end": 66355,
+            "sha256": "d07afd249e28414a2c3ed0d4aa56721114d45f13d8060e4bfda128f1231906f6",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 70",
+            "physical_page": 70,
+            "start": 137100,
+            "end": 137774,
+            "sha256": "655cb7c6930a8d84c83308e40f030cd081adbae42d3b599202d9d90feaa3cefe",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "pipeline_refetch",
+        "hits": [
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 58146,
+            "end": 58772,
+            "sha256": "86189da91dcca9857670c8c23dcad12ba728e1e90aaac39143b1ff42a5f9daf3",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 100",
+            "physical_page": 100,
+            "start": 187534,
+            "end": 188076,
+            "sha256": "309e467324f54c29f24f08255ce40963fbddfbc06fbd27583b78cceae372939d",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 22",
+            "physical_page": 22,
+            "start": 47292,
+            "end": 47931,
+            "sha256": "f588587c098afd024a0de8ed6eb867ac86f9ef7fdc952b347f0b453c9dd1a946",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 56202,
+            "end": 56839,
+            "sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 100",
+            "physical_page": 100,
+            "start": 186872,
+            "end": 187534,
+            "sha256": "88af6d5c68749cbcfff9eacf25f1f4720fd568db80444783fcd07228ebde704d",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "debug_immediate",
+        "hits": [
+          {
+            "section": "PDF p. 98",
+            "physical_page": 98,
+            "start": 184093,
+            "end": 184772,
+            "sha256": "2f3777b204618d7c968f03c92ba9602c2e555592329764917b3fd5647dcde355",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 98",
+            "physical_page": 98,
+            "start": 184772,
+            "end": 185259,
+            "sha256": "26a3c60c493e43f811d1da01cf84778bb905337b924081aa652c838ae9c4cc5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 97",
+            "physical_page": 97,
+            "start": 183570,
+            "end": 184093,
+            "sha256": "94245aa814de0255a04e6094f2c346b23c8172a9a93f261264742d913bfc5f32",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 128",
+            "physical_page": 128,
+            "start": 233664,
+            "end": 234333,
+            "sha256": "147fa4623baa445c9ced834859af623df4ad48879ed596e698a95f1aeb6d9129",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 107",
+            "physical_page": 107,
+            "start": 198578,
+            "end": 198611,
+            "sha256": "6b3c845a8f2b29da00c8c668d0549affc136b483ebdcf2b81652ea973b5fa7c5",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "deep_mode",
+        "hits": [
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245972,
+            "end": 246623,
+            "sha256": "9bb3d486ffccf3fea85dfbdff6e06cfd74eed37ea4e111a4210d859f7eb50a16",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 41",
+            "physical_page": 41,
+            "start": 87320,
+            "end": 87979,
+            "sha256": "660420815c39d5e989aa38f4754de20c81a554ee16e4f7bc0f1beb797df0b9db",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 41",
+            "physical_page": 41,
+            "start": 86648,
+            "end": 87320,
+            "sha256": "2ac7f6f7ab70bcfca1d6db052a0b4a373da3458b0ba58c96b9387620221aee3e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 246623,
+            "end": 246875,
+            "sha256": "4c612581b7631c07c60e43726e23ec543643e156c1fd64e3d8a547b6bd7b1e33",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42",
+            "physical_page": 42,
+            "start": 88252,
+            "end": 88938,
+            "sha256": "8d253478af728f41fcf8b3909eb45466f54cb4021ee90fa844e76cb35dc2575b",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "thread_entry",
+        "hits": [
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 246623,
+            "end": 246875,
+            "sha256": "4c612581b7631c07c60e43726e23ec543643e156c1fd64e3d8a547b6bd7b1e33",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 138",
+            "physical_page": 138,
+            "start": 249920,
+            "end": 250518,
+            "sha256": "2963fa09d7f0cd41d1bbdd9d5d9b289b7c8893c2953527f944e40284b86fa41b",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 37",
+            "physical_page": 37,
+            "start": 76963,
+            "end": 77570,
+            "sha256": "dfa3b3c05c6a697feaff8e809bf67aa67dcfa3848fe5d8eb9b515d4eac69f3c1",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 22",
+            "physical_page": 22,
+            "start": 46637,
+            "end": 47292,
+            "sha256": "16785dde60c7f718523792fa2e25eee15a0e0fc083f3fdc2a6b879154648202e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 39",
+            "physical_page": 39,
+            "start": 82917,
+            "end": 83469,
+            "sha256": "d6e09dc82301716e0732e996606cb9158d90c037e0f64fdd33785ef4987b6783",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "operand_complement",
+        "hits": [
+          {
+            "section": "PDF p. 46",
+            "physical_page": 46,
+            "start": 95954,
+            "end": 96593,
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 79",
+            "physical_page": 79,
+            "start": 152093,
+            "end": 152790,
+            "sha256": "fa8518a5ca378466f687653eabb9eac3dbc68f3bc299ce5a50e077f5f674d582",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 72",
+            "physical_page": 72,
+            "start": 141149,
+            "end": 141799,
+            "sha256": "7228384087b782ae96ac4d5424d311883bdc5cacbba68edc9b57885102137c88",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 128",
+            "physical_page": 128,
+            "start": 233664,
+            "end": 234333,
+            "sha256": "147fa4623baa445c9ced834859af623df4ad48879ed596e698a95f1aeb6d9129",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 107",
+            "physical_page": 107,
+            "start": 198578,
+            "end": 198611,
+            "sha256": "6b3c845a8f2b29da00c8c668d0549affc136b483ebdcf2b81652ea973b5fa7c5",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "lockup_nmi",
+        "hits": [
+          {
+            "section": "PDF p. 41",
+            "physical_page": 41,
+            "start": 86648,
+            "end": 87320,
+            "sha256": "2ac7f6f7ab70bcfca1d6db052a0b4a373da3458b0ba58c96b9387620221aee3e",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 41",
+            "physical_page": 41,
+            "start": 86133,
+            "end": 86648,
+            "sha256": "84f65ad476d7cdb41937657338194ad8789e6b71b892928d824329220b3450cc",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 132",
+            "physical_page": 132,
+            "start": 238881,
+            "end": 239571,
+            "sha256": "d8abc1c79609afb7f9a27c1b9d2b0eb71f815ecacd2c9c521620b2b085fc75aa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 35",
+            "physical_page": 35,
+            "start": 73826,
+            "end": 74526,
+            "sha256": "3d56fb9de3175f4edba86f7431c4e8dbc07a76e46ce8ac3c73bb409c73d6491f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 107",
+            "physical_page": 107,
+            "start": 198578,
+            "end": 198611,
+            "sha256": "6b3c845a8f2b29da00c8c668d0549affc136b483ebdcf2b81652ea973b5fa7c5",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "vector_thumb",
+        "hits": [
+          {
+            "section": "PDF p. 35",
+            "physical_page": 35,
+            "start": 73182,
+            "end": 73826,
+            "sha256": "f3e299125bf239607bf7d763a36a73a8c6b2aed2d01573ca19fca4aecf134b3b",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 146",
+            "physical_page": 146,
+            "start": 265129,
+            "end": 265648,
+            "sha256": "098087d64aa79520d0e5a772b64c9153c3d86b32fecc14d60833f977dd60bc8e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 80327,
+            "end": 80986,
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 119",
+            "physical_page": 119,
+            "start": 218969,
+            "end": 219633,
+            "sha256": "238db0ad1471d3b0618387dcc9b7bdca9bb3b188ee82b1c21efeb3f63bb863fa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42",
+            "physical_page": 42,
+            "start": 90317,
+            "end": 90796,
+            "sha256": "5041c79264fc6ae20f3a31378534fbc6b1cd0e564514bd18cb15eb88b5fae123",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "dsb_completion",
+        "hits": [
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 56839,
+            "end": 57471,
+            "sha256": "37a187082b4337080beca74e265066ffda519721ca6c4ddd1cfabc1d21569437",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 58146,
+            "end": 58772,
+            "sha256": "86189da91dcca9857670c8c23dcad12ba728e1e90aaac39143b1ff42a5f9daf3",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 109",
+            "physical_page": 109,
+            "start": 201383,
+            "end": 202059,
+            "sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 100",
+            "physical_page": 100,
+            "start": 186872,
+            "end": 187534,
+            "sha256": "88af6d5c68749cbcfff9eacf25f1f4720fd568db80444783fcd07228ebde704d",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 10786,
+            "end": 11486,
+            "sha256": "9b5da55a09828c4e4d03e11bfbd063e2aae45d9f9ed4c29118e2450f1bfbcc63",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "cbz_reach",
+        "hits": [
+          {
+            "section": "PDF p. 94",
+            "physical_page": 94,
+            "start": 176325,
+            "end": 176979,
+            "sha256": "4a32919ff3f4ff226e6cfa51f3dea1006afb5b905976fe700e02aef259bbf0c2",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 93",
+            "physical_page": 93,
+            "start": 175626,
+            "end": 176325,
+            "sha256": "e380141648bcdb5dab18b8092b6397557236721db4611e2c01606c1dcf77f830",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 56",
+            "physical_page": 56,
+            "start": 114365,
+            "end": 114808,
+            "sha256": "54a2f2a82bd8e35979d80dcbeb0fcfb946516d5c7e572df8e83fe29307b249cc",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 95",
+            "physical_page": 95,
+            "start": 178645,
+            "end": 179340,
+            "sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 95",
+            "physical_page": 95,
+            "start": 179340,
+            "end": 179783,
+            "sha256": "370ff148c5bc2398db02226634ffe8a704da39c6f519375effdd5d05d67e209d",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "stack_aliases",
+        "hits": [
+          {
+            "section": "PDF p. 68",
+            "physical_page": 68,
+            "start": 135618,
+            "end": 135972,
+            "sha256": "1b72a92a0e2783e948504fa5010107de4d6578b8c0c3e284172edeef7832e0cf",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 68",
+            "physical_page": 68,
+            "start": 134335,
+            "end": 134952,
+            "sha256": "3019121c258ddca8ba0ee819c34ce4a165a2350b22c40e33bfc0d0953dc9834f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 69",
+            "physical_page": 69,
+            "start": 135972,
+            "end": 136659,
+            "sha256": "e52900ed9e3cee17ca91eabdd9deb3252bfd2121f79a5e0966abe0bee546e448",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 68",
+            "physical_page": 68,
+            "start": 134952,
+            "end": 135618,
+            "sha256": "63367f3eb6f674dbd03b5df51f30df751162a0d71805cce09542333d4459e670",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 59",
+            "physical_page": 59,
+            "start": 119779,
+            "end": 120409,
+            "sha256": "ef270f9cf2e4539d1579219e11ee2221f17daadd3e088a574971a855825ac78f",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "extract_name",
+        "hits": [
+          {
+            "section": "PDF p. 88",
+            "physical_page": 88,
+            "start": 167818,
+            "end": 168290,
+            "sha256": "2fcd24a064b301195bd3dc7960d0e2d62cbbf348c0871c810b2282f774b3936a",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 89",
+            "physical_page": 89,
+            "start": 168970,
+            "end": 169646,
+            "sha256": "59f6ed0187a2d3933afce7ae5590b91e75fdb73cee5121aea44e53f23cc61ff2",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 9460,
+            "end": 10115,
+            "sha256": "d681d786d1434ca13b075189775a92979f36c854a9b83d3034ecf97a453f2835",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 90",
+            "physical_page": 90,
+            "start": 170327,
+            "end": 170992,
+            "sha256": "65e2ab68bcb99de89e7e4a41388e9ef024741ffca47462ba19c55510177b92cd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 90",
+            "physical_page": 90,
+            "start": 169646,
+            "end": 170327,
+            "sha256": "df3665d37d68b5a72c230dc87aa08b74143ccc8fabb0221dce6b322b6d343b37",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "byte_branch_offset",
+        "hits": [
+          {
+            "section": "PDF p. 96",
+            "physical_page": 96,
+            "start": 181836,
+            "end": 182379,
+            "sha256": "b7b84d455f1d62ff39e0cfbba5e204e3388c3deca085ef8027cc2c60fb207347",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 91",
+            "physical_page": 91,
+            "start": 172404,
+            "end": 172918,
+            "sha256": "23c79e3addc19ff8a40c67a821e5632b308d0d8307033428a894d994e81dd754",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 48",
+            "physical_page": 48,
+            "start": 99136,
+            "end": 99791,
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 10115,
+            "end": 10786,
+            "sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 96",
+            "physical_page": 96,
+            "start": 181167,
+            "end": 181836,
+            "sha256": "9fd543c292ad0819ada77d448566535038c67d7bbef2c92487ffbdde422a142d",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exti_sources",
+        "hits": [
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 91494,
+            "end": 92143,
+            "sha256": "15d3a2609c0a6c999c1fb027b337b99833e51f8079bf6804280c2365a24183c4",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 90796,
+            "end": 91494,
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 12",
+            "physical_page": 12,
+            "start": 31858,
+            "end": 32538,
+            "sha256": "86041c439fa0736fc62d9bffc8d30a84b0ef1c34e4e4d63be2032f1edabf3595",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136",
+            "physical_page": 136,
+            "start": 245972,
+            "end": 246623,
+            "sha256": "9bb3d486ffccf3fea85dfbdff6e06cfd74eed37ea4e111a4210d859f7eb50a16",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 118",
+            "physical_page": 118,
+            "start": 217113,
+            "end": 217810,
+            "sha256": "4d760a0581320328fbceec5479a03e3743a5bb5809066f0a9522286a961109f1",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "push_order",
+        "hits": [
+          {
+            "section": "PDF p. 107",
+            "physical_page": 107,
+            "start": 198578,
+            "end": 198611,
+            "sha256": "6b3c845a8f2b29da00c8c668d0549affc136b483ebdcf2b81652ea973b5fa7c5",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 34",
+            "physical_page": 34,
+            "start": 71980,
+            "end": 72031,
+            "sha256": "defc16f018876ab342bce7000a3bc9bd0bf41ca58b2b3163ffd90c1d73df2fae",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 114",
+            "physical_page": 114,
+            "start": 212476,
+            "end": 212491,
+            "sha256": "9fe1b5e8d158cfd0b1e460d50eeaddb61375dc7a02e2a227f8c247f3b458eb67",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 30",
+            "physical_page": 30,
+            "start": 64973,
+            "end": 65032,
+            "sha256": "99edc2c6fea9cc49e8bf6e1203892887f274377e53623397ccb56aeb36876a7e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 139",
+            "physical_page": 139,
+            "start": 251545,
+            "end": 251586,
+            "sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "nop_time",
+        "hits": [
+          {
+            "section": "PDF p. 102",
+            "physical_page": 102,
+            "start": 190503,
+            "end": 190963,
+            "sha256": "e1632292d21ff9c8358041aa01a8dbdb5fd57cca87294075e6e53b06ff49211f",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 102",
+            "physical_page": 102,
+            "start": 189857,
+            "end": 190503,
+            "sha256": "4274d4dcf250843384c100c03cdc1ebc77f8db9da51bf738ed99b1a3c8d3fe55",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 64",
+            "physical_page": 64,
+            "start": 128550,
+            "end": 128854,
+            "sha256": "125c326b230b78aeb8f2dcc2c589ff6810e03b54005724bb5a76aa437bf923fa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 14",
+            "physical_page": 14,
+            "start": 34885,
+            "end": 35554,
+            "sha256": "a1f682560bc81c1828decfa1992ff3ba8494ea0f81106215215de2eaabfc40b0",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192118,
+            "end": 192816,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      }
+    ]
+  },
+  "page_bookmarks": {
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        5,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "hit_at_1": 19,
+      "hit_at_5": 24,
+      "mrr_at_5": 0.7363095238095239,
+      "questions": 28
+    },
+    "chunks": 621,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "content_sha256": "ce7876bbdaf2df86f03761349ed7ef79c62ee474dd15b1ae16fc7270f102d6d8",
+    "rows": [
+      {
+        "id": "clz_zero",
+        "hits": [
+          {
+            "section": "PDF p. 77 / 3.5.4 CLZ",
+            "physical_page": 77,
+            "start": 150709,
+            "end": 151229,
+            "sha256": "849b8f8317094c3706467be9175c4167df55b1a4018060a83dc5cbb21f9d4264",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 142 / Figure 20. CFSR subregisters",
+            "physical_page": 142,
+            "start": 257316,
+            "end": 257949,
+            "sha256": "31cebb648674425cbcd1085c432dfdc8a989d60a01220d81a3739da660137c99",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+            "physical_page": 93,
+            "start": 176128,
+            "end": 176659,
+            "sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 19",
+            "physical_page": 19,
+            "start": 42187,
+            "end": 42885,
+            "sha256": "38080c0e1e124cc034d32a26dc960b71a1f370aaf95fd659deb25d0c21988a11",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 127",
+            "physical_page": 127,
+            "start": 231004,
+            "end": 231660,
+            "sha256": "ae297abe26a5a64dda36217547ad4a4b31fb65bf8881749f855f8132112796aa",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "wfe_pending",
+        "hits": [
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192493,
+            "end": 193191,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "physical_page": 42,
+            "start": 89248,
+            "end": 89879,
+            "sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 90959,
+            "end": 91657,
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 43 / 2.5.3 The external event input",
+            "physical_page": 43,
+            "start": 91689,
+            "end": 92268,
+            "sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 193191,
+            "end": 193228,
+            "sha256": "0fce6c4adf1fe123ae31d2dc48a88a2d074c7ca46756da8e11bff29d56be02d3",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exception_alignment",
+        "hits": [
+          {
+            "section": "PDF p. 137",
+            "physical_page": 137,
+            "start": 247930,
+            "end": 248605,
+            "sha256": "3babbf828f80b4099f6f7856fd9cb0c653ad867ab7c03bff523d45eadbfe9571",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 79799,
+            "end": 80463,
+            "sha256": "891b91bf0b69e88adc93cb357464ea55ca2249b4d174b1ef2bab17aca145847a",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 80463,
+            "end": 81122,
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 40 / 2.4.2 Fault escalation and hard faults",
+            "physical_page": 40,
+            "start": 85055,
+            "end": 85444,
+            "sha256": "3a3e8b36357c9daf636f9e295ae04b2dcd077b8eb70c533b34f29af6e3ede1cf",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 55 / 3.3.5 Address alignment",
+            "physical_page": 55,
+            "start": 111845,
+            "end": 112303,
+            "sha256": "465f8f0f04eaa5025dfd77a5299ade97e07a7b480eaea1c3c3a54d8ecff4cbba",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "sdiv_round",
+        "hits": [
+          {
+            "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+            "physical_page": 86,
+            "start": 164451,
+            "end": 165131,
+            "sha256": "8b89a6ed5775998091c34e2c5dea2684c07d7ec5c1d703af25e2eeb81aff97dd",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+            "physical_page": 86,
+            "start": 165131,
+            "end": 165314,
+            "sha256": "0ed8bd39acce701890d5110357059088062689e5fed9f67f628aa127156330f6",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 8827,
+            "end": 9460,
+            "sha256": "bd6f89a73c3bdfb64ef0cd7e2db2edf28afa2873c1111e2639f27a2e01b28780",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 83 / Table 28. Multiply and divide instructions",
+            "physical_page": 83,
+            "start": 160386,
+            "end": 161054,
+            "sha256": "306e1ea24d72121cca1cda591cb7ec020f59e41fcf497673310d36904c3eb0e0",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 48",
+            "physical_page": 48,
+            "start": 99310,
+            "end": 99965,
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "saturation_q",
+        "hits": [
+          {
+            "section": "PDF p. 87 / 3.7.1 SSAT and USAT",
+            "physical_page": 87,
+            "start": 166836,
+            "end": 167415,
+            "sha256": "88530a50189d7f6b588596489d2302f27705bf519d888ce6d146ddaf806a2e32",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 17 / Table 4. APSR bit definitions",
+            "physical_page": 17,
+            "start": 40671,
+            "end": 40927,
+            "sha256": "09edcd274e3cb5b9988ea64d53b28d2b7dfe0757341357c6da809b4e1e62bd5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 88",
+            "physical_page": 88,
+            "start": 167415,
+            "end": 167991,
+            "sha256": "2a5ce956261b2fac20f518d38c540c0d175f129fd83f5f6fd787086ba3a1af32",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 17 / Table 4. APSR bit definitions",
+            "physical_page": 17,
+            "start": 40026,
+            "end": 40671,
+            "sha256": "fe469e6a11a0b0ee1870417f3131b41501c852fb1d14fa8065048ee97713c947",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 101",
+            "physical_page": 101,
+            "start": 188436,
+            "end": 189086,
+            "sha256": "05d50612081696fd0062f5fefbf2d2fd80165df53b26e545dc4e41190ee54712",
+            "matched_alternative": 0
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "little_endian",
+        "hits": [
+          {
+            "section": "PDF p. 29 / 2.2.6 Memory endianness",
+            "physical_page": 29,
+            "start": 62324,
+            "end": 63004,
+            "sha256": "cbc1eef574d210d54d1e31daaf096062d3fe74a3fca3dab86a9c884007bd9945",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 30 / Figure 11. Little-endian example",
+            "physical_page": 30,
+            "start": 63260,
+            "end": 63296,
+            "sha256": "875edc28417f3bd56346055cf8486824b494551276ccf71b612e73893a1a5bae",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 64",
+            "physical_page": 64,
+            "start": 127463,
+            "end": 128102,
+            "sha256": "0818f75a147688b0e188d428914c1b5b2fe87f60dffe7bfaa1bf7bc4347f631e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 63",
+            "physical_page": 63,
+            "start": 126089,
+            "end": 126230,
+            "sha256": "ee7a31a591262b978f70cb0b4932e2224708d8653c0004e0450ea81de1eab962",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 63",
+            "physical_page": 63,
+            "start": 125435,
+            "end": 126089,
+            "sha256": "933705078a06238c432e2239a9a1b0620bd1f4073072ecd5cc36c1663653da64",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "prigroup",
+        "hits": [
+          {
+            "section": "PDF p. 135",
+            "physical_page": 135,
+            "start": 244899,
+            "end": 245365,
+            "sha256": "e9a1ad299e87022bc1273fbbac017c0a92144f11aa16580366e1508bc64da0df",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 134",
+            "physical_page": 134,
+            "start": 243600,
+            "end": 244297,
+            "sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 134",
+            "physical_page": 134,
+            "start": 243129,
+            "end": 243600,
+            "sha256": "ff07881383fda081bbc0cd830a5df6acec3d77640e1c23d35e63c89a77bbd735",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 135 / Table 45. Priority grouping",
+            "physical_page": 135,
+            "start": 245365,
+            "end": 245832,
+            "sha256": "2982f451830b77017499dbd1c2513e30b31acaafd01df451bcbb0e350b512811",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 36 / 2.3.6 Interrupt priority grouping",
+            "physical_page": 36,
+            "start": 76089,
+            "end": 76740,
+            "sha256": "0960537ae1b1a1f2b4f23238377d8fdf58d1b22801eb66b83924776df349415c",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "rbit",
+        "hits": [
+          {
+            "section": "PDF p. 81 / 3.5.8 REV, REV16, REVSH, and RBIT",
+            "physical_page": 81,
+            "start": 156256,
+            "end": 156921,
+            "sha256": "e1836bde2d930efca918d5815be2a8b792c55c6e96610e3e71961d8fd969279a",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 72 / Table 27. Data processing instructions",
+            "physical_page": 72,
+            "start": 141593,
+            "end": 142285,
+            "sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 82",
+            "physical_page": 82,
+            "start": 157441,
+            "end": 157681,
+            "sha256": "4ae6da8444c095acf0041d7fffc5b2ee7e257edcbc3a92c96c8b19e4f4e4a597",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 75",
+            "physical_page": 75,
+            "start": 147164,
+            "end": 147825,
+            "sha256": "d13ce14475ff84a72534c031cb836aafef3c1c62c334a242f37276320e730c80",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 44 / 3.1 Instruction set summary",
+            "physical_page": 44,
+            "start": 92634,
+            "end": 93171,
+            "sha256": "d08b7da09fff8371ce47a10ff6c457b77deb6c1c3cdbf6be395962d8a9f35ad6",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "sleeponexit",
+        "hits": [
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 246547,
+            "end": 247233,
+            "sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 247233,
+            "end": 247347,
+            "sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "physical_page": 42,
+            "start": 88591,
+            "end": 89248,
+            "sha256": "ec7e2d7878198569ee69cc9e27b625b05c798042e3d9761b1bad8888428b4a03",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "physical_page": 42,
+            "start": 89879,
+            "end": 90312,
+            "sha256": "7b7fe99d80d0ed7470dd2ece1f2b194797f7ef425bb4e0d517969ddfbc4d5092",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 245894,
+            "end": 246547,
+            "sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "countflag",
+        "hits": [
+          {
+            "section": "PDF p. 151",
+            "physical_page": 151,
+            "start": 272696,
+            "end": 273334,
+            "sha256": "24ed75f5d9689e7c3dff583e1577eb6cb868229d8755a0e7503f53e1582298c5",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 152",
+            "physical_page": 152,
+            "start": 273969,
+            "end": 274636,
+            "sha256": "cfaae2902eb6c61bc688b76a30121374fb229ec7ec30c72fafd01cd909589347",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 153 / 4.5.3 SysTick current value register (STK_VAL)",
+            "physical_page": 153,
+            "start": 275057,
+            "end": 275748,
+            "sha256": "a2e63577950729dcb234bebf1734221a755374500b76f947b40ea92f49379f73",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 151",
+            "physical_page": 151,
+            "start": 272000,
+            "end": 272696,
+            "sha256": "0d7ab135d412bf2e695b4659fe6d841c25f55d5e1132dc054c4b3b52ec2159d9",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 154 / Table 49. SysTick register map and reset values",
+            "physical_page": 154,
+            "start": 277078,
+            "end": 277566,
+            "sha256": "a268e3296bddee56312d93f4e8a243d1bcf6673b429fc0bdfcbd5b31d080fa09",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "upper_halfword",
+        "hits": [
+          {
+            "section": "PDF p. 80 / 3.5.7 MOVT",
+            "physical_page": 80,
+            "start": 155527,
+            "end": 155970,
+            "sha256": "05ecb617f75b49f1329340a03ac15103d1f87fcb5b0e104bc9178f9cf246a16a",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 46",
+            "physical_page": 46,
+            "start": 96128,
+            "end": 96767,
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 139",
+            "physical_page": 139,
+            "start": 251350,
+            "end": 252019,
+            "sha256": "148bb92be031cb4fffcea246e9e0da9412f037b3bbd2c1e0f44af2b3ad137859",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 121",
+            "physical_page": 121,
+            "start": 222367,
+            "end": 223055,
+            "sha256": "ec867ad7b54b1b1785a901c318c8f5fca0d33f477ca278c798df3b7d5d3a14dd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 33 / Table 16. Properties of the different exception types",
+            "physical_page": 33,
+            "start": 70828,
+            "end": 71429,
+            "sha256": "733f128520499fd47016953d85431a5e919375f2de541f968d586ba9427eda3a",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "events_local",
+        "hits": [
+          {
+            "section": "PDF p. 103",
+            "physical_page": 103,
+            "start": 191332,
+            "end": 191706,
+            "sha256": "eb4d4752e789fcf91612474075a3b96f77711c0ae09f56501b684ff156142f49",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 102 / 3.9.9 SEV",
+            "physical_page": 102,
+            "start": 191205,
+            "end": 191332,
+            "sha256": "cd61c1ba5770b17575b454e0e1cbc0a45d9b41c386f1d4569f5d899ea8b2251a",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 98 / 3.9.2 CPS",
+            "physical_page": 98,
+            "start": 185324,
+            "end": 185607,
+            "sha256": "99c92ae1a78f31fa2ceda02c52884542df42a4c2c73ce0d87ce9c5e825724aac",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192493,
+            "end": 193191,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 90959,
+            "end": 91657,
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exclusive_result",
+        "hits": [
+          {
+            "section": "PDF p. 71 / 3.4.9 CLREX",
+            "physical_page": 71,
+            "start": 140078,
+            "end": 140718,
+            "sha256": "870f2de278df515f395217a2661c41962a6a087a01e0296e03cee381945d7d16",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+            "physical_page": 70,
+            "start": 138822,
+            "end": 139431,
+            "sha256": "122e59f02799178895d3cbd05e27214507d2209e3f574c6580b97c670e8b048b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 31",
+            "physical_page": 31,
+            "start": 65137,
+            "end": 65775,
+            "sha256": "115cb65d99e105cbfd8b376776bc9672f19267ff04184a9cfc5893bf3f3f5404",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+            "physical_page": 70,
+            "start": 138127,
+            "end": 138822,
+            "sha256": "6407ffffb5f4bbc49b91ac1c630c8dc379c81859abc71f5903728993b927038e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 31",
+            "physical_page": 31,
+            "start": 65775,
+            "end": 66460,
+            "sha256": "d07afd249e28414a2c3ed0d4aa56721114d45f13d8060e4bfda128f1231906f6",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": false
+      },
+      {
+        "id": "pipeline_refetch",
+        "hits": [
+          {
+            "section": "PDF p. 100 / 3.9.5 ISB",
+            "physical_page": 100,
+            "start": 187817,
+            "end": 188322,
+            "sha256": "a69ac57e417cd8994df745097dfa4f9ed205620d867cf26b88f100a917aa4c38",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 22",
+            "physical_page": 22,
+            "start": 47352,
+            "end": 47565,
+            "sha256": "4476f63f991d09dd346a256aad957b266eb845c4033df1f0ed6494e26014c8da",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27 / 2.2.5 Bit-banding",
+            "physical_page": 27,
+            "start": 58512,
+            "end": 58862,
+            "sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 56289,
+            "end": 56926,
+            "sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 109",
+            "physical_page": 109,
+            "start": 201789,
+            "end": 202465,
+            "sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "debug_immediate",
+        "hits": [
+          {
+            "section": "PDF p. 98 / 3.9.1 BKPT",
+            "physical_page": 98,
+            "start": 184509,
+            "end": 185170,
+            "sha256": "afce0c987ef65d0a714526d1d4d696648fc80d9a7502627020b38f248ac31aac",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 98 / 3.9.1 BKPT",
+            "physical_page": 98,
+            "start": 185170,
+            "end": 185324,
+            "sha256": "736411cd4090832270d74dfa39557a1496dfb2a7bfab0518bfd5cdad551a7cdb",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 10115,
+            "end": 10786,
+            "sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 140 / 4.4.9 System handler control and state register (SCB_SHCSR)",
+            "physical_page": 140,
+            "start": 253572,
+            "end": 253748,
+            "sha256": "57460618eb20d65a492a2dfec633bd796423786a5f6a77f8393a90d93428542b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 97 / Table 32. Miscellaneous instructions",
+            "physical_page": 97,
+            "start": 183910,
+            "end": 184435,
+            "sha256": "aaf381a075e7b83ecac8eae450b3aeac5c404765489f5a9031b8ac1d71eb14af",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "deep_mode",
+        "hits": [
+          {
+            "section": "PDF p. 41 / 2.5 Power management",
+            "physical_page": 41,
+            "start": 87193,
+            "end": 87846,
+            "sha256": "393eeb2562b846ee4315dc02f867d6ae637b07726f1b165eaebb7741a96efac8",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 246547,
+            "end": 247233,
+            "sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 247233,
+            "end": 247347,
+            "sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 11 / Figure 1. STM32 Cortex-M3 implementation",
+            "physical_page": 11,
+            "start": 29857,
+            "end": 30018,
+            "sha256": "5a801abdc1e1dec4106aee207cdf6fd3f5f9a64a204f3f2a3dc19013b65031be",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "physical_page": 42,
+            "start": 89248,
+            "end": 89879,
+            "sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "thread_entry",
+        "hits": [
+          {
+            "section": "PDF p. 138",
+            "physical_page": 138,
+            "start": 250392,
+            "end": 250636,
+            "sha256": "0e9b24b3119a7d2e0510bd035aab15aa34b74d700b85842c666d82b1cab571c4",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 39 / Table 17. Exception return behavior",
+            "physical_page": 39,
+            "start": 83173,
+            "end": 83613,
+            "sha256": "29019ace5ba31761e885ed3209a7db1cef9461fff843a3dda5528a75a0acab30",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 37 / 2.3.7 Exception entry and return",
+            "physical_page": 37,
+            "start": 77169,
+            "end": 77849,
+            "sha256": "81713bf2c79f335eb39e162a8744b306a0c01770f183ba1beaa2718b551e4cb4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 13 / 2.1 Programmers model",
+            "physical_page": 13,
+            "start": 33352,
+            "end": 33799,
+            "sha256": "e92166bb1a2c626be31a236c04ad08e552d223f7ea021648163973ff2b4ac6ec",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 22",
+            "physical_page": 22,
+            "start": 46697,
+            "end": 47352,
+            "sha256": "16785dde60c7f718523792fa2e25eee15a0e0fc083f3fdc2a6b879154648202e",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "operand_complement",
+        "hits": [
+          {
+            "section": "PDF p. 46",
+            "physical_page": 46,
+            "start": 96128,
+            "end": 96767,
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 72 / Table 27. Data processing instructions",
+            "physical_page": 72,
+            "start": 141593,
+            "end": 142285,
+            "sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 128 / 4.3.11 NVIC register map",
+            "physical_page": 128,
+            "start": 233924,
+            "end": 233969,
+            "sha256": "326d2501a3a9773c835b6dd38a46aee4f764d4846f553f43f14fcee1dbf38b55",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 128 / Table 44. NVIC register map and reset values",
+            "physical_page": 128,
+            "start": 233969,
+            "end": 234617,
+            "sha256": "667c7b396b8fabdf744e54702cc05c177438a1bcc5f60e23c64a38c6a993f8b9",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 79 / 3.5.6 MOV and MVN",
+            "physical_page": 79,
+            "start": 152447,
+            "end": 153068,
+            "sha256": "4ed39328887f44c51fc312bb38c0342381d0e19c3d697f8737e6a6d9d2a7e1b4",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "lockup_nmi",
+        "hits": [
+          {
+            "section": "PDF p. 41 / 2.4.4 Lockup",
+            "physical_page": 41,
+            "start": 86797,
+            "end": 87193,
+            "sha256": "0f6a7fd43e597574e3c41ae93f0e74f4e920d6cbd7511c93c4dc921ed9e69df2",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 41",
+            "physical_page": 41,
+            "start": 86282,
+            "end": 86797,
+            "sha256": "84f65ad476d7cdb41937657338194ad8789e6b71b892928d824329220b3450cc",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 132",
+            "physical_page": 132,
+            "start": 239348,
+            "end": 240038,
+            "sha256": "d8abc1c79609afb7f9a27c1b9d2b0eb71f815ecacd2c9c521620b2b085fc75aa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 35 / 2.3.5 Exception priorities",
+            "physical_page": 35,
+            "start": 74047,
+            "end": 74716,
+            "sha256": "041b331b52c2404a43c2f1e2eec07cc413e681b95b3d583e414ac515ddb8d63b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 21",
+            "physical_page": 21,
+            "start": 45147,
+            "end": 45675,
+            "sha256": "b5dc45284258894e4921e06e18564570fa4f327ba48c9df9c122006547e9fcbd",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "vector_thumb",
+        "hits": [
+          {
+            "section": "PDF p. 146",
+            "physical_page": 146,
+            "start": 265615,
+            "end": 266134,
+            "sha256": "098087d64aa79520d0e5a772b64c9153c3d86b32fecc14d60833f977dd60bc8e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 38",
+            "physical_page": 38,
+            "start": 80463,
+            "end": 81122,
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 119",
+            "physical_page": 119,
+            "start": 219392,
+            "end": 220056,
+            "sha256": "238db0ad1471d3b0618387dcc9b7bdca9bb3b188ee82b1c21efeb3f63bb863fa",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 56289,
+            "end": 56926,
+            "sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 35 / 2.3.4 Vector table",
+            "physical_page": 35,
+            "start": 73376,
+            "end": 73738,
+            "sha256": "e2efeec50beec92d26b95ff7b5c90b06b4a93afd36d4705c43404d4dcf9bb723",
+            "matched_alternative": 0
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "dsb_completion",
+        "hits": [
+          {
+            "section": "PDF p. 27",
+            "physical_page": 27,
+            "start": 56926,
+            "end": 57558,
+            "sha256": "37a187082b4337080beca74e265066ffda519721ca6c4ddd1cfabc1d21569437",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 27 / 2.2.5 Bit-banding",
+            "physical_page": 27,
+            "start": 58512,
+            "end": 58862,
+            "sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 100 / 3.9.4 DSB",
+            "physical_page": 100,
+            "start": 187299,
+            "end": 187817,
+            "sha256": "4d6b2d54658c2c0f2eaaf54704e89443535ecab636d8f155b71801ceaf65cddb",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 109",
+            "physical_page": 109,
+            "start": 201789,
+            "end": 202465,
+            "sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 10786,
+            "end": 11486,
+            "sha256": "9b5da55a09828c4e4d03e11bfbd063e2aae45d9f9ed4c29118e2450f1bfbcc63",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "cbz_reach",
+        "hits": [
+          {
+            "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+            "physical_page": 93,
+            "start": 176128,
+            "end": 176659,
+            "sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 56 / 3.3.7 Conditional execution",
+            "physical_page": 56,
+            "start": 114585,
+            "end": 115028,
+            "sha256": "54a2f2a82bd8e35979d80dcbeb0fcfb946516d5c7e572df8e83fe29307b249cc",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 94",
+            "physical_page": 94,
+            "start": 176659,
+            "end": 177161,
+            "sha256": "1408ad07f8e56100135e0d207bfb4e8d644245d22bebd125ca335a7b385777d0",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 95",
+            "physical_page": 95,
+            "start": 179677,
+            "end": 180120,
+            "sha256": "370ff148c5bc2398db02226634ffe8a704da39c6f519375effdd5d05d67e209d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 95",
+            "physical_page": 95,
+            "start": 178982,
+            "end": 179677,
+            "sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "stack_aliases",
+        "hits": [
+          {
+            "section": "PDF p. 68 / 3.4.7 PUSH and POP",
+            "physical_page": 68,
+            "start": 135563,
+            "end": 136227,
+            "sha256": "beb5276cf960dcfe24375584724ffa91d094c0993232a2bfe69aae15e287a91a",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 59 / Table 24. Memory access instructions",
+            "physical_page": 59,
+            "start": 120197,
+            "end": 120639,
+            "sha256": "1d15748f170ba0a766b66023f9be022e4d8a4b2d29a19096d186db061a252753",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 68",
+            "physical_page": 68,
+            "start": 134587,
+            "end": 135204,
+            "sha256": "3019121c258ddca8ba0ee819c34ce4a165a2350b22c40e33bfc0d0953dc9834f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 69",
+            "physical_page": 69,
+            "start": 136227,
+            "end": 136914,
+            "sha256": "e52900ed9e3cee17ca91eabdd9deb3252bfd2121f79a5e0966abe0bee546e448",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 47",
+            "physical_page": 47,
+            "start": 97038,
+            "end": 97695,
+            "sha256": "4cb2c366b2cb15c0c537baa1271cb06ebca3b272314ad525f83a89d6271e55bb",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "extract_name",
+        "hits": [
+          {
+            "section": "PDF p. 89 / 3.8.2 SBFX and UBFX",
+            "physical_page": 89,
+            "start": 169813,
+            "end": 169964,
+            "sha256": "2342ea257bbe8b19d370192e6c06a42cdc6f5e650674f9e0f41f91884f3c6e63",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 88 / Table 29. Packing and unpacking instructions",
+            "physical_page": 88,
+            "start": 168128,
+            "end": 168602,
+            "sha256": "da8ce3750a60784a68755b3b52066c620a322b07c5d845a6eab126a83c75d4ae",
+            "matched_alternative": 1
+          },
+          {
+            "section": "PDF p. 90",
+            "physical_page": 90,
+            "start": 170645,
+            "end": 171065,
+            "sha256": "6ac1e4330b6f5c360d6eca019457d27b14ae8c7e6d380e7fcd048d627bb766f8",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 9460,
+            "end": 10115,
+            "sha256": "d681d786d1434ca13b075189775a92979f36c854a9b83d3034ecf97a453f2835",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 90",
+            "physical_page": 90,
+            "start": 169964,
+            "end": 170645,
+            "sha256": "df3665d37d68b5a72c230dc87aa08b74143ccc8fabb0221dce6b322b6d343b37",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "byte_branch_offset",
+        "hits": [
+          {
+            "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+            "physical_page": 96,
+            "start": 182176,
+            "end": 182719,
+            "sha256": "b7b84d455f1d62ff39e0cfbba5e204e3388c3deca085ef8027cc2c60fb207347",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 48",
+            "physical_page": 48,
+            "start": 99310,
+            "end": 99965,
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 91 / Table 30. Branch and control instructions",
+            "physical_page": 91,
+            "start": 172728,
+            "end": 173244,
+            "sha256": "80072102f314c5e95ee900b1c7965a8bd5eefb5b96138f01a3a5d08e420b938c",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+            "physical_page": 96,
+            "start": 181504,
+            "end": 182176,
+            "sha256": "9be55f33d190e677ee89c09589586b75532bf10cf5d04488477836c79a72a863",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 4",
+            "physical_page": 4,
+            "start": 10115,
+            "end": 10786,
+            "sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "exti_sources",
+        "hits": [
+          {
+            "section": "PDF p. 43 / 2.5.3 The external event input",
+            "physical_page": 43,
+            "start": 91689,
+            "end": 92268,
+            "sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 90959,
+            "end": 91657,
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "physical_page": 136,
+            "start": 245894,
+            "end": 246547,
+            "sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 12 / 1.3.2 Integrated configurable debug",
+            "physical_page": 12,
+            "start": 31995,
+            "end": 32687,
+            "sha256": "1d4b46734b0bbc8763b22606f3d94e1194f0770cc62107809fcd006d5bd2ef43",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 104",
+            "physical_page": 104,
+            "start": 192493,
+            "end": 193191,
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "push_order",
+        "hits": [
+          {
+            "section": "PDF p. 155 / 5 Revision history",
+            "physical_page": 155,
+            "start": 277632,
+            "end": 277676,
+            "sha256": "2fd80fa3bb3a8ace0985d6fd7b866d9e99ec71705635204cea6e2a465cdbc5ad",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 43",
+            "physical_page": 43,
+            "start": 91657,
+            "end": 91689,
+            "sha256": "acde62a38d93043263e25898e45e5eed77b82970c08faf124cafd758e408f82e",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 14 / 2.1.3 Core registers",
+            "physical_page": 14,
+            "start": 35231,
+            "end": 35255,
+            "sha256": "cd18ee73b34f97e217ae86f99429028734c05865f6b0ff7c9916d58612177c58",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 139",
+            "physical_page": 139,
+            "start": 252019,
+            "end": 252060,
+            "sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 31",
+            "physical_page": 31,
+            "start": 66460,
+            "end": 66537,
+            "sha256": "16661f54c00840448bdf2d0bf6029c9b193330f7a7ecb416a7b9cad80d14a902",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      },
+      {
+        "id": "nop_time",
+        "hits": [
+          {
+            "section": "PDF p. 102 / 3.9.8 NOP",
+            "physical_page": 102,
+            "start": 190730,
+            "end": 191205,
+            "sha256": "fd4df38921f038b7c380a43849a6b3b5dbcb370163dfda64a43fd4afa881df78",
+            "matched_alternative": 0
+          },
+          {
+            "section": "PDF p. 139",
+            "physical_page": 139,
+            "start": 252019,
+            "end": 252060,
+            "sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 33",
+            "physical_page": 33,
+            "start": 69289,
+            "end": 69971,
+            "sha256": "56d9260e65ffa1c5bd7961da6c96ecae188d5623a42e7480ed71a031dbd041dc",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 95",
+            "physical_page": 95,
+            "start": 178982,
+            "end": 179677,
+            "sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+            "matched_alternative": null
+          },
+          {
+            "section": "PDF p. 53 / Figure 13. ASR#3",
+            "physical_page": 53,
+            "start": 108757,
+            "end": 108829,
+            "sha256": "3ec44091370b7a264311364ca1f732cc6113fbd29af313ac4550892573de2e46",
+            "matched_alternative": null
+          }
+        ],
+        "any_chunk_contains_gold": true
+      }
+    ]
+  }
+}

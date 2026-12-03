@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_paragraph_holdout",
+  "id": "h03",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-vpn-691"
+  ],
+  "initial_documents": [
+    "ref-vpn-691",
+    "vpn",
+    "access",
+    "permissions",
+    "ref-entra-sspr",
+    "access",
+    "licensing",
+    "vpn"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "02a90bce6c67",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 157,
+        "output_tokens": 90,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 541
+      },
+      "observations": [],
+      "seconds": 1.343
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "b7e3da787c65",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 157,
+        "output_tokens": 78,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 541
+      },
+      "observations": [],
+      "seconds": 1.266
+    }
+  ]
+}

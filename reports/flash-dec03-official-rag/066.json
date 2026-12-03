@@ -1,0 +1,81 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "service-backup",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-surface-service"
+  ],
+  "initial_documents": [
+    "ref-surface-service",
+    "endpoint",
+    "devices",
+    "software_seat_lifecycle",
+    "ref-surface-startup",
+    "software_seat_lifecycle",
+    "licensing",
+    "ref-surface-battery"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5e33e0113268",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 156,
+        "output_tokens": 124,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 284
+      },
+      "observations": [],
+      "seconds": 1.531
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2520dfcfe4ca",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 312,
+        "output_tokens": 318,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 568
+      },
+      "observations": [
+        {
+          "search": "微软 Surface 送修会不会清掉本地数据？工作文件还只存在电脑上。 Microsoft Surface 保修 送修 数据丢失 服务条款 数据备份",
+          "degraded": false
+        }
+      ],
+      "seconds": 2.703
+    }
+  ]
+}

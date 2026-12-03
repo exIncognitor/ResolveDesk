@@ -1,0 +1,75 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "limited-role",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-entra-least-privilege"
+  ],
+  "initial_documents": [
+    "ref-entra-least-privilege",
+    "ref-entra-conditional",
+    "ref-entra-signin",
+    "ref-entra-revoke",
+    "licensing",
+    "licensing",
+    "ref-entra-sspr",
+    "access"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "cd1a8df0dc5b",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.015
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "1cbf9058250d",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.016
+    }
+  ]
+}

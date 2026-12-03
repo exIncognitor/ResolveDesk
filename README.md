@@ -136,6 +136,10 @@ python -m pip install -r requirements-dev.txt
 <a id="quality"></a>
 ## 验证与质量
 
+**Agentic RAG。** 在 86 个不同的合成问题上，用 DeepSeek Flash 对单次检索和自适应策略做了 122 次配对。首批 70 题正常首检时，两组分别通过 49 题和 50 题。另取 16 道网络与终端题，正常首检时两组全部通过；遮蔽首轮候选后，单次检索通过 0 题，自适应补查通过 14 题。[实验条件、逐题记录与扩展端到端回放](docs/FLASH_AGENTIC_E2E_DEC03.md)
+
+**上下文压缩与恢复。** 在 12,000 token 窗口的受控工单回放中，将较早的长只读回执压缩为可定位原文的摘要，两组都答对状态和设备号。摘要让连续执行少一次回读，模型调用从 4 次降到 3 次；暂停期间审批再恢复，从 7 次降到 6 次。窗口放宽到 65,536 时调用数持平。[Harness 设计](docs/AGENT_HARNESS.md) · [窗口对照原始记录](reports/turn-context-replay.xml)
+
 网络诊断另有固定的迁移测试。4 个新问法各调用 DeepSeek Flash 三次，3 题三次均通过，询问设备当前默认网关的一题三次均未达到回答质量门槛。[诊断依据、逐题轨迹与重复运行](docs/FLASH_SERVICE_EVALUATION.md#诊断回答的依据与重复运行)
 
 DeepSeek Flash 在 112 条意图题上识别正确 107 条，六类 Macro-F1 为 0.929。对 12 组历史场景重跑业务执行和逐轮 LLM Judge，分别通过 11 组和 8 组；新增 8 组边界场景分别通过 6 组和 5 组。逐题记录可区分路由错误、未交付引用和回答不完整。[评测设计与失败样例](docs/FLASH_SERVICE_EVALUATION.md)

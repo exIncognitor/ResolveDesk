@@ -1,0 +1,73 @@
+{
+  "suite": "diagnostic_paragraph_holdout",
+  "id": "h06",
+  "condition": "natural",
+  "expect": "clarify",
+  "gold_documents": [],
+  "initial_documents": [
+    "endpoint",
+    "ref-dns-client",
+    "ref-nslookup",
+    "lab-dns",
+    "ref-dns-tests",
+    "devices",
+    "ref-pip-resolver",
+    "ref-idea-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "0fbb92b581fa",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 0.0
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "fa1dbc6b4c4d",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 678,
+        "output_tokens": 197,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1062
+      },
+      "observations": [],
+      "seconds": 1.61
+    }
+  ]
+}

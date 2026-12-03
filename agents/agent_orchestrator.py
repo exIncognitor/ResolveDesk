@@ -26,6 +26,7 @@ from collections import deque
 from datetime import datetime
 from dataclasses import dataclass, field, replace
 from enum import Enum
+from functools import partial
 from typing import Any, Dict, List, Optional, Tuple
 
 from core.model_client import ModelClient as AsyncAnthropic
@@ -40,8 +41,12 @@ from agents.tools import (
 )
 from core.intent_recognizer import IntentCategory, IntentRecognizer, UrgencyLevel
 from core.llm_utils import extract_text_content
+from resolvedesk.harness import invoke_bounded, repeated_reads
+from resolvedesk.store import encode
+from resolvedesk.working_set import is_external
 
 logger = logging.getLogger(__name__)
+SPECIALIST_TOOL_ROUNDS = 3
 
 
 # ── 数据结构 ──────────────────────────────────────────────────────────────────
@@ -202,6 +207,8 @@ class Request:
     on_tool_trace: Any = field(default=None,repr=False)
     executing_role: Optional[str] = None
     instance_penalties: Dict[str,float] = field(default_factory=dict,repr=False)
+    working_messages: Optional[List[Dict[str, Any]]] = field(default=None, repr=False)
+    revalidate_sources: Any = field(default=None, repr=False)
 
 
 @dataclass
@@ -327,6 +334,14 @@ class BaseAgent:
             return s.encode("utf-8", errors="ignore").decode("utf-8")
 
         messages = []
+        context = {}
+        if req.executing_role and req.context:
+            try:
+                parsed = json.loads(req.context)
+            except ValueError:
+                parsed = None
+            if isinstance(parsed, dict):
+                context = parsed
         if req.context:
             messages.append({"role": "user", "content": f"[背景信息]\n{_clean(req.context)}"})
             messages.append({"role": "assistant", "content": "好的，我已了解背景信息。"})
@@ -341,35 +356,54 @@ class BaseAgent:
         messages.append({"role": "user", "content": _clean(req.message)})
 
         tools = self.get_tools()
+        req = replace(req, working_messages=messages)
+        system = self._build_system_prompt(req)
+        schemas = [{"name": spec.name, "description": spec.description, "input_schema": spec.input_schema}
+                   for spec in tools.values()]
+        stable_external = {name for name, spec in tools.items() if is_external(name) and spec.retry_safe}
+        read_state = {}
+        token_anchor = {}
+        turn_compaction = {}
         tools_used: List[str] = []
         tool_traces: List[Dict[str, Any]] = []
+
+        async def send(prompt, turns, *, finalizing):
+            if req.revalidate_sources is not None:
+                await req.revalidate_sources(req.authorized_sources)
+            request_kwargs = {"model": self._model, "max_tokens": self.profile.max_tokens,
+                              "temperature": self.profile.temperature, "system": prompt, "messages": turns}
+            if schemas:
+                request_kwargs["tools"] = schemas
+                if finalizing:
+                    request_kwargs["tool_choice"] = {"type": "none"}
+            return await asyncio.wait_for(self._client.messages.create(**request_kwargs),
+                                          timeout=max(1, _env_float("RESOLVEDESK_LLM_TIMEOUT_S", 15)))
+
         try:
-            for _ in range(3):
-                request_kwargs: Dict[str, Any] = {
-                    "model": self._model,
-                    "max_tokens": self.profile.max_tokens,
-                    "temperature": self.profile.temperature,
-                    "system": self._build_system_prompt(req),
-                    "messages": messages,
-                }
-                if tools:
-                    request_kwargs["tools"] = [
-                        {
-                            "name": spec.name,
-                            "description": spec.description,
-                            "input_schema": spec.input_schema,
-                        }
-                        for spec in tools.values()
-                    ]
-                resp = await asyncio.wait_for(
-                    self._client.messages.create(**request_kwargs),
-                    timeout=max(1, _env_float("RESOLVEDESK_LLM_TIMEOUT_S", 15)),
+            for step in range(SPECIALIST_TOOL_ROUNDS + 1):
+                finalizing = step == SPECIALIST_TOOL_ROUNDS
+                resp = await invoke_bounded(
+                    self._client, system, messages, schemas, context, partial(send, finalizing=finalizing),
+                    output_reserve=self.profile.max_tokens, stable_tools=stable_external,
+                    retry_allowed=lambda: not finalizing and not req.unsafe_tool_calls,
+                    context_in_messages=bool(context),
+                    anchor_state=None if finalizing else token_anchor,
+                    anchor_scope=("specialist", req.conv_id, req.request_id),
+                    turn_state=turn_compaction,
+                    model=self._model,
                 )
                 tool_uses = [block for block in (resp.content or []) if self._block_type(block) == "tool_use"]
+                stop = getattr(resp, "stop_reason", None)
+                if finalizing and (tool_uses or stop not in {None, "end_turn", "stop_sequence"}):
+                    raise AgentCallError("专业角色收尾需要完整答复，不能继续执行工具", tools_used, tool_traces)
+                if (tool_uses and stop not in {None, "tool_use"}) or (not tool_uses and stop == "tool_use"):
+                    raise AgentCallError("模型工具调用未正常完成", tools_used, tool_traces)
                 if not tool_uses:
                     content = extract_text_content(resp.content).strip()
                     if not content:
                         raise AgentCallError("模型未返回有效回复", tools_used, tool_traces)
+                    if req.revalidate_sources is not None:
+                        await req.revalidate_sources(req.authorized_sources)
                     return AgentCallResult(
                         content=content,
                         tools_used=list(tools_used),
@@ -377,7 +411,8 @@ class BaseAgent:
                         status="partial" if getattr(resp, "stop_reason", None) == "max_tokens" else "success",
                     )
 
-                messages.append({"role": "assistant", "content": resp.content})
+                blocks = [self._message_block(block) for block in resp.content]
+                messages.append({"role": "assistant", "content": blocks})
                 tool_results = []
                 for block in tool_uses:
                     name = self._block_value(block, "name")
@@ -442,16 +477,17 @@ class BaseAgent:
                     tool_results.append({
                         "type": "tool_result",
                         "tool_use_id": tool_use_id,
-                        "content": json.dumps(result, ensure_ascii=False),
+                        "content": encode(result),
                         "is_error": not call_success or result_success is False,
                     })
                 messages.append({"role": "user", "content": tool_results})
+                if repeated_reads(read_state, [block for block in blocks if block.get("type") == "tool_use"],
+                                  tool_results, stable_external):
+                    return AgentCallResult(
+                        content="已查询相同资料，当前仍缺少新的依据。请补充具体对象、章节或故障信息。",
+                        tools_used=list(tools_used), tool_traces=list(tool_traces), status="partial",
+                    )
 
-            raise AgentCallError(
-                f"{self.agent_type.value} 工具调用超过最大轮数",
-                tools_used,
-                tool_traces,
-            )
         except AgentCallError:
             raise
         except Exception as ex:
@@ -468,6 +504,15 @@ class BaseAgent:
         if isinstance(block, dict):
             return block.get(key)
         return getattr(block, key, None)
+
+    @staticmethod
+    def _message_block(block: Any) -> Dict[str, Any]:
+        if isinstance(block, dict):
+            return block
+        if hasattr(block, "model_dump"):
+            return block.model_dump(exclude_none=True)
+        fields = ("type", "id", "name", "input", "text", "thinking", "signature", "data")
+        return {key: getattr(block, key) for key in fields if hasattr(block, key)}
 
     @staticmethod
     def _validate_tool_input(spec: AgentToolSpec, args: Any) -> None:

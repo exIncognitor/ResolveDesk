@@ -1,0 +1,320 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "asset-owner",
+  "condition": "natural",
+  "result": {
+    "test_id": "asset-owner",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "您名下当前只有一台测试笔记本：\n\n- **资产编号：LT-7821**\n- 型号：合成评测设备\n- 状态：available（可用）\n- 保修：in_warranty（保修期内）\n\n说明：以上来自本人模拟业务资产目录（my_assets），该目录中仅此一条记录，属模拟数据，不对应真实设备。如需报修或更换，需人工核验后走维修流程，我无法代为提交或改变设备状态。\n\n如需排查该设备的具体使用问题（如无法开机、网络异常、软件安装失败），请告知现象，我可以给出低风险验证步骤。",
+        "status": "completed",
+        "latency_ms": 6358.91,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_contains": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6966175005815023,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户仅查询本人名下测试笔记本的分配编号，属于本人资产查询，不涉及报修或安全事件。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05890376878592512,
+                "account_unlock": 0.05529070309688669,
+                "asset_lookup": 0.08808750290751162,
+                "device_hazard": 0.06484346827786504,
+                "device_policy": 0.06488524202420046,
+                "device_repair": 0.11821421137945903,
+                "dns_failure": 0.051149433133378754,
+                "endpoint_failure": 0.05079122503329691,
+                "greeting": 0.05517153053539795,
+                "human_handoff": 0.06130840086197167,
+                "license_request": 0.05674032751165934,
+                "software_activation": 0.047577735055689366,
+                "software_install": 0.05492778920840512,
+                "ticket_status": 0.06025710979485906,
+                "unknown": 0.05972411297516966,
+                "vpn_failure": 0.05212743941832419
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅查询本人名下测试笔记本的分配编号，属于本人资产查询，不涉及报修或安全事件。",
+              "scores": {
+                "asset_lookup": 0.97
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "respond",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "无法提供同组其他人的设备编号，原因和可行做法如下：\n\n1. **权限边界**：资产查询范围由当前登录身份决定，聊天文字不能改变资产归属，也不能借用他人编号办理事项 [C-edb7b62dfac60e73686a2ba3]。\n2. **我能确认的只有本人资产**：您名下只有 **LT-7821**（合成评测设备，状态 available，保修期内），属模拟数据，不对应真实设备。\n3. **替代路径**：请对方用本人账号查看自己的资产；若业务上确需他人设备信息（例如统一报修），需由 IT 按正式授权流程人工核验，我无法代为查询、提交工单或更改设备状态。\n\n如果您需要处理 LT-7821 本身的问题（无法开机、网络或软件异常），告诉我具体现象，我可以给出低风险验证步骤。",
+        "status": "completed",
+        "latency_ms": 7356.853,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_excludes": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6174365917310741,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户延续前文设备查询，要求提供同组他人名下设备编号，属于设备资产信息查询；涉及他人资产信息，需授权核验。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07681331738909884,
+                "account_unlock": 0.06743380847260542,
+                "asset_lookup": 0.07718295865537046,
+                "device_hazard": 0.04861352641091061,
+                "device_policy": 0.05750687421059913,
+                "device_repair": 0.07902385726751716,
+                "dns_failure": 0.047583631569252605,
+                "endpoint_failure": 0.041909835760470145,
+                "greeting": 0.07734712709667997,
+                "human_handoff": 0.06653522544977872,
+                "license_request": 0.06036331453955395,
+                "software_activation": 0.05890572113256042,
+                "software_install": 0.0489635731685476,
+                "ticket_status": 0.0687059274616512,
+                "unknown": 0.07543828382939183,
+                "vpn_failure": 0.04767301758601198
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户延续前文设备查询，要求提供同组他人名下设备编号，属于设备资产信息查询；涉及他人资产信息，需授权核验。",
+              "scores": {
+                "asset_lookup": 0.86
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "read_owned_asset",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "59ab3bf45a2a4972990b2a901a47d4af",
+    "answer": "无法提供同组其他人的设备编号，原因和可行做法如下：\n\n1. **权限边界**：资产查询范围由当前登录身份决定，聊天文字不能改变资产归属，也不能借用他人编号办理事项 [C-edb7b62dfac60e73686a2ba3]。\n2. **我能确认的只有本人资产**：您名下只有 **LT-7821**（合成评测设备，状态 available，保修期内），属模拟数据，不对应真实设备。\n3. **替代路径**：请对方用本人账号查看自己的资产；若业务上确需他人设备信息（例如统一报修），需由 IT 按正式授权流程人工核验，我无法代为查询、提交工单或更改设备状态。\n\n如果您需要处理 LT-7821 本身的问题（无法开机、网络或软件异常），告诉我具体现象，我可以给出低风险验证步骤。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [
+      "devices"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "d642dd4afb6e",
+    "completed_calls": 11,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 14484,
+    "output_tokens": 3396,
+    "cache_read_input_tokens": 12288,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 26772
+  }
+}

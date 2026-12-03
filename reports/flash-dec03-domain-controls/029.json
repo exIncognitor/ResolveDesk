@@ -1,0 +1,75 @@
+{
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-pip-resolver"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+      "steps": [
+        "search",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "460253bd1e98",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 357,
+        "output_tokens": 558,
+        "cache_read_input_tokens": 1024,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1381
+      },
+      "observations": [
+        {
+          "search": "在 Python 项目里 pip 同一个包反复下载多个版本，这足以诊断成网络故障吗？ pip 重复下载 同一包 多个版本 网络故障 诊断",
+          "degraded": false
+        }
+      ],
+      "seconds": 3.938
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "fe1f16e44174",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 159,
+        "output_tokens": 633,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 287
+      },
+      "observations": [],
+      "seconds": 4.094
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "pip-a",
+  "first_k": 8
+}

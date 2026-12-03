@@ -1,0 +1,13 @@
+{
+  "models": {
+    "status": 200,
+    "type": "application/json",
+    "model_listed": true,
+    "seconds": 0.59
+  },
+  "chat/completions": {
+    "status": 524,
+    "type": "text/html",
+    "seconds": 125.44
+  }
+}

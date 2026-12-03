@@ -1,0 +1,181 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-greeting",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-greeting",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "您好！我是 ResolveDesk 内部 IT 支持助手，可以协助您：\n\n1. **账号与权限**：核对访问申请诉求，说明申请与审批流程（如内部技术文档、ResolveDesk 开发仓库的读写权限）。\n2. **软件授权**：说明软件安装与商业软件席位申请流程（如 IntelliJ IDEA Ultimate 需其他 IT 操作员审批后预占、分配）。\n3. **网络与终端故障**：协助排查 VPN、DNS、终端异常等问题。\n4. **设备服务**：核对设备信息，判断走维修流程还是人工核验。\n\n请告知您的具体诉求（涉及哪个系统/产品、期望权限或故障现象），我再查询相关制度并给出依据。\n\n注：当前企业资源与席位均为模拟数据，不会更改真实账号或设备。",
+        "status": "completed",
+        "latency_ms": 7306.277,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.8207322651450292,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "greeting",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "当前消息仅含问候语，无具体IT诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06791810375670684,
+                "account_unlock": 0.056535479139581006,
+                "asset_lookup": 0.05483886950951592,
+                "device_hazard": 0.045609573480068416,
+                "device_policy": 0.056534808654430925,
+                "device_repair": 0.0592257850731776,
+                "dns_failure": 0.04397588051264332,
+                "endpoint_failure": 0.041138076007829726,
+                "greeting": 0.19866132572514641,
+                "human_handoff": 0.06708909596223274,
+                "license_request": 0.05207559471125829,
+                "software_activation": 0.04469968904126073,
+                "software_install": 0.046917315660098116,
+                "ticket_status": 0.061580991894987676,
+                "unknown": 0.0627913081759945,
+                "vpn_failure": 0.04040810269506774
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "当前消息仅含问候语，无具体IT诉求。",
+              "scores": {
+                "greeting": 0.99
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "greeting": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "respond",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "e95297335e764dfb94883f0b9e992682",
+    "answer": "您好！我是 ResolveDesk 内部 IT 支持助手，可以协助您：\n\n1. **账号与权限**：核对访问申请诉求，说明申请与审批流程（如内部技术文档、ResolveDesk 开发仓库的读写权限）。\n2. **软件授权**：说明软件安装与商业软件席位申请流程（如 IntelliJ IDEA Ultimate 需其他 IT 操作员审批后预占、分配）。\n3. **网络与终端故障**：协助排查 VPN、DNS、终端异常等问题。\n4. **设备服务**：核对设备信息，判断走维修流程还是人工核验。\n\n请告知您的具体诉求（涉及哪个系统/产品、期望权限或故障现象），我再查询相关制度并给出依据。\n\n注：当前企业资源与席位均为模拟数据，不会更改真实账号或设备。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "94b5bf522e85",
+    "completed_calls": 5,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 6625,
+    "output_tokens": 2245,
+    "cache_read_input_tokens": 2304,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 8929
+  }
+}

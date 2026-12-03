@@ -1,0 +1,18 @@
+{
+  "browser": "158.0.8127.37",
+  "mode": "Isolated Chrome, live Vue, fixture HTTP responses; actual API and storage tested separately.",
+  "requests": [
+    {
+      "query": "维修",
+      "top_k": 5,
+      "document_id": "repair"
+    },
+    {
+      "query": "维修",
+      "top_k": 5
+    }
+  ],
+  "scoped_rows": 1,
+  "global_rows": 2,
+  "focus_after_scope": true
+}

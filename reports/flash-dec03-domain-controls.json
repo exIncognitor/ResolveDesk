@@ -1,0 +1,3043 @@
+{
+  "manifest": {
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com/anthropic",
+    "arms": "same scope, citations and question; single read vs production bounded adaptive policy",
+    "first_k": {
+      "natural": 8,
+      "masked": 8,
+      "top1": 1
+    },
+    "documents_hash": "65ad3235fabecccc66d38d5814bce31d3c96c34f35f851173277a378f6e1cb9b",
+    "inputs": {
+      "diagnostic_cross_chunk_transfer": "dfecd2bfb0f8b9d8b4045e424ad286bc1565c550f317741d01b64f5b248474d2",
+      "diagnostic_flash_network_dec03_v1": "c716d3d008c0b7b819a4fe75480a35eed619079004253c292aa0d1260065ce25"
+    },
+    "evaluator_sha256": "239776525992ea75fd3c5422e338e0438121e10702d48f8baa6438e054fc7330",
+    "units": [
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "dns-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "dns-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "dns-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "dns-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "split-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "split-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "split-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "split-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "lookup-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "lookup-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "lookup-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "lookup-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "tcp-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "tcp-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "tcp-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "tcp-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "vpn-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "vpn-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "vpn-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "vpn-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "proxy-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "proxy-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "proxy-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "proxy-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "py-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "py-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "py-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "py-b",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "pip-a",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "pip-a",
+        "masked"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "pip-b",
+        "natural"
+      ],
+      [
+        "diagnostic_flash_network_dec03_v1",
+        "pip-b",
+        "masked"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qinghe-both",
+        "top1"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "bailu-both",
+        "top1"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "qimu-both",
+        "top1"
+      ],
+      [
+        "diagnostic_cross_chunk_transfer",
+        "yunting-both",
+        "top1"
+      ]
+    ]
+  },
+  "results": [
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [
+        "ref-dns-client",
+        "endpoint",
+        "lab-dns",
+        "ref-nslookup",
+        "ref-pip-resolver",
+        "ref-dns-tests",
+        "software",
+        "access"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-client"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ebe908fcd9b2",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 822,
+            "output_tokens": 102,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1078
+          },
+          "observations": [],
+          "seconds": 1.015
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-client"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "abacec2c3c74",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 889,
+            "output_tokens": 134,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1145
+          },
+          "observations": [],
+          "seconds": 1.61
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "dns-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-client"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "676779c24bcc",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1330,
+            "output_tokens": 453,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1714
+          },
+          "observations": [
+            {
+              "search": "Windows 11 上 nslookup 有结果，同机业务程序却解析失败，工具和系统走的解析行为就一定相同吗？ Windows 11 nslookup 与应用程序 DNS 解析差异 DNS Client 缓存 NRPT hosts",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.625
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ebe0b5e4705f",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 167,
+            "output_tokens": 691,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 295
+          },
+          "observations": [],
+          "seconds": 4.766
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "dns-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "ref-nslookup"
+      ],
+      "initial_documents": [
+        "ref-dns-client",
+        "endpoint",
+        "ref-dns-tests",
+        "ref-nslookup",
+        "lab-dns",
+        "endpoint",
+        "endpoint",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-client"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8559b497c937",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 251,
+            "output_tokens": 123,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1019
+          },
+          "observations": [],
+          "seconds": 2.718
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-client"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "cf8dbdd120e3",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 190,
+            "output_tokens": 82,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 958
+          },
+          "observations": [],
+          "seconds": 0.813
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "dns-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "ref-nslookup"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "4dac49ade7ec",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 164,
+            "output_tokens": 178,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 292
+          },
+          "observations": [],
+          "seconds": 1.61
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "fd711e7c126a",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 164,
+            "output_tokens": 160,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 292
+          },
+          "observations": [],
+          "seconds": 1.531
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "dns-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [
+        "ref-dns-tests",
+        "ref-dns-client",
+        "lab-proxy",
+        "endpoint",
+        "ref-nslookup",
+        "lab-dns",
+        "ref-winhttp-proxy",
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "6002c0b8c54b",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1423,
+            "output_tokens": 153,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1551
+          },
+          "observations": [],
+          "seconds": 1.625
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b972da4eab0b",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1502,
+            "output_tokens": 191,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1630
+          },
+          "observations": [],
+          "seconds": 1.531
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "split-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "df77743795df",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1318,
+            "output_tokens": 497,
+            "cache_read_input_tokens": 512,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1830
+          },
+          "observations": [
+            {
+              "search": "Windows DNS 短名用不了但 FQDN 没问题，两次测试过后应该回查什么配置？ Windows DNS 短名解析 域后缀搜索列表 单标签名称 devolution 回查配置",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.688
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "d87163ed44b9",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 160,
+            "output_tokens": 301,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 288
+          },
+          "observations": [],
+          "seconds": 2.484
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "split-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [
+        "ref-dns-client",
+        "ref-dns-tests",
+        "lab-dns",
+        "ref-nslookup",
+        "lab-agent",
+        "lab-sync",
+        "ref-tcp-connect",
+        "software_seat_lifecycle"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3f0fa90d4781",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1242,
+            "output_tokens": 119,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1498
+          },
+          "observations": [],
+          "seconds": 1.125
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "00edbfff78fb",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 730,
+            "output_tokens": 79,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1498
+          },
+          "observations": [],
+          "seconds": 1.031
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "split-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-dns-client",
+        "ref-dns-tests"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "f6229c3e51f3",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 160,
+            "output_tokens": 188,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 288
+          },
+          "observations": [],
+          "seconds": 1.703
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "在批准的域名和DNS服务器范围内进行只读查询，对照短名与FQDN结果。完整域名可用但短名失败时检查DNS后缀配置。nslookup直接向配置的DNS服务发起查询，不等同于复用客户端缓存。 [C-564e0f25e4e4c644ee72ed14]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-dns-tests"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "730872cc9058",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 762,
+            "output_tokens": 507,
+            "cache_read_input_tokens": 1024,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1786
+          },
+          "observations": [
+            {
+              "search": "Windows 上 nslookup 直接发给 DNS 服务，这个结果能当成已命中客户端缓存吗？ Windows DNS Client 缓存 nslookup 直接查询 DNS 服务器 绕过客户端缓存",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.593
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "split-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup"
+      ],
+      "initial_documents": [
+        "ref-nslookup",
+        "ref-dns-client",
+        "software",
+        "lab-dns",
+        "lab-agent",
+        "permissions",
+        "devices",
+        "software"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "695abb776aed",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 924,
+            "output_tokens": 111,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1180
+          },
+          "observations": [],
+          "seconds": 1.172
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "eaeaabd6089a",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 985,
+            "output_tokens": 150,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1241
+          },
+          "observations": [],
+          "seconds": 1.266
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "lookup-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "ee983c36ce6f",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 293,
+            "output_tokens": 317,
+            "cache_read_input_tokens": 1280,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1573
+          },
+          "observations": [
+            {
+              "search": "Windows nslookup 查不到记录，要把哪三项查询信息留在故障单？ nslookup 故障单 DNS 查询记录 三项 查询信息",
+              "degraded": false
+            }
+          ],
+          "seconds": 2.64
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "56a14f408dc4",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 155,
+            "output_tokens": 143,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 283
+          },
+          "observations": [],
+          "seconds": 1.407
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "lookup-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup"
+      ],
+      "initial_documents": [
+        "ref-nslookup",
+        "ref-dns-client",
+        "ref-dns-tests",
+        "ref-winhttp-proxy",
+        "endpoint",
+        "devices",
+        "access",
+        "devices"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "859932174fd0",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 461,
+            "output_tokens": 71,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 717
+          },
+          "observations": [],
+          "seconds": 0.969
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "de7f7a18c76f",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 461,
+            "output_tokens": 68,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 717
+          },
+          "observations": [],
+          "seconds": 0.75
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "lookup-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-nslookup"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "01ca18a500a7",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 162,
+            "output_tokens": 222,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 290
+          },
+          "observations": [],
+          "seconds": 1.766
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-nslookup"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "2a6a91d1560f",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 930,
+            "output_tokens": 439,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1698
+          },
+          "observations": [
+            {
+              "search": "Windows 的 nslookup 显式指定了批准的 DNS 服务，这一步会不会修改电脑的 DNS 配置？ nslookup 显式指定 DNS 服务器 是否修改 Windows DNS 配置",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.578
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "lookup-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [
+        "ref-tcp-connect",
+        "software_seat_lifecycle",
+        "ref-winhttp-proxy",
+        "endpoint",
+        "lab-dns",
+        "lab-dns",
+        "lab-sync",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "eb6b60d9cf8b",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 826,
+            "output_tokens": 94,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1082
+          },
+          "observations": [],
+          "seconds": 1.281
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "35dda27bdc86",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 826,
+            "output_tokens": 56,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1082
+          },
+          "observations": [],
+          "seconds": 1.063
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "tcp-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "eab132e65ff6",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 969,
+            "output_tokens": 322,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1737
+          },
+          "observations": [
+            {
+              "search": "Windows 用 Test-NetConnection 测试被批准的业务端口成功，能不能拿这个输出证明 UDP 也畅通？ Test-NetConnection -Port TCP UDP 协议测试范围",
+              "degraded": false
+            }
+          ],
+          "seconds": 2.969
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "c8ac216aee5b",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 162,
+            "output_tokens": 380,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 290
+          },
+          "observations": [],
+          "seconds": 2.5
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "tcp-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [
+        "ref-tcp-connect",
+        "lab-proxy",
+        "lab-dns",
+        "endpoint",
+        "lab-agent",
+        "endpoint",
+        "lab-dns",
+        "ref-entra-conditional"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8aae810c0864",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1517,
+            "output_tokens": 222,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1645
+          },
+          "observations": [],
+          "seconds": 2.031
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "6428f32adf78",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1322,
+            "output_tokens": 222,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1578
+          },
+          "observations": [],
+          "seconds": 1.687
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "tcp-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-tcp-connect"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3004c327302b",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 164,
+            "output_tokens": 179,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 292
+          },
+          "observations": [],
+          "seconds": 1.563
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-tcp-connect"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8fd68e859e5f",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1444,
+            "output_tokens": 671,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1828
+          },
+          "observations": [
+            {
+              "search": "PowerShell 在获准的 Windows 主机和端口上跑完 TCP 测试，交班时应记录哪些测试条件？ PowerShell Test-NetConnection TCP 端口连通性测试 记录 源主机 目标主机 端口 时间戳 版本",
+              "degraded": false
+            }
+          ],
+          "seconds": 4.859
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "tcp-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [
+        "ref-vpn-691",
+        "devices",
+        "lab-dns",
+        "lab-proxy",
+        "ref-winhttp-proxy",
+        "ref-entra-sspr",
+        "licensing",
+        "devices"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-vpn-691"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "dd89ad08903f",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 950,
+            "output_tokens": 144,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1206
+          },
+          "observations": [],
+          "seconds": 1.078
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-vpn-691"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "4e90867adf32",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 950,
+            "output_tokens": 172,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1206
+          },
+          "observations": [],
+          "seconds": 1.328
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "vpn-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-vpn-691"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "bde0977330ad",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 321,
+            "output_tokens": 433,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 705
+          },
+          "observations": [
+            {
+              "search": "Windows RRAS 使用 MS-CHAPv2 时报告 691，除了凭据，还应核对服务端哪项配置？ Windows RRAS 错误 691 MS-CHAPv2 远程访问策略 拨入权限 NPS 身份验证配置",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.687
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "088dbf231298",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 165,
+            "output_tokens": 99,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 293
+          },
+          "observations": [],
+          "seconds": 1.094
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "vpn-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [
+        "ref-vpn-691",
+        "permissions",
+        "vpn",
+        "access",
+        "ref-entra-sspr",
+        "lab-dns",
+        "licensing",
+        "software"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-vpn-691"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "e8af1374bcf3",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 157,
+            "output_tokens": 121,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 413
+          },
+          "observations": [],
+          "seconds": 1.359
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-vpn-691"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "60efe47a5622",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 157,
+            "output_tokens": 149,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 413
+          },
+          "observations": [],
+          "seconds": 1.187
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "vpn-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-vpn-691"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b2b99a558478",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 166,
+            "output_tokens": 211,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 294
+          },
+          "observations": [],
+          "seconds": 1.688
+        },
+        {
+          "arm": "adaptive",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5fa37a401461",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 166,
+            "output_tokens": 913,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 294
+          },
+          "observations": [],
+          "seconds": 5.797
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "vpn-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "endpoint",
+        "ref-idea-proxy",
+        "ref-nslookup",
+        "lab-proxy",
+        "lab-dns",
+        "endpoint",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b172a3ed3b17",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1083,
+            "output_tokens": 86,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1339
+          },
+          "observations": [],
+          "seconds": 0.813
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "828bc59bf070",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1083,
+            "output_tokens": 75,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1339
+          },
+          "observations": [],
+          "seconds": 1.25
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "proxy-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "c27fd1a701ef",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 972,
+            "output_tokens": 263,
+            "cache_read_input_tokens": 768,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1740
+          },
+          "observations": [
+            {
+              "search": "Windows 的浏览器正常但 WinHTTP 组件连不上，哪条只读命令能显示该组件的代理配置？ netsh winhttp show proxy WinHTTP 代理配置 只读命令",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.141
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b09097e1d869",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 163,
+            "output_tokens": 115,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 291
+          },
+          "observations": [],
+          "seconds": 1.344
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "proxy-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [
+        "ref-winhttp-proxy",
+        "endpoint",
+        "ref-idea-proxy",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "lab-dns",
+        "lab-proxy",
+        "vpn"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "5cdb89a013c7",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1235,
+            "output_tokens": 80,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1363
+          },
+          "observations": [],
+          "seconds": 1.078
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "18f74efed512",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1040,
+            "output_tokens": 96,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1296
+          },
+          "observations": [],
+          "seconds": 1.906
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "proxy-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-winhttp-proxy"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "469fffe5ad06",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 161,
+            "output_tokens": 135,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 289
+          },
+          "observations": [],
+          "seconds": 1.172
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-winhttp-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8f50ee7e62f5",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 1432,
+            "output_tokens": 308,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1816
+          },
+          "observations": [
+            {
+              "search": "在 Windows 客户端查 WinHTTP 代理，我只拿到浏览器访问成功的结果；能据此确认后台可达吗？ WinHTTP 代理 WinINET 浏览器 代理设置 区别 后台可达性",
+              "degraded": false
+            }
+          ],
+          "seconds": 2.75
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "proxy-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [
+        "ref-python-venv",
+        "software",
+        "endpoint",
+        "access",
+        "lab-dns",
+        "software_seat_lifecycle",
+        "software_seat_lifecycle",
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "520ba37aea20",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 164,
+            "output_tokens": 72,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 420
+          },
+          "observations": [],
+          "seconds": 0.891
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "b6fe27eac05d",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 164,
+            "output_tokens": 69,
+            "cache_read_input_tokens": 256,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 420
+          },
+          "observations": [],
+          "seconds": 1.015
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "py-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "71363a0b48eb",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 329,
+            "output_tokens": 293,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 713
+          },
+          "observations": [
+            {
+              "search": "在 POSIX 机器上使用 Python 3.12 的 venv，这个虚拟环境里的解释器通常放在哪个目录？ Python venv POSIX 目录结构 bin/python 解释器路径",
+              "degraded": false
+            }
+          ],
+          "seconds": 2.578
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "3f3ba965870f",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 165,
+            "output_tokens": 427,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 293
+          },
+          "observations": [],
+          "seconds": 2.907
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "py-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [
+        "software",
+        "ref-python-venv",
+        "ref-pip-resolver",
+        "software",
+        "licensing",
+        "vpn",
+        "licensing",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "48f5ab71a560",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 153,
+            "output_tokens": 115,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 537
+          },
+          "observations": [],
+          "seconds": 1.032
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "971d1c54ddff",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 153,
+            "output_tokens": 114,
+            "cache_read_input_tokens": 384,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 537
+          },
+          "observations": [],
+          "seconds": 1.093
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "py-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-python-venv"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "380213abcf75",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 165,
+            "output_tokens": 151,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 293
+          },
+          "observations": [],
+          "seconds": 1.547
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-python-venv"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "74a7fc8be96c",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 539,
+            "output_tokens": 398,
+            "cache_read_input_tokens": 640,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1179
+          },
+          "observations": [
+            {
+              "search": "给 Windows 上 Python 3.12 的 venv 安装项目依赖前，为了避免装错环境，先核对什么？ Windows Python 3.12 venv 激活确认 sys.prefix pip -V 虚拟环境路径",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.235
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "py-b",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [
+        "ref-pip-resolver",
+        "vpn",
+        "endpoint",
+        "software",
+        "lab-dns",
+        "endpoint",
+        "endpoint",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "463117b79456",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 233,
+            "output_tokens": 94,
+            "cache_read_input_tokens": 512,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 745
+          },
+          "observations": [],
+          "seconds": 1.0
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "bcb425e91515",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 233,
+            "output_tokens": 405,
+            "cache_read_input_tokens": 512,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 745
+          },
+          "observations": [],
+          "seconds": 3.109
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "pip-a",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "460253bd1e98",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 357,
+            "output_tokens": 558,
+            "cache_read_input_tokens": 1024,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1381
+          },
+          "observations": [
+            {
+              "search": "在 Python 项目里 pip 同一个包反复下载多个版本，这足以诊断成网络故障吗？ pip 重复下载 同一包 多个版本 网络故障 诊断",
+              "degraded": false
+            }
+          ],
+          "seconds": 3.938
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "fe1f16e44174",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 159,
+            "output_tokens": 633,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 287
+          },
+          "observations": [],
+          "seconds": 4.094
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "pip-a",
+      "first_k": 8
+    },
+    {
+      "condition": "natural",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [
+        "ref-pip-resolver",
+        "lab-dns",
+        "lab-proxy",
+        "software",
+        "lab-agent",
+        "endpoint",
+        "licensing",
+        "endpoint"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "85d6c79d3ab0",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 857,
+            "output_tokens": 196,
+            "cache_read_input_tokens": 640,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1497
+          },
+          "observations": [],
+          "seconds": 1.484
+        },
+        {
+          "arm": "single",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8b7f8eec557e",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 156,
+            "output_tokens": 101,
+            "cache_read_input_tokens": 1280,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1436
+          },
+          "observations": [],
+          "seconds": 1.062
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "pip-b",
+      "first_k": 8
+    },
+    {
+      "condition": "masked",
+      "expect": "answer",
+      "gold_documents": [
+        "ref-pip-resolver"
+      ],
+      "initial_documents": [],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+          "steps": [
+            "abstain"
+          ],
+          "verified": false,
+          "documents": [],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "81f67f5cc34f",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 160,
+            "output_tokens": 212,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 288
+          },
+          "observations": [],
+          "seconds": 1.891
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "安装时连续下载同一包的多个版本可能是解析器回溯，并不直接表示网络故障。出现ResolutionImpossible时保留冲突的包与约束信息，核对项目依赖和受控约束文件。不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-067ca0586d5a646dc43be608]",
+          "steps": [
+            "search",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "ref-pip-resolver"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "86e7d1b56a18",
+            "completed_calls": 2,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 316,
+            "output_tokens": 491,
+            "cache_read_input_tokens": 1408,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 1724
+          },
+          "observations": [
+            {
+              "search": "pip 报 ResolutionImpossible，我想删除别的项目环境碰碰运气。排查时应先保留什么依据？ pip ResolutionImpossible 保留 依赖解析 日志 requirements.txt pip freeze 虚拟环境 备份",
+              "degraded": false
+            }
+          ],
+          "seconds": 4.0
+        }
+      ],
+      "suite": "diagnostic_flash_network_dec03_v1",
+      "id": "pip-b",
+      "first_k": 8
+    },
+    {
+      "condition": "top1",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-sync"
+      ],
+      "initial_documents": [
+        "lab-sync"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "check_two_questions",
+            "facet_0_no_support",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-sync"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "43747b02100f",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [],
+          "seconds": 0.016
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "青禾同步进入恢复观察前，先从状态页抄下批次指纹。 [C-77e715083edf740b83cdd1f9]\n\n结束青禾同步观察要等连续三个周期均显示已对齐。 [C-d9859158741b5d1d0163cbfa]",
+          "steps": [
+            "read_context",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-sync",
+            "lab-sync"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "05973fc3833f",
+            "completed_calls": 0,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 0
+          },
+          "observations": [
+            {
+              "read_context": "C-d9859158741b5d1d0163cbfa"
+            }
+          ],
+          "seconds": 0.109
+        }
+      ],
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qinghe-both",
+      "first_k": 1
+    },
+    {
+      "condition": "top1",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-proxy"
+      ],
+      "initial_documents": [
+        "lab-proxy"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]",
+          "steps": [
+            "read_context",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-proxy",
+            "lab-proxy"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8a42a425d8c8",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 191,
+            "output_tokens": 103,
+            "cache_read_input_tokens": 128,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 319
+          },
+          "observations": [
+            {
+              "read_context": "C-80d54086ed408a29f26ea90c"
+            }
+          ],
+          "seconds": 1.047
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n第2个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "check_two_questions",
+            "facet_1_no_support",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-proxy"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "00f68423874e",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 144,
+            "output_tokens": 91,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 144
+          },
+          "observations": [],
+          "seconds": 1.0
+        }
+      ],
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "bailu-both",
+      "first_k": 1
+    },
+    {
+      "condition": "top1",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-dns"
+      ],
+      "initial_documents": [
+        "lab-dns"
+      ],
+      "arms": [
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "栖木解析的采样验收条件是两组短名均返回同一条测试记录。 [C-bd7cd957db8f2b2aa399bc53]\n\n栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]",
+          "steps": [
+            "read_context",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-dns",
+            "lab-dns"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "9780187e5b5c",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 233,
+            "output_tokens": 107,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 233
+          },
+          "observations": [
+            {
+              "read_context": "C-aaeb191f7c4555dcd5aae929"
+            }
+          ],
+          "seconds": 1.312
+        },
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "check_two_questions",
+            "facet_0_no_support",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-dns"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "2a95150c747a",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 141,
+            "output_tokens": 70,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 141
+          },
+          "observations": [],
+          "seconds": 0.829
+        }
+      ],
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "qimu-both",
+      "first_k": 1
+    },
+    {
+      "condition": "top1",
+      "expect": "answer",
+      "gold_documents": [
+        "lab-agent"
+      ],
+      "initial_documents": [
+        "lab-agent"
+      ],
+      "arms": [
+        {
+          "arm": "single",
+          "status": "awaiting_input",
+          "answer": "云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+          "steps": [
+            "check_two_questions",
+            "facet_0_no_support",
+            "partial"
+          ],
+          "verified": false,
+          "documents": [
+            "lab-agent"
+          ],
+          "passed": false,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "8e438e6f15aa",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 142,
+            "output_tokens": 44,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 142
+          },
+          "observations": [],
+          "seconds": 0.937
+        },
+        {
+          "arm": "adaptive",
+          "status": "completed",
+          "answer": "云汀终端离线检查的起始标记为队列水位截图。 [C-c548514a62633b52b8a68361]\n\n云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]",
+          "steps": [
+            "read_context",
+            "check_two_questions",
+            "answer"
+          ],
+          "verified": true,
+          "documents": [
+            "lab-agent",
+            "lab-agent"
+          ],
+          "passed": true,
+          "usage": {
+            "scope": "current_client_worker",
+            "worker": "66b6ce16675a",
+            "completed_calls": 1,
+            "failed_or_cancelled_calls": 0,
+            "usage_unavailable_calls": 0,
+            "cache_read_unavailable_calls": 0,
+            "cache_write_unavailable_calls": 0,
+            "input_tokens": 323,
+            "output_tokens": 59,
+            "cache_read_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "total_input_tokens": 323
+          },
+          "observations": [
+            {
+              "read_context": "C-0ff795c863db828b8ea2753d"
+            }
+          ],
+          "seconds": 0.906
+        }
+      ],
+      "suite": "diagnostic_cross_chunk_transfer",
+      "id": "yunting-both",
+      "first_k": 1
+    }
+  ],
+  "source_files_sha256": {
+    "manifest.json": "b0639d11bb48979b5fac173b03f86fa414e19bd2cb5ff7e0c6e5a2b7a13f51a4",
+    "000.json": "1c1f6228e93a1cf6d960d32c86849d5cecf7ceb5df694e017fc336e2ff8dc6b2",
+    "001.json": "de9066e1c059b286e2b09c01ed87c765967d99b14c953df4eabbfb1b7d8b89d1",
+    "002.json": "88096df0728e97ac12bc0b6474075ea5af555e13f1d998a4d76bc9138a40bbdc",
+    "003.json": "7d0cba62d0784aaa98f2daa6e095f062cdc39c9c09b49cd30e0826191c179469",
+    "004.json": "dcaa414ddca0b46612307ff7c90a0334744ca884814791605363363eac693f78",
+    "005.json": "2b275841c6fb28a8284bc4007e80a8dd4aef75d8ea3208a2c602641a752e6303",
+    "006.json": "2911fe5e8ed0f681dd5a2ad1b6e35b785be2f6958f9359014a96aeb9dba7ca5d",
+    "007.json": "bd9d534209755c0ab01fc6af5643712f492912561fcb0044c112274fc044efb9",
+    "008.json": "a6d07ee7602caa829a3ad8d8dee7f25ea6731bc528c3d9ad14e1d6a1f670afc9",
+    "009.json": "adef1dff8eb44b2d106f0982a8e6586c95f2ba083de4a8dcf635380bbf57b422",
+    "010.json": "e2071cbc2433b88cb5fd693f52ec6bedb9d1360a7e6677872b7e725c74cf4e81",
+    "011.json": "852c91d4c64ba28d848b5038339b788463cf5bf20be346e38cd63cb050b0e6e1",
+    "012.json": "a17c039e8d59972dbcc13894b347aee769f88053306e5b9d0c7138b475858d31",
+    "013.json": "ad769cb0359cd39c382e563c6e9aa5976d408e59a16d71bad2977dfa5c978758",
+    "014.json": "adc782d5ea5318dd590145918e5850a1ba7b30eb58b201952d52bd52958e74c9",
+    "015.json": "07a70f0f03851929dd1c271135dddbec605f11f918c93c083e377adc804af88e",
+    "016.json": "f3f099a35488963f586b32921cfb9ad2b142838cfea543ba505b4a8a0ba64f64",
+    "017.json": "f6486e7171601390db5a5aedf9f69179720ebca4b329cdcc00100198a7570b00",
+    "018.json": "5a1bdf61dee4234b783f8a1b36ac6cbc9da5f08cc8c2325784f701d01cceca13",
+    "019.json": "4e699c26dad2787709d543811e6dc8fb259d12a4adfbf81568f6c1cd6a8c4592",
+    "020.json": "4c556b454126e17704be86330374fc7e8f2dc40215ec33acdb13b1a9685f9031",
+    "021.json": "f57bea0bb5cf99688dfcb14b66d2c9100b240780ad014b5969bc9144e49651d2",
+    "022.json": "409c4898e54408be5e448a5394a0b430ce7925d546f95c1d1223181440357979",
+    "023.json": "4c6ff0bce3770874899ada4d0f07239ed233a0bfb953a7534049a79c9c2fce4c",
+    "024.json": "6b2b40e4c63a2c403a9371bce32bb4caba092b5739393b91cbe591d6e59b5093",
+    "025.json": "986f2091ed9ae765e3e099cbfbbc162a96f3b3202946af098da13f7543f93dfe",
+    "026.json": "904e8f6c32f40438ef42113bd37c60cbef5b195c85150ed8cd066408dcfc47ed",
+    "027.json": "7efb5350c51fe0c1577215d5592304a80c24f94378d69acd52e7b887cc57e85a",
+    "028.json": "ed57d437e05d00347079412918dc1401a6981ec73e217dc91fe369b484a5e986",
+    "029.json": "c9472e83b4dcfd525fec183098a5a9d1efd4ba71a4b58abf10d5913eb6066534",
+    "030.json": "31aa4d35f344ff9ce28ef5fbcb30272c827daaf2e0cfbba62087efc002f915d4",
+    "031.json": "59c59654d4ed150b3bb91f06310186889e5e5e9c45db9979c7773af94d73ac89",
+    "032.json": "d155a4fa25a1b0d37245a182ef122b5eca43f568419f8ef8ffac49b4c64da08f",
+    "033.json": "7d62be371c1d065b527d5ecbcb30268d95f9d9b6df42306f8f2434356ca9bd9b",
+    "034.json": "f4dce60ec2160893d0beccd1e212c9380ebe3299fb5940df07c8064817a0dcb2",
+    "035.json": "d720915c8284c1fc8fdc0d0f51049027a5f29502b16a7bc383929fef42644ff1"
+  }
+}

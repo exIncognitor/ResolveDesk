@@ -1,0 +1,19 @@
+{
+  "document": "PM0056",
+  "source": "http://47.122.110.137:8301/artifacts/parsed/GENERAL/PM0056.md",
+  "sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "peer_generation": 1,
+  "method": "Ten new questions from previously unscored PM0056 sections. Frozen from the raw source before running either backend on these questions. Positive and negative controls include a mnemonic definition and a two-register alias question. Single-span literal evidence, identical to the prior public manual protocol.",
+  "cases": [
+    {"id":"lockup_nmi","query":"如果 Cortex-M3 在 NMI 处理函数里进入 lockup，再来一次 NMI 能恢复执行吗？","alternatives":[["from the NMI handler","subsequent NMI does not cause"]]},
+    {"id":"vector_thumb","query":"What does the low bit of a Cortex-M3 exception vector have to be, and what does that tell the processor?","alternatives":[["least-significant bit of each vector must be 1","Thumb code"]]},
+    {"id":"dsb_completion","query":"执行 DSB 后为什么下一条指令可能无法立即执行，要等之前的什么操作完成？","alternatives":[["after the DSB","do not execute until","all explicit memory accesses before it complete"]]},
+    {"id":"cbz_reach","query":"What range of forward destinations can CBZ and CBNZ reach and may either appear in an IT block?","alternatives":[["4 to 130 bytes after","not be used inside an IT block"]]},
+    {"id":"stack_aliases","query":"以 SP 为基址并回写时，PUSH 和 POP 是哪两个装载存储指令的别名？","alternatives":[["PUSH and POP are synonyms for STMDB and LDM","written back to the SP"]]},
+    {"id":"extract_name","query":"What do the mnemonics SBFX and UBFX stand for?","alternatives":[["Signed Bit Field Extract and Unsigned Bit Field Extract"],["Signed Bit Field Extract","Unsigned Bit Field Extract"]]},
+    {"id":"byte_branch_offset","query":"TBB 使用字节跳转表，表中取出的无符号值与实际分支偏移有什么关系？","alternatives":[["For TBB the branch offset is twice the unsigned value of the byte"]]},
+    {"id":"exti_sources","query":"Which controller connects the PVD and RTC alarm to the processor's external event input?","alternatives":[["PVD, RTC alarm","external interrupt/event controller (EXTI)"]]},
+    {"id":"push_order","query":"对于 Cortex-M3 的 full descending 栈，压入一个新项时是先改栈指针还是先写内存？","alternatives":[["decrements the stack pointer and then writes the item"]]},
+    {"id":"nop_time","query":"Can I count on NOP consuming an execution slot, or can the core remove it earlier?","alternatives":[["NOP is not necessarily a time-consuming NOP","remove it from the pipeline before it reaches the execution stage"]]}
+  ]
+}

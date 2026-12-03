@@ -255,11 +255,15 @@ async def test_monitor_recovery_probe_is_bounded_and_success_clears_cooldown(env
         assert result["status"]=="success"
         recovered=await services.route(USER,run["id"],run["message"],[],{})
         assert recovered["primary"]=="technical"
-        health=services.routing_health[(USER.tenant,"technical")]
-        health.update(probe=True,recovered=False,retry_at=0.)
+        with store.db(True) as db:
+            db.execute("UPDATE role_recovery SET phase='cooldown',deadline=0 WHERE tenant=? AND role='technical'",(USER.tenant,))
+        probe=await services.route(USER,run["id"],run["message"],[],{})
+        assert probe['recovery_probe']
         services.roles._execute=AsyncMock(side_effect=asyncio.CancelledError)
         with pytest.raises(asyncio.CancelledError):await services.consult(USER,run["id"],run["message"],[],{},probe)
-        assert not health["probe"]
+        with store.db() as db:
+            health=db.execute("SELECT phase,token FROM role_recovery WHERE tenant=? AND role='technical'",(USER.tenant,)).fetchone()
+        assert health["phase"]=="cooldown" and not health["token"]
     finally:await services.close()
 
 

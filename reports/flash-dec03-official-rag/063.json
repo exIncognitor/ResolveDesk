@@ -1,0 +1,72 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "battery-report",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-battery-report"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "1008571186b9",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 397,
+        "output_tokens": 327,
+        "cache_read_input_tokens": 512,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 909
+      },
+      "observations": [
+        {
+          "search": "Windows 11 笔记本续航短，没有鼓包，如何生成用量报告留给技术支持？ Windows 11 电池使用报告 powercfg /batteryreport",
+          "degraded": false
+        }
+      ],
+      "seconds": 2.594
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "0dd837ddf590",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 156,
+        "output_tokens": 136,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 284
+      },
+      "observations": [],
+      "seconds": 1.219
+    }
+  ]
+}

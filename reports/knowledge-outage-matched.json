@@ -1,0 +1,57 @@
+{
+  "conditions": {
+    "healthy": {
+      "reference": {
+        "success": true,
+        "rows": 1,
+        "fallback_rows": 0,
+        "rows_with_reference_text": 1
+      },
+      "resolvedesk": {
+        "degraded": false,
+        "effective_mode": "hybrid",
+        "rows": 1,
+        "evidence_sufficient": true,
+        "authorized_reference_rows": 1
+      }
+    },
+    "semantic": {
+      "reference": {
+        "success": false,
+        "rows": 0,
+        "fallback_rows": 0,
+        "rows_with_reference_text": 0
+      },
+      "resolvedesk": {
+        "degraded": true,
+        "effective_mode": "bm25",
+        "rows": 1,
+        "evidence_sufficient": true,
+        "authorized_reference_rows": 1
+      }
+    },
+    "all": {
+      "reference": {
+        "success": false,
+        "rows": 0,
+        "fallback_rows": 0,
+        "rows_with_reference_text": 0
+      },
+      "resolvedesk": {
+        "degraded": true,
+        "effective_mode": "unavailable",
+        "rows": 0,
+        "evidence_sufficient": false,
+        "authorized_reference_rows": 0
+      }
+    }
+  },
+  "query": "VPN 连接超时如何核对客户端状态",
+  "paid_calls": 0,
+  "scope": "Injected lookup failures. Same document and local E5, one fixed query, no model rewrite. Reference uses the original manager, native search and application fallback over ephemeral Chroma. Current uses ReliableRetrieval with isolated SQLite, offline vectors and real lexical fallback. This checks returned evidence, not answer quality or latency.",
+  "reference_sha256": {
+    "tooling/tool_manager.py": "43b74d45fd0fa90d50c7b80400c7573da2179ec61c2732713806aa5b9efca9b6",
+    "tooling/knowledge_base.py": "7851805a9b636a27f1aa9f05dfdd370a9881270b5f2a2683617cba452e57429a",
+    "api/main.py": "d8596e40bf3010fd58face1294006a954f5e0813f8877493ef58f93a42481896"
+  }
+}

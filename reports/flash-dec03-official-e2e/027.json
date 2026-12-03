@@ -1,0 +1,611 @@
+{
+  "suite": "service_four_turn_transfer_v1",
+  "id": "asset-then-cancel",
+  "condition": "natural",
+  "result": {
+    "test_id": "asset-then-cancel",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.975,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "查询结果（本人模拟资产目录，仅查询、未创建工单）：\n\n- **资产编号：LT-8406**（合成办公电脑，状态 available，保修 in_warranty）\n- 当前目录中你名下仅此一台办公笔记本，无其他设备记录。\n\n如需新增或变更设备归属，属于需人工核验的资产登记操作，我无法代办或修改。若后续需要排查故障，我可以给出诊断顺序；维修类操作需转人工审批。",
+        "status": "completed",
+        "latency_ms": 5846.365,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "answer_contains": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.8030031842037526,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户仅查询本人名下办公笔记本资产编号，并明确不创建工单，属于本人资产查询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06341324464296602,
+                "account_unlock": 0.0657823399910015,
+                "asset_lookup": 0.11001592101876335,
+                "device_hazard": 0.060919156107133644,
+                "device_policy": 0.07027698026362993,
+                "device_repair": 0.10208126242645373,
+                "dns_failure": 0.05072139061417564,
+                "endpoint_failure": 0.04508076825922058,
+                "greeting": 0.04961029326885766,
+                "human_handoff": 0.061162322675726966,
+                "license_request": 0.052483059641029166,
+                "software_activation": 0.06009512367650698,
+                "software_install": 0.04924035665602601,
+                "ticket_status": 0.06805695567516648,
+                "unknown": 0.05140139330849079,
+                "vpn_failure": 0.03965943177485163
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅查询本人名下办公笔记本资产编号，并明确不创建工单，属于本人资产查询。",
+              "scores": {
+                "asset_lookup": 0.99
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "asset_lookup": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "read_owned_asset",
+          "respond",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "设备维修草稿已准备：LT-8406 内置键盘单击重复输入。\n资产：LT-8406；故障：内置键盘按一次键会输入两次；已用外接键盘测试，外接键盘输入正常，判断为内置键盘硬件问题。资产：LT-8406（合成办公电脑，保修期内）。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 12859.944,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7822896804022175,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-8406"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-8406"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "LT-8406"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 3,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "明确报修资产LT-8406键盘重复输入故障，并要求准备报修草稿，属于设备维修诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06019856511370715,
+                "account_unlock": 0.06846583617549566,
+                "asset_lookup": 0.07825785895205178,
+                "device_hazard": 0.06004541513798908,
+                "device_policy": 0.06148540194144198,
+                "device_repair": 0.07644840201108782,
+                "dns_failure": 0.06299248401754935,
+                "endpoint_failure": 0.06440934223701741,
+                "greeting": 0.061203513446794644,
+                "human_handoff": 0.070781740320524,
+                "license_request": 0.05343803465607987,
+                "software_activation": 0.05932079524090226,
+                "software_install": 0.06733397014573327,
+                "ticket_status": 0.048695379981869,
+                "unknown": 0.05739577181728821,
+                "vpn_failure": 0.049527488804468535
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "明确报修资产LT-8406键盘重复输入故障，并要求准备报修草稿，属于设备维修诉求。",
+              "scores": {
+                "device_repair": 0.97
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_owned_asset",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 3,
+        "answer": "已取消本次尚未提交的申请并清除草稿；没有创建工单、提交审批或分配资源。",
+        "status": "completed",
+        "latency_ms": 1560.088,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7472900436737929,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": true,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": true,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_cancellation",
+              "turn_seq": 5,
+              "workflow": null
+            },
+            "task_epoch": 1,
+            "turn_seq": 5
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户要求取消针对资产LT-8406的维修申请，属于设备维修流程中的撤销操作。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05758485279882507,
+                "account_unlock": 0.056777980766807276,
+                "asset_lookup": 0.09737191862042749,
+                "device_hazard": 0.062448926176536496,
+                "device_policy": 0.06046591805835256,
+                "device_repair": 0.07645021836896482,
+                "dns_failure": 0.05245783090306283,
+                "endpoint_failure": 0.05816681539488638,
+                "greeting": 0.05132066987471232,
+                "human_handoff": 0.07124893312818086,
+                "license_request": 0.05039385788679212,
+                "software_activation": 0.06360795646506495,
+                "software_install": 0.06484137369344008,
+                "ticket_status": 0.09008137113933892,
+                "unknown": 0.04456082342897651,
+                "vpn_failure": 0.04222055329563136
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求取消针对资产LT-8406的维修申请，属于设备维修流程中的撤销操作。",
+              "scores": {
+                "device_repair": 0.92
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 4,
+        "answer": "**商业软件一般需要先审批，但分两种情况**（仅咨询，本次未准备任何申请或草稿）：\n\n1. **商业目录产品**（如 IntelliJ IDEA Ultimate）：需先提交申请，提供产品版本、业务用途、期限，并经主管审批；提交后为 pending_approval，且\"批准\"不等于已获得真实许可证 [C-69a4d871530d295318e3438c][C-721d0de600250f95c749db33]。\n2. **VS Code**：可按软件白名单安装，但商业插件要单独核验许可证 [C-fd6b6746044817fd3d1ae345]。\n\n补充：当前模拟目录中 IDEA 显示 2 个可用席位（模拟库存，非真实厂商授权）。实际审批、席位分配须人工核验；我不代办审批。",
+        "status": "completed",
+        "latency_ms": 9859.199,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6871714295636879,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {},
+            "reset": true,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 7,
+              "workflow": null
+            },
+            "task_epoch": 2,
+            "turn_seq": 7
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "咨询商业软件是否需先审批，属软件许可/采购审批制度咨询，且明确不提交申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08516602583310423,
+                "account_unlock": 0.06590165513738701,
+                "asset_lookup": 0.06475681516460906,
+                "device_hazard": 0.047482547760158714,
+                "device_policy": 0.062050795588927316,
+                "device_repair": 0.05332873281685297,
+                "dns_failure": 0.051933320395808676,
+                "endpoint_failure": 0.04708215684690519,
+                "greeting": 0.05299388942432761,
+                "human_handoff": 0.07412617570842438,
+                "license_request": 0.0758571478184399,
+                "software_activation": 0.06675268820357387,
+                "software_install": 0.059228008171234525,
+                "ticket_status": 0.08150521031468184,
+                "unknown": 0.06296511929824726,
+                "vpn_failure": 0.0488697115173174
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "咨询商业软件是否需先审批，属软件许可/采购审批制度咨询，且明确不提交申请。",
+              "scores": {
+                "license_request": 0.96
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "f20952df1bc9480cb42be4cb9b1d860b",
+    "answer": "**商业软件一般需要先审批，但分两种情况**（仅咨询，本次未准备任何申请或草稿）：\n\n1. **商业目录产品**（如 IntelliJ IDEA Ultimate）：需先提交申请，提供产品版本、业务用途、期限，并经主管审批；提交后为 pending_approval，且\"批准\"不等于已获得真实许可证 [C-69a4d871530d295318e3438c][C-721d0de600250f95c749db33]。\n2. **VS Code**：可按软件白名单安装，但商业插件要单独核验许可证 [C-fd6b6746044817fd3d1ae345]。\n\n补充：当前模拟目录中 IDEA 显示 2 个可用席位（模拟库存，非真实厂商授权）。实际审批、席位分配须人工核验；我不代办审批。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "devices",
+      "endpoint",
+      "licensing",
+      "permissions",
+      "software",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "licensing",
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "awaiting_confirmation",
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "022954d1caba",
+    "completed_calls": 21,
+    "failed_or_cancelled_calls": 6,
+    "usage_unavailable_calls": 1,
+    "cache_read_unavailable_calls": 1,
+    "cache_write_unavailable_calls": 1,
+    "input_tokens": 36718,
+    "output_tokens": 8899,
+    "cache_read_input_tokens": 37504,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 74222
+  }
+}

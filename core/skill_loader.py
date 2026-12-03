@@ -34,7 +34,7 @@ class Skill:
         if not self.enabled:
             return False
 
-        if self.agents and agent_type and agent_type.lower() not in self.agents:
+        if self.agents and (agent_type or "").lower() not in self.agents:
             return False
 
         if not self.keywords:
@@ -123,11 +123,13 @@ class SkillManager:
         """
         为当前用户请求构建 Skill prompt。
 
-        只注入匹配的 Skill，并按总长度截断，避免挤占主对话上下文。
+        优先保留按加载顺序放得下的完整规范，字符预算覆盖最终返回的整段文本。
         """
         blocks: List[str] = []
         matched: List[tuple[Skill, List[str]]] = []
-        remaining = self.max_prompt_chars
+        prefix = ("以下是当前请求可用的 ResolveDesk Skills。"
+                  "请优先遵循这些业务规则；如果与系统角色冲突，以系统角色和安全边界为准。\n\n")
+        remaining = self.max_prompt_chars - len(prefix)
         lowered_message = (message or "").lower()
 
         for skill in self._skills:
@@ -137,12 +139,14 @@ class SkillManager:
                 keyword for keyword in skill.keywords
                 if keyword.lower() in lowered_message
             ]
-            block = skill.to_prompt_block()
-            if len(block) > remaining:
-                block = block[:remaining].rstrip() + "\n..."
+            block = skill.to_prompt_block(max_chars=len(skill.content))
+            cost = len(block) + (2 if blocks else 0)
+            if cost > remaining:
+                logger.debug("Skill 超出剩余预算: %s", skill.name)
+                continue
             blocks.append(block)
             matched.append((skill, matched_keywords))
-            remaining -= len(block)
+            remaining -= cost
             if remaining <= 0:
                 break
 
@@ -165,11 +169,7 @@ class SkillManager:
             (message or "")[:80],
         )
 
-        return (
-            "以下是当前请求可用的 ResolveDesk Skills。"
-            "请优先遵循这些业务规则；如果与系统角色冲突，以系统角色和安全边界为准。\n\n"
-            + "\n\n".join(blocks)
-        )
+        return prefix + "\n\n".join(blocks)
 
     def summary(self) -> Dict[str, Any]:
         """返回 Skill 管理器状态，用于 /skills 接口和排障。"""

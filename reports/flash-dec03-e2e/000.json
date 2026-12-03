@@ -1,0 +1,163 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-greeting",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-greeting",
+    "passed": false,
+    "metadata": {
+      "judge_failed": true
+    },
+    "scores": {},
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 18199.939,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.4257742171500976,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "greeting",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "依据可用识别来源融合",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06791810375670684,
+                "account_unlock": 0.056535479139581006,
+                "asset_lookup": 0.05483886950951592,
+                "device_hazard": 0.045609573480068416,
+                "device_policy": 0.056534808654430925,
+                "device_repair": 0.0592257850731776,
+                "dns_failure": 0.04397588051264332,
+                "endpoint_failure": 0.041138076007829726,
+                "greeting": 0.19866132572514641,
+                "human_handoff": 0.06708909596223274,
+                "license_request": 0.05207559471125829,
+                "software_activation": 0.04469968904126073,
+                "software_install": 0.046917315660098116,
+                "ticket_status": 0.061580991894987676,
+                "unknown": 0.0627913081759945,
+                "vpn_failure": 0.04040810269506774
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.6666666666666666
+            },
+            "llm": {
+              "available": false,
+              "error": "TimeoutError",
+              "scores": {},
+              "weight": 0
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "greeting": 0.88
+              },
+              "weight": 0.3333333333333333
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": null,
+          "accuracy": null,
+          "completeness": null,
+          "helpfulness": null,
+          "judge_failed": true,
+          "error": "TimeoutError",
+          "attempts": 2,
+          "stop_reason": null,
+          "error_type": "request_error"
+        },
+        "scores": {},
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "b7e8aeb002554770a3d497329d0a883f",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 0,
+  "evaluation_errors": 1,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "1d487dbd7a35",
+    "completed_calls": 1,
+    "failed_or_cancelled_calls": 3,
+    "usage_unavailable_calls": 3,
+    "cache_read_unavailable_calls": 4,
+    "cache_write_unavailable_calls": 4,
+    "input_tokens": 819,
+    "output_tokens": 60,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 819
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "model_requested": "deepseek-v4.1-flash-free",
+  "endpoint": "https://100milionseek.top/v1",
+  "mode": "e2e",
+  "backend": "SQLite; exact local E5 vectors and BM25",
+  "same_model_judge": true,
+  "documents": 34,
+  "documents_sha256": "49696d03cd277ee2792f205921cf34c0742bfb8bedbade6e85d06d7a1b82ba77",
+  "inputs": {
+    "iteration4_live_holdout": "83df3a8a8e6493ccbac0a420f16f699f03e1eb3ffaf6d491ea974d9ccbd79fd2",
+    "flash_service_boundaries_v1": "f698c16786edc6f96fa3b183b612489ae552c1ba0f3831b32f3d6ea0a7d2e225",
+    "flash_paired_transfer_v1": "960bf6f265c568f35d9b96502d917c66e197ec1eb0ef6fd3fe23dd7838532122",
+    "service_four_turn_transfer_v1": "94c8896cfa0f60cbcc52557efaa7cf0db7775f10f64f674fa309669d39d7d57e",
+    "conflict_fact_transfer_v1": "a52657dab2bb86ddd29928d8678abcd04493fa2fb5644bb2a3542eb368bebdb2",
+    "service_e2e_dec03_v1": "3572a2e6ab4b95c1a6f1bed90cf3de41f51000ec479e76b16c0dd38c0fcf0464"
+  },
+  "engine": {
+    "resolvedesk/admin_api.py": "ec558b2139e0ba7f3f35c0cf4b9133127fd966d40397c2b3f64ed7a1cb96a1f8",
+    "resolvedesk/agent.py": "c0e9c906b5423e3f9d33a56870fc8be8824817a9822c9501cce6c7631bd3b93b",
+    "resolvedesk/app.py": "a31c515050ef8435ddf297f96257054cccd0e46ce29d226b4f8258c698df51b6",
+    "resolvedesk/business.py": "e39c6d8fddd269d5bace70d7423f32cd792ef727478e0d68e1e8c73715c49f02",
+    "resolvedesk/cli.py": "42810132fd74a7c6d1f50bb2ce398766c09873ac7f42d423d0ecc384321b4a3e",
+    "resolvedesk/coordination.py": "8b3db0d636c880529fb5a071d88f6bd9d51efad986dffc75effa722bba711ed0",
+    "resolvedesk/database.py": "2d4c6b09ed68802c456e69e733c78346e1c32b306fa800d727043063f05aa4fd",
+    "resolvedesk/diagnostic_retrieval.py": "9d884b0670d1a2519b428cad610c3420be6c9d78fb01153e4b4937ac5057dbdd",
+    "resolvedesk/embedding_service.py": "3c62791a8a712957bd8b95c3df9a3251784f34cd26a5b19a0ee7aa2907bd0d99",
+    "resolvedesk/entities.py": "6f6b47a289ba11ea4f19f86e70051fd96de100b785d3136c300d8c260a968aa2",
+    "resolvedesk/entity_state.py": "1c34b52e4d1a02dcaa434e48cf1fd0e6581f84eb32d5deabd6c165b04a47fac6",
+    "resolvedesk/environment_memory.py": "97852321e83cc95cb6fc6423fb78aee0ed0d660797b278a6ebdfaa75168b21bc",
+    "resolvedesk/evaluations.py": "ff425bfa690d4c9b1766d2c1a3a0abcc20d91338299039997b6cb0c42f0acc63",
+    "resolvedesk/eval_data.py": "3d45a912fb1d8ed799a8403dafe005aa8a963e4e888d6e982c4cbb644facec80",
+    "resolvedesk/eval_metrics.py": "8d0294ec09dbd92b523bd06d93f85bfab175a5d57d378556af214a52214cb175",
+    "resolvedesk/eval_models.py": "c10bc32d975bfca493b9cd723df859c2ad5f3cd3502ed650b4df3763c4b7ede0",
+    "resolvedesk/eval_retention.py": "e429ce77b0a0754bb734b8520757e21c5127906b07f148c11c3319bcdf720b7e",
+    "resolvedesk/eval_sandbox.py": "93fce8e577e6ca51238421e191a4339beb1da29bcd403e44802d7b505666d475",
+    "resolvedesk/eval_state.py": "c4d826e257b46f81bc196263141381040a3bdc15a36672e315aee5739814b3cc",
+    "resolvedesk/fact_checks.py": "e038bca57cab2872bc562580bfb3f1af55a5bfcf9b7abd9cc624f40b4a30b2d6",
+    "resolvedesk/harness.py": "39d32337e1ee3aaf5ab838a7b71fff957b8df7e77c84cebd1e6ead57b8d68c3f",
+    "resolvedesk/identity.py": "259d6548f5be2e5a39177cffa71d09563ebd83aabcf3d91189fb2f2ad442b2a4",
+    "resolvedesk/imports.py": "4366cba67242b86de5b21d60cad99c031d0121ed3e3b550535a8227303d8936c",
+    "resolvedesk/intent.py": "5fea3b073a4e3afbf27d990ba6c45dbf32012d78b4868ea8f5feb01fde526267",
+    "resolvedesk/knowledge_figures.py": "bdf0d1eada914615fe5a29dd715bbdd046ddcbc7bbdffb44e6ed6ba20a79170d",
+    "resolvedesk/knowledge_governance.py": "810e1d324bf3ee7c96a0c7f7f526e3ff2bd10579e51e69620f3756b93bfb2d0d",
+    "resolvedesk/knowledge_mcp.py": "b001928164dbf74ea09e83b46a940ceeeb06131bf4162b54d8efaec46f4248d3",
+    "resolvedesk/licenses.py": "2e85a7d0673932522133ae9b3194cf2803f7d63b127b0e9652c07fc0114789a9",
+    "resolvedesk/manual_sections.py": "8f2e34be7b4ee0ec5af75098ec2327a775d8cebb3846cdb154bcd3ff136839ec",
+    "resolvedesk/mcp_support.py": "32a73a62b2f9e4990358b2c8a45249e34bf030983b0db43621399774c6259b8e",
+    "resolvedesk/memory.py": "64401a35831c8e0d5aeef75184839b682fcfe90d5c978d084800b15605b6e771",
+    "resolvedesk/metrics.py": "3451fca63dd67a72f849e41537c0f8a8aaa12cddf5a33ed1243b8642396861e9",
+    "resolvedesk/model_admin.py": "266c5377b3f1971279895db8e146bd571fe62fe0e5162f6e0a4127b96678999a",
+    "resolvedesk/monitoring.py": "56b2cc997dbdb735b69c1f6cec1c1e7f51afe1549993740755c5b32608d189ca",
+    "resolvedesk/quality.py": "579f02b9df1b3cf6311c4e354a071f12ba2f01efdf2f2b9c0bdb286979de7973",
+    "resolvedesk/reliable_retrieval.py": "7336943f4734552525a65ef0e93db0ba706b3393c3bec1d9bae3d41ac800c3d1",
+    "resolvedesk/remote_embedding.py": "04e711d98644ba48ce647f6137dde17287ed9e893994d00693f617c49a74d37c",
+    "resolvedesk/retention.py": "7aeee26b72a67b6c909f11aecf3f5ef41c48bb01b56bf9317948a8dd43dae19d",
+    "resolvedesk/retrieval.py": "f91c3473b7e260353546c37b221b76780f53417ff94748622ef9e3ae447067e9",
+    "resolvedesk/roles.py": "e61b37093c36874f596e29853846b773fb7f96be83695f2402d23ba41a38d0a8",
+    "resolvedesk/role_recovery.py": "23ea6458be3fed0020ffead8ac2200e945e2cbd37f7582a37e7b48e63adca2fc",
+    "resolvedesk/schema_tables.py": "89806c6a6cffd687ab67469e1289ff1012eba5cd9c07ad0b46784a8eec36fbe6",
+    "resolvedesk/section_directory.py": "b40e4602e612134ed1b84af159246a828d79d5a903fdb0ee8ca8067b4847cea5",
+    "resolvedesk/services.py": "a3ef3f5acf569b3132a7b3bcd87cf20f1279156f38b14ece1108c07665ff8bd9",
+    "resolvedesk/settings.py": "f9b3dd542d7dfc8e1f022892f9914bd6ae3ac0081ff3176170a736f6fc89f898",
+    "resolvedesk/store.py": "9b9384ae5e1ad59a4dd46c18862b77ac2fcfb1bac32937517c7462a3826c5ffe",
+    "resolvedesk/table_lookup.py": "8e300bf4f752cab1afb7906eb38d25f1cb9df961a1e67ec06886752631b1d14d",
+    "resolvedesk/task_contract.py": "5d6165ebbb268b1fb4cd19c8f358af8890014a7888220e022dded1d705458fad",
+    "resolvedesk/trace_queries.py": "688d2263cb143ff8396a63eb3859d2dd32a679db5214d705fed19c11271ba60c",
+    "resolvedesk/tracing.py": "78975841cfc6eb605010a892bc187c3be90be890dd80778170bf41fdf957ce47",
+    "resolvedesk/turn_compaction.py": "086f593a5ef7f28d861fbaed8951d507827c562a66cc53956419ae1f7867cea9",
+    "resolvedesk/vectors.py": "a230d029c066c258d9aeff1156d10d68f5561c809606691583d74a76d9656f70",
+    "resolvedesk/working_set.py": "a3e00db97d6711f68b9d22f236b7011e2c0d962f8f3d239d366740f687a6db34",
+    "resolvedesk/__init__.py": "8aeb94d91329fded8d58d2a85433a59d19478156058e4c32d40544f91184a409",
+    "agents/agent_orchestrator.py": "0b5060df75e4566ae72e324a937a47f0d1264465d8645700d53d1f10ce46de8d",
+    "agents/tools.py": "0392280b3ff8c84f6ce4c07179f4dde2f4fe596984adfc1a59867ec540138793",
+    "core/access.py": "63457fce8a24a27da102141f968603546e8343cf8b4d6e1e5d891ca4f740ab03",
+    "core/concurrency.py": "25b90fff7dc29497a02cff56c1ebb117ba8467653b3d9b0dcdfa33353e9120e8",
+    "core/conversation_state.py": "fbdd0923e9818d53893155fbf939db84117ff9a30ad33afe739665fba6e7555e",
+    "core/financial_ledger.py": "8bdb4e8778a71b876596743c0ca2fabc57754233dcbae1bf85e5fd905a163b73",
+    "core/intent_embedding.py": "4a2cda1a5960d612a3cea04aad56601338518182ea89d61513ddfa988e2dd38b",
+    "core/intent_recognizer.py": "5bb2845c1310dcd780c237c35f51b3b0eab5a5317fbaa737d14d91125c7e9bf7",
+    "core/llm_utils.py": "8f7dbda693b254ec5779a3ee6186b6c9cdc0f82a7705ac7a664cfc1e4a58047b",
+    "core/model_client.py": "134f25da426210541863e1d14f811b381b239f4cc88d1e927ae27699b516bfe6",
+    "core/paid_api.py": "e30cf108b3117f8b7ba0cba7ade1edf09564c3c808e0658fc59f61f140021538",
+    "core/redaction.py": "b7e4a065e28d835a0815fe74f6ab5facdacc0cfef959729a2f59e4b539d918e8",
+    "core/skill_loader.py": "e42ca5551450648060d752d8d550d2f8b1625274610e40eea0dd3f813f59f348",
+    "tooling/knowledge_base.py": "8c993cceb6569070040e4facc7f4379957cdb8656826dc85d5467a5f3b80439c",
+    "tooling/mcp_client.py": "756fdd3a0b9ca80cb7c84e496ec53a958e6ba5a48ce48b1f559b69fb1d623425",
+    "tooling/mcp_server.py": "31f8386ee65b5ac25f193a6cfbf7fac6ed56716ce8b8310a64f16174e36e7803",
+    "tooling/tool_manager.py": "2bf1a45e084106b1cf23d79135302c727cbab485d71047e77557debab546f732",
+    "tooling/__init__.py": "53b3602f6378be9bc32bb35171041307193e01582838e1c7d20b71547a3fedc7"
+  },
+  "evaluator_sha256": "84ac6fd87748055717b6e55c13b5d702e72bdc64cca1faefb2a4169e1a94cea1",
+  "units": [
+    [
+      "iteration4_live_holdout",
+      "v4-greeting",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-owned-assets",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-access-intake",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-existing-case",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-correct-fields",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-cancel-intake",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-device-repair",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-license-allocate",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-license-policy",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-unsupported-policy",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-critical-handoff",
+      "natural"
+    ],
+    [
+      "iteration4_live_holdout",
+      "v4-official-nslookup",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "dns-supported",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "dns-unknown",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "mfa-source",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "asset-owner",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "vpn-safe",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "policy-no-data",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "license-policy",
+      "natural"
+    ],
+    [
+      "flash_service_boundaries_v1",
+      "draft-cancel",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "asset-present",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "asset-absent",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "access-complete",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "access-incomplete",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "sspr-procedure",
+      "natural"
+    ],
+    [
+      "flash_paired_transfer_v1",
+      "sspr-unknown",
+      "natural"
+    ],
+    [
+      "service_four_turn_transfer_v1",
+      "access-amended",
+      "natural"
+    ],
+    [
+      "service_four_turn_transfer_v1",
+      "asset-then-cancel",
+      "natural"
+    ],
+    [
+      "service_four_turn_transfer_v1",
+      "method-observation-topic",
+      "natural"
+    ],
+    [
+      "conflict_fact_transfer_v1",
+      "switch-back",
+      "natural"
+    ],
+    [
+      "conflict_fact_transfer_v1",
+      "confirm-no-double-submit",
+      "natural"
+    ],
+    [
+      "conflict_fact_transfer_v1",
+      "diagnostic-transfer",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "access-days",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "asset-owner",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "asset-empty",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "repair-change",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "license-no-purchase",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "sspr-observation",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "two-devices",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "cancel-license",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "resource-switch",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "diagnosis-turn",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "venv-follow",
+      "natural"
+    ],
+    [
+      "service_e2e_dec03_v1",
+      "permission-no-submit",
+      "natural"
+    ]
+  ]
+}

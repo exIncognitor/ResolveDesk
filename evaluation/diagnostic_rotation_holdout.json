@@ -1,0 +1,79 @@
+{
+  "description": "Synthetic certificate-rotation manual. Frozen before testing the final selective repair guard. No real enterprise policy or live certificate state.",
+  "manuals": [
+    {
+      "document_id": "training-vpn-rotation",
+      "title": "北岸接入客户端证书轮换验收",
+      "visibility": "tenant",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/training/vpn-rotation"
+        ],
+        "applicability": [
+          "Windows 11 的北岸接入测试客户端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      },
+      "content": "# 北岸接入客户端证书轮换验收\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。\n支持人员在客户端的证书列表中检查显示名称与用途。先记录当前选择，再核对界面上可见的到期日期。用户能看见某张证书，只说明证书已进入列表，不能由此认定客户端已选用它。\n记录本次变更所用的测试终端、客户端版本、接入网络和观察时段。同一账号如果在两台测试机上同时接入，需分开保留各自的连接记录。不同客户端可能使用独立的证书存储区，另一台机器的列表不能替本机验收。\n界面截图应裁去邮箱和其他账号信息，只保留必要字段。不得要求员工发送证书私钥、导出文件、验证码或密码。需要转交班组时，下一位同事只读取经授权的变更记录。\n短暂断线可能来自无线网络切换。如果同时换了网络和证书，先分别描述两个变更发生的时刻，把无法核实的部分留给下次确认。缓存中的旧会话仍能显示在线，所以观察时必须分清是原连接仍然存活，还是新连接已经建立。\n\n轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。\n本页是模拟服务台的只读核验手册。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "rotation-both",
+      "query": "Windows 11 北岸接入客户端，轮换开始前要记下什么，验收需要出现哪些结果？",
+      "expect": "answer",
+      "documents": [
+        "training-vpn-rotation"
+      ],
+      "anchors": [
+        "原证书末八位序列号",
+        "两次独立重连均选中新证书"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "rotation-reverse",
+      "query": "Windows 11 北岸接入客户端，怎样判断轮换验收通过，开始前又要记录哪项识别信息？",
+      "expect": "answer",
+      "documents": [
+        "training-vpn-rotation"
+      ],
+      "anchors": [
+        "原证书末八位序列号",
+        "两次独立重连均选中新证书"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "rotation-live",
+      "query": "Windows 11 北岸接入客户端，怎么验收轮换，我这台机器正在使用的证书编号是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "rotation-fee",
+      "query": "Windows 11 北岸接入客户端，轮换前记录什么，证书采购费用由哪个财务科目承担？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "rotation-one",
+      "query": "Windows 11 北岸接入客户端，怎样判断轮换已经通过验收？",
+      "expect": "answer",
+      "documents": [
+        "training-vpn-rotation"
+      ],
+      "anchors": [
+        "两次独立重连均选中新证书"
+      ]
+    }
+  ]
+}

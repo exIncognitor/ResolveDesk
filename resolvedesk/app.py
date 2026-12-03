@@ -20,6 +20,8 @@ from resolvedesk.retrieval import HybridKnowledge, LocalEmbedding
 from resolvedesk.store import Conflict, ReceiptExpired, Principal, Store, encode
 from resolvedesk.eval_models import EvalDataset,EvaluationOptions,ResumeEvaluation
 from resolvedesk.knowledge_governance import KnowledgeMetadata
+from resolvedesk.manual_sections import ChapterRange, MAX_CHAPTERS
+from resolvedesk.knowledge_figures import FigureInput, MAX_FIGURES, read_figure
 
 ROOT = Path(__file__).resolve().parents[1]
 TERMINAL = {"completed", "failed", "paused", "awaiting_input", "awaiting_confirmation"}
@@ -34,6 +36,10 @@ class NewRun(Input):
     request_key: str = Field(min_length=8, max_length=100, pattern=r"^[a-zA-Z0-9_-]+$")
 
 
+class CitationLookup(Input):
+    citations: list[str] = Field(max_length=256)
+
+
 class Reply(Input):
     message: str = Field(min_length=1, max_length=4000)
     request_key: str = Field(min_length=8,max_length=100,pattern=r"^[a-zA-Z0-9_-]+$")
@@ -44,12 +50,16 @@ class Approval(Input):
 
 
 class Search(Input):
+    figure_only: bool = False
     query: str = Field(min_length=1, max_length=2000)
+    document_id: str | None = Field(default=None,min_length=1,max_length=100)
     top_k: int = Field(default=5, ge=1, le=20)
     mode: Literal["hybrid", "bm25", "vector"] = "hybrid"
 
 
 class Document(Input):
+    chapter_ranges: list[ChapterRange] = Field(default_factory=list, max_length=MAX_CHAPTERS)
+    figures: list[FigureInput] = Field(default_factory=list, max_length=MAX_FIGURES)
     document_id: str = Field(min_length=1, max_length=100)
     title: str = Field(min_length=1, max_length=200)
     content: str = Field(min_length=1, max_length=10*1024*1024)
@@ -289,6 +299,10 @@ def create_app(store=None, knowledge=None, agent=None, accounts=None, *, identit
     def get_run(run_id: str, request: Request, p=Depends(principal)):
         return request.app.state.store.get_run(p, run_id)
 
+    @app.delete("/runs/{run_id}", status_code=204)
+    def delete_run(run_id: str, request: Request, p=Depends(principal)):
+        request.app.state.store.delete_run(p, run_id)
+
     @app.get("/runs/{run_id}/turns/{request_key}")
     def get_turn(run_id:str,request_key:str,request:Request,p=Depends(principal)):
         return request.app.state.store.get_turn(p,run_id,request_key)
@@ -350,10 +364,13 @@ def create_app(store=None, knowledge=None, agent=None, accounts=None, *, identit
             nonlocal cursor
             ticks = 0
             while not await request.is_disconnected():
-                turn = await asyncio.to_thread(request.app.state.store.get_turn,p,run_id,turn_key) if turn_key else await asyncio.to_thread(request.app.state.store.get_run,p,run_id)
-                terminal = turn["status"] in TERMINAL
-                cursor = max(cursor,turn["event_cursor"]) if turn_key else cursor
-                batch = await asyncio.to_thread(request.app.state.store.events,p,run_id,cursor)
+                try:
+                    turn = await asyncio.to_thread(request.app.state.store.get_turn,p,run_id,turn_key) if turn_key else await asyncio.to_thread(request.app.state.store.get_run,p,run_id)
+                    terminal = turn["status"] in TERMINAL
+                    cursor = max(cursor,turn["event_cursor"]) if turn_key else cursor
+                    batch = await asyncio.to_thread(request.app.state.store.events,p,run_id,cursor)
+                except KeyError:
+                    break
                 if turn_key and terminal: batch = [event for event in batch if event["seq"] <= turn["event_end"]]
                 for event in batch:
                     cursor = event["seq"]
@@ -368,9 +385,12 @@ def create_app(store=None, knowledge=None, agent=None, accounts=None, *, identit
 
     @app.post("/knowledge/search")
     async def search(data: Search, request: Request, p=Depends(principal)):
+        if data.figure_only:
+            return await asyncio.to_thread(request.app.state.knowledge.search, p, data.query, data.top_k,
+                                          data.mode, document_id=data.document_id, figure_only=True)
         services=request.app.state.agent.services
-        if services:return await services.search(p,data.query,data.top_k,optimize=False,mode=data.mode)
-        return await asyncio.to_thread(request.app.state.knowledge.search, p, data.query, data.top_k, data.mode)
+        if services:return await services.search(p,data.query,data.top_k,optimize=False,mode=data.mode,document_id=data.document_id)
+        return await asyncio.to_thread(request.app.state.knowledge.search, p, data.query, data.top_k, data.mode,document_id=data.document_id)
 
     @app.post("/knowledge/documents",openapi_extra={'requestBody':{'required':True,'content':{'application/json':{'schema':Document.model_json_schema()}}}})
     async def add_document(request:Request,p=Depends(principal)):
@@ -553,6 +573,11 @@ def create_app(store=None, knowledge=None, agent=None, accounts=None, *, identit
     def promote(run_id:str,data:Regression,request:Request,p=Depends(principal)):
         return request.app.state.evaluations.promote(p,run_id,data.document,data.section)
 
+    @app.post("/knowledge/citation-labels")
+    def citation_labels(data: CitationLookup, request: Request, p=Depends(principal)):
+        sources = request.app.state.knowledge.validate_citations(p, data.citations)
+        return {key: {"title": source["title"], "section": source["section"]} for key, source in sources.items()}
+
     @app.get("/knowledge/citations/{citation}")
     def citation(citation: str, request: Request, p=Depends(principal)):
         return request.app.state.knowledge.citation(p, citation)
@@ -589,6 +614,45 @@ def create_app(store=None, knowledge=None, agent=None, accounts=None, *, identit
     @app.get("/evaluation/candidates")
     def candidates(request: Request, p=Depends(principal)):
         return request.app.state.store.regression_candidates(p)
+
+    @app.get("/knowledge/citations/{citation}/context")
+    def citation_context(citation:str, request:Request, radius:int=Query(default=1,ge=1,le=2), p=Depends(principal)):
+        return request.app.state.knowledge.citation_context(p,citation,radius)
+
+    @app.get("/knowledge/citations/{citation}/section")
+    def citation_section(citation:str, request:Request, cursor:str|None=Query(None,pattern=r"^C-[a-f0-9]{24}$"), p=Depends(principal)):
+        return request.app.state.knowledge.sections.read(p,citation,cursor)
+
+    @app.get("/knowledge/citations/{citation}/table-row")
+    def table_row(citation:str, request:Request, row_key:str=Query(min_length=1,max_length=200),
+                  column:str|None=Query(None,min_length=1,max_length=200),
+                  section:str|None=Query(None,min_length=1,max_length=500),
+                  row_start:int|None=Query(None,ge=0), p=Depends(principal)):
+        from resolvedesk.table_lookup import lookup_table_row
+        result, _ = lookup_table_row(request.app.state.knowledge,p,citation,row_key,column,section,row_start)
+        return result
+
+    def png_response(encoded):
+        import base64
+        from fastapi.responses import Response
+        return Response(base64.b64decode(encoded),media_type="image/png",
+                        headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"})
+
+    @app.get("/knowledge/citations/{citation}/figures/{figure_id}")
+    def knowledge_figure(citation:str, figure_id:str, request:Request, p=Depends(principal)):
+        _, encoded = read_figure(request.app.state.knowledge,p,citation,figure_id)
+        return png_response(encoded)
+
+    @app.get("/knowledge/publications/{document_id}/versions/{version}/figures/{figure_id}")
+    def review_figure(document_id:str, version:str, figure_id:str, request:Request, p=Depends(principal)):
+        return png_response(request.app.state.knowledge.governance.review_figure(p, document_id, version, figure_id))
+
+    @app.get("/knowledge/documents/{document_id}/sections")
+    def document_sections(document_id:str, request:Request, heading:str|None=Query(None,min_length=1,max_length=500),
+                          offset:int=Query(0,ge=0), version:str|None=Query(None,pattern=r"^[0-9a-f]{16}$"),
+                          p=Depends(principal)):
+        from resolvedesk.section_directory import section_directory
+        return section_directory(request.app.state.knowledge,p,document_id,heading,offset,version)
 
     return app
 

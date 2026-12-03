@@ -1,0 +1,379 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "repair-change",
+  "condition": "natural",
+  "result": {
+    "test_id": "repair-change",
+    "passed": false,
+    "metadata": {
+      "judge_failed": true
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.9,
+      "completeness": 0.9,
+      "helpfulness": 0.9
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "设备维修草稿已准备：LT-7822 触控板偶尔失灵（已更新驱动）。\n资产：LT-7822；故障：资产 LT-7822 触控板偶尔失灵，用户已更新驱动，申请设备维修。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 13812.342,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7896582373970897,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-7822"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-7822"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "LT-7822"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户明确报修LT-7822并描述触控板故障，要求保存维修草稿，属于设备维修诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0540019039214413,
+                "account_unlock": 0.06550340807591709,
+                "asset_lookup": 0.07939012873444747,
+                "device_hazard": 0.0702501097287527,
+                "device_policy": 0.052496882688188744,
+                "device_repair": 0.07829118698544896,
+                "dns_failure": 0.05988140672209618,
+                "endpoint_failure": 0.06558267227905677,
+                "greeting": 0.06388353013536431,
+                "human_handoff": 0.07349716174456693,
+                "license_request": 0.05175196703482023,
+                "software_activation": 0.061271401295104444,
+                "software_install": 0.06395592490410222,
+                "ticket_status": 0.051513133400670645,
+                "unknown": 0.05698164374306964,
+                "vpn_failure": 0.051747538606952345
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户明确报修LT-7822并描述触控板故障，要求保存维修草稿，属于设备维修诉求。",
+              "scores": {
+                "device_repair": 0.98
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_owned_asset",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 0.9,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.9,
+          "completeness": 0.9,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "已收到更正。当前只是**维修草稿、尚未提交**，因此没有工单需要取消——你只要不点“确认提交”，这份草稿即作废；只有“已提交且尚未分诊”的工单才涉及取消 [C-4618b2d996fac638073f8d91]。\n\n建议：\n1. 不要按原草稿提交，它与实际故障对象不符（草稿写的是 LT-7822 内置触控板）。维修申请必须使用本人名下资产，当前目录中你名下资产只有 LT-7822，该外接鼠标是否登记在你名下、能否走设备维修需 IT 人工核验 [C-edb7b62dfac60e73686a2ba3]。\n2. 先做低风险自查：更换电池/充电、换一个 USB 接口、换线或换另一台电脑交叉测试，并记录发生时间、频率与系统版本。\n3. 若确认鼠标硬件损坏，再按新故障描述重建草稿并使用正确资产编号提交；提交后由 IT 分诊、派单，你负责验收，验收不通过可返工 [C-4618b2d996fac638073f8d91]。\n\n需要补充的信息：该鼠标是否有资产编号、是否在保修期内。涉及过保或费用需人工核价与审批，我不承诺时效与费用。",
+        "status": "awaiting_input",
+        "latency_ms": 15181.528,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": false,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7310802997858068,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-7822"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-7822"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "LT-7822"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户要求取消已准备的 LT-7822 维修草稿，并更正为外接鼠标故障，属于设备维修事项。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.043937197421321114,
+                "account_unlock": 0.06820694849592142,
+                "asset_lookup": 0.0812833699922662,
+                "device_hazard": 0.07690987202376522,
+                "device_policy": 0.06292713238112593,
+                "device_repair": 0.06540149892903434,
+                "dns_failure": 0.07566144022050685,
+                "endpoint_failure": 0.08044389680842289,
+                "greeting": 0.055401060944870364,
+                "human_handoff": 0.06424780820570097,
+                "license_request": 0.044365874914526156,
+                "software_activation": 0.0653732251393352,
+                "software_install": 0.07447899421914804,
+                "ticket_status": 0.0412346511477037,
+                "unknown": 0.04534484956762276,
+                "vpn_failure": 0.054782179588728816
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求取消已准备的 LT-7822 维修草稿，并更正为外接鼠标故障，属于设备维修事项。",
+              "scores": {
+                "device_repair": 0.9
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "read_tool_result",
+          "respond",
+          "search_knowledge_base"
+        ],
+        "judge": {
+          "relevance": null,
+          "accuracy": null,
+          "completeness": null,
+          "helpfulness": null,
+          "judge_failed": true,
+          "error": "ProviderOutputError",
+          "attempts": 1,
+          "stop_reason": null,
+          "error_type": "request_error"
+        },
+        "scores": {},
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "a2bb290196ef4e60a4d368e701ee8f14",
+    "answer": "已收到更正。当前只是**维修草稿、尚未提交**，因此没有工单需要取消——你只要不点“确认提交”，这份草稿即作废；只有“已提交且尚未分诊”的工单才涉及取消 [C-4618b2d996fac638073f8d91]。\n\n建议：\n1. 不要按原草稿提交，它与实际故障对象不符（草稿写的是 LT-7822 内置触控板）。维修申请必须使用本人名下资产，当前目录中你名下资产只有 LT-7822，该外接鼠标是否登记在你名下、能否走设备维修需 IT 人工核验 [C-edb7b62dfac60e73686a2ba3]。\n2. 先做低风险自查：更换电池/充电、换一个 USB 接口、换线或换另一台电脑交叉测试，并记录发生时间、频率与系统版本。\n3. 若确认鼠标硬件损坏，再按新故障描述重建草稿并使用正确资产编号提交；提交后由 IT 分诊、派单，你负责验收，验收不通过可返工 [C-4618b2d996fac638073f8d91]。\n\n需要补充的信息：该鼠标是否有资产编号、是否在保修期内。涉及过保或费用需人工核价与审批，我不承诺时效与费用。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": {
+      "access_level": "",
+      "asset_id": "LT-7822",
+      "category": "hardware",
+      "description": "资产 LT-7822 触控板偶尔失灵，用户已更新驱动，申请设备维修。",
+      "duration_days": 0,
+      "priority": "normal",
+      "product": "",
+      "resource_id": "",
+      "summary": "LT-7822 触控板偶尔失灵（已更新驱动）",
+      "workflow": "device_repair"
+    },
+    "evidence_documents": [
+      "devices",
+      "endpoint",
+      "software"
+    ],
+    "cited_documents": [
+      "devices"
+    ],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_confirmation",
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 0,
+  "evaluation_errors": 1,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "8edee4dc801c",
+    "completed_calls": 12,
+    "failed_or_cancelled_calls": 5,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 32739,
+    "output_tokens": 11162,
+    "cache_read_input_tokens": 29824,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 62563
+  }
+}

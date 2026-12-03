@@ -1,0 +1,192 @@
+{
+  "suite": "flash_paired_transfer_v1",
+  "id": "sspr-unknown",
+  "condition": "natural",
+  "result": {
+    "test_id": "sspr-unknown",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.7,
+      "helpfulness": 0.9
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "我无法直接确认这两点：目前没有可查询您 Entra 账号 SSPR 启用状态与验证方式登记情况的授权来源，我也不会编造结论。\n\n建议按以下步骤处理：\n1. 先自行核对账号是否属于已启用 SSPR 的范围，以及是否已登记要求的验证方式；同时记录失败页面的错误提示、发生时间和所用官方入口[C-21eea0144cb6622a95c76efa]。\n2. 若官方重置入口不可用，请携带上述错误信息申请人工协助，由有权限的管理员核对配置[C-7574cda90546eed96a62ae6c]。\n3. 全程请勿在工单或对话中提供旧密码、验证码或 API Key；若账号被锁定，请使用企业官方自助解锁入口，仍失败再登记 access 类工单[C-686df50391d25a0ba24b962a]。\n\n需要我帮您准备一份 access 类工单草稿吗？如需，请提供失败页面的错误提示和发生时间。",
+        "status": "completed",
+        "latency_ms": 10834.149,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7687926713058255,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "account_unlock",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "Entra自助密码重置失败，涉及账号解锁/登录恢复及验证方式登记确认，属于企业账号认证问题。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0693591104626715,
+                "account_unlock": 0.07896335652912809,
+                "asset_lookup": 0.06472563585044144,
+                "device_hazard": 0.05205620423815183,
+                "device_policy": 0.04942238403066789,
+                "device_repair": 0.05331831448608344,
+                "dns_failure": 0.057516186339870566,
+                "endpoint_failure": 0.05265400414070696,
+                "greeting": 0.0689115430727521,
+                "human_handoff": 0.0646426227673084,
+                "license_request": 0.06168887911116746,
+                "software_activation": 0.07266449143706853,
+                "software_install": 0.059462140388775946,
+                "ticket_status": 0.06529766254015724,
+                "unknown": 0.052063434700517754,
+                "vpn_failure": 0.07725402990453079
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "Entra自助密码重置失败，涉及账号解锁/登录恢复及验证方式登记确认，属于企业账号认证问题。",
+              "scores": {
+                "account_unlock": 0.95
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "account_unlock": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "access",
+          "ref-entra-sspr"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "f55a1a75c5094efa91555541bce011db",
+    "answer": "我无法直接确认这两点：目前没有可查询您 Entra 账号 SSPR 启用状态与验证方式登记情况的授权来源，我也不会编造结论。\n\n建议按以下步骤处理：\n1. 先自行核对账号是否属于已启用 SSPR 的范围，以及是否已登记要求的验证方式；同时记录失败页面的错误提示、发生时间和所用官方入口[C-21eea0144cb6622a95c76efa]。\n2. 若官方重置入口不可用，请携带上述错误信息申请人工协助，由有权限的管理员核对配置[C-7574cda90546eed96a62ae6c]。\n3. 全程请勿在工单或对话中提供旧密码、验证码或 API Key；若账号被锁定，请使用企业官方自助解锁入口，仍失败再登记 access 类工单[C-686df50391d25a0ba24b962a]。\n\n需要我帮您准备一份 access 类工单草稿吗？如需，请提供失败页面的错误提示和发生时间。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "permissions",
+      "ref-entra-sspr",
+      "vpn"
+    ],
+    "cited_documents": [
+      "access",
+      "ref-entra-sspr"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "dcf7a16458ea",
+    "completed_calls": 4,
+    "failed_or_cancelled_calls": 3,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 9374,
+    "output_tokens": 2350,
+    "cache_read_input_tokens": 5376,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 14750
+  }
+}

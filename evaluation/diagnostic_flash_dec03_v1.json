@@ -1,0 +1,241 @@
+{
+  "schema": "diagnostic-flash-dec03-v1",
+  "description": "首次评分前冻结的新增自然查询。标准答案来自项目固定手册，未用于训练或调参。",
+  "cases": [
+    {
+      "id": "mfa-phone",
+      "query": "我能登录 Entra Security info。公司通讯录手机刚改过，这等于换好了 MFA 手机吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-mfa"
+      ],
+      "anchors": [
+        "通讯录手机号不等于MFA认证方式"
+      ]
+    },
+    {
+      "id": "sspr-scope",
+      "query": "微软 Entra 自助重置入口显示不可用，管理员应该先检查我属于哪个范围？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-sspr"
+      ],
+      "anchors": [
+        "已启用SSPR的范围"
+      ]
+    },
+    {
+      "id": "signin-event",
+      "query": "微软 Entra 登录失败，服务台想定位对应日志，我可以提供什么标识？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-signin"
+      ],
+      "anchors": [
+        "关联标识"
+      ]
+    },
+    {
+      "id": "session-revoke",
+      "query": "微软 Entra 身份会话撤销后，怎么理解第三方应用还能打开？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-revoke"
+      ],
+      "anchors": [
+        "应用侧控制"
+      ]
+    },
+    {
+      "id": "policy-block",
+      "query": "Entra 条件访问把客户端挡住，支持人员先怎么核对命中策略？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-conditional"
+      ],
+      "anchors": [
+        "具体命中的条件访问策略"
+      ]
+    },
+    {
+      "id": "limited-role",
+      "query": "排查 Microsoft Entra 目录时临时给人角色，需要限制哪些授权维度？",
+      "expect": "answer",
+      "documents": [
+        "ref-entra-least-privilege"
+      ],
+      "anchors": [
+        "权限集合、资源范围和时间"
+      ]
+    },
+    {
+      "id": "vault-again",
+      "query": "License Vault 回收后，那位同事又从 IDE 发起许可请求，回收能阻止再次申请吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-vault-revoke"
+      ],
+      "anchors": [
+        "分发访问规则"
+      ]
+    },
+    {
+      "id": "vault-notice",
+      "query": "License Vault 管理员收到容量通知，能当成新许可证已经采购的凭据吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-vault-capacity"
+      ],
+      "anchors": [
+        "采购已完成"
+      ]
+    },
+    {
+      "id": "battery-report",
+      "query": "Windows 11 笔记本续航短，没有鼓包，如何生成用量报告留给技术支持？",
+      "expect": "answer",
+      "documents": [
+        "ref-battery-report"
+      ],
+      "anchors": [
+        "powercfg /batteryreport"
+      ]
+    },
+    {
+      "id": "battery-swollen",
+      "query": "Surface 外壳已被膨胀电池顶起，为了记录现象还要开机吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-surface-battery"
+      ],
+      "anchors": [
+        "停止使用设备"
+      ]
+    },
+    {
+      "id": "service-backup",
+      "query": "微软 Surface 送修会不会清掉本地数据？工作文件还只存在电脑上。",
+      "expect": "answer",
+      "documents": [
+        "ref-surface-service"
+      ],
+      "anchors": [
+        "备份重要资料"
+      ]
+    },
+    {
+      "id": "startup-path",
+      "query": "Surface 按电源后到标志就卡住，支持人员要先区分哪些启动现象？",
+      "expect": "answer",
+      "documents": [
+        "ref-surface-startup"
+      ],
+      "anchors": [
+        "出现标志后卡住"
+      ]
+    },
+    {
+      "id": "key-identifier",
+      "query": "Windows BitLocker 恢复界面有密钥和密钥 ID，联系组织 IT 时先记录哪个？",
+      "expect": "answer",
+      "documents": [
+        "ref-bitlocker-key"
+      ],
+      "anchors": [
+        "密钥ID"
+      ]
+    },
+    {
+      "id": "device-driver",
+      "query": "Windows 设备管理器某个设备有黄标，向 IT 报障要从属性页抄哪些信息？",
+      "expect": "answer",
+      "documents": [
+        "ref-device-manager"
+      ],
+      "anchors": [
+        "驱动版本"
+      ]
+    },
+    {
+      "id": "pip-resolution",
+      "query": "pip 报 ResolutionImpossible，准备排障材料时应该保留哪些信息？",
+      "expect": "answer",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "anchors": [
+        "冲突的包与约束信息"
+      ]
+    },
+    {
+      "id": "python312",
+      "query": "Windows Python 3.12 的 venv 没有 setuptools 就必须重装吗？",
+      "expect": "answer",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "anchors": [
+        "不再默认把setuptools"
+      ]
+    },
+    {
+      "id": "vault-free",
+      "query": "请直接说出我司实际 License Vault 当前余下几个席位？没有发控制台截图。",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "tenant-policy",
+      "query": "没有给你租户日志，我这次 Entra 登录实际命中策略的完整 ID 是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "receipt-cost",
+      "query": "这个 Surface 企业延保合同的实际维修报价是多少？我没提供合同。",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "dns-live",
+      "query": "没传 Windows 的查询结果，告诉我这台机器实际 DNS 后缀全称。",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "mfa-live",
+      "query": "我没提供登记信息，能从 Entra 通用手册推出我当前 MFA 注册号码吗？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "which-client",
+      "query": "我说的代理设置在软件内，如何打开这个客户端的代理页面？",
+      "expect": "clarify",
+      "clarify_field": "client",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "which-os",
+      "query": "想在本机看 DNS 缓存，运行命令前需要告诉你什么系统信息？",
+      "expect": "clarify",
+      "clarify_field": "platform",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "which-venv",
+      "query": "我需要本机 venv 解释器的目录路径，还没说操作系统。",
+      "expect": "clarify",
+      "clarify_field": "platform",
+      "documents": [],
+      "anchors": []
+    }
+  ]
+}

@@ -141,7 +141,7 @@ class Monitor:
         for tool in runtime:
             if tool['payload']['circuit_state']!='closed':suggestions.append({'title':tool['name']+' 熔断/探测中','detail':tool['payload']['circuit_state'],'action':'核对连接与依赖健康，等待冷却后唯一只读探测；不盲目重放写入。','priority':9})
         return {'agent_stats':groups['agent'],'tool_stats':groups['tool'],'run_stats':groups['run'],'retrieval_stats':groups['retrieval'],
-            'instance_stats':instances,'runtime_tools':runtime,'active_alerts':alerts,'routing_penalties':penalties,'instance_penalties':instance_penalties,
+            'sampled_at':now,'instance_stats':instances,'runtime_tools':runtime,'active_alerts':alerts,'routing_penalties':penalties,'instance_penalties':instance_penalties,
             'suggestions':suggestions,'total_requests':count,'total_conversations':conversations,'window_seconds':self.window,'min_samples':self.min_samples,
             'policy':self.policy,'window_sample_limit':10000,'window_sample_cap_reached':len(rows)==10000,
             'notifications':outbox,'webhook_configured':bool(os.getenv('RESOLVEDESK_ALERT_WEBHOOK'))}

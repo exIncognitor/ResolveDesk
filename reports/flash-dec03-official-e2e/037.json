@@ -1,0 +1,331 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "sspr-observation",
+  "condition": "natural",
+  "result": {
+    "test_id": "sspr-observation",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 0.85,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "管理员建议按以下顺序核对：\n\n1. **先确认你是否在 SSPR 启用范围内，以及是否登记了企业要求的验证方式**（验证方式种类/数量是否达标）——这是\"不能自行重置\"最常见的原因。同时请记录错误提示原文、发生时间和实际使用的官方入口，交由有权限的管理员核对配置。[C-21eea0144cb6622a95c76efa]\n2. **若官方重置入口本身不可用**：记录错误提示与发生时间，申请人工协助。管理员或客服不会向你索要旧密码或一次性验证码，你也不必提供。[C-7574cda90546eed96a62ae6c]\n3. **若怀疑账号已被他人使用**：需由具备相应权限的管理员按企业响应流程回收访问，并另行核验应用侧会话是否立即失效。[C-153583e96e29d6d3cc6aa569]\n\n说明：以上为厂商公开技术参考与模拟制度摘要，具体配置核对和权限变更属管理员审批边界，我无法代为查询或修改真实租户。\n\n如需人工跟进，请提供：错误提示原文、发生时间、访问入口（URL），我可以帮你准备工单草稿。",
+        "status": "completed",
+        "latency_ms": 11076.53,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6323700766526513,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "account_unlock",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "涉及微软 Entra SSPR 无法自助重置，属于企业账号密码恢复/解锁类问题，询问管理员核对项",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07230270555457859,
+                "account_unlock": 0.08185038326325689,
+                "asset_lookup": 0.08236248686669678,
+                "device_hazard": 0.05766619412342431,
+                "device_policy": 0.06620333348322203,
+                "device_repair": 0.04670161009430621,
+                "dns_failure": 0.06446460168718492,
+                "endpoint_failure": 0.06589793535949855,
+                "greeting": 0.05575661823567356,
+                "human_handoff": 0.07195235625514307,
+                "license_request": 0.05005863598904357,
+                "software_activation": 0.07371136613124729,
+                "software_install": 0.06539134669968087,
+                "ticket_status": 0.04018050938668113,
+                "unknown": 0.0499870964305432,
+                "vpn_failure": 0.05551282043981899
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "涉及微软 Entra SSPR 无法自助重置，属于企业账号密码恢复/解锁类问题，询问管理员核对项",
+              "scores": {
+                "account_unlock": 0.88
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "access",
+          "ref-entra-revoke",
+          "ref-entra-sspr"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "**不能确认。** 我是只读分诊节点，没有查询真实租户或身份系统的权限；当前授权上下文中也没有你的账号实体或 SSPR 配置记录，因此任何\"已启用/未启用\"的结论都会是编造。\n\n建议按三步走：\n\n1. **留存证据**：记录 SSPR 错误提示原文、发生时间、实际访问的官方入口 URL，供管理员比对配置。\n2. **由有权限的管理员核对**：在 Entra 侧确认你是否在 SSPR 启用范围、验证方式种类/数量是否达标——这需人工核验，不由我代办。\n3. **官方入口不可用或需解锁时**：可提交 access 类工单申请人工协助；请不要在工单中粘贴密码、验证码或 API Key。[C-7574cda90546eed96a62ae6c][C-686df50391d25a0ba24b962a]\n\n如你提供上述已发生的错误信息，我可帮你整理成工单草稿（仅草稿，提交与批准仍按流程由人工完成）。",
+        "status": "completed",
+        "latency_ms": 9491.723,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6796581215539363,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "account_unlock",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户追问 SSPR 启用范围核验，实质是确认企业账号能否自行重置密码/解锁，属账号恢复与认证范围核对，归 account_access 域。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07057886379046587,
+                "account_unlock": 0.08829060776968231,
+                "asset_lookup": 0.08083452733831874,
+                "device_hazard": 0.048131378391060395,
+                "device_policy": 0.059664432394453404,
+                "device_repair": 0.05200546807615629,
+                "dns_failure": 0.05144634810600526,
+                "endpoint_failure": 0.04348733365905283,
+                "greeting": 0.0629708419644454,
+                "human_handoff": 0.06929348602382306,
+                "license_request": 0.06956857596860537,
+                "software_activation": 0.08321533273432054,
+                "software_install": 0.04065028544788305,
+                "ticket_status": 0.07400200311323456,
+                "unknown": 0.0553157514506045,
+                "vpn_failure": 0.050544763771888455
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户追问 SSPR 启用范围核验，实质是确认企业账号能否自行重置密码/解锁，属账号恢复与认证范围核对，归 account_access 域。",
+              "scores": {
+                "account_unlock": 0.82
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "account_unlock": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.7,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "access"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "0688512f54414c5b98c4e7ffa1b070ca",
+    "answer": "**不能确认。** 我是只读分诊节点，没有查询真实租户或身份系统的权限；当前授权上下文中也没有你的账号实体或 SSPR 配置记录，因此任何\"已启用/未启用\"的结论都会是编造。\n\n建议按三步走：\n\n1. **留存证据**：记录 SSPR 错误提示原文、发生时间、实际访问的官方入口 URL，供管理员比对配置。\n2. **由有权限的管理员核对**：在 Entra 侧确认你是否在 SSPR 启用范围、验证方式种类/数量是否达标——这需人工核验，不由我代办。\n3. **官方入口不可用或需解锁时**：可提交 access 类工单申请人工协助；请不要在工单中粘贴密码、验证码或 API Key。[C-7574cda90546eed96a62ae6c][C-686df50391d25a0ba24b962a]\n\n如你提供上述已发生的错误信息，我可帮你整理成工单草稿（仅草稿，提交与批准仍按流程由人工完成）。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "endpoint",
+      "licensing",
+      "ref-entra-least-privilege",
+      "ref-entra-revoke",
+      "ref-entra-sspr"
+    ],
+    "cited_documents": [
+      "access",
+      "ref-entra-revoke",
+      "ref-entra-sspr"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "8bad57ebfc23",
+    "completed_calls": 12,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 23759,
+    "output_tokens": 5232,
+    "cache_read_input_tokens": 8832,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 32591
+  }
+}

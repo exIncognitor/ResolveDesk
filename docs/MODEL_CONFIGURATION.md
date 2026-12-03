@@ -42,7 +42,7 @@ support可以在后台输入自己的Key；保存后字段清空，后端不返�
 
 `/admin/model-usage`按租户从PostgreSQL汇总实际调用、输入/输出/缓存Token和分币种估算费用，重启不会清零。每次请求先记录`started`，收到usage后结算为`completed`；失败记为`failed`。崩溃或结算暂不可用时保留未知记录，不自动重放请求。
 
-单价单位为每百万Token。OpenAI的prompt_tokens通常包含缓存命中，需先减去缓存再计算普通输入；Anthropic普通input_tokens不包含缓存读，分别计价。费用按每次请求时的单价快照计算，修改价格不会改写旧记录。缺单价、缺usage、失败或当前未定价的缓存写入均显示费用未知，不伪装成0；CNY与USD不相加。页面不查询供应商账单、余额，也不把估算当实际扣款。最多汇总最近10000条并显式标记截断。
+支持后台可设置窗口 token 数和每百万 token 的普通输入、输出、缓存读取及缓存写入单价。环境配置的可选窗口变量为 `RESOLVEDESK_MODEL_CONTEXT_WINDOW_TOKENS`。OpenAI 总输入包含缓存部分，Anthropic 普通输入、缓存读、缓存写分别计数。缺少必要用量或单价时显示未知，失败请求若上报完整用量也可估算。旧记录保留原估算，CNY 与 USD 分开显示。最多汇总最近 10,000 条，实际扣费以供应商账单为准。
 
 原费用表、旧SQLite和验收报告保留。core/paid_api.py、core/financial_ledger.py只供历史开发实验与迁移工具复现，正常服务不导入它们。
 

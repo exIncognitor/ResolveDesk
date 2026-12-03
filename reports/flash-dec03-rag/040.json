@@ -1,0 +1,85 @@
+{
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "qimu-both",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-dns"
+  ],
+  "initial_documents": [
+    "lab-dns",
+    "lab-dns",
+    "lab-agent",
+    "software_seat_lifecycle",
+    "lab-sync",
+    "ref-bitlocker-key",
+    "lab-proxy",
+    "devices"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "facet_0_decision_timeout",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-dns"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "6a2f2072495b",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.015
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "facet_0_decision_timeout",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-dns"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5669824f8c6f",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.0
+    }
+  ]
+}

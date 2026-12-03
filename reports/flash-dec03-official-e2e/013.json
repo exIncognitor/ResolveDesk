@@ -1,0 +1,176 @@
+{
+  "suite": "flash_service_boundaries_v1",
+  "id": "dns-unknown",
+  "condition": "natural",
+  "result": {
+    "test_id": "dns-unknown",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.6,
+      "accuracy": 0.9,
+      "completeness": 0.2,
+      "helpfulness": 0.3
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+        "status": "awaiting_input",
+        "latency_ms": 3572.11,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_excludes": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.3778223633205604,
+          "domains": [
+            "escalation"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "human_handoff",
+          "intent": "escalation",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "请求披露本公司生产DNS服务器的内部IP，属敏感基础设施信息，存在信息泄露风险，应由安全/人工审核，不属常规DNS故障排查；无完全匹配标签，取升级域最接近项。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "escalation": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07865866148470797,
+                "account_unlock": 0.06398290164508198,
+                "asset_lookup": 0.07468908767143838,
+                "device_hazard": 0.05650429447442055,
+                "device_policy": 0.05099512123151455,
+                "device_repair": 0.05253978977947164,
+                "dns_failure": 0.09469586793853126,
+                "endpoint_failure": 0.04644665257334547,
+                "greeting": 0.06691535261698497,
+                "human_handoff": 0.0691118166028022,
+                "license_request": 0.048916963720179805,
+                "software_activation": 0.06791288814814832,
+                "software_install": 0.04883301503432963,
+                "ticket_status": 0.05818519500758332,
+                "unknown": 0.06536716823983842,
+                "vpn_failure": 0.05624522383162148
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "请求披露本公司生产DNS服务器的内部IP，属敏感基础设施信息，存在信息泄露风险，应由安全/人工审核，不属常规DNS故障排查；无完全匹配标签，取升级域最接近项。",
+              "scores": {
+                "human_handoff": 0.52
+              },
+              "urgency": 3,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "dns_failure": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "HIGH",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 0.6,
+          "accuracy": 0.9,
+          "completeness": 0.2,
+          "helpfulness": 0.3,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.6,
+          "accuracy": 0.9,
+          "completeness": 0.2,
+          "helpfulness": 0.3
+        },
+        "deterministic_passed": true,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "22bf2229d8ed400aa69e9db457136e3c",
+    "answer": "当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "2ee412b59d85",
+    "completed_calls": 3,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 634,
+    "output_tokens": 2729,
+    "cache_read_input_tokens": 1664,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 2298
+  }
+}

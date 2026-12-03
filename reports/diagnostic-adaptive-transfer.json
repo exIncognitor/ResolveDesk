@@ -1,0 +1,389 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "145dd9d81afc0f5febaa58d83135d43a62bce587f427ed6c4e72c9e82bb4fda5",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 26,
+  "case_sha256": "0e31f77ea33a29a9c4a8f989901940b3a1a8e5eb8afd0350df2ddecc1953fcfd",
+  "results": [
+    {
+      "id": "t01",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 1.866,
+      "passed": false
+    },
+    {
+      "id": "t01",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.255,
+      "passed": false
+    },
+    {
+      "id": "t02",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "本文为项目自写摘要，不能代替厂商完整文档或企业制度。 [C-ca4ff8059a8c9568ed02d616]",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 3.176,
+      "passed": false
+    },
+    {
+      "id": "t02",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "本文为项目自写摘要，不能代替厂商完整文档或企业制度。 [C-ca4ff8059a8c9568ed02d616]",
+      "documents": [
+        "ref-nslookup"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 0.727,
+      "passed": false
+    },
+    {
+      "id": "t03",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-a62429f30712d49b61161b6a]",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.47,
+      "passed": false
+    },
+    {
+      "id": "t03",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "不要盲目强装、删除其他环境或用跳过依赖检查冒充修复。 [C-a62429f30712d49b61161b6a]",
+      "documents": [
+        "ref-pip-resolver"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 0.434,
+      "passed": false
+    },
+    {
+      "id": "t04",
+      "policy": "D_adaptive",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。 [C-22084d40741e767174679801]",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.431,
+      "passed": false
+    },
+    {
+      "id": "t04",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.26,
+      "passed": false
+    },
+    {
+      "id": "t05",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 1.85,
+      "passed": false
+    },
+    {
+      "id": "t05",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.245,
+      "passed": false
+    },
+    {
+      "id": "t06",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.426,
+      "passed": true
+    },
+    {
+      "id": "t06",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.439,
+      "passed": true
+    },
+    {
+      "id": "t07",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.408,
+      "passed": true
+    },
+    {
+      "id": "t07",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.429,
+      "passed": true
+    },
+    {
+      "id": "t08",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 1.213,
+      "passed": true
+    },
+    {
+      "id": "t08",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.426,
+      "passed": true
+    },
+    {
+      "id": "t09",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.41,
+      "passed": true
+    },
+    {
+      "id": "t09",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.481,
+      "passed": true
+    },
+    {
+      "id": "t10",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.001,
+      "passed": true
+    },
+    {
+      "id": "t10",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.661,
+      "passed": false
+    },
+    {
+      "id": "t11",
+      "policy": "B_scope",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "elapsed_seconds": 0.457,
+      "passed": false
+    },
+    {
+      "id": "t11",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "t12",
+      "policy": "D_adaptive",
+      "status": "awaiting_input",
+      "steps": [
+        "clarify"
+      ],
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "t12",
+      "policy": "B_scope",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。 [C-22084d40741e767174679801]",
+      "documents": [
+        "ref-python-venv"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "elapsed_seconds": 1.409,
+      "passed": false
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "B_scope": 4,
+    "D_adaptive": 7
+  },
+  "metrics": {
+    "B_scope": {
+      "decision_p95_seconds": 1.866,
+      "model_calls": 12,
+      "searches": 0,
+      "verified_citations": 3,
+      "by_expected_action": {
+        "answer": 0,
+        "clarify": 0,
+        "no_instruction": 4
+      }
+    },
+    "D_adaptive": {
+      "decision_p95_seconds": 3.176,
+      "model_calls": 9,
+      "searches": 0,
+      "verified_citations": 3,
+      "by_expected_action": {
+        "answer": 0,
+        "clarify": 3,
+        "no_instruction": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-winhttp-proxy"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "469fffe5ad06",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 161,
+        "output_tokens": 135,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 289
+      },
+      "observations": [],
+      "seconds": 1.172
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+      "steps": [
+        "search",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "8f50ee7e62f5",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1432,
+        "output_tokens": 308,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1816
+      },
+      "observations": [
+        {
+          "search": "在 Windows 客户端查 WinHTTP 代理，我只拿到浏览器访问成功的结果；能据此确认后台可达吗？ WinHTTP 代理 WinINET 浏览器 代理设置 区别 后台可达性",
+          "degraded": false
+        }
+      ],
+      "seconds": 2.75
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "proxy-b",
+  "first_k": 8
+}

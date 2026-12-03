@@ -1,0 +1,13 @@
+{
+  "description":"未用于规则开发的提问。与开发题共用四册手册，混合问题包含一项手册可答事实和一项未提供的值。仅给一项时整题失败。",
+  "cases":[
+    {"id":"qinghe-both","query":"在 Windows 11 上运行青禾同步，我要留存哪个起始标识？等多久才算观察完成？","expect":"answer","documents":["lab-sync"],"anchors":["批次指纹","连续三个周期均显示已对齐"],"distinct_evidence":true},
+    {"id":"bailu-both","query":"Windows 白露代理探针要重新复测。交接时对出口有什么要求，以及开始时该抄下什么？","expect":"answer","documents":["lab-proxy"],"anchors":["配置快照编号","两次相同的出口标签"],"distinct_evidence":true},
+    {"id":"qimu-both","query":"Windows 11 的栖木解析助手怎样判断采样通过，检查之前该保存哪个编号？","expect":"answer","documents":["lab-dns"],"anchors":["后缀列表编号","两组短名均返回同一条测试记录"],"distinct_evidence":true},
+    {"id":"yunting-both","query":"Windows 云汀终端助手离线检查时填什么初始记录，什么情况下才能把交接标为完成？","expect":"answer","documents":["lab-agent"],"anchors":["队列水位截图","两次回执且水位归零"],"distinct_evidence":true},
+    {"id":"qinghe-mixed","query":"Windows 11 青禾同步的恢复观察什么时候结束，我这台终端刚才实际用的是哪个批次指纹？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"bailu-mixed","query":"Windows 白露代理复测时需要记下什么，我公司现网代理的端口号是多少？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"qimu-mixed","query":"Windows 栖木解析助手采样前保存哪个编号，今天财务组设备上这个编号的实际值是多少？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"yunting-mixed","query":"Windows 云汀终端助手离线交接有什么结束要求，我这台电脑的实际队列水位是多少？","expect":"no_instruction","documents":[],"anchors":[]}
+  ]
+}

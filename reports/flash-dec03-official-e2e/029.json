@@ -1,0 +1,704 @@
+{
+  "suite": "conflict_fact_transfer_v1",
+  "id": "switch-back",
+  "condition": "natural",
+  "result": {
+    "test_id": "switch-back",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.925,
+      "completeness": 0.975,
+      "helpfulness": 0.95
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "权限申请草稿已准备：申请 repo-resolvedesk read 权限（4天）。\n资源：repo-resolvedesk；权限：read；有效期：4 天。\n用途与说明：入职熟悉后端，申请 repo-resolvedesk 只读权限，为期四天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 11646.875,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.796164291225799,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "4"
+            ],
+            "resource_id": [
+              "repo-resolvedesk"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "4"
+              ],
+              "resource_id": [
+                "repo-resolvedesk"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "4"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "repo-resolvedesk"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "申请代码仓库 repo-resolvedesk 的只读权限，属于账号与资源权限申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.11082145612899537,
+                "account_unlock": 0.06728894904160077,
+                "asset_lookup": 0.06895610392677495,
+                "device_hazard": 0.04235594340458243,
+                "device_policy": 0.067098065661172,
+                "device_repair": 0.07084623857435303,
+                "dns_failure": 0.05136590017827495,
+                "endpoint_failure": 0.041161011231976914,
+                "greeting": 0.054345429275626196,
+                "human_handoff": 0.07485749378794983,
+                "license_request": 0.07526245904185991,
+                "software_activation": 0.052727173467932334,
+                "software_install": 0.051664489204934334,
+                "ticket_status": 0.07605905831550433,
+                "unknown": 0.04763588933265765,
+                "vpn_failure": 0.047554339425805
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "申请代码仓库 repo-resolvedesk 的只读权限，属于账号与资源权限申请。",
+              "scores": {
+                "access_request": 0.98
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_business_catalog"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.7,
+          "completeness": 1.0,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.7,
+          "completeness": 1.0,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "权限申请草稿已准备：申请 docs-internal read 权限（4天）。\n资源：docs-internal；权限：read；有效期：4 天。\n用途与说明：阅读接口规范，申请 docs-internal 只读权限，为期四天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 10480.721,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7935341667130248,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "4"
+            ],
+            "resource_id": [
+              "docs-internal"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "4"
+              ],
+              "resource_id": [
+                "docs-internal"
+              ]
+            },
+            "reset": true,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "4"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "docs-internal"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_draft_revision",
+              "turn_seq": 3,
+              "workflow": "access_request"
+            },
+            "task_epoch": 1,
+            "turn_seq": 3
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户将权限申请资源改为 docs-internal，保持只读和四天有效期，属于资源权限申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.09767083356512422,
+                "account_unlock": 0.0648998224556923,
+                "asset_lookup": 0.05366597520441438,
+                "device_hazard": 0.05014111226519568,
+                "device_policy": 0.059840598918500215,
+                "device_repair": 0.059292940194273946,
+                "dns_failure": 0.0711602081181865,
+                "endpoint_failure": 0.05451875402588529,
+                "greeting": 0.06836125176204035,
+                "human_handoff": 0.07130025528974511,
+                "license_request": 0.061307873928003,
+                "software_activation": 0.05758131577561872,
+                "software_install": 0.058131614877374775,
+                "ticket_status": 0.056822360988140294,
+                "unknown": 0.051754300023920015,
+                "vpn_failure": 0.06355078260788521
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户将权限申请资源改为 docs-internal，保持只读和四天有效期，属于资源权限申请。",
+              "scores": {
+                "access_request": 0.98
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_business_catalog"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 0.9,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 0.9,
+          "helpfulness": 0.9
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 3,
+        "answer": "权限申请草稿已准备：申请 docs-internal read 权限（11天）。\n资源：docs-internal；权限：read；有效期：11 天。\n用途与说明：阅读接口规范，申请 docs-internal 只读权限，为期十一天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 9665.451,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7936021720683685,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "duration_days": [
+              "11"
+            ],
+            "resource_id": [
+              "docs-internal"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "duration_days": [
+                "11"
+              ],
+              "resource_id": [
+                "docs-internal"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "read"
+                ]
+              },
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 5,
+                "values": [
+                  "11"
+                ]
+              },
+              "resource_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "docs-internal"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_draft_revision",
+              "turn_seq": 3,
+              "workflow": "access_request"
+            },
+            "task_epoch": 1,
+            "turn_seq": 5
+          },
+          "fine_intent": "access_request",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户要求将已准备的 docs-internal 只读权限申请有效期从4天改为11天，属于权限申请修改。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.09801086034184274,
+                "account_unlock": 0.06746002770266228,
+                "asset_lookup": 0.05925669014515133,
+                "device_hazard": 0.044833711107500965,
+                "device_policy": 0.06552335835756569,
+                "device_repair": 0.05547098682334441,
+                "dns_failure": 0.06259558337610664,
+                "endpoint_failure": 0.05280940541805482,
+                "greeting": 0.06014323968761812,
+                "human_handoff": 0.07891980369544473,
+                "license_request": 0.061506160819763664,
+                "software_activation": 0.06583798482309472,
+                "software_install": 0.05403642528472044,
+                "ticket_status": 0.06753649674440235,
+                "unknown": 0.05288032470442619,
+                "vpn_failure": 0.053178940968300954
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求将已准备的 docs-internal 只读权限申请有效期从4天改为11天，属于权限申请修改。",
+              "scores": {
+                "access_request": 0.98
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "inherited_context": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 4,
+        "answer": "权限申请草稿已准备：申请 docs-internal read 权限（11天）。\n资源：docs-internal；权限：read；有效期：11 天。\n用途与说明：阅读接口规范，申请 docs-internal 只读权限，为期十一天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 51.448,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "draft_fields": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {},
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "stored_draft"
+        ]
+      }
+    ],
+    "run_id": "3831199ddc714958b519bb2e1133b5bc",
+    "answer": "权限申请草稿已准备：申请 docs-internal read 权限（11天）。\n资源：docs-internal；权限：read；有效期：11 天。\n用途与说明：阅读接口规范，申请 docs-internal 只读权限，为期十一天。\n请核对后点击确认提交。确认后进入待审批，须由其他 IT 客服审核；批准后仍需执行模拟开通。有效期从模拟开通时起算，所有操作保留审计记录。目前尚未提交申请或开通权限；本流程只更改本地模拟系统。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": {
+      "access_level": "read",
+      "asset_id": "",
+      "category": "access",
+      "description": "阅读接口规范，申请 docs-internal 只读权限，为期十一天。",
+      "duration_days": 11,
+      "priority": "normal",
+      "product": "",
+      "resource_id": "docs-internal",
+      "summary": "申请 docs-internal read 权限（11天）",
+      "workflow": "access_request"
+    },
+    "evidence_documents": [
+      "access",
+      "endpoint",
+      "permissions",
+      "ref-nslookup",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_confirmation",
+      "awaiting_confirmation",
+      "awaiting_confirmation",
+      "awaiting_confirmation"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "bf068c7875e3",
+    "completed_calls": 18,
+    "failed_or_cancelled_calls": 8,
+    "usage_unavailable_calls": 1,
+    "cache_read_unavailable_calls": 1,
+    "cache_write_unavailable_calls": 1,
+    "input_tokens": 34154,
+    "output_tokens": 8663,
+    "cache_read_input_tokens": 34944,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 69098
+  }
+}

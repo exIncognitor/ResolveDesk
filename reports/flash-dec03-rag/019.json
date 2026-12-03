@@ -1,0 +1,73 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "c04",
+  "condition": "natural",
+  "expect": "clarify",
+  "gold_documents": [],
+  "initial_documents": [
+    "ref-python-venv",
+    "software",
+    "endpoint",
+    "lab-dns",
+    "software_seat_lifecycle",
+    "devices",
+    "ref-pip-resolver",
+    "lab-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：出现问题的设备使用哪个操作系统？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2bebbaa5dc94",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 0.0
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "invalid_decision"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ad80951fa842",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 1,
+        "usage_unavailable_calls": 1,
+        "cache_read_unavailable_calls": 1,
+        "cache_write_unavailable_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 18.015
+    }
+  ]
+}

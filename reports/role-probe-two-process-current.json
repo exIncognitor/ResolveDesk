@@ -1,0 +1,40 @@
+{
+  "method": "Two independent processes, one technical role, cooldown already elapsed. Reference calls the supplied TechnicalAgent.handle with a held, controlled model reply; ResolveDesk calls the shared role admission path using one isolated SQLite database. Completion is held until both workers report. This tests admission scope, not response quality or fault recovery time.",
+  "reference": {
+    "workers": [
+      {
+        "pid": 37800,
+        "admitted": true,
+        "second_declined": true
+      },
+      {
+        "pid": 14876,
+        "admitted": true,
+        "second_declined": true
+      }
+    ],
+    "live_probe_admissions": 2
+  },
+  "resolvedesk": {
+    "workers": [
+      {
+        "pid": 32580,
+        "admitted": true,
+        "second_declined": true
+      },
+      {
+        "pid": 9344,
+        "admitted": false,
+        "second_declined": true
+      }
+    ],
+    "live_probe_admissions": 1
+  },
+  "shared_recovery_visible": true,
+  "paid_calls": 0,
+  "source_sha256": {
+    "reference": "54e89800c01af6eefe40fec8ef9006cb3ff03ad24b274dd6af8386b28e25df08",
+    "resolvedesk": "23ea6458be3fed0020ffead8ac2200e945e2cbd37f7582a37e7b48e63adca2fc",
+    "replay": "337c5db4353235f234bce57df9bf5d14c06bb00f483bbcc53abda4cb734f9983"
+  }
+}

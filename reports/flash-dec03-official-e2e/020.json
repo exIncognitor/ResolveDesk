@@ -1,0 +1,184 @@
+{
+  "suite": "flash_paired_transfer_v1",
+  "id": "asset-present",
+  "condition": "natural",
+  "result": {
+    "test_id": "asset-present",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "根据你的模拟业务目录，你名下当前只有 1 台设备：\n\n- **LT-7402**：配对实验笔记本，状态「可用」（available），保修状态「保修期内」（in_warranty）\n\n说明：\n1. 设备归属与状态以业务目录为准，目前未查到其他资产。\n2. 本次仅做只读查询，**没有提交报修**，也未改动任何状态。\n3. 若这台设备不在你手上，或编号与实际机器不符，需要 IT 人工核验归属，我不会代为修改资产记录。",
+        "status": "completed",
+        "latency_ms": 5863.079,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "answer_contains": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7150901677265454,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户仅查询本人名下办公设备及资产编号，并明确不报修，属于资产查询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0622680690004226,
+                "account_unlock": 0.06430583789331909,
+                "asset_lookup": 0.11045083863272759,
+                "device_hazard": 0.056507645655566215,
+                "device_policy": 0.07665335572363131,
+                "device_repair": 0.10656546238097382,
+                "dns_failure": 0.058101703728049965,
+                "endpoint_failure": 0.05115255242808896,
+                "greeting": 0.044137314509040286,
+                "human_handoff": 0.06848927749584073,
+                "license_request": 0.05458245120872409,
+                "software_activation": 0.05723341074421151,
+                "software_install": 0.05002060186027516,
+                "ticket_status": 0.049246848104228844,
+                "unknown": 0.04987354712281472,
+                "vpn_failure": 0.04041108351208508
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅查询本人名下办公设备及资产编号，并明确不报修，属于资产查询。",
+              "scores": {
+                "asset_lookup": 0.99
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "read_business_catalog",
+          "read_owned_asset",
+          "respond",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "735d7f5843664a76b0ccec59194f3506",
+    "answer": "根据你的模拟业务目录，你名下当前只有 1 台设备：\n\n- **LT-7402**：配对实验笔记本，状态「可用」（available），保修状态「保修期内」（in_warranty）\n\n说明：\n1. 设备归属与状态以业务目录为准，目前未查到其他资产。\n2. 本次仅做只读查询，**没有提交报修**，也未改动任何状态。\n3. 若这台设备不在你手上，或编号与实际机器不符，需要 IT 人工核验归属，我不会代为修改资产记录。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "8d62c64ebb64",
+    "completed_calls": 6,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 5509,
+    "output_tokens": 2247,
+    "cache_read_input_tokens": 8448,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 13957
+  }
+}

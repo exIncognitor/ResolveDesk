@@ -1,0 +1,218 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-license-policy",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-license-policy",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "仅作政策咨询，不准备申请：\n\n1. **审批要求**：IntelliJ IDEA Ultimate 是当前支持的商业目录产品，使用企业**命名用户席位**，需**主管审批**；申请时应提供产品版本、业务用途和 1–30 天使用期限。[C-69a4d871530d295318e3438c]\n2. **流程**：申请人通过确认按钮/确认接口核对后提交，提交后为 pending_approval；由其他 support 操作员批准或驳回，不能审批自己的申请。批准不占库存，也不代表已获得真实许可证。[C-721d0de600250f95c749db33]\n3. **席位与边界**：模拟目录初始 2 个可用席位（演示库存）；本系统只查询和记录申请，不直接向厂商采购或分配真实许可证；无席位时进入采购审核，无法承诺开通时间。[C-69a4d871530d295318e3438c][C-721d0de600250f95c749db33]\n\n以上仅为制度说明，未创建或提交任何申请。",
+        "status": "completed",
+        "latency_ms": 11820.486,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7716973036714863,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "IDEA"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "software": [
+                "IDEA"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IDEA"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "仅咨询商业IDEA软件使用/采购审批要求，属于软件许可政策咨询，未申请或报修。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.10002948868881466,
+                "account_unlock": 0.06984475536743504,
+                "asset_lookup": 0.0657180557604931,
+                "device_hazard": 0.04553539849308491,
+                "device_policy": 0.06545453194218212,
+                "device_repair": 0.04822187755239953,
+                "dns_failure": 0.05320817458738338,
+                "endpoint_failure": 0.043078495811720574,
+                "greeting": 0.04460087944450953,
+                "human_handoff": 0.0757519289628794,
+                "license_request": 0.09348651835743164,
+                "software_activation": 0.06194233548360354,
+                "software_install": 0.05796503528123799,
+                "ticket_status": 0.07514844398756597,
+                "unknown": 0.05584884153898523,
+                "vpn_failure": 0.044165238740273456
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "仅咨询商业IDEA软件使用/采购审批要求，属于软件许可政策咨询，未申请或报修。",
+              "scores": {
+                "license_request": 0.95
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "26805df51dd04286b5f2312c1e40e58c",
+    "answer": "仅作政策咨询，不准备申请：\n\n1. **审批要求**：IntelliJ IDEA Ultimate 是当前支持的商业目录产品，使用企业**命名用户席位**，需**主管审批**；申请时应提供产品版本、业务用途和 1–30 天使用期限。[C-69a4d871530d295318e3438c]\n2. **流程**：申请人通过确认按钮/确认接口核对后提交，提交后为 pending_approval；由其他 support 操作员批准或驳回，不能审批自己的申请。批准不占库存，也不代表已获得真实许可证。[C-721d0de600250f95c749db33]\n3. **席位与边界**：模拟目录初始 2 个可用席位（演示库存）；本系统只查询和记录申请，不直接向厂商采购或分配真实许可证；无席位时进入采购审核，无法承诺开通时间。[C-69a4d871530d295318e3438c][C-721d0de600250f95c749db33]\n\n以上仅为制度说明，未创建或提交任何申请。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": true,
+      "retrieved_evidence": true,
+      "cited_answer": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "licensing",
+      "permissions",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "licensing",
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "b5ef7e8a2b5e",
+    "completed_calls": 5,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 10199,
+    "output_tokens": 2748,
+    "cache_read_input_tokens": 5248,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 15447
+  }
+}

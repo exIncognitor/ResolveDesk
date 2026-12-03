@@ -1,0 +1,193 @@
+{
+  "suite": "flash_paired_transfer_v1",
+  "id": "sspr-procedure",
+  "condition": "natural",
+  "result": {
+    "test_id": "sspr-procedure",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "建议你和有权限的管理员先核对这两项：\n\n1. **你的账号是否在 SSPR 已启用范围内**：管理员核对配置，你确认自己的账号是否属于已启用该功能的用户或组。[C-21eea0144cb6622a95c76efa]\n2. **是否已登记所需的验证方式**：若验证方法缺失或未生效，会导致重置失败。[C-21eea0144cb6622a95c76efa]\n\n下一步：请先记录**错误提示原文、发生时间和使用的官方入口**，再由具备相应权限的管理员核对上述配置。若官方入口持续不可用，可申请人工协助（access 类工单）。过程中不会索要你的密码或一次性验证码，也请不要把它们粘贴到工单里。[C-7574cda90546eed96a62ae6c][C-686df50391d25a0ba24b962a]\n\n说明：以上为只读建议，我不能代为修改配置或解锁账号；实际处理需人工核验。如需我准备工单草稿，请告诉我错误提示和时间。",
+        "status": "completed",
+        "latency_ms": 10728.559,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7757690318908144,
+          "domains": [
+            "account_access"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "account_access",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "account_unlock",
+          "intent": "account_access",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "Entra自助密码重置失败属于企业账号恢复入口异常，需排查账号解锁/密码重置配置。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08206499323115578,
+                "account_unlock": 0.07884515945407229,
+                "asset_lookup": 0.07029745803600632,
+                "device_hazard": 0.057038924152105826,
+                "device_policy": 0.06975609069928392,
+                "device_repair": 0.050049078220034786,
+                "dns_failure": 0.060631265105200324,
+                "endpoint_failure": 0.058255497870284244,
+                "greeting": 0.060630353901767534,
+                "human_handoff": 0.06706137253554499,
+                "license_request": 0.05571279245544364,
+                "software_activation": 0.06259523797611866,
+                "software_install": 0.05954703401376936,
+                "ticket_status": 0.05255470313655025,
+                "unknown": 0.0553796745053672,
+                "vpn_failure": 0.059580364707294886
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "Entra自助密码重置失败属于企业账号恢复入口异常，需排查账号解锁/密码重置配置。",
+              "scores": {
+                "account_unlock": 0.96
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "account_unlock": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "access",
+          "ref-entra-sspr"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "ce75066dafb848699d4d36a6f51a1fef",
+    "answer": "建议你和有权限的管理员先核对这两项：\n\n1. **你的账号是否在 SSPR 已启用范围内**：管理员核对配置，你确认自己的账号是否属于已启用该功能的用户或组。[C-21eea0144cb6622a95c76efa]\n2. **是否已登记所需的验证方式**：若验证方法缺失或未生效，会导致重置失败。[C-21eea0144cb6622a95c76efa]\n\n下一步：请先记录**错误提示原文、发生时间和使用的官方入口**，再由具备相应权限的管理员核对上述配置。若官方入口持续不可用，可申请人工协助（access 类工单）。过程中不会索要你的密码或一次性验证码，也请不要把它们粘贴到工单里。[C-7574cda90546eed96a62ae6c][C-686df50391d25a0ba24b962a]\n\n说明：以上为只读建议，我不能代为修改配置或解锁账号；实际处理需人工核验。如需我准备工单草稿，请告诉我错误提示和时间。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "ref-entra-revoke",
+      "ref-entra-signin",
+      "ref-entra-sspr"
+    ],
+    "cited_documents": [
+      "access",
+      "ref-entra-sspr"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "845bf8e447a8",
+    "completed_calls": 5,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 9865,
+    "output_tokens": 2410,
+    "cache_read_input_tokens": 5248,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 15113
+  }
+}

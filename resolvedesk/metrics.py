@@ -4,7 +4,7 @@ import math
 import uuid
 
 BUCKETS=(.01,.05,.1,.25,.5,1.,2.,3.,5.,10.,20.,30.,50.)
-METRIC_TABLES={'metric_totals','execution_attempts','monitor_tool_health'}
+METRIC_TABLES={'metric_totals','execution_attempts','monitor_tool_health','role_recovery'}
 
 
 def encoded(value):return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'))
@@ -27,6 +27,9 @@ def initialize(db):
             PRIMARY KEY(run_id,epoch));
         CREATE TABLE IF NOT EXISTS monitor_tool_health(tenant TEXT,worker TEXT,name TEXT,payload TEXT,seen REAL,
             PRIMARY KEY(tenant,worker,name));
+        CREATE TABLE IF NOT EXISTS role_recovery(tenant TEXT NOT NULL,role TEXT NOT NULL,phase TEXT NOT NULL,
+            token TEXT NOT NULL,deadline DOUBLE PRECISION NOT NULL,sampled_at DOUBLE PRECISION NOT NULL,
+            PRIMARY KEY(tenant,role));
     ''')
     if not db.has_column('execution_attempts','projected'):db.execute('ALTER TABLE execution_attempts ADD COLUMN projected INTEGER NOT NULL DEFAULT 0')
     # One-time raw-sample projection; no invented old turn/instance attribution.

@@ -1,0 +1,73 @@
+{
+  "suite": "diagnostic_paragraph_holdout",
+  "id": "h05",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "vpn",
+    "ref-vpn-691",
+    "endpoint",
+    "endpoint",
+    "ref-vault-capacity",
+    "vpn",
+    "lab-dns",
+    "lab-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2b680ad6889e",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 155,
+        "output_tokens": 233,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 283
+      },
+      "observations": [],
+      "seconds": 2.469
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "排障还需要确认：你使用的是哪个客户端或产品？",
+      "steps": [
+        "clarify"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5fefb7cc8186",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 155,
+        "output_tokens": 258,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 283
+      },
+      "observations": [],
+      "seconds": 2.281
+    }
+  ]
+}

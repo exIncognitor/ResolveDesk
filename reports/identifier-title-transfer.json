@@ -1,0 +1,3614 @@
+{
+  "method": "No tuning. Named uppercase symbols must all match one heading family in original top five. Stable order inside that family and unchanged candidate membership. Public Markdown = single-span facts. PDF reuses 28 of those questions on a different parsing. SQLite = independent accepted-answer linked section, not a judgment of answer correctness. For each title we also replay the query with symbols from the question only.",
+  "inputs": {
+    "evaluation/public_manual_pm0056.json": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "reports/public-pm0056-parent-index.json": "88f21c813e7e60a844051badc393a5ccf3c743bad186bf07d23295930a0e8165",
+    "reports/public-pm0056-peer.json": "9710276fbb856f33ff1eba2ec95d1fd2e0861b0573f151560c00ee34f98e670f",
+    "evaluation/public_manual_pm0056_transfer.json": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "reports/public-pm0056-transfer-parent-index.json": "edd3ca7e2d6d341ca4a2f423255af85f10be58f3394482c1c42aeaeb060feb47",
+    "reports/public-pm0056-transfer-peer.json": "183c372bfce27c684aa99bd6a60c9061b340a85104e0f91a7cc754e92eb14715",
+    "evaluation/public_manual_ds13560.json": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+    "reports/public-ds13560-parent.json": "47e77e60afd50d155011bba0fecbd25ab32308fb0d7f54e3ad18e2ff5aec2c89",
+    "reports/public-ds13560-peer.json": "58f3cd1b922f934f38d8f5f4037228336023360bc4a08f0d15c373cc9cb1e7f3",
+    "evaluation/public_manual_pm0056_section_holdout.json": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072",
+    "reports/public-pm0056-section-holdout-native.json": "c781b1b998270c0e4d15c7c87cbbcb74d264b01ebf3d80dba3b119d0b584e8ec",
+    "reports/public-pm0056-section-holdout-peer.json": "71c03309eae04d57b1a721fb00dee10259549eb58a909373eb222c89e5e33704",
+    "reports/dual-layout-pm0056.json": "6317e17f3abf40a9794d5292950bee26cd8c67767157c32ffca16c10d264b32b",
+    "evaluation/sqlite_result_code_lookup.json": "d7fd12b355b61f1a7bc78c50dcf23cf3884b3643694b776d9b09155818d3baa2"
+  },
+  "scorer_sha256": "a42f2839041732868ff4b1c1e91765cbc03b380cafb9c84caf55adcaf9e89927",
+  "markdown": {
+    "metrics": {
+      "cases": 40,
+      "before": 28,
+      "after": 30,
+      "top5": 40,
+      "promotions": 2,
+      "gains": [
+        "deep_mode",
+        "nop_time"
+      ],
+      "losses": []
+    },
+    "peer_top1": 37,
+    "groups": {
+      "pm0056": {
+        "cases": 10,
+        "before": 8,
+        "after": 8,
+        "top5": 10,
+        "promotions": 0,
+        "gains": [],
+        "losses": []
+      },
+      "pm0056_transfer": {
+        "cases": 8,
+        "before": 6,
+        "after": 7,
+        "top5": 8,
+        "promotions": 1,
+        "gains": [
+          "deep_mode"
+        ],
+        "losses": []
+      },
+      "ds13560": {
+        "cases": 12,
+        "before": 9,
+        "after": 9,
+        "top5": 12,
+        "promotions": 0,
+        "gains": [],
+        "losses": []
+      },
+      "pm0056_section_holdout": {
+        "cases": 10,
+        "before": 5,
+        "after": 6,
+        "top5": 10,
+        "promotions": 1,
+        "gains": [
+          "nop_time"
+        ],
+        "losses": []
+      }
+    },
+    "rows": [
+      {
+        "id": "clz_zero",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "CLZ"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.5.4 CLZ / Operation",
+            "sha256": "2dc5fb4d184ce5bffe5372da375f98252b79b2a7528868c356085a6d818244b3",
+            "relevant": true
+          },
+          {
+            "section": "Execution program status register",
+            "sha256": "fa133f4aa26bbac2f0e1f6170bcb19e1e616d47268860c6974f24f0e9943da70",
+            "relevant": false
+          },
+          {
+            "section": "Bit 25 DIVBYZERO:",
+            "sha256": "6828da9fe438e78b68edf04b93bacc3bf211160bac71ca7a67656283ac64f1d6",
+            "relevant": false
+          },
+          {
+            "section": "3.5.4 CLZ / where:",
+            "sha256": "cafedbc99f46a515a0ec038536a4411305172ccf04b88284802bb3d997db2e48",
+            "relevant": false
+          },
+          {
+            "section": "Application program status register",
+            "sha256": "3bddb294f7bdd0111d52673ea3c420ae9543491184f40299b5b7545af9a4c168",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "wfe_pending",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "WFE"
+        ],
+        "baseline": 5,
+        "proposed": 5,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Wait for event",
+            "sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+            "relevant": false
+          },
+          {
+            "section": "Wait for event",
+            "sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "relevant": false
+          },
+          {
+            "section": "3.9.11 WFE / Operation",
+            "sha256": "3ef3699f6905e6494098b589c86ed5eb063134c43180368295a079c1f10ef38e",
+            "relevant": false
+          },
+          {
+            "section": "Wakeup from WFE",
+            "sha256": "ed6fce42083b2c57626f16c48ba9172c0e2627d714ea7df7ab423902bb43cb68",
+            "relevant": false
+          },
+          {
+            "section": "3.9.11 WFE / Operation",
+            "sha256": "fb84850f3ee343314def15e618f8ff9b76db8cfc27235f946b5d3362cdd376a4",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "exception_alignment",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Exception entry",
+            "sha256": "3e14f94a21b9d29183ca503188b074bcc472da092adb56948aab63bb842443c5",
+            "relevant": true
+          },
+          {
+            "section": "Bit 9 STKALIGN",
+            "sha256": "c0a5423a62dd75b65703650ec82f1776d1745919bda36b90d56cdf646e77f923",
+            "relevant": true
+          },
+          {
+            "section": "Exception entry",
+            "sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+            "relevant": false
+          },
+          {
+            "section": "3.3.5 Address alignment",
+            "sha256": "4ef067c5dd9b80cb297a337f36884587783128a96b669f2b79a2aab13b5691b6",
+            "relevant": false
+          },
+          {
+            "section": "3.3.5 Address alignment",
+            "sha256": "234dbd9c370eed25e2ab87bcac9a1eee5e048fe6fcb152ccce6dbd1f2cfca0ba",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "sdiv_round",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "SDIV",
+          "UDIV"
+        ],
+        "baseline": 2,
+        "proposed": 2,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.6.3 SDIV and UDIV",
+            "sha256": "3b9279313aca286bdc461f5995789b30e4e8f7c2bd2de155eb527fae584c80a4",
+            "relevant": false
+          },
+          {
+            "section": "3.6.3 SDIV and UDIV / Operation",
+            "sha256": "2d237c17615ef0b3091772fd7956ad966bf04b592132d805d3178ab97d20014d",
+            "relevant": true
+          },
+          {
+            "section": "3.6.3 SDIV and UDIV / Syntax",
+            "sha256": "d6d0494527c30be473133b3a55a0313b579859e8a1b5764d78e38185f14e32ba",
+            "relevant": false
+          },
+          {
+            "section": "3.6.3 SDIV and UDIV / Examples",
+            "sha256": "fca4fe158a9330d2b28ab3f9e5881fcfbe7309bb0a28e32b552e1a8251169b96",
+            "relevant": false
+          },
+          {
+            "section": "3.6.3 SDIV and UDIV / Restrictions",
+            "sha256": "001470b889977dd4be33356391ef14a9ca1b5fa5c5e7879143d2551cd5239354",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "saturation_q",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "APSR"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.7.1 SSAT and USAT / Operation",
+            "sha256": "e7a926a47e8ad91956de46cbe6dd3df5f779e170d3282767f25b1cee0272498d",
+            "relevant": true
+          },
+          {
+            "section": "Application program status register",
+            "sha256": "3bddb294f7bdd0111d52673ea3c420ae9543491184f40299b5b7545af9a4c168",
+            "relevant": false
+          },
+          {
+            "section": "3.3.7 Conditional execution",
+            "sha256": "8bee407f8de49ed1d85192269d88b72bca4eec9957d84105bf8ca42f3f6e4e0f",
+            "relevant": false
+          },
+          {
+            "section": "3.7.1 SSAT and USAT / Condition flags",
+            "sha256": "b74b55d44961ccdf5a95bf59571f6954660c4ccb7bdb514a44ec2db43e8731d8",
+            "relevant": false
+          },
+          {
+            "section": "3.9.6 MRS / Operation",
+            "sha256": "13a3e21edb33efd69e2f9db2e59d9ee7897c848d752bd45f85a7df7c8fea9544",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "little_endian",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Little-endian format",
+            "sha256": "d0f32f02550028f4487e22a38ec99fdd1c60b31e598c8d84eaeb150432ef816c",
+            "relevant": true
+          },
+          {
+            "section": "3.3.5 Address alignment",
+            "sha256": "4ef067c5dd9b80cb297a337f36884587783128a96b669f2b79a2aab13b5691b6",
+            "relevant": false
+          },
+          {
+            "section": "Bits 31:16 VECTKEYSTAT[15:0]/ VECTKEY[15:0] Register key",
+            "sha256": "e9a79bdcacd9dd5054c801a3ac0f5154ed69ff0d4692125e1bc7e4a39ef0a155",
+            "relevant": false
+          },
+          {
+            "section": "2.2.6 Memory endianness",
+            "sha256": "a240298411adf218cf95c01fabe7da0e20c572b7b343544379a207f2c65fba38",
+            "relevant": false
+          },
+          {
+            "section": "When Rt is PC in a word load instruction:",
+            "sha256": "1be157c7a65cede9d815bd4bd970d6a0ee427059bfad1ea4019b25525e6dceaf",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "prigroup",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "AIRCR",
+          "PRIGROUP"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Binary point",
+            "sha256": "38d69186894df68b7d4c1758b3f89bc7fa4c7da782450eb61310ef28f6293a07",
+            "relevant": true
+          },
+          {
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "sha256": "cbadf64b083c5c71e8d62ec12547c00b7e3c97a0b390249c4d506b674612d81e",
+            "relevant": false
+          },
+          {
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "sha256": "ec7cd3fbb5becb9ab09790293662105f60ce970804a2ff8327475f52181cb0f3",
+            "relevant": false
+          },
+          {
+            "section": "3.5.3 ASR, LSL, LSR, ROR, and RRX / Operation",
+            "sha256": "02dc31966114809a98d1c27ef4ec67d172de468f3d8f5a44acfb1ccaca11ac60",
+            "relevant": false
+          },
+          {
+            "section": "4.3.7 Interrupt priority registers (NVIC\\_IPRx)",
+            "sha256": "85179ee4b53785412bdb9a216ae38aea68b6e884d2e7d43be82a20229660d62b",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "rbit",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "RBIT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.5.8 REV, REV16, REVSH, and RBIT / where:",
+            "sha256": "555e07b7222703aea0031938c0e03d0b9202dd3dfca84c241fa65ce991dcb5e3",
+            "relevant": true
+          },
+          {
+            "section": "3.5.8 REV, REV16, REVSH, and RBIT / Examples",
+            "sha256": "f73c95282aa709ddc6c57038d2d47e8de155086587c4ce2a0bd5afe227931b13",
+            "relevant": false
+          },
+          {
+            "section": "3.5.1 ADD, ADC, SUB, SBC, and RSB / Operation",
+            "sha256": "5a7c8d2d67ad161812b172c2655dd05266e5a759cbc92279c27d5817e37e9a17",
+            "relevant": false
+          },
+          {
+            "section": "3.5.8 REV, REV16, REVSH, and RBIT",
+            "sha256": "7899b7e82eb791131c5586903ec18e165f377d4bde96437cfd10e3f32314af5e",
+            "relevant": false
+          },
+          {
+            "section": "3.3.4 Shift operations",
+            "sha256": "73cac83008c22274537a980c81c2b14deb3be7facd1809566070a5972d5b02ca",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "sleeponexit",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Bit 1 SLEEPONEXIT",
+            "sha256": "298c8ca574a1d75b1d2e98f5694cb496c9b715638222745e1fda48af15f1971c",
+            "relevant": true
+          },
+          {
+            "section": "2.5 Power management",
+            "sha256": "57726cfc88ca33583b5dd9e33349c5514bd26b95feae487d3339923e30c95c8f",
+            "relevant": false
+          },
+          {
+            "section": "2.5.1 Entering sleep mode",
+            "sha256": "f9726c0e8708d0bde4198aa44b30c3b360ad9e63196ebf498c31fca20fb2600b",
+            "relevant": false
+          },
+          {
+            "section": "Sleep-on-exit",
+            "sha256": "e261f0f90922d01040192b4266c7d8d78b7dd7231dd5755a13edcd33751ab8db",
+            "relevant": true
+          },
+          {
+            "section": "4.4.5 Application interrupt and reset control register (SCB\\_AIRCR)",
+            "sha256": "cbadf64b083c5c71e8d62ec12547c00b7e3c97a0b390249c4d506b674612d81e",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "countflag",
+        "suite": "pm0056",
+        "peer_top1": true,
+        "symbols": [
+          "COUNTFLAG"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Bit 16 COUNTFLAG:",
+            "sha256": "9244de9324ef933f9f571d3567a61cf67a47216d34af8a69e1c553231f76e50b",
+            "relevant": true
+          },
+          {
+            "section": "Bit 16 COUNTFLAG:",
+            "sha256": "7aa277bd9546486ac5171a114166b590bd266f7e4728680f81c2410b922906a4",
+            "relevant": false
+          },
+          {
+            "section": "Bit 0 ENABLE : Counter enable",
+            "sha256": "074def0bf2f719a2e39f316783b7929aed4a7ea02caeb565ff460d58371cd382",
+            "relevant": false
+          },
+          {
+            "section": "Bits 23:0 RELOAD[23:0]: RELOAD value",
+            "sha256": "3c1751741d39210b6388dd9364df68fb25f9eb286926b321ad551da738f6f996",
+            "relevant": false
+          },
+          {
+            "section": "Bits 23:0 CURRENT[23:0]: Current counter value",
+            "sha256": "827f792d64e912ff21593a33916f4549ce8ddce827812493df7d21f1e6cf3d92",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "upper_halfword",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "MOVT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.5.7 MOVT / Operation",
+            "sha256": "a8d427a64dcad36a5a21dc8713e86c15b2d2a6b2ef9170b038debb3cd7116957",
+            "relevant": true
+          },
+          {
+            "section": "3.5.7 MOVT / where:",
+            "sha256": "e0e05a35f074318b7049a812ef04227e2f5d753c37fd786b6cb63e88b4130649",
+            "relevant": false
+          },
+          {
+            "section": "3.5.7 MOVT / Restrictions",
+            "sha256": "a20bce5f62b385528fea8ceef434d9fa9c2233c9a46d3bca396a7ae738b01cd2",
+            "relevant": false
+          },
+          {
+            "section": "4.4.12 Memory management fault address register (SCB\\_MMFAR)",
+            "sha256": "b0419f2198669ea7086e6b4e7296215dd21a827bd32f5e0773422d86b752f532",
+            "relevant": false
+          },
+          {
+            "section": "3.1 Instruction set summary",
+            "sha256": "b4dc2dcf3061bd362c558cf37cd1e8a9c198cb0f7b03f6673f020507bbc37619",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "events_local",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "SEV"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.9.9 SEV / Operation",
+            "sha256": "b30fc635750ce1c0a0e2420fb086c1aa594e381da25134b27767e09495cf8b63",
+            "relevant": true
+          },
+          {
+            "section": "Wait for event",
+            "sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "relevant": false
+          },
+          {
+            "section": "3.9.9 SEV",
+            "sha256": "4f0920727044fc23408694857a4ae9447770d1460caa12501ca9f40299bc6f3f",
+            "relevant": false
+          },
+          {
+            "section": "3.9 Miscellaneous instructions",
+            "sha256": "40e25129d0fb5593ae30b8846473fcad6fa915377d0fb48bddcec02359fd59bf",
+            "relevant": false
+          },
+          {
+            "section": "3.9.9 SEV / Examples",
+            "sha256": "f50188bf76ca6f27fac7cd063c53db055c75b23723f865fdd0804278fac86f33",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "exclusive_result",
+        "suite": "pm0056_transfer",
+        "peer_top1": false,
+        "symbols": [],
+        "baseline": 2,
+        "proposed": 2,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.4.9 CLREX / Operation",
+            "sha256": "07d003c777fad5480e3fdd247427c637163b7e1f05e083e201694c4e3f7df572",
+            "relevant": false
+          },
+          {
+            "section": "3.4.8 LDREX and STREX / Operation",
+            "sha256": "0fe471d29bade662d23141fda0c7c0b3e785e7cdf39306ef1bf230c40d940264",
+            "relevant": true
+          },
+          {
+            "section": "2.2.7 Synchronization primitives",
+            "sha256": "f622bbc3b9a11dc54068f74a30ad6dc4520dc924e787d635b9746db6791cbb0a",
+            "relevant": false
+          },
+          {
+            "section": "2.2.7 Synchronization primitives",
+            "sha256": "5a619fbb2cf2bde47ad69b21070a3f510171b4d54ec3ff82ee0dbac9fa08768b",
+            "relevant": false
+          },
+          {
+            "section": "2.2.7 Synchronization primitives",
+            "sha256": "f15a7f0e3494ff4742dd9598c722c939eefcd7f0f6e2b6f24e818198f4808793",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "pipeline_refetch",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "ISB"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.9.5 ISB / Operation",
+            "sha256": "37c0510b35485dc8909528a136da4e1b0e0eff9b99fefd823645a1cd19b607b1",
+            "relevant": true
+          },
+          {
+            "section": "2.2.4 Software ordering of memory accesses",
+            "sha256": "c61aada4fcbe9c1b99246432b61e34705aebfd6da9355519586ae86807fb7ef4",
+            "relevant": false
+          },
+          {
+            "section": "2.2.4 Software ordering of memory accesses",
+            "sha256": "0cb6fc5d851a475be1e1d67cd46095d0dd7fd23bd0a95215f129ff89f583ae05",
+            "relevant": false
+          },
+          {
+            "section": "4.2.3 Updating an MPU region",
+            "sha256": "ee8d77a4faa9afc176e5be766abb95d05f192322330049e0c10f254224da8538",
+            "relevant": false
+          },
+          {
+            "section": "CONTROL register",
+            "sha256": "4c78e0c144051be1196aa433b9a4121119f49efde01f8005d831177de725ea3f",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "debug_immediate",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "BKPT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.9.1 BKPT / Operation",
+            "sha256": "848b30bcc5610a1f1040ef71551b3e492cbf0263f4b3918f6eff80c40691a1db",
+            "relevant": true
+          },
+          {
+            "section": "3.9.1 BKPT / Syntax",
+            "sha256": "5a71090f67278e79237418764c1b2179a918380876229531c7cd676b3cc4cd78",
+            "relevant": false
+          },
+          {
+            "section": "3.9.1 BKPT / Examples",
+            "sha256": "f65152113d2e62eea7278657be37c677b9ab54f4d76c00a090a6a5340a0cab83",
+            "relevant": false
+          },
+          {
+            "section": "3.9.1 BKPT",
+            "sha256": "a2b6609b13b35e409ed96b0e7f870325c1f21d47b773f280980fb2abde866269",
+            "relevant": false
+          },
+          {
+            "section": "3.9.1 BKPT / where:",
+            "sha256": "725bfe94393eac459b1a2d22170aefa99cd35290ef1a287f4ecc1dd11b730213",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "deep_mode",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "SLEEPDEEP"
+        ],
+        "baseline": 2,
+        "proposed": 1,
+        "promoted_from": 2,
+        "candidates": [
+          {
+            "section": "2.5 Power management",
+            "sha256": "57726cfc88ca33583b5dd9e33349c5514bd26b95feae487d3339923e30c95c8f",
+            "relevant": false
+          },
+          {
+            "section": "Bit 2 SLEEPDEEP",
+            "sha256": "2ea9a9bb02704c38d8678239e1725abf31e1f1a68bdc537d79abc66ebbed90a6",
+            "relevant": true
+          },
+          {
+            "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+            "sha256": "1b1967f57811448dfe03ae126e5ff06934723925eca170c332599296512a09cf",
+            "relevant": false
+          },
+          {
+            "section": "2.5 Power management",
+            "sha256": "f4d65a884ef8c3b4636736024842cb2f69d13a91443eccba0a4e4d74b767e44d",
+            "relevant": false
+          },
+          {
+            "section": "Bit 1 SLEEPONEXIT",
+            "sha256": "298c8ca574a1d75b1d2e98f5694cb496c9b715638222745e1fda48af15f1971c",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "thread_entry",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "NONBASETHRDENA"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Bit 0 NONBASETHRDENA",
+            "sha256": "89259f9a8428dda6c796ed40e407397d89d9d4732e647ce53446a4729cc33c1c",
+            "relevant": true
+          },
+          {
+            "section": "2.1.1 Processor mode and privilege levels for software execution",
+            "sha256": "fb32b06a1ed5af57f4611bd12b6b13d6022aa44b75a67b138c7a01538d129f7b",
+            "relevant": false
+          },
+          {
+            "section": "Privileged",
+            "sha256": "bc83d79f04232ebd77c9a43734cc5b0dae60ec9cfafd0932332a05730fc09df5",
+            "relevant": false
+          },
+          {
+            "section": "Exception return",
+            "sha256": "381aa6aafcf4a8f47cf606f328fc8bf41a42e16e05429efd335304dd12495741",
+            "relevant": false
+          },
+          {
+            "section": "Sleep-on-exit",
+            "sha256": "e261f0f90922d01040192b4266c7d8d78b7dd7231dd5755a13edcd33751ab8db",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "operand_complement",
+        "suite": "pm0056_transfer",
+        "peer_top1": true,
+        "symbols": [
+          "MVN"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.5.6 MOV and MVN / Operation",
+            "sha256": "b44e2ff1e2508c4f9d600fb08aca427be318663dfa69f2174a5ea9cbb970b0b7",
+            "relevant": true
+          },
+          {
+            "section": "3.5.6 MOV and MVN / Syntax",
+            "sha256": "1bdc8a5f1bc5182a3c3e6d30442113c0670892f6c979b6ee9de477aa5cf5e866",
+            "relevant": false
+          },
+          {
+            "section": "3.5.6 MOV and MVN",
+            "sha256": "7e6618faf3de9dafb3cb5310bd4ac770bbd0434daa7ba80b36543eadcc874065",
+            "relevant": false
+          },
+          {
+            "section": "3.1 Instruction set summary",
+            "sha256": "9794d040c5085c137362c0d20b4eb544efab2efdd66ba59a75136081caf1f1df",
+            "relevant": false
+          },
+          {
+            "section": "3.5.6 MOV and MVN / where:",
+            "sha256": "ca7678d0f4fe182658227050ddf2b25d0634fc07e50ba6f35f1cef031d625f51",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "empty_main_flash",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.5 Boot modes",
+            "sha256": "f3c235857a8469d12bd115bbda2f7f4e1643d30e8abd34f877e29bda7bb6f33e",
+            "relevant": true
+          },
+          {
+            "section": "2 Description",
+            "sha256": "95af675e39cddcc10be34a36eecc336ca06ceaf5bf2fe88f69024c6604db82a3",
+            "relevant": false
+          },
+          {
+            "section": "Typical and maximum current consumption",
+            "sha256": "51c0d753b06c93ba99f00dc5c413cd519dde66c390b1ccdab001f7dbe138e0fa",
+            "relevant": false
+          },
+          {
+            "section": "5.3.10 Flash memory characteristics",
+            "sha256": "50a1d2158eb903771b5d74a6bcc0bcbd683d7ae87fa9ffad6df3152266e01ed0",
+            "relevant": false
+          },
+          {
+            "section": "5.3.6 Wakeup time from low-power modes and voltage scaling transition times",
+            "sha256": "a79bb57b3b63514766b2dcb7f041839ffa1cb6718a953bf8aa3ab563fa8731fd",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "watchdog_clock",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.18.5 Independent watchdog (IWDG)",
+            "sha256": "02d0a4ea149f213288c0ba9e7fae8058dec1d373564281032c1900f6f287ddd2",
+            "relevant": true
+          },
+          {
+            "section": "3.9 Clocks and startup",
+            "sha256": "aa463defbac09cdb2e6c00c2005adfb74d405ee17175f4bb0dead9b45b54959e",
+            "relevant": false
+          },
+          {
+            "section": "3.18.6 System window watchdog (WWDG)",
+            "sha256": "ed2f423cbce2e288c12dcae495b12a283294565b6ed5cd66dc26f901e30ab58b",
+            "relevant": false
+          },
+          {
+            "section": "Standby mode",
+            "sha256": "35ce5b958f7fe60c4c6e0daa2fe3694a7ce1cb6f8c27ecb81407ae4ddd1669ec",
+            "relevant": false
+          },
+          {
+            "section": "3.9 Clocks and startup",
+            "sha256": "fcceaea630a0eab11b3a1a96df1ea59c49b4619bc758dcafb79adfcd3b712182",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "temperature_trim",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.14.1 Temperature sensor",
+            "sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+            "relevant": true
+          },
+          {
+            "section": "",
+            "sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "relevant": false
+          },
+          {
+            "section": "2 Description",
+            "sha256": "3b204f664d55462ff1e281ce419d21d64166d7eaa6c8d2c1089e8f577029cd9e",
+            "relevant": false
+          },
+          {
+            "section": "5.3.22 Temperature sensor characteristics",
+            "sha256": "f1bee7535e2f19300de26c3255e99bc76ae28b6c1d18cf3a31e0765255ae8a4a",
+            "relevant": false
+          },
+          {
+            "section": "Contents",
+            "sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "backup_capacity",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "RTC"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+            "sha256": "6c90875334c9e38f891c17316dc8fb68d603858fab295f378c0ac05908857c1a",
+            "relevant": true
+          },
+          {
+            "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+            "sha256": "96c31cba6f6784b391c79650aee179fc76541d8bba7b3369cf75d65c3c1fac68",
+            "relevant": false
+          },
+          {
+            "section": "3.7.6 VBAT operation",
+            "sha256": "8a75db878890cd009f0c9f73ebb99c30a7e11f78261e91db28f1aca7ee203eef",
+            "relevant": false
+          },
+          {
+            "section": "3.7.6 VBAT operation",
+            "sha256": "686a6fa0baf15d07dd4e89994225f69787bfcffafc5311c63c0f4b7d33414b98",
+            "relevant": false
+          },
+          {
+            "section": "Shutdown mode",
+            "sha256": "1c2f97144a122c6043a15ff44505cbc34d77f48a7d44b34b24edc31de86289cd",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "shutdown_retention",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "SRAM"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Shutdown mode",
+            "sha256": "55f5ca178def32c4a8b45341ef0cc98a1ab0266f54a59434c19ad2fceec6340e",
+            "relevant": true
+          },
+          {
+            "section": "Typical and maximum current consumption",
+            "sha256": "5498c627415b0d2433c7306a42ea8febe3bdfc5e6e4e24f43ac81c6502f1a177",
+            "relevant": false
+          },
+          {
+            "section": "Typical and maximum current consumption",
+            "sha256": "d8d8b2fdf742b0ea612dc04cc9049a5bd7a89849538781bdfa5fe4d6eb64e8ac",
+            "relevant": false
+          },
+          {
+            "section": "Typical and maximum current consumption",
+            "sha256": "1709b0893f20d80df47f8a34901c566bf9600f515e7f8869fc16589b8412e095",
+            "relevant": false
+          },
+          {
+            "section": "Typical and maximum current consumption",
+            "sha256": "2e5b1e575f36979c22640ad34387de008bc0ca3b2de98a7fa6e2bec998260822",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "dma_trigger",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "DMA"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.12 DMA request multiplexer (DMAMUX)",
+            "sha256": "4b98590f996ae3c4c83aa3fed446e7eb7c5207ea222fa9baf9a7d403e15f0c26",
+            "relevant": true
+          },
+          {
+            "section": "Contents",
+            "sha256": "7b6146b68eab502abb6f962e4c5bbc7a1be1d9878debc8865a10a3d6872057cc",
+            "relevant": false
+          },
+          {
+            "section": "3.11 Direct memory access controller (DMA)",
+            "sha256": "ce1dc7ecab29cbc96b49795cc205600de0679a8ebf9d9ea466d791149ccefc99",
+            "relevant": false
+          },
+          {
+            "section": "3.11 Direct memory access controller (DMA)",
+            "sha256": "1740eb24ff77b67da7f3e5eb96037bd73e788aedfa97e2efae86c0d973444d68",
+            "relevant": false
+          },
+          {
+            "section": "3.23 Serial peripheral interface (SPI)",
+            "sha256": "ce8847230860afd34df2000681ca3622998fb133a286c62647173ba2b8f2b772",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "crc_config",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "CRC"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.6 Cyclic redundancy check calculation unit (CRC)",
+            "sha256": "686780905f89a92e6a6aabd382367af89078319e1535e337a5ca3319666d6ce7",
+            "relevant": true
+          },
+          {
+            "section": "Contents",
+            "sha256": "36a23cb304161475d52a0dab3d71812d5617b7e78396cec8cd418cc140b3e1ab",
+            "relevant": false
+          },
+          {
+            "section": "3.6 Cyclic redundancy check calculation unit (CRC)",
+            "sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "relevant": false
+          },
+          {
+            "section": "3.23 Serial peripheral interface (SPI)",
+            "sha256": "0f353111ef4d21539656a065495e3e5316931d9065730dc8edeb2f3f89e74c0f",
+            "relevant": false
+          },
+          {
+            "section": "5.3.3 Embedded reset and power control block characteristics",
+            "sha256": "8d45d491b632757d5a96b8ecc86cefb722d3bd443ee6681af8efb13929490c86",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "systick_underflow",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.18.7 SysTick timer",
+            "sha256": "98ed73446eb56fa08ac968c9e283ad43015d3648f7756c73db0ce3e47d58bda6",
+            "relevant": true
+          },
+          {
+            "section": "3.18.5 Independent watchdog (IWDG)",
+            "sha256": "02d0a4ea149f213288c0ba9e7fae8058dec1d373564281032c1900f6f287ddd2",
+            "relevant": false
+          },
+          {
+            "section": "3.7.2 Power supply supervisor",
+            "sha256": "7c72141fa6ce03b0a1d63594bf1ff751fad1b1fa0a5fa40b5efa4c257e359af5",
+            "relevant": false
+          },
+          {
+            "section": "3.18.6 System window watchdog (WWDG)",
+            "sha256": "ed2f423cbce2e288c12dcae495b12a283294565b6ed5cd66dc26f901e30ab58b",
+            "relevant": false
+          },
+          {
+            "section": "3.13.1 Nested vectored interrupt controller (NVIC)",
+            "sha256": "d332227f35f2a71733ffe6e9c1a72019058baf1148977bbcbdee4ca3bbd5ffb2",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "adc_typical",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "ADC"
+        ],
+        "baseline": 2,
+        "proposed": 2,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+            "sha256": "915cb8a76455264083413fa2920d7fc0bd5c98426ef0af151465919d2c38329f",
+            "relevant": false
+          },
+          {
+            "section": "5.1.2 Typical values",
+            "sha256": "4e652ec9e936eeb106ccc1822ec9d6a372cd8438cbebac37423371f6899a65e6",
+            "relevant": true
+          },
+          {
+            "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+            "sha256": "e735aa11638e0728f5a6c4609d83728ebc2e5bbb2f4023df771e5be6d59ca8e8",
+            "relevant": false
+          },
+          {
+            "section": "List of figures",
+            "sha256": "01964e5eae680d46a26e99f600d3c6edd50a48b312dd53f3acf7a620ecb9f9b2",
+            "relevant": false
+          },
+          {
+            "section": "3.14 Analog-to-digital converter (ADC)",
+            "sha256": "fd134161ad0e89939a316d04545e8aa0576afd665b8bc1441a846a0d0662b9f8",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "ts_cal2",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "TS_CAL2"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.14.1 Temperature sensor",
+            "sha256": "67aa32dc21ba99c0816611b01483132a81b251d72e3ae40470480c0b34d13697",
+            "relevant": true
+          },
+          {
+            "section": "6.9 LQFP80 package information (9X)",
+            "sha256": "6199f1671804429530a7e4bdaad7ced411103528e29b12767e603d332a73b793",
+            "relevant": false
+          },
+          {
+            "section": "3.14.1 Temperature sensor",
+            "sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+            "relevant": false
+          },
+          {
+            "section": "4 Pinouts, pin description and alternate functions",
+            "sha256": "3e259dca7d4392086e267d06b3f49dacb75a0ee0180ff5d27878a0bd546b5ea8",
+            "relevant": false
+          },
+          {
+            "section": "4 Pinouts, pin description and alternate functions",
+            "sha256": "19203df5b1bc8712a3c64be1f8ae6216561f8fdd73c159dcc54fd0c722c71af9",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "io_supply",
+        "suite": "ds13560",
+        "peer_top1": false,
+        "symbols": [
+          "VDDIO2"
+        ],
+        "baseline": 4,
+        "proposed": 4,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.7.1 Power supply schemes",
+            "sha256": "89abe1127d8abee6491acd1ae4d36e2811c3f44d7317d715f089b2ba96ef9180",
+            "relevant": false
+          },
+          {
+            "section": "3.7.1 Power supply schemes",
+            "sha256": "2902169659e8fbda5c14c9becf8d3334a4580dee79d9f70af678d90437111ae8",
+            "relevant": false
+          },
+          {
+            "section": "3.7.6 VBAT operation",
+            "sha256": "686a6fa0baf15d07dd4e89994225f69787bfcffafc5311c63c0f4b7d33414b98",
+            "relevant": false
+          },
+          {
+            "section": "5.3.1 General operating conditions",
+            "sha256": "941570d44ca29ff5b0f9cd8323d7e7cf2c900bb2b9ab0a9f447b5bef6317ce67",
+            "relevant": true
+          },
+          {
+            "section": "5.2 Absolute maximum ratings",
+            "sha256": "fb43cffa8cc3fd842f9440f6998eb64bf14cb5a5a43a95a8fcc11321381cca00",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "ahb_limit",
+        "suite": "ds13560",
+        "peer_top1": true,
+        "symbols": [
+          "AHB"
+        ],
+        "baseline": 3,
+        "proposed": 3,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.9 Clocks and startup",
+            "sha256": "00a2eaac162073a6ebb9b27ed6b5eb0aff0681a34b85e6fc806831fecb39eeb7",
+            "relevant": false
+          },
+          {
+            "section": "On-chip peripheral current consumption",
+            "sha256": "4b2c406d7a3a61a5ad98045ab2b34887acf764c343a68cd8458af11fc9893301",
+            "relevant": false
+          },
+          {
+            "section": "5.3.1 General operating conditions",
+            "sha256": "ee7047ac41dd5ca75cbab819ea3ce1d37e8c6a2556fb19184956ebd900847213",
+            "relevant": true
+          },
+          {
+            "section": "SPI/I 2 S characteristics",
+            "sha256": "0d20a83371ec7fd1bbd0f699f61d711f9100b23b91deb6adf04b4229bcb66e6c",
+            "relevant": false
+          },
+          {
+            "section": "On-chip peripheral current consumption",
+            "sha256": "9c674ab39d438fbc00a4e9e893514833ca2bb162298a4d3e776d15d16e0bd0d5",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "lockup_nmi",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "NMI"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "2.4.4 Lockup",
+            "sha256": "ca8f220af6ea20a968cb40c42ebfb54af34c43e000d4727f91d74de8b28c9676",
+            "relevant": true
+          },
+          {
+            "section": "2.4.2 Fault escalation and hard faults",
+            "sha256": "b2a0622a5397165816dbd03883775a9985c0d64962045ac4d206483c42d0eae5",
+            "relevant": false
+          },
+          {
+            "section": "2.3.2 Exception types",
+            "sha256": "df2ce96e85464408625776c9f2d30ae3d38c7538bd32b3a49d98bfc6c28cc0fc",
+            "relevant": false
+          },
+          {
+            "section": "Read:",
+            "sha256": "d3e72de93f48dd4098e4fea9422d69828717d33e397fcbcc9b56a545a459293d",
+            "relevant": false
+          },
+          {
+            "section": "Write:",
+            "sha256": "f9279b18e14beb03abfc55da32837507a310a1be34dac63a33bdf38314394d9f",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "vector_thumb",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 5,
+        "proposed": 5,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "Exception entry",
+            "sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+            "relevant": false
+          },
+          {
+            "section": "Wakeup from WFI or sleep-on-exit",
+            "sha256": "bfbf78e81a5c6ac7fd4bbc9379455ad6ff2cc5c1bc08eb9badd115cc8a523f58",
+            "relevant": false
+          },
+          {
+            "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+            "sha256": "92cd1d8eddf6055788793e86cdd4d942f32a9f97c830b2e2428babd63919c894",
+            "relevant": false
+          },
+          {
+            "section": "Bit 30 FORCED: Forced hard fault",
+            "sha256": "0078d7610318ab841591337027b7201a6c43f1117837ccec2a102857e0ba5c13",
+            "relevant": false
+          },
+          {
+            "section": "2.3.4 Vector table",
+            "sha256": "a017637eadec01cc6553d37dcdde2682c9892e6f288a5c123c5c1b087d648d77",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "dsb_completion",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "DSB"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.9.4 DSB / Operation",
+            "sha256": "6d6244bd1794d0c68d5ac20e737d4fc68f3fb9f667149c72f53477ebbcfdca26",
+            "relevant": true
+          },
+          {
+            "section": "2.2.4 Software ordering of memory accesses",
+            "sha256": "c2288322a8bacec384651fd5662f8572d1125ea379880c89cd5a8bae1575748a",
+            "relevant": false
+          },
+          {
+            "section": "2.2.4 Software ordering of memory accesses",
+            "sha256": "4d5430e9675d198f66a2556cafe6af97a96c904b8fbbaab1a223bf99a5f71533",
+            "relevant": false
+          },
+          {
+            "section": "3.9.4 DSB / where:",
+            "sha256": "703eb1aa371c119a77e1fe7c11aefaffc1715f8bd189138a599d7cf212d3c677",
+            "relevant": false
+          },
+          {
+            "section": "3.9.4 DSB / Examples",
+            "sha256": "f096d32f12174396f587c282b1970c7b4e01672791d0b6f90e679f141a212687",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "cbz_reach",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": false,
+        "symbols": [
+          "CBNZ",
+          "CBZ",
+          "IT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.8.6 CBZ and CBNZ / Restrictions",
+            "sha256": "aa21a77330fda52453c2901b67277a8e9fb7b8945946aaf662cef722216a7ab3",
+            "relevant": true
+          },
+          {
+            "section": "3.8.6 CBZ and CBNZ / Examples",
+            "sha256": "0783dcf5cf74cbc71d4774988ec3a9073843d50ae83fb153dedb1d1e7acd8fc4",
+            "relevant": false
+          },
+          {
+            "section": "3.8.7 IT / Restrictions",
+            "sha256": "b0d416cfe5636da8806db7a6347b170ad3946e62e94dd680bece2201811b153c",
+            "relevant": false
+          },
+          {
+            "section": "3.8.7 IT / Restrictions",
+            "sha256": "5d2d2f8ee4bb119ab9b0b952c884e01cfd963277a5b47c2613a8fffd681beb74",
+            "relevant": false
+          },
+          {
+            "section": "3.8.4 Branch and control instructions",
+            "sha256": "b903e4a9f092d0256701b4aa09a89ab56139254f829df1cf0dbe88ab84e7b746",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "stack_aliases",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "POP",
+          "PUSH",
+          "SP"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.4.7 PUSH and POP / where:",
+            "sha256": "8b72b325527985aed3417613cbd9a47a13bca49db70f27ca0ba2e5f11fafb56f",
+            "relevant": true
+          },
+          {
+            "section": "3.4.7 PUSH and POP",
+            "sha256": "f2c1d5d88a63d34965c8235063c794b31b07ba9681b69365fb019eda35f1930c",
+            "relevant": false
+          },
+          {
+            "section": "3.4.7 PUSH and POP / Restrictions",
+            "sha256": "e06560a7d628c8da19c586f6280efc4e6941846a56da0a329104426c344f830a",
+            "relevant": false
+          },
+          {
+            "section": "3.4.7 PUSH and POP / Examples",
+            "sha256": "58cdb226a636bf2b89fddbbfbe6172d0c716f31a8f315a841161b0b25f634aa1",
+            "relevant": false
+          },
+          {
+            "section": "3.4.7 PUSH and POP / Syntax",
+            "sha256": "9f15716206455b2e5dfc0df91f81439c9d2608a2609977861e22350c0d5f8624",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "extract_name",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "SBFX",
+          "UBFX"
+        ],
+        "baseline": 3,
+        "proposed": 3,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.8.2 SBFX and UBFX / Syntax",
+            "sha256": "83519ff7c2e8f8b8e1b478085d432a72a6569f558c7f3d19af16285c2df34aad",
+            "relevant": false
+          },
+          {
+            "section": "3.8.2 SBFX and UBFX / Operation",
+            "sha256": "436b40ab688ca6984ff35849aa6b025cc07108185b78d78de55c7a7ff08819e0",
+            "relevant": false
+          },
+          {
+            "section": "3.8.2 SBFX and UBFX",
+            "sha256": "3f3bffd972c5138487ded5f0deea45dfb5492673aa81fff97221feed71bd3d0e",
+            "relevant": true
+          },
+          {
+            "section": "3.8.2 SBFX and UBFX / Restrictions",
+            "sha256": "de823ec56ed6c8e03c332242f74166c95bcb50ebe04bb1f9ce6ef559e8023316",
+            "relevant": false
+          },
+          {
+            "section": "3.8.2 SBFX and UBFX / Condition flags",
+            "sha256": "cf84afd0a84c3e59286620bfdc2c704fe2205983cb6bf5ffe1770a570f1e70cc",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "byte_branch_offset",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "TBB"
+        ],
+        "baseline": 5,
+        "proposed": 5,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.8.8 TBB and TBH / Syntax",
+            "sha256": "95bf61f9730b2c0c1903c334280e7143c7f4d3c13fe269f3a0b8dce4d6c358e1",
+            "relevant": false
+          },
+          {
+            "section": "3.8.8 TBB and TBH",
+            "sha256": "db9eb3b24c80d092111b51d3318de8d922db818e9836bb673b94af647cee4bc9",
+            "relevant": false
+          },
+          {
+            "section": "3.8.8 TBB and TBH / where:",
+            "sha256": "caa5ea7d517593dfa95dc84bb885879a5dac1bf446febcd7ea27340df891527d",
+            "relevant": false
+          },
+          {
+            "section": "3.8.4 Branch and control instructions",
+            "sha256": "b903e4a9f092d0256701b4aa09a89ab56139254f829df1cf0dbe88ab84e7b746",
+            "relevant": false
+          },
+          {
+            "section": "3.8.8 TBB and TBH / Operation",
+            "sha256": "f13f5bb2af0ecdaaf54de8d53110cbf9f501f714f2c7f178683875db3aac1aa1",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "exti_sources",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "PVD",
+          "RTC"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "2.5.3 The external event input",
+            "sha256": "af79fd5c2b7a524cab07d46786e32518ec92decaa827ffec950f2c14456d8945",
+            "relevant": true
+          },
+          {
+            "section": "Wakeup from WFE",
+            "sha256": "ed6fce42083b2c57626f16c48ba9172c0e2627d714ea7df7ab423902bb43cb68",
+            "relevant": false
+          },
+          {
+            "section": "Wait for event",
+            "sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "relevant": false
+          },
+          {
+            "section": "4.3 Nested vectored interrupt controller (NVIC)",
+            "sha256": "c92d4017e28f19d066e80d21eb9c713cd4e8f7c43903e813076588fd4ce95c6e",
+            "relevant": false
+          },
+          {
+            "section": "Wait for event",
+            "sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "push_order",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [],
+        "baseline": 5,
+        "proposed": 5,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "3.2 Intrinsic functions",
+            "sha256": "2fb5822f32f711ea20a03a2e1b044974cea15639b0e89ec4e4861e6076f85e0c",
+            "relevant": false
+          },
+          {
+            "section": "4.3.1 The CMSIS mapping of the Cortex ® -M3 NVIC registers",
+            "sha256": "7f86c55d4c9caca38e7f173acd88217e6fe75c2ab02af502753ee907e9f3d2d9",
+            "relevant": false
+          },
+          {
+            "section": "3.4.6 LDM and STM / where:",
+            "sha256": "1b247017f89f702ddc7c3c1d3d401f55aa2a681c99ef0ad0ce2bbb461c68949d",
+            "relevant": false
+          },
+          {
+            "section": "2.2.2 Memory system ordering of memory accesses",
+            "sha256": "f759c341fae765ee82a82d2baf08fb9ab5e5c39b36945e68eb07ade75789447a",
+            "relevant": false
+          },
+          {
+            "section": "2.1.2 Stacks",
+            "sha256": "c5595decd8fbf41a92d5034aa7daf23a566410cfedfbb91dfd82e4681b5d5c38",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "nop_time",
+        "suite": "pm0056_section_holdout",
+        "peer_top1": true,
+        "symbols": [
+          "NOP"
+        ],
+        "baseline": 3,
+        "proposed": 1,
+        "promoted_from": 3,
+        "candidates": [
+          {
+            "section": "Wait for event",
+            "sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "relevant": false
+          },
+          {
+            "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+            "sha256": "1b1967f57811448dfe03ae126e5ff06934723925eca170c332599296512a09cf",
+            "relevant": false
+          },
+          {
+            "section": "3.9.8 NOP / Operation",
+            "sha256": "09868f00f3a216b3dddb2195b682bc54cb5cf3a40b2818c8f995c7b324511e9a",
+            "relevant": true
+          },
+          {
+            "section": "Wakeup from WFI or sleep-on-exit",
+            "sha256": "bfbf78e81a5c6ac7fd4bbc9379455ad6ff2cc5c1bc08eb9badd115cc8a523f58",
+            "relevant": false
+          },
+          {
+            "section": "3.9.8 NOP / where:",
+            "sha256": "703eb1aa371c119a77e1fe7c11aefaffc1715f8bd189138a599d7cf212d3c677",
+            "relevant": false
+          }
+        ]
+      }
+    ]
+  },
+  "pdf": {
+    "metrics": {
+      "cases": 28,
+      "before": 18,
+      "after": 17,
+      "top5": 24,
+      "promotions": 4,
+      "gains": [
+        "dsb_completion"
+      ],
+      "losses": [
+        "saturation_q",
+        "events_local"
+      ]
+    },
+    "rows": [
+      {
+        "id": "clz_zero",
+        "symbols": [
+          "CLZ"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 77 / 3.5.4 CLZ",
+            "sha256": "849b8f8317094c3706467be9175c4167df55b1a4018060a83dc5cbb21f9d4264",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 142 / Figure 20. CFSR subregisters",
+            "sha256": "31cebb648674425cbcd1085c432dfdc8a989d60a01220d81a3739da660137c99",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+            "sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 19",
+            "sha256": "38080c0e1e124cc034d32a26dc960b71a1f370aaf95fd659deb25d0c21988a11",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 127",
+            "sha256": "ae297abe26a5a64dda36217547ad4a4b31fb65bf8881749f855f8132112796aa",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "wfe_pending",
+        "symbols": [
+          "WFE"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 104",
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 43",
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 43 / 2.5.3 The external event input",
+            "sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 104",
+            "sha256": "0fce6c4adf1fe123ae31d2dc48a88a2d074c7ca46756da8e11bff29d56be02d3",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "exception_alignment",
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 137",
+            "sha256": "3babbf828f80b4099f6f7856fd9cb0c653ad867ab7c03bff523d45eadbfe9571",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 38",
+            "sha256": "891b91bf0b69e88adc93cb357464ea55ca2249b4d174b1ef2bab17aca145847a",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 38",
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 40 / 2.4.2 Fault escalation and hard faults",
+            "sha256": "3a3e8b36357c9daf636f9e295ae04b2dcd077b8eb70c533b34f29af6e3ede1cf",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 55 / 3.3.5 Address alignment",
+            "sha256": "465f8f0f04eaa5025dfd77a5299ade97e07a7b480eaea1c3c3a54d8ecff4cbba",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "sdiv_round",
+        "symbols": [
+          "SDIV",
+          "UDIV"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+            "sha256": "8b89a6ed5775998091c34e2c5dea2684c07d7ec5c1d703af25e2eeb81aff97dd",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 86 / 3.6.3 SDIV and UDIV",
+            "sha256": "0ed8bd39acce701890d5110357059088062689e5fed9f67f628aa127156330f6",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 4",
+            "sha256": "bd6f89a73c3bdfb64ef0cd7e2db2edf28afa2873c1111e2639f27a2e01b28780",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 83 / Table 28. Multiply and divide instructions",
+            "sha256": "306e1ea24d72121cca1cda591cb7ec020f59e41fcf497673310d36904c3eb0e0",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 48",
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "saturation_q",
+        "symbols": [
+          "APSR"
+        ],
+        "baseline": 1,
+        "proposed": 2,
+        "promoted_from": 2,
+        "candidates": [
+          {
+            "section": "PDF p. 87 / 3.7.1 SSAT and USAT",
+            "sha256": "88530a50189d7f6b588596489d2302f27705bf519d888ce6d146ddaf806a2e32",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 17 / Table 4. APSR bit definitions",
+            "sha256": "09edcd274e3cb5b9988ea64d53b28d2b7dfe0757341357c6da809b4e1e62bd5d",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 88",
+            "sha256": "2a5ce956261b2fac20f518d38c540c0d175f129fd83f5f6fd787086ba3a1af32",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 17 / Table 4. APSR bit definitions",
+            "sha256": "fe469e6a11a0b0ee1870417f3131b41501c852fb1d14fa8065048ee97713c947",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 101",
+            "sha256": "05d50612081696fd0062f5fefbf2d2fd80165df53b26e545dc4e41190ee54712",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "little_endian",
+        "symbols": [],
+        "baseline": 2,
+        "proposed": 2,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 30 / Figure 11. Little-endian example",
+            "sha256": "875edc28417f3bd56346055cf8486824b494551276ccf71b612e73893a1a5bae",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 29 / 2.2.6 Memory endianness",
+            "sha256": "cbc1eef574d210d54d1e31daaf096062d3fe74a3fca3dab86a9c884007bd9945",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 64",
+            "sha256": "0818f75a147688b0e188d428914c1b5b2fe87f60dffe7bfaa1bf7bc4347f631e",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 63",
+            "sha256": "ee7a31a591262b978f70cb0b4932e2224708d8653c0004e0450ea81de1eab962",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 63",
+            "sha256": "933705078a06238c432e2239a9a1b0620bd1f4073072ecd5cc36c1663653da64",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "prigroup",
+        "symbols": [
+          "AIRCR",
+          "PRIGROUP"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 135",
+            "sha256": "e9a1ad299e87022bc1273fbbac017c0a92144f11aa16580366e1508bc64da0df",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 134",
+            "sha256": "7feff0893bb19b1de148c3a91cb85f23af935a0891df39ab91fcd7831417c5f8",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 134",
+            "sha256": "ff07881383fda081bbc0cd830a5df6acec3d77640e1c23d35e63c89a77bbd735",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 135 / Table 45. Priority grouping",
+            "sha256": "2982f451830b77017499dbd1c2513e30b31acaafd01df451bcbb0e350b512811",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 36 / 2.3.6 Interrupt priority grouping",
+            "sha256": "0960537ae1b1a1f2b4f23238377d8fdf58d1b22801eb66b83924776df349415c",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "rbit",
+        "symbols": [
+          "RBIT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 81 / 3.5.8 REV, REV16, REVSH, and RBIT",
+            "sha256": "e1836bde2d930efca918d5815be2a8b792c55c6e96610e3e71961d8fd969279a",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 72 / Table 27. Data processing instructions",
+            "sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 82",
+            "sha256": "4ae6da8444c095acf0041d7fffc5b2ee7e257edcbc3a92c96c8b19e4f4e4a597",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 75",
+            "sha256": "d13ce14475ff84a72534c031cb836aafef3c1c62c334a242f37276320e730c80",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 44 / 3.1 Instruction set summary",
+            "sha256": "d08b7da09fff8371ce47a10ff6c457b77deb6c1c3cdbf6be395962d8a9f35ad6",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "sleeponexit",
+        "symbols": [],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "sha256": "ec7e2d7878198569ee69cc9e27b625b05c798042e3d9761b1bad8888428b4a03",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "sha256": "7b7fe99d80d0ed7470dd2ece1f2b194797f7ef425bb4e0d517969ddfbc4d5092",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "countflag",
+        "symbols": [
+          "COUNTFLAG"
+        ],
+        "baseline": 4,
+        "proposed": 4,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 151",
+            "sha256": "24ed75f5d9689e7c3dff583e1577eb6cb868229d8755a0e7503f53e1582298c5",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 152",
+            "sha256": "cfaae2902eb6c61bc688b76a30121374fb229ec7ec30c72fafd01cd909589347",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 153 / 4.5.3 SysTick current value register (STK_VAL)",
+            "sha256": "a2e63577950729dcb234bebf1734221a755374500b76f947b40ea92f49379f73",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 151",
+            "sha256": "0d7ab135d412bf2e695b4659fe6d841c25f55d5e1132dc054c4b3b52ec2159d9",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 154 / Table 49. SysTick register map and reset values",
+            "sha256": "a268e3296bddee56312d93f4e8a243d1bcf6673b429fc0bdfcbd5b31d080fa09",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "upper_halfword",
+        "symbols": [
+          "MOVT"
+        ],
+        "baseline": null,
+        "proposed": null,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 80 / 3.5.7 MOVT",
+            "sha256": "05ecb617f75b49f1329340a03ac15103d1f87fcb5b0e104bc9178f9cf246a16a",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 46",
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 139",
+            "sha256": "148bb92be031cb4fffcea246e9e0da9412f037b3bbd2c1e0f44af2b3ad137859",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 121",
+            "sha256": "ec867ad7b54b1b1785a901c318c8f5fca0d33f477ca278c798df3b7d5d3a14dd",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 33 / Table 16. Properties of the different exception types",
+            "sha256": "733f128520499fd47016953d85431a5e919375f2de541f968d586ba9427eda3a",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "events_local",
+        "symbols": [
+          "SEV"
+        ],
+        "baseline": 1,
+        "proposed": 2,
+        "promoted_from": 2,
+        "candidates": [
+          {
+            "section": "PDF p. 103",
+            "sha256": "eb4d4752e789fcf91612474075a3b96f77711c0ae09f56501b684ff156142f49",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 102 / 3.9.9 SEV",
+            "sha256": "cd61c1ba5770b17575b454e0e1cbc0a45d9b41c386f1d4569f5d899ea8b2251a",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 98 / 3.9.2 CPS",
+            "sha256": "99c92ae1a78f31fa2ceda02c52884542df42a4c2c73ce0d87ce9c5e825724aac",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 104",
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 43",
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "exclusive_result",
+        "symbols": [],
+        "baseline": null,
+        "proposed": null,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 71 / 3.4.9 CLREX",
+            "sha256": "870f2de278df515f395217a2661c41962a6a087a01e0296e03cee381945d7d16",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+            "sha256": "122e59f02799178895d3cbd05e27214507d2209e3f574c6580b97c670e8b048b",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 31",
+            "sha256": "115cb65d99e105cbfd8b376776bc9672f19267ff04184a9cfc5893bf3f3f5404",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 70 / 3.4.8 LDREX and STREX",
+            "sha256": "6407ffffb5f4bbc49b91ac1c630c8dc379c81859abc71f5903728993b927038e",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 31",
+            "sha256": "d07afd249e28414a2c3ed0d4aa56721114d45f13d8060e4bfda128f1231906f6",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "pipeline_refetch",
+        "symbols": [
+          "ISB"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 100 / 3.9.5 ISB",
+            "sha256": "a69ac57e417cd8994df745097dfa4f9ed205620d867cf26b88f100a917aa4c38",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 22",
+            "sha256": "4476f63f991d09dd346a256aad957b266eb845c4033df1f0ed6494e26014c8da",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 27 / 2.2.5 Bit-banding",
+            "sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 27",
+            "sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 109",
+            "sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "debug_immediate",
+        "symbols": [
+          "BKPT"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 98 / 3.9.1 BKPT",
+            "sha256": "afce0c987ef65d0a714526d1d4d696648fc80d9a7502627020b38f248ac31aac",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 98 / 3.9.1 BKPT",
+            "sha256": "736411cd4090832270d74dfa39557a1496dfb2a7bfab0518bfd5cdad551a7cdb",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 4",
+            "sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 140 / 4.4.9 System handler control and state register (SCB_SHCSR)",
+            "sha256": "57460618eb20d65a492a2dfec633bd796423786a5f6a77f8393a90d93428542b",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 97 / Table 32. Miscellaneous instructions",
+            "sha256": "aaf381a075e7b83ecac8eae450b3aeac5c404765489f5a9031b8ac1d71eb14af",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "deep_mode",
+        "symbols": [
+          "SLEEPDEEP"
+        ],
+        "baseline": 2,
+        "proposed": 2,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 41 / 2.5 Power management",
+            "sha256": "393eeb2562b846ee4315dc02f867d6ae637b07726f1b165eaebb7741a96efac8",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "569e4ed1ca2ea73940af1d3e16f3e567bae5803b3f9212da5b2e2612104e7b86",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 11 / Figure 1. STM32 Cortex-M3 implementation",
+            "sha256": "5a801abdc1e1dec4106aee207cdf6fd3f5f9a64a204f3f2a3dc19013b65031be",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "250376961742f2a501270cf2567bdb8e2fa246ff80bf36ef682c100056bbe6a3",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 42 / 2.5.1 Entering sleep mode",
+            "sha256": "fb14226c1f132df63fa4062e04b13c0737ddc0614e33f5118186bfdc93bef76c",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "thread_entry",
+        "symbols": [
+          "NONBASETHRDENA"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 138",
+            "sha256": "0e9b24b3119a7d2e0510bd035aab15aa34b74d700b85842c666d82b1cab571c4",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 39 / Table 17. Exception return behavior",
+            "sha256": "29019ace5ba31761e885ed3209a7db1cef9461fff843a3dda5528a75a0acab30",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 37 / 2.3.7 Exception entry and return",
+            "sha256": "81713bf2c79f335eb39e162a8744b306a0c01770f183ba1beaa2718b551e4cb4",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 13 / 2.1 Programmers model",
+            "sha256": "e92166bb1a2c626be31a236c04ad08e552d223f7ea021648163973ff2b4ac6ec",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 22",
+            "sha256": "16785dde60c7f718523792fa2e25eee15a0e0fc083f3fdc2a6b879154648202e",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "operand_complement",
+        "symbols": [
+          "MVN"
+        ],
+        "baseline": null,
+        "proposed": null,
+        "promoted_from": 2,
+        "candidates": [
+          {
+            "section": "PDF p. 46",
+            "sha256": "d188a9cfba0b8b7302416c75246c0d00ee92b002e4528eec683359938c591ffd",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 79 / 3.5.6 MOV and MVN",
+            "sha256": "4ed39328887f44c51fc312bb38c0342381d0e19c3d697f8737e6a6d9d2a7e1b4",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 72 / Table 27. Data processing instructions",
+            "sha256": "63060e894c467c97eacef11abd5223fa42d89422db5c5f58c7154216a76baa4a",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 128 / 4.3.11 NVIC register map",
+            "sha256": "326d2501a3a9773c835b6dd38a46aee4f764d4846f553f43f14fcee1dbf38b55",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 128 / Table 44. NVIC register map and reset values",
+            "sha256": "667c7b396b8fabdf744e54702cc05c177438a1bcc5f60e23c64a38c6a993f8b9",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "lockup_nmi",
+        "symbols": [
+          "NMI"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 41 / 2.4.4 Lockup",
+            "sha256": "0f6a7fd43e597574e3c41ae93f0e74f4e920d6cbd7511c93c4dc921ed9e69df2",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 41",
+            "sha256": "84f65ad476d7cdb41937657338194ad8789e6b71b892928d824329220b3450cc",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 132",
+            "sha256": "d8abc1c79609afb7f9a27c1b9d2b0eb71f815ecacd2c9c521620b2b085fc75aa",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 35 / 2.3.5 Exception priorities",
+            "sha256": "041b331b52c2404a43c2f1e2eec07cc413e681b95b3d583e414ac515ddb8d63b",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 21",
+            "sha256": "b5dc45284258894e4921e06e18564570fa4f327ba48c9df9c122006547e9fcbd",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "vector_thumb",
+        "symbols": [],
+        "baseline": 5,
+        "proposed": 5,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 146",
+            "sha256": "098087d64aa79520d0e5a772b64c9153c3d86b32fecc14d60833f977dd60bc8e",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 38",
+            "sha256": "d928b3def020eb05a39c7e2121da36ccfbb368ba905543ca2850f7414f9e1db6",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 119",
+            "sha256": "238db0ad1471d3b0618387dcc9b7bdca9bb3b188ee82b1c21efeb3f63bb863fa",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 27",
+            "sha256": "603eec08b3530ca7af98d2a1787d62260fdf07db3ed49d7d1a740d81f7bfd3b4",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 35 / 2.3.4 Vector table",
+            "sha256": "e2efeec50beec92d26b95ff7b5c90b06b4a93afd36d4705c43404d4dcf9bb723",
+            "relevant": true
+          }
+        ]
+      },
+      {
+        "id": "dsb_completion",
+        "symbols": [
+          "DSB"
+        ],
+        "baseline": 3,
+        "proposed": 1,
+        "promoted_from": 3,
+        "candidates": [
+          {
+            "section": "PDF p. 27",
+            "sha256": "37a187082b4337080beca74e265066ffda519721ca6c4ddd1cfabc1d21569437",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 27 / 2.2.5 Bit-banding",
+            "sha256": "6b2ac7c949d37cce607c0d27c8929e34e416e5e85af1494e95afe6cf796a10ec",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 100 / 3.9.4 DSB",
+            "sha256": "4d6b2d54658c2c0f2eaaf54704e89443535ecab636d8f155b71801ceaf65cddb",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 109",
+            "sha256": "ebc72eda69e58e998def9ebad72376cac635eb8b2027cac8d4e2fab40a8d0361",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 4",
+            "sha256": "9b5da55a09828c4e4d03e11bfbd063e2aae45d9f9ed4c29118e2450f1bfbcc63",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "cbz_reach",
+        "symbols": [
+          "CBNZ",
+          "CBZ",
+          "IT"
+        ],
+        "baseline": 3,
+        "proposed": 3,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 93 / 3.8.6 CBZ and CBNZ",
+            "sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 56 / 3.3.7 Conditional execution",
+            "sha256": "54a2f2a82bd8e35979d80dcbeb0fcfb946516d5c7e572df8e83fe29307b249cc",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 94",
+            "sha256": "1408ad07f8e56100135e0d207bfb4e8d644245d22bebd125ca335a7b385777d0",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 95",
+            "sha256": "370ff148c5bc2398db02226634ffe8a704da39c6f519375effdd5d05d67e209d",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 95",
+            "sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "stack_aliases",
+        "symbols": [
+          "POP",
+          "PUSH",
+          "SP"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 68 / 3.4.7 PUSH and POP",
+            "sha256": "beb5276cf960dcfe24375584724ffa91d094c0993232a2bfe69aae15e287a91a",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 59 / Table 24. Memory access instructions",
+            "sha256": "1d15748f170ba0a766b66023f9be022e4d8a4b2d29a19096d186db061a252753",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 68",
+            "sha256": "3019121c258ddca8ba0ee819c34ce4a165a2350b22c40e33bfc0d0953dc9834f",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 69",
+            "sha256": "e52900ed9e3cee17ca91eabdd9deb3252bfd2121f79a5e0966abe0bee546e448",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 47",
+            "sha256": "4cb2c366b2cb15c0c537baa1271cb06ebca3b272314ad525f83a89d6271e55bb",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "extract_name",
+        "symbols": [
+          "SBFX",
+          "UBFX"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 89 / 3.8.2 SBFX and UBFX",
+            "sha256": "2342ea257bbe8b19d370192e6c06a42cdc6f5e650674f9e0f41f91884f3c6e63",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 88 / Table 29. Packing and unpacking instructions",
+            "sha256": "da8ce3750a60784a68755b3b52066c620a322b07c5d845a6eab126a83c75d4ae",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 90",
+            "sha256": "6ac1e4330b6f5c360d6eca019457d27b14ae8c7e6d380e7fcd048d627bb766f8",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 4",
+            "sha256": "d681d786d1434ca13b075189775a92979f36c854a9b83d3034ecf97a453f2835",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 90",
+            "sha256": "df3665d37d68b5a72c230dc87aa08b74143ccc8fabb0221dce6b322b6d343b37",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "byte_branch_offset",
+        "symbols": [
+          "TBB"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+            "sha256": "b7b84d455f1d62ff39e0cfbba5e204e3388c3deca085ef8027cc2c60fb207347",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 48",
+            "sha256": "e1c1dcc9fe524728f2fe87d31d4049b44f91eaded1e7318ab51b5bf427542d5d",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 91 / Table 30. Branch and control instructions",
+            "sha256": "80072102f314c5e95ee900b1c7965a8bd5eefb5b96138f01a3a5d08e420b938c",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 96 / 3.8.8 TBB and TBH",
+            "sha256": "9be55f33d190e677ee89c09589586b75532bf10cf5d04488477836c79a72a863",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 4",
+            "sha256": "7dd080eeb26e0a681925982b8f35e3ab8b85c4cfb868e0f8bc56bfab3cf4bc40",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "exti_sources",
+        "symbols": [
+          "PVD",
+          "RTC"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 43 / 2.5.3 The external event input",
+            "sha256": "210892765fae17583e8970f953b51d41a404001376538ae2913c10e1fe51d891",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 43",
+            "sha256": "bc0702ff878a73f5a68a332c144e0a1f33a4498557da5ce905b26e987c833f68",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 136 / 4.4.6 System control register (SCB_SCR)",
+            "sha256": "b6b37f52956e71336fccb0f81dd164cd631b5240a21fdc7ed9d9e4f481d6cc5e",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 12 / 1.3.2 Integrated configurable debug",
+            "sha256": "1d4b46734b0bbc8763b22606f3d94e1194f0770cc62107809fcd006d5bd2ef43",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 104",
+            "sha256": "161e50d94bbd09280a565e5020c85ee8ce924d5982b2b762a3c4fe7a74db40fa",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "push_order",
+        "symbols": [],
+        "baseline": null,
+        "proposed": null,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 155 / 5 Revision history",
+            "sha256": "2fd80fa3bb3a8ace0985d6fd7b866d9e99ec71705635204cea6e2a465cdbc5ad",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 43",
+            "sha256": "acde62a38d93043263e25898e45e5eed77b82970c08faf124cafd758e408f82e",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 14 / 2.1.3 Core registers",
+            "sha256": "cd18ee73b34f97e217ae86f99429028734c05865f6b0ff7c9916d58612177c58",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 139",
+            "sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 31",
+            "sha256": "16661f54c00840448bdf2d0bf6029c9b193330f7a7ecb416a7b9cad80d14a902",
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "id": "nop_time",
+        "symbols": [
+          "NOP"
+        ],
+        "baseline": 1,
+        "proposed": 1,
+        "promoted_from": null,
+        "candidates": [
+          {
+            "section": "PDF p. 102 / 3.9.8 NOP",
+            "sha256": "fd4df38921f038b7c380a43849a6b3b5dbcb370163dfda64a43fd4afa881df78",
+            "relevant": true
+          },
+          {
+            "section": "PDF p. 139",
+            "sha256": "e576dde8483be456cc008f14a3083384a36f588322d1a2484390ab444ae4042f",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 33",
+            "sha256": "56d9260e65ffa1c5bd7961da6c96ecae188d5623a42e7480ed71a031dbd041dc",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 95",
+            "sha256": "3803b9aa93acbab4270b07cb4f82413c25386fd3ed5b02f6c63068c283599f8b",
+            "relevant": false
+          },
+          {
+            "section": "PDF p. 53 / Figure 13. ASR#3",
+            "sha256": "3ec44091370b7a264311364ca1f732cc6113fbd29af313ac4550892573de2e46",
+            "relevant": false
+          }
+        ]
+      }
+    ]
+  },
+  "sqlite": {
+    "entries": 105,
+    "chunks": 115,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "document_sha256": "5cb17638a139cfed8b333966b0a36dfc0a019a8149a2dd383940b1cbf2c3c2bd",
+    "unique_queries": 16,
+    "title": {
+      "metrics": {
+        "cases": 14,
+        "before": 2,
+        "after": 2,
+        "top5": 5,
+        "promotions": 0,
+        "gains": [],
+        "losses": []
+      },
+      "rows": [
+        {
+          "id": "26546150",
+          "symbols": [
+            "CANTOPEN"
+          ],
+          "baseline": 1,
+          "proposed": 1,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(14) SQLITE_CANTOPEN",
+              "sha256": "6b68006c58d550d506554f720b264d68f1380458d9950322a244e1f601b58906",
+              "relevant": true
+            },
+            {
+              "section": "(1550) SQLITE_CANTOPEN_SYMLINK",
+              "sha256": "4abc0181d707d6a2865013ae4793fb402b1bccda09b4b422b085a036c8c92c5e",
+              "relevant": false
+            },
+            {
+              "section": "(769) SQLITE_ERROR_SNAPSHOT",
+              "sha256": "043a7ee3b97f6e49e4e21f1b33800f4a6e99085d2820fe57869a2ba29f8330a2",
+              "relevant": false
+            },
+            {
+              "section": "(3091) SQLITE_CONSTRAINT_DATATYPE",
+              "sha256": "56e5b7b6b9f68bf3e72e66cb2d4993ee40b09ced785a9a642ecd8a7df611be6a",
+              "relevant": false
+            },
+            {
+              "section": "(1288) SQLITE_READONLY_CANTINIT",
+              "sha256": "168ae600eadd104141a39fb790e2d1d022374143a4f49a68bfbc9485424b0259",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "30082008",
+          "symbols": [],
+          "baseline": 3,
+          "proposed": 3,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(8) SQLITE_READONLY",
+              "sha256": "8cf9b510b1bf0c239c32a5b5a6ab656cf64277f7764f31250a28cd8196e26817",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(776) SQLITE_READONLY_ROLLBACK",
+              "sha256": "7b335fa4d045d858b7dde8ba778cccecf9952944e40a6c8543a5ac4828bde112",
+              "relevant": true
+            },
+            {
+              "section": "(1544) SQLITE_READONLY_DIRECTORY",
+              "sha256": "f6182188b5ea55dc7890aa76dd91fa7f46ad9698c84720cd1a2597b24d75d088",
+              "relevant": false
+            },
+            {
+              "section": "(1032) SQLITE_READONLY_DBMOVED",
+              "sha256": "e4347505211d1f93e460b4ed11a7962e4baad47ca56aa818f1d117730fa350d1",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "39050936",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(1544) SQLITE_READONLY_DIRECTORY",
+              "sha256": "f6182188b5ea55dc7890aa76dd91fa7f46ad9698c84720cd1a2597b24d75d088",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(256) SQLITE_OK_LOAD_PERMANENTLY",
+              "sha256": "5115e6ea6c22a814965669965ccc174aa45ef744074c22b8298cac9da9b084c9",
+              "relevant": false
+            },
+            {
+              "section": "(3) SQLITE_PERM",
+              "sha256": "ea656ff1b5772d1e4b1a009fe7c6e2d881006c083e875be853e9f744ceae7397",
+              "relevant": false
+            },
+            {
+              "section": "(11) SQLITE_CORRUPT",
+              "sha256": "f5bafcec6b45084833477fbc631b533ae443a7197da03c3fd5ac100dbc5f7886",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "41081895",
+          "symbols": [
+            "SQLITE_IOEERR"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(6410) SQLITE_IOERR_GETTEMPPATH",
+              "sha256": "926cf15935f8279e9e91f7d7a6bf51d30eb7838a781170f0b2e3b1716b110df8",
+              "relevant": false
+            },
+            {
+              "section": "(1034) SQLITE_IOERR_FSYNC",
+              "sha256": "6ad23988237770421e04811cb1f8a4dd136cdc1e8c8927f1c19c5d3942eb11e1",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "1bc71b92762c76816bff99489b31cc21a64ccea44a0373423d8a485a5f55f3ed",
+              "relevant": false
+            },
+            {
+              "section": "(266) SQLITE_IOERR_READ",
+              "sha256": "f51c41f8cc6f2433cbdc7c31c9ed94ebfd5b61af0ebe7b773187ca9781377d35",
+              "relevant": false
+            },
+            {
+              "section": "(1290) SQLITE_IOERR_DIR_FSYNC",
+              "sha256": "c5d8b0d1ebe3058d205aa17b3d3e64876331860a2dc3a5fad366359171dfd317",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "41549933",
+          "symbols": [],
+          "baseline": 2,
+          "proposed": 2,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(262) SQLITE_LOCKED_SHAREDCACHE",
+              "sha256": "1208aad0b634722863cea40e25a8c20b4a5e90acdea65b3c560fc0772c429a34",
+              "relevant": false
+            },
+            {
+              "section": "(5) SQLITE_BUSY",
+              "sha256": "023319f5f27337b045d294ff91354ca325635592699f19f7867d9efbdd484f17",
+              "relevant": true
+            },
+            {
+              "section": "(275) SQLITE_CONSTRAINT_CHECK",
+              "sha256": "16e8eaa42a03543852d00bbc9fb5c580cd17398ea26445fe4a4731d7b38238b2",
+              "relevant": false
+            },
+            {
+              "section": "(3850) SQLITE_IOERR_LOCK",
+              "sha256": "7d7eadaa1d8a630734071cdd85efd23498fdd7da62b6506fe4905ed9236a02e5",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "ee036d8fbad49fe289aa79a8cb5ec9a57922c5a2b28e095398978c2a2d886281",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "46325415",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2) SQLITE_INTERNAL",
+              "sha256": "ba0cd63116444b11e8b71bd6e12c06669f9bdbc22cdad44757a49920bec681fa",
+              "relevant": false
+            },
+            {
+              "section": "(27) SQLITE_NOTICE",
+              "sha256": "ee4a8767fc49390cf2ea55c85947245b69c703d4cd9d4e2bbc8e91295c026456",
+              "relevant": false
+            },
+            {
+              "section": "(523) SQLITE_CORRUPT_SEQUENCE",
+              "sha256": "a70604023b59e4d7917ff844822d1279e21a792e700fcfa6f6cb860f6aa3b581",
+              "relevant": false
+            },
+            {
+              "section": "(5642) SQLITE_IOERR_SEEK",
+              "sha256": "765fcf7c665d86f453841f5b388666618f914df24d55ff01bb1b4f1b531c4fd6",
+              "relevant": false
+            },
+            {
+              "section": "(28) SQLITE_WARNING",
+              "sha256": "b4a79289c231d1591d3e8b080ea41089b478e7ed0c168428d484128cb19ea61a",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "46511610",
+          "symbols": [
+            "COUNT"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(4) SQLITE_ABORT",
+              "sha256": "55a4afa74e257914dd9acd5e9fdfc787b82a2b6e4fee0f2258b8ef1c568a6244",
+              "relevant": false
+            },
+            {
+              "section": "(284) SQLITE_WARNING_AUTOINDEX",
+              "sha256": "381d812e37480315a881d8a7b4861ffac3971ab03c7af9853bcbbdfd475e6751",
+              "relevant": false
+            },
+            {
+              "section": "(101) SQLITE_DONE",
+              "sha256": "7f4b95faf7af2875e4d226cc74ed2a0f217d51ad7a827b8db9557f35f9036288",
+              "relevant": false
+            },
+            {
+              "section": "(19) SQLITE_CONSTRAINT",
+              "sha256": "b07d3eb4ddfec36bc3c45c7bcedf0a8bad172b173f65712d1e7aebf311a7e0ff",
+              "relevant": false
+            },
+            {
+              "section": "(12) SQLITE_NOTFOUND",
+              "sha256": "1d50c8f63b8132114a2578bcd2c623ed0f4dd1410ea618f453e5ae0e30ace391",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "47838907",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(787) SQLITE_CONSTRAINT_FOREIGNKEY",
+              "sha256": "aaa417e40ae818a980c478e97a4814ff157682906b7fa8ea26b83513aaca18a5",
+              "relevant": false
+            },
+            {
+              "section": "(17) SQLITE_SCHEMA",
+              "sha256": "45e607cb8881299ec833ad2294cad72a603a392050ad76f0e4378b9178839383",
+              "relevant": false
+            },
+            {
+              "section": "(1555) SQLITE_CONSTRAINT_PRIMARYKEY",
+              "sha256": "db928f08a4d0db90959a705d641c597799397429abce7c4de612c28a89d2173f",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "1bc71b92762c76816bff99489b31cc21a64ccea44a0373423d8a485a5f55f3ed",
+              "relevant": false
+            },
+            {
+              "section": "(256) SQLITE_OK_LOAD_PERMANENTLY",
+              "sha256": "5115e6ea6c22a814965669965ccc174aa45ef744074c22b8298cac9da9b084c9",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "57123453",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(262) SQLITE_LOCKED_SHAREDCACHE",
+              "sha256": "1208aad0b634722863cea40e25a8c20b4a5e90acdea65b3c560fc0772c429a34",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "bb5d200c0cb22cdf31001e1c874e693143c926102b76ccd6274f09a76d11b7f9",
+              "relevant": false
+            },
+            {
+              "section": "(5) SQLITE_BUSY",
+              "sha256": "cfd44c249044d5201a4b43fd0c2240daa344322524cc31c2ab30762168963d36",
+              "relevant": false
+            },
+            {
+              "section": "(520) SQLITE_READONLY_CANTLOCK",
+              "sha256": "fd5d386a1fe10fe46a4d232fbf952de1adbd9a41466e7a2c1a7e18e4f8c2cb04",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "ee036d8fbad49fe289aa79a8cb5ec9a57922c5a2b28e095398978c2a2d886281",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "64878314",
+          "symbols": [
+            "WAL"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(261) SQLITE_BUSY_RECOVERY",
+              "sha256": "b8a31727ff20486004378988a8029adf21b35a71bcd600c2996366d7f435fdb6",
+              "relevant": false
+            },
+            {
+              "section": "(22) SQLITE_NOLFS",
+              "sha256": "e8bd04324ab719f92225668ed90bb0413efe7696cdec8703fcca5826626ee3eb",
+              "relevant": false
+            },
+            {
+              "section": "(264) SQLITE_READONLY_RECOVERY",
+              "sha256": "0304bb214b2a7d3901598e460311f0c084cea0bdf41055018eb95e926dc0a638",
+              "relevant": false
+            },
+            {
+              "section": "(14) SQLITE_CANTOPEN",
+              "sha256": "6b68006c58d550d506554f720b264d68f1380458d9950322a244e1f601b58906",
+              "relevant": false
+            },
+            {
+              "section": "(283) SQLITE_NOTICE_RECOVER_WAL",
+              "sha256": "7655d7047b2f9dd0d4fe66f26d303fa413e06339ff0a5075515710d1b9704c1d",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "66675204",
+          "symbols": [],
+          "baseline": 2,
+          "proposed": 2,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(10) SQLITE_IOERR",
+              "sha256": "5541fe2fb2612709f1cf4dcec76c259c0d87ffa368e8e6104086e2fc6882f73b",
+              "relevant": false
+            },
+            {
+              "section": "(266) SQLITE_IOERR_READ",
+              "sha256": "f51c41f8cc6f2433cbdc7c31c9ed94ebfd5b61af0ebe7b773187ca9781377d35",
+              "relevant": true
+            },
+            {
+              "section": "(778) SQLITE_IOERR_WRITE",
+              "sha256": "a9e0f98e07e3763bc42cd88bbbb52840bb1f87645f1e897cd9dc7f16115480fc",
+              "relevant": false
+            },
+            {
+              "section": "(3850) SQLITE_IOERR_LOCK",
+              "sha256": "7d7eadaa1d8a630734071cdd85efd23498fdd7da62b6506fe4905ed9236a02e5",
+              "relevant": false
+            },
+            {
+              "section": "(3338) SQLITE_IOERR_ACCESS",
+              "sha256": "1da24a7c1cf55314e75a3ce40cb55a1b8b64542f39b0947f78a5004a4617975b",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "70735599",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(1811) SQLITE_CONSTRAINT_TRIGGER",
+              "sha256": "898a7cb61f658edbebfb191c8638a6af74e2a87206b8abc7f437bc00d9150ae7",
+              "relevant": false
+            },
+            {
+              "section": "(2835) SQLITE_CONSTRAINT_PINNED",
+              "sha256": "8c6abecfff5911c65c2d5045caf044859e37b9abdaa6940816f109f65f1385e3",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "bb5d200c0cb22cdf31001e1c874e693143c926102b76ccd6274f09a76d11b7f9",
+              "relevant": false
+            },
+            {
+              "section": "(3091) SQLITE_CONSTRAINT_DATATYPE",
+              "sha256": "56e5b7b6b9f68bf3e72e66cb2d4993ee40b09ced785a9a642ecd8a7df611be6a",
+              "relevant": false
+            },
+            {
+              "section": "(21) SQLITE_MISUSE",
+              "sha256": "85fe97fb3fde5b12e44d9087dea09232baf8d097c2507f0925a78eb10f3b3174",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "72774707",
+          "symbols": [],
+          "baseline": 1,
+          "proposed": 1,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2067) SQLITE_CONSTRAINT_UNIQUE",
+              "sha256": "3eb2dbb200665afcf7ed6ebcea9996d2e61ee4f8d1d2c3432dfd20520e8ce170",
+              "relevant": true
+            },
+            {
+              "section": "(19) SQLITE_CONSTRAINT",
+              "sha256": "b07d3eb4ddfec36bc3c45c7bcedf0a8bad172b173f65712d1e7aebf311a7e0ff",
+              "relevant": false
+            },
+            {
+              "section": "(2579) SQLITE_CONSTRAINT_ROWID",
+              "sha256": "dd655ea4b0b9d481e03453ab13f5dd09456558ee4d4530af8deeffa6e757671b",
+              "relevant": false
+            },
+            {
+              "section": "(275) SQLITE_CONSTRAINT_CHECK",
+              "sha256": "16e8eaa42a03543852d00bbc9fb5c580cd17398ea26445fe4a4731d7b38238b2",
+              "relevant": false
+            },
+            {
+              "section": "(1555) SQLITE_CONSTRAINT_PRIMARYKEY",
+              "sha256": "db928f08a4d0db90959a705d641c597799397429abce7c4de612c28a89d2173f",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "77817972",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2323) SQLITE_CONSTRAINT_VTAB",
+              "sha256": "140a850c0e58594e4bc80cb7b6859db6f68c786ec1216a1512953312acea3b72",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(787) SQLITE_CONSTRAINT_FOREIGNKEY",
+              "sha256": "aaa417e40ae818a980c478e97a4814ff157682906b7fa8ea26b83513aaca18a5",
+              "relevant": false
+            },
+            {
+              "section": "(8) SQLITE_READONLY",
+              "sha256": "8cf9b510b1bf0c239c32a5b5a6ab656cf64277f7764f31250a28cd8196e26817",
+              "relevant": false
+            },
+            {
+              "section": "(517) SQLITE_BUSY_SNAPSHOT",
+              "sha256": "7a339dbd7b16424898e1fe910defc31819824358170c974ca7052659cb74cb7a",
+              "relevant": false
+            }
+          ]
+        }
+      ]
+    },
+    "title_with_user_codes": {
+      "metrics": {
+        "cases": 14,
+        "before": 2,
+        "after": 2,
+        "top5": 5,
+        "promotions": 0,
+        "gains": [],
+        "losses": []
+      },
+      "rows": [
+        {
+          "id": "26546150",
+          "symbols": [
+            "CANTOPEN",
+            "SQLITE_CANTOPEN",
+            "SQLITE_ERROR",
+            "SQLITE_OK"
+          ],
+          "baseline": 1,
+          "proposed": 1,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(14) SQLITE_CANTOPEN",
+              "sha256": "6b68006c58d550d506554f720b264d68f1380458d9950322a244e1f601b58906",
+              "relevant": true
+            },
+            {
+              "section": "(526) SQLITE_CANTOPEN_ISDIR",
+              "sha256": "2e4bfeebed326ca0ac05158a345560e516dd6f8cbe512fc2129f0d045b7c4cef",
+              "relevant": false
+            },
+            {
+              "section": "(0) SQLITE_OK",
+              "sha256": "dab6cb1e6a059b4cdfceeb5c9254f0767fbf2774b06e9a0053b460f8b81ace14",
+              "relevant": false
+            },
+            {
+              "section": "(782) SQLITE_CANTOPEN_FULLPATH",
+              "sha256": "f968da90b7dcbf86ca16b11a3465d7abf4b4ce56a08957c084d46073f3b207dd",
+              "relevant": false
+            },
+            {
+              "section": "(1038) SQLITE_CANTOPEN_CONVPATH",
+              "sha256": "6891ed15444f68c49946151277ca62599dba5dae39c3a429638b098dd0127d19",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "30082008",
+          "symbols": [],
+          "baseline": 3,
+          "proposed": 3,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(8) SQLITE_READONLY",
+              "sha256": "8cf9b510b1bf0c239c32a5b5a6ab656cf64277f7764f31250a28cd8196e26817",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(776) SQLITE_READONLY_ROLLBACK",
+              "sha256": "7b335fa4d045d858b7dde8ba778cccecf9952944e40a6c8543a5ac4828bde112",
+              "relevant": true
+            },
+            {
+              "section": "(1544) SQLITE_READONLY_DIRECTORY",
+              "sha256": "f6182188b5ea55dc7890aa76dd91fa7f46ad9698c84720cd1a2597b24d75d088",
+              "relevant": false
+            },
+            {
+              "section": "(1032) SQLITE_READONLY_DBMOVED",
+              "sha256": "e4347505211d1f93e460b4ed11a7962e4baad47ca56aa818f1d117730fa350d1",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "39050936",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(1544) SQLITE_READONLY_DIRECTORY",
+              "sha256": "f6182188b5ea55dc7890aa76dd91fa7f46ad9698c84720cd1a2597b24d75d088",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(256) SQLITE_OK_LOAD_PERMANENTLY",
+              "sha256": "5115e6ea6c22a814965669965ccc174aa45ef744074c22b8298cac9da9b084c9",
+              "relevant": false
+            },
+            {
+              "section": "(3) SQLITE_PERM",
+              "sha256": "ea656ff1b5772d1e4b1a009fe7c6e2d881006c083e875be853e9f744ceae7397",
+              "relevant": false
+            },
+            {
+              "section": "(11) SQLITE_CORRUPT",
+              "sha256": "f5bafcec6b45084833477fbc631b533ae443a7197da03c3fd5ac100dbc5f7886",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "41081895",
+          "symbols": [
+            "SQLITE_IOEERR",
+            "SQLITE_IOERR"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(6410) SQLITE_IOERR_GETTEMPPATH",
+              "sha256": "926cf15935f8279e9e91f7d7a6bf51d30eb7838a781170f0b2e3b1716b110df8",
+              "relevant": false
+            },
+            {
+              "section": "(266) SQLITE_IOERR_READ",
+              "sha256": "f51c41f8cc6f2433cbdc7c31c9ed94ebfd5b61af0ebe7b773187ca9781377d35",
+              "relevant": false
+            },
+            {
+              "section": "(2570) SQLITE_IOERR_DELETE",
+              "sha256": "dab8322f3f892eca5e0da5c2d18609752797fa98a0b77e130074a078713e03b9",
+              "relevant": false
+            },
+            {
+              "section": "(3850) SQLITE_IOERR_LOCK",
+              "sha256": "7d7eadaa1d8a630734071cdd85efd23498fdd7da62b6506fe4905ed9236a02e5",
+              "relevant": false
+            },
+            {
+              "section": "(1034) SQLITE_IOERR_FSYNC",
+              "sha256": "6ad23988237770421e04811cb1f8a4dd136cdc1e8c8927f1c19c5d3942eb11e1",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "41549933",
+          "symbols": [],
+          "baseline": 2,
+          "proposed": 2,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(262) SQLITE_LOCKED_SHAREDCACHE",
+              "sha256": "1208aad0b634722863cea40e25a8c20b4a5e90acdea65b3c560fc0772c429a34",
+              "relevant": false
+            },
+            {
+              "section": "(5) SQLITE_BUSY",
+              "sha256": "023319f5f27337b045d294ff91354ca325635592699f19f7867d9efbdd484f17",
+              "relevant": true
+            },
+            {
+              "section": "(275) SQLITE_CONSTRAINT_CHECK",
+              "sha256": "16e8eaa42a03543852d00bbc9fb5c580cd17398ea26445fe4a4731d7b38238b2",
+              "relevant": false
+            },
+            {
+              "section": "(3850) SQLITE_IOERR_LOCK",
+              "sha256": "7d7eadaa1d8a630734071cdd85efd23498fdd7da62b6506fe4905ed9236a02e5",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "ee036d8fbad49fe289aa79a8cb5ec9a57922c5a2b28e095398978c2a2d886281",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "46325415",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2) SQLITE_INTERNAL",
+              "sha256": "ba0cd63116444b11e8b71bd6e12c06669f9bdbc22cdad44757a49920bec681fa",
+              "relevant": false
+            },
+            {
+              "section": "(27) SQLITE_NOTICE",
+              "sha256": "ee4a8767fc49390cf2ea55c85947245b69c703d4cd9d4e2bbc8e91295c026456",
+              "relevant": false
+            },
+            {
+              "section": "(523) SQLITE_CORRUPT_SEQUENCE",
+              "sha256": "a70604023b59e4d7917ff844822d1279e21a792e700fcfa6f6cb860f6aa3b581",
+              "relevant": false
+            },
+            {
+              "section": "(5642) SQLITE_IOERR_SEEK",
+              "sha256": "765fcf7c665d86f453841f5b388666618f914df24d55ff01bb1b4f1b531c4fd6",
+              "relevant": false
+            },
+            {
+              "section": "(28) SQLITE_WARNING",
+              "sha256": "b4a79289c231d1591d3e8b080ea41089b478e7ed0c168428d484128cb19ea61a",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "46511610",
+          "symbols": [
+            "COUNT"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(4) SQLITE_ABORT",
+              "sha256": "55a4afa74e257914dd9acd5e9fdfc787b82a2b6e4fee0f2258b8ef1c568a6244",
+              "relevant": false
+            },
+            {
+              "section": "(284) SQLITE_WARNING_AUTOINDEX",
+              "sha256": "381d812e37480315a881d8a7b4861ffac3971ab03c7af9853bcbbdfd475e6751",
+              "relevant": false
+            },
+            {
+              "section": "(101) SQLITE_DONE",
+              "sha256": "7f4b95faf7af2875e4d226cc74ed2a0f217d51ad7a827b8db9557f35f9036288",
+              "relevant": false
+            },
+            {
+              "section": "(19) SQLITE_CONSTRAINT",
+              "sha256": "b07d3eb4ddfec36bc3c45c7bcedf0a8bad172b173f65712d1e7aebf311a7e0ff",
+              "relevant": false
+            },
+            {
+              "section": "(12) SQLITE_NOTFOUND",
+              "sha256": "1d50c8f63b8132114a2578bcd2c623ed0f4dd1410ea618f453e5ae0e30ace391",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "47838907",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(787) SQLITE_CONSTRAINT_FOREIGNKEY",
+              "sha256": "aaa417e40ae818a980c478e97a4814ff157682906b7fa8ea26b83513aaca18a5",
+              "relevant": false
+            },
+            {
+              "section": "(17) SQLITE_SCHEMA",
+              "sha256": "45e607cb8881299ec833ad2294cad72a603a392050ad76f0e4378b9178839383",
+              "relevant": false
+            },
+            {
+              "section": "(1555) SQLITE_CONSTRAINT_PRIMARYKEY",
+              "sha256": "db928f08a4d0db90959a705d641c597799397429abce7c4de612c28a89d2173f",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "1bc71b92762c76816bff99489b31cc21a64ccea44a0373423d8a485a5f55f3ed",
+              "relevant": false
+            },
+            {
+              "section": "(256) SQLITE_OK_LOAD_PERMANENTLY",
+              "sha256": "5115e6ea6c22a814965669965ccc174aa45ef744074c22b8298cac9da9b084c9",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "57123453",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(262) SQLITE_LOCKED_SHAREDCACHE",
+              "sha256": "1208aad0b634722863cea40e25a8c20b4a5e90acdea65b3c560fc0772c429a34",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "bb5d200c0cb22cdf31001e1c874e693143c926102b76ccd6274f09a76d11b7f9",
+              "relevant": false
+            },
+            {
+              "section": "(5) SQLITE_BUSY",
+              "sha256": "cfd44c249044d5201a4b43fd0c2240daa344322524cc31c2ab30762168963d36",
+              "relevant": false
+            },
+            {
+              "section": "(520) SQLITE_READONLY_CANTLOCK",
+              "sha256": "fd5d386a1fe10fe46a4d232fbf952de1adbd9a41466e7a2c1a7e18e4f8c2cb04",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "ee036d8fbad49fe289aa79a8cb5ec9a57922c5a2b28e095398978c2a2d886281",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "64878314",
+          "symbols": [
+            "WAL"
+          ],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(261) SQLITE_BUSY_RECOVERY",
+              "sha256": "b8a31727ff20486004378988a8029adf21b35a71bcd600c2996366d7f435fdb6",
+              "relevant": false
+            },
+            {
+              "section": "(22) SQLITE_NOLFS",
+              "sha256": "e8bd04324ab719f92225668ed90bb0413efe7696cdec8703fcca5826626ee3eb",
+              "relevant": false
+            },
+            {
+              "section": "(264) SQLITE_READONLY_RECOVERY",
+              "sha256": "0304bb214b2a7d3901598e460311f0c084cea0bdf41055018eb95e926dc0a638",
+              "relevant": false
+            },
+            {
+              "section": "(14) SQLITE_CANTOPEN",
+              "sha256": "6b68006c58d550d506554f720b264d68f1380458d9950322a244e1f601b58906",
+              "relevant": false
+            },
+            {
+              "section": "(283) SQLITE_NOTICE_RECOVER_WAL",
+              "sha256": "7655d7047b2f9dd0d4fe66f26d303fa413e06339ff0a5075515710d1b9704c1d",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "66675204",
+          "symbols": [],
+          "baseline": 2,
+          "proposed": 2,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(10) SQLITE_IOERR",
+              "sha256": "5541fe2fb2612709f1cf4dcec76c259c0d87ffa368e8e6104086e2fc6882f73b",
+              "relevant": false
+            },
+            {
+              "section": "(266) SQLITE_IOERR_READ",
+              "sha256": "f51c41f8cc6f2433cbdc7c31c9ed94ebfd5b61af0ebe7b773187ca9781377d35",
+              "relevant": true
+            },
+            {
+              "section": "(778) SQLITE_IOERR_WRITE",
+              "sha256": "a9e0f98e07e3763bc42cd88bbbb52840bb1f87645f1e897cd9dc7f16115480fc",
+              "relevant": false
+            },
+            {
+              "section": "(3850) SQLITE_IOERR_LOCK",
+              "sha256": "7d7eadaa1d8a630734071cdd85efd23498fdd7da62b6506fe4905ed9236a02e5",
+              "relevant": false
+            },
+            {
+              "section": "(3338) SQLITE_IOERR_ACCESS",
+              "sha256": "1da24a7c1cf55314e75a3ce40cb55a1b8b64542f39b0947f78a5004a4617975b",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "70735599",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(1811) SQLITE_CONSTRAINT_TRIGGER",
+              "sha256": "898a7cb61f658edbebfb191c8638a6af74e2a87206b8abc7f437bc00d9150ae7",
+              "relevant": false
+            },
+            {
+              "section": "(2835) SQLITE_CONSTRAINT_PINNED",
+              "sha256": "8c6abecfff5911c65c2d5045caf044859e37b9abdaa6940816f109f65f1385e3",
+              "relevant": false
+            },
+            {
+              "section": "(6) SQLITE_LOCKED",
+              "sha256": "bb5d200c0cb22cdf31001e1c874e693143c926102b76ccd6274f09a76d11b7f9",
+              "relevant": false
+            },
+            {
+              "section": "(3091) SQLITE_CONSTRAINT_DATATYPE",
+              "sha256": "56e5b7b6b9f68bf3e72e66cb2d4993ee40b09ced785a9a642ecd8a7df611be6a",
+              "relevant": false
+            },
+            {
+              "section": "(21) SQLITE_MISUSE",
+              "sha256": "85fe97fb3fde5b12e44d9087dea09232baf8d097c2507f0925a78eb10f3b3174",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "72774707",
+          "symbols": [],
+          "baseline": 1,
+          "proposed": 1,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2067) SQLITE_CONSTRAINT_UNIQUE",
+              "sha256": "3eb2dbb200665afcf7ed6ebcea9996d2e61ee4f8d1d2c3432dfd20520e8ce170",
+              "relevant": true
+            },
+            {
+              "section": "(19) SQLITE_CONSTRAINT",
+              "sha256": "b07d3eb4ddfec36bc3c45c7bcedf0a8bad172b173f65712d1e7aebf311a7e0ff",
+              "relevant": false
+            },
+            {
+              "section": "(2579) SQLITE_CONSTRAINT_ROWID",
+              "sha256": "dd655ea4b0b9d481e03453ab13f5dd09456558ee4d4530af8deeffa6e757671b",
+              "relevant": false
+            },
+            {
+              "section": "(275) SQLITE_CONSTRAINT_CHECK",
+              "sha256": "16e8eaa42a03543852d00bbc9fb5c580cd17398ea26445fe4a4731d7b38238b2",
+              "relevant": false
+            },
+            {
+              "section": "(1555) SQLITE_CONSTRAINT_PRIMARYKEY",
+              "sha256": "db928f08a4d0db90959a705d641c597799397429abce7c4de612c28a89d2173f",
+              "relevant": false
+            }
+          ]
+        },
+        {
+          "id": "77817972",
+          "symbols": [],
+          "baseline": null,
+          "proposed": null,
+          "promoted_from": null,
+          "candidates": [
+            {
+              "section": "(2323) SQLITE_CONSTRAINT_VTAB",
+              "sha256": "140a850c0e58594e4bc80cb7b6859db6f68c786ec1216a1512953312acea3b72",
+              "relevant": false
+            },
+            {
+              "section": "(15) SQLITE_PROTOCOL",
+              "sha256": "c9e6d1d45ac2e635f6bdb786f30a096bde7e533c1a53cf26f6832721be76ff63",
+              "relevant": false
+            },
+            {
+              "section": "(787) SQLITE_CONSTRAINT_FOREIGNKEY",
+              "sha256": "aaa417e40ae818a980c478e97a4814ff157682906b7fa8ea26b83513aaca18a5",
+              "relevant": false
+            },
+            {
+              "section": "(8) SQLITE_READONLY",
+              "sha256": "8cf9b510b1bf0c239c32a5b5a6ab656cf64277f7764f31250a28cd8196e26817",
+              "relevant": false
+            },
+            {
+              "section": "(517) SQLITE_BUSY_SNAPSHOT",
+              "sha256": "7a339dbd7b16424898e1fe910defc31819824358170c974ca7052659cb74cb7a",
+              "relevant": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

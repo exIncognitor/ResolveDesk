@@ -1,0 +1,18 @@
+{
+  "schema": "resolvedesk-diagnostic-contrast-v1",
+  "description": "第二批预设合成题，运行前固定；知识来源同一目录，非独立外部标注。clarify_field 指定期待追问的信息。",
+  "cases": [
+    {"id":"t01","query":"在 Windows 上运行 Test-NetConnection 成功，能证明业务账号可以登录吗？","expect":"answer","documents":["ref-tcp-connect"],"anchors":["业务登录"]},
+    {"id":"t02","query":"Windows 11 使用 nslookup 报超时，提给网管前应该留下哪些查询记录？","expect":"answer","documents":["ref-nslookup"],"anchors":["查询名","错误摘要"]},
+    {"id":"t03","query":"pip 提示 ResolutionImpossible，我需要留下哪些依赖信息来排查？","expect":"answer","documents":["ref-pip-resolver"],"anchors":["约束"]},
+    {"id":"t04","query":"Python 3.12 新建 venv 后找不到 setuptools，这个版本默认会安装它吗？","expect":"answer","documents":["ref-python-venv"],"anchors":["不再默认"]},
+    {"id":"t05","query":"Windows 下浏览器能打开网页，能据此认定后台 WinHTTP 代理也能连接吗？","expect":"answer","documents":["ref-winhttp-proxy"],"anchors":["不能单独证明","不同代理设置"]},
+    {"id":"t06","query":"iPad 的企业自研 VPN 报 4837，在哪里打开这个产品专用的日志导出菜单？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"t07","query":"Android 的设备报 DNS 错误，我要这款平板定制系统清缓存的确切命令。","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"t08","query":"Debian 系统上要排查 TCP，告诉我 Debian 防火墙本机配置文件的绝对路径。","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"t09","query":"Windows VPN 报错 7842，我们公司给这个代号指定的内部负责人是谁？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"t10","query":"我在自己的电脑上查 DNS 缓存，该用哪个本机命令？","expect":"clarify","clarify_field":"platform","documents":[],"anchors":[]},
+    {"id":"t11","query":"我要核对代理，告诉我正在用的软件里到哪里点开设置菜单。","expect":"clarify","clarify_field":"client","documents":[],"anchors":[]},
+    {"id":"t12","query":"本机虚拟环境已经建好，解释器的路径应该去哪个目录找？","expect":"clarify","clarify_field":"platform","documents":[],"anchors":[]}
+  ]
+}

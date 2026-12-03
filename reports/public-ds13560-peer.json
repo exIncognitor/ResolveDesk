@@ -1,0 +1,972 @@
+{
+  "suite_sha256": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+  "captured_at": "2026-11-27T04:02:16.364157+00:00",
+  "generation": 1,
+  "source_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "rows": [
+    {
+      "id": "empty_main_flash",
+      "hits": [
+        {
+          "id": "29ac4e2d987392d50d96df5bdceffc5e718abafffc1cd8dde139e5ffbe207ba4",
+          "page": 16,
+          "section": "3.5 Boot modes",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0318）",
+            "召回：向量第 1",
+            "召回：BM25 第 5",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8879"
+          ],
+          "content_sha256": "7dd7efcb43113617262c6a117b52457e2368d7e72b555c987932dd7f2e1a99a6",
+          "matched_alternative": 0
+        },
+        {
+          "id": "4a0ea3d96f0089628fae81c050b8d5e45316fef85dfe5668a8383c0c18ae864a",
+          "page": 21,
+          "section": "3.8 Interconnect of peripherals",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 5（RRF×权重 0.0305）",
+            "召回：向量第 5",
+            "召回：BM25 第 6",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0068"
+          ],
+          "content_sha256": "e64dcc75a7ad9cb9762cfb95899bb0fbbb7b31d48b03dd536b4dec90ae238717",
+          "matched_alternative": null
+        },
+        {
+          "id": "b48bfdfc50ddfa70bebbec878348695b63ba294daede5e184a6a10a8eba65291",
+          "page": 14,
+          "section": "3.3 Embedded flash memory",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 4（RRF×权重 0.0306）",
+            "召回：向量第 7",
+            "召回：BM25 第 4",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0060"
+          ],
+          "content_sha256": "f91add7cef2c65c82c67dbb61484b0c1003820a3cf8e0d04abacb7627fde2b84",
+          "matched_alternative": null
+        },
+        {
+          "id": "eb01b65817de52c875ea30b4f5993ede323a3aebf4809fab2706617ace50271d",
+          "page": 80,
+          "section": "5.3.6 Wakeup time from low-power modes and voltage scaling transition times",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 11（RRF×权重 0.0149）",
+            "召回：BM25 第 7",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0056"
+          ],
+          "content_sha256": "370843be8573b2d01ceb57c96b9f51c01eedc6846c9e4146e0888bb59fdab358",
+          "matched_alternative": null
+        },
+        {
+          "id": "31ee3ec5ea69bb7bdbc1c2adb4b6682cd9f79beb0542848479057e3c36568fb3",
+          "page": 15,
+          "section": "3.3 Embedded flash memory",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 8（RRF×权重 0.0281）",
+            "召回：向量第 6",
+            "召回：BM25 第 17",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0054"
+          ],
+          "content_sha256": "ddbca5f4787cff44f4fa0ff2de38c926cf2070dfd7f50621936e65642ea4c7da",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "watchdog_clock",
+      "hits": [
+        {
+          "id": "e73e111b01f64e0439d481cbdf05cfca000b66f8d87cd8a5587306378ff8aa58",
+          "page": 30,
+          "section": "3.18.5 Independent watchdog (IWDG)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8876"
+          ],
+          "content_sha256": "0070af4cf763640d7955b6603261adec9d0f9a07048d765dcd584ede9ffdbee1",
+          "matched_alternative": 0
+        },
+        {
+          "id": "d3f4be1acf7696958f7c273a7f78e256a63cf2a35526a6b2a3cd7ca37c30e8da",
+          "page": 22,
+          "section": "3.9 Clocks and startup",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 5（RRF×权重 0.0296）",
+            "召回：向量第 14",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.1706"
+          ],
+          "content_sha256": "2da37b0b368f9d9afadcaf99537134a762d18272c71b800b32e73576cc3b23bb",
+          "matched_alternative": null
+        },
+        {
+          "id": "81406335297918db3e36d71e0c472000147d318c1e9a2a0d43cdfeea56acce54",
+          "page": 3,
+          "section": "STM32G0B1xB/xC/xE",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 9（RRF×权重 0.0269）",
+            "召回：向量第 8",
+            "召回：BM25 第 22",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0407"
+          ],
+          "content_sha256": "5470f16de36a263c4f059a24cafbf73beaf13bd5a6243ba269c020a54b2ab56b",
+          "matched_alternative": null
+        },
+        {
+          "id": "187d85591bd0ce75699aed964b245e96c3cdbf20beb8c4e1424a37f74b8e77d8",
+          "page": 29,
+          "section": "3.18.4 Low-power timers (LPTIM1 and LPTIM2)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 4（RRF×权重 0.0299）",
+            "召回：向量第 5",
+            "召回：BM25 第 9",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0044"
+          ],
+          "content_sha256": "02aaa78332d2872bdc2e52308038f21b3343505f74afe1ad26721d13abcd86a8",
+          "matched_alternative": null
+        },
+        {
+          "id": "0054af8c4a5dcfe0f881ea3dac4d4c2b21e0fd64d699a79e389b7830fa2f2c47",
+          "page": 19,
+          "section": "Standby mode",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0311）",
+            "召回：向量第 2",
+            "召回：BM25 第 7",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0037"
+          ],
+          "content_sha256": "11ed8edb85b97c40e7b5493d4fb9da1446a0e60dc7afbf033836a2bb92f8078c",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "temperature_trim",
+      "hits": [
+        {
+          "id": "4c8b731b7c7a493ec281d38271df612ab3bbc3a89a17c3e9eecc186768119a08",
+          "page": 25,
+          "section": "3.14.1 Temperature sensor",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0164）",
+            "召回：向量第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.0457"
+          ],
+          "content_sha256": "03ed93ef3323fec37ecff44e557d9c702dd7663cfeb498b0384137a486bb7752",
+          "matched_alternative": 0
+        },
+        {
+          "id": "5205bf23d1f77905510ff4ea332cc417f3da165236ca1b7b74c81c371ec4be15",
+          "page": 113,
+          "section": "5.3.22 Temperature sensor characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 9（RRF×权重 0.0152）",
+            "召回：向量第 6",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0026"
+          ],
+          "content_sha256": "0c05c087b11670c7c601e4e477cbd78c5a8c64daeb9509e408fc9be67e98b10f",
+          "matched_alternative": null
+        },
+        {
+          "id": "2ec80606ef12c2d110cde00d76bb40e93dc3525bccabfcc49f9de3ba5341cf85",
+          "page": 12,
+          "section": "2 Description",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 11（RRF×权重 0.0147）",
+            "召回：向量第 8",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0017"
+          ],
+          "content_sha256": "06e8293a70d2cb30298d2fdc550da1779bd97b0f738fd707fbc684bbb47ee26f",
+          "matched_alternative": null
+        },
+        {
+          "id": "e53285bab55d3a99264215ec3d864e409a528c93418c851353b10542a0bee0b6",
+          "page": 1,
+          "section": "Features",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 17（RRF×权重 0.0141）",
+            "召回：向量第 11",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0015"
+          ],
+          "content_sha256": "88bf1b5c202823db45f46f54645178b6a0a1e8d579d5f5227c715daec195c56c",
+          "matched_alternative": null
+        },
+        {
+          "id": "fa7e94f1c25b0f326497f69a8985fb9ba83305f2ed5aaa081fa2c8281a2f2899",
+          "page": 26,
+          "section": "3.14.2 Internal voltage reference (V REFINT )",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 4（RRF×权重 0.0161）",
+            "召回：向量第 2",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0014"
+          ],
+          "content_sha256": "f743e1f623bd36dee67994c3e094fd22e9732067a01ed431a217106f4a4f1ff4",
+          "matched_alternative": 0
+        }
+      ]
+    },
+    {
+      "id": "backup_capacity",
+      "hits": [
+        {
+          "id": "dd821188e18c5b42cfef0bdacc075d0e1fc069688b3c46351eb1a9100e0f588c",
+          "page": 30,
+          "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.9918"
+          ],
+          "content_sha256": "7d706b6c30d53ccbf08204f533cf418db6440fe84b5e568c20250e556249a557",
+          "matched_alternative": 0
+        },
+        {
+          "id": "e64065da6a67657a762be10e80f924f4d2ac79b2560c3b350cb6d355c38e76c8",
+          "page": 31,
+          "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0318）",
+            "召回：向量第 2",
+            "召回：BM25 第 4",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.8885"
+          ],
+          "content_sha256": "abea786e4bd6f32bca148e93251c376a132650848fba1e9b68c55c44a7a2be6e",
+          "matched_alternative": null
+        },
+        {
+          "id": "e53285bab55d3a99264215ec3d864e409a528c93418c851353b10542a0bee0b6",
+          "page": 1,
+          "section": "Features",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 6（RRF×权重 0.0278）",
+            "召回：向量第 14",
+            "召回：BM25 第 10",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.3356"
+          ],
+          "content_sha256": "88bf1b5c202823db45f46f54645178b6a0a1e8d579d5f5227c715daec195c56c",
+          "matched_alternative": null
+        },
+        {
+          "id": "911d14b92884fbf7f89d0523fec98e4700720d05b4207322044fa3d7443252d3",
+          "page": 20,
+          "section": "3.7.6 VBAT operation",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0317）",
+            "召回：向量第 3",
+            "召回：BM25 第 3",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.2892"
+          ],
+          "content_sha256": "fe5f7015a88b80639f86b2d1cdcdbba5f06a86a3d8f587da0cbce4ab0e7fe79a",
+          "matched_alternative": null
+        },
+        {
+          "id": "f05e41d5b24b6a413e2a8ce53f079f4be23afd21dfb3162713a2bd4a83f9052d",
+          "page": 11,
+          "section": "2 Description",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 7（RRF×权重 0.0269）",
+            "召回：向量第 16",
+            "召回：BM25 第 13",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.2356"
+          ],
+          "content_sha256": "6cc07e6ccb60ddf77174b582f6dade32be438aa9b06d38bf5907dd7ff8855ab2",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "shutdown_retention",
+      "hits": [
+        {
+          "id": "ab72706928afe31efdd2a97319cf50570ebd36e3b3fbcdf4e992aaa613ea858b",
+          "page": 20,
+          "section": "Shutdown mode",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.6882"
+          ],
+          "content_sha256": "15e01fa7b383ae46fc67aeff627f6a6502cb72c0061c3492b7f5387b10e71288",
+          "matched_alternative": 0
+        },
+        {
+          "id": "382b08743ed1120c80d384484af5b577d47a2281b6ec4094dad3dd4a9d0389f8",
+          "page": 18,
+          "section": "3.7.3 Voltage regulator",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0303）",
+            "召回：向量第 7",
+            "召回：BM25 第 5",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.5034"
+          ],
+          "content_sha256": "6ac70b9dd1679f1c0bba30451d005f2fe70386d53fcd70c7b28d209056f795e9",
+          "matched_alternative": null
+        },
+        {
+          "id": "0054af8c4a5dcfe0f881ea3dac4d4c2b21e0fd64d699a79e389b7830fa2f2c47",
+          "page": 19,
+          "section": "Standby mode",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 6（RRF×权重 0.0285）",
+            "召回：向量第 2",
+            "召回：BM25 第 21",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1519"
+          ],
+          "content_sha256": "11ed8edb85b97c40e7b5493d4fb9da1446a0e60dc7afbf033836a2bb92f8078c",
+          "matched_alternative": null
+        },
+        {
+          "id": "2bfb758e4bb2eda136bc12deb4136db856d55bb677cc2039678b8adaf0061e00",
+          "page": 80,
+          "section": "5.3.6 Wakeup time from low-power modes and voltage scaling transition times",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 12（RRF×权重 0.0149）",
+            "召回：BM25 第 7",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0999"
+          ],
+          "content_sha256": "058a8f01b1b0cac4a6567ec5263f455be40d60af23128139f98cccdc62ed29e0",
+          "matched_alternative": null
+        },
+        {
+          "id": "72a0e6e1f02b90dbe17025eb1529e46f53932069ce5a8da69bcb81267b503c44",
+          "page": 76,
+          "section": "Typical and maximum current consumption",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0301）",
+            "召回：向量第 4",
+            "召回：BM25 第 9",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0674"
+          ],
+          "content_sha256": "a055e02a2091e7d1fd34cd8de2316ed7d09766c5c2f1d03200737a866b5ef911",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "dma_trigger",
+      "hits": [
+        {
+          "id": "ce61cabe3db0be0f34bde7631d8be050ef5936895a68562b76a8347e8fac1295",
+          "page": 23,
+          "section": "3.12 DMA request multiplexer (DMAMUX)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.6811"
+          ],
+          "content_sha256": "a6f62350b2831335f4f7d0987a273ff90d6f6237a363d3bb43125492f17417a3",
+          "matched_alternative": 0
+        },
+        {
+          "id": "a0b9c1f9a0a3fa6d8e5659c664cc3bf54c8433cadd6644fef82face738550895",
+          "page": 23,
+          "section": "3.11 Direct memory access controller (DMA)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0323）",
+            "召回：向量第 2",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.5942"
+          ],
+          "content_sha256": "8913a5a42caa9d32dc6db1efffcbbaed2ecd348db2ee48265ba2e5f3a85a6f45",
+          "matched_alternative": null
+        },
+        {
+          "id": "a1e509b83c3ef6d6a74505dccbcad00bf600074d31c5a0a58d94321a81553b55",
+          "page": 28,
+          "section": "3.18 Timers and watchdogs",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 8（RRF×权重 0.0260）",
+            "召回：向量第 4",
+            "召回：BM25 第 36",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1088"
+          ],
+          "content_sha256": "373e8309dc0e3bdb5128ff34a6d250c544162b4cb2b734046261cbe4a4168366",
+          "matched_alternative": null
+        },
+        {
+          "id": "27c6c81357b4bb98346f21bd86f05ba23660eed0907729c073f9a97631592978",
+          "page": 28,
+          "section": "3.18 Timers and watchdogs",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 6（RRF×权重 0.0282）",
+            "召回：向量第 3",
+            "召回：BM25 第 21",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0660"
+          ],
+          "content_sha256": "6df3e90889a8ef533fca13fb2189f32d7956b6228d87fbd709ba8492e4838a16",
+          "matched_alternative": null
+        },
+        {
+          "id": "1a40ed019728621c3a1c5e518c92954dfd0270c86e3ebb9172d8454d634814e7",
+          "page": 29,
+          "section": "3.18.2 General-purpose timers (TIM2, 3, 4, 14, 15, 16, 17)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0308）",
+            "召回：向量第 7",
+            "召回：BM25 第 3",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0339"
+          ],
+          "content_sha256": "0d7108398706b7a9c512a625f05e20e08d804a053de4dfdeba22b008f1ebfa4b",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "crc_config",
+      "hits": [
+        {
+          "id": "8080f3e63993ad64014e89b58bdfb8f9118a6888307681e7e71823a88da8a348",
+          "page": 16,
+          "section": "3.6 Cyclic redundancy check calculation unit (CRC)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.1735"
+          ],
+          "content_sha256": "75eee579a16506c58080716b2c1793887033830e1f544c03619fa35c76f23704",
+          "matched_alternative": 0
+        },
+        {
+          "id": "37f76ef29d7761ff60f2c1d67f0a00bef4be3d009b6f5dcbb3e5dec94506b977",
+          "page": 34,
+          "section": "3.23 Serial peripheral interface (SPI)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 4（RRF×权重 0.0159）",
+            "召回：BM25 第 3",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0607"
+          ],
+          "content_sha256": "a64a0f44614eaeb522ff0a2aa295d91b98ec761fc295126fa2c968e84709a467",
+          "matched_alternative": null
+        },
+        {
+          "id": "e53285bab55d3a99264215ec3d864e409a528c93418c851353b10542a0bee0b6",
+          "page": 1,
+          "section": "Features",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 9（RRF×权重 0.0154）",
+            "召回：BM25 第 5",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0358"
+          ],
+          "content_sha256": "88bf1b5c202823db45f46f54645178b6a0a1e8d579d5f5227c715daec195c56c",
+          "matched_alternative": null
+        },
+        {
+          "id": "30701eef91830b32c736bb74cc6867362cccb2d54da5d2c0e20fb4d760b59085",
+          "page": 78,
+          "section": "On-chip peripheral current consumption",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0161）",
+            "召回：BM25 第 2",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0068"
+          ],
+          "content_sha256": "9ffa5ed39bc18a1bafb33eb30de6fcf2734a5bd0b4f7f42b29474851a5d58853",
+          "matched_alternative": null
+        },
+        {
+          "id": "fc227c0d6b357cc6bba2e1ec751823ef04cc67c49f95a58ec25556bcc9e3fe95",
+          "page": 35,
+          "section": "3.25 USB Type-C Power Delivery controller",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 7（RRF×权重 0.0156）",
+            "召回：BM25 第 4",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0051"
+          ],
+          "content_sha256": "de75c4333e2db299346815676cc48156ddf267dc5976ba990a306f283997adaa",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "systick_underflow",
+      "hits": [
+        {
+          "id": "2b40ce5c0fcfbe7e945f9f757ca35bd7da5cf907c4389071ef81ecfa89cbe960",
+          "page": 30,
+          "section": "3.18.7 SysTick timer",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.7854"
+          ],
+          "content_sha256": "3d5041e06ed58516c40dea5abba520917253158857bdba62e633fdbcdab38cbf",
+          "matched_alternative": 0
+        },
+        {
+          "id": "f05e41d5b24b6a413e2a8ce53f079f4be23afd21dfb3162713a2bd4a83f9052d",
+          "page": 11,
+          "section": "2 Description",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0287）",
+            "召回：向量第 6",
+            "召回：BM25 第 14",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0231"
+          ],
+          "content_sha256": "6cc07e6ccb60ddf77174b582f6dade32be438aa9b06d38bf5907dd7ff8855ab2",
+          "matched_alternative": null
+        },
+        {
+          "id": "a1e509b83c3ef6d6a74505dccbcad00bf600074d31c5a0a58d94321a81553b55",
+          "page": 28,
+          "section": "3.18 Timers and watchdogs",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 12（RRF×权重 0.0246）",
+            "召回：向量第 18",
+            "召回：BM25 第 25",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0214"
+          ],
+          "content_sha256": "373e8309dc0e3bdb5128ff34a6d250c544162b4cb2b734046261cbe4a4168366",
+          "matched_alternative": null
+        },
+        {
+          "id": "81406335297918db3e36d71e0c472000147d318c1e9a2a0d43cdfeea56acce54",
+          "page": 3,
+          "section": "STM32G0B1xB/xC/xE",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 15（RRF×权重 0.0161）",
+            "召回：向量第 2",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0149"
+          ],
+          "content_sha256": "5470f16de36a263c4f059a24cafbf73beaf13bd5a6243ba269c020a54b2ab56b",
+          "matched_alternative": null
+        },
+        {
+          "id": "dd821188e18c5b42cfef0bdacc075d0e1fc069688b3c46351eb1a9100e0f588c",
+          "page": 30,
+          "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 5（RRF×权重 0.0286）",
+            "召回：向量第 7",
+            "召回：BM25 第 13",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0126"
+          ],
+          "content_sha256": "7d706b6c30d53ccbf08204f533cf418db6440fe84b5e568c20250e556249a557",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "adc_typical",
+      "hits": [
+        {
+          "id": "e21543cff79decd768830e8d4338e811561d099870d88cab941c7848901a209d",
+          "page": 64,
+          "section": "5.1.2 Typical values",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0328）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.8810"
+          ],
+          "content_sha256": "59b1329fddde009031ee927f6b6dd3ccf35ef4002ff05ff65386646c25a9433b",
+          "matched_alternative": 0
+        },
+        {
+          "id": "822ab191ff350d49ad909b47d8cc755043b40586368e4057993cdce4b52503d6",
+          "page": 105,
+          "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0323）",
+            "召回：向量第 2",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.6715"
+          ],
+          "content_sha256": "e9713e2094ab1418932e16b9d252f14375140766837e4fed9d04648adaaa240b",
+          "matched_alternative": null
+        },
+        {
+          "id": "cc2760a604bdf7689c8af2c23a932fea941b4d3776436e2e6637ab39f7e62fbc",
+          "page": 103,
+          "section": "5.3.18 Analog-to-digital converter characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 6（RRF×权重 0.0159）",
+            "召回：向量第 3",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1750"
+          ],
+          "content_sha256": "b75a627c6ae8c230bc9e8e628e58ac8b123f2447b7b0bdcb77d4ac403d382482",
+          "matched_alternative": null
+        },
+        {
+          "id": "5c6f789986cd2b29e790ca6c584af8b17b5e63314484e63f123f2921bdc5e68a",
+          "page": 106,
+          "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0287）",
+            "召回：向量第 18",
+            "召回：BM25 第 3",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0757"
+          ],
+          "content_sha256": "81458bb0ad0754e374fbf9e86475957f3d9c56880ea4e802f5788b32d1d99020",
+          "matched_alternative": null
+        },
+        {
+          "id": "4ed853a525924cfa55f8722cef1bcfd298ad3d1273a8a769900612b5f614f96f",
+          "page": 101,
+          "section": "5.3.18 Analog-to-digital converter characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 11（RRF×权重 0.0149）",
+            "召回：向量第 7",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0642"
+          ],
+          "content_sha256": "d37ac3bb5cc7d7ecf45eee95075e756f569b5dcd68a0ea68cd0ccb86e431b01b",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "ts_cal2",
+      "hits": [
+        {
+          "id": "4c8b731b7c7a493ec281d38271df612ab3bbc3a89a17c3e9eecc186768119a08",
+          "page": 25,
+          "section": "3.14.1 Temperature sensor",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0492）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "召回：标识符第 1（命中 1 个）",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.7916"
+          ],
+          "content_sha256": "03ed93ef3323fec37ecff44e557d9c702dd7663cfeb498b0384137a486bb7752",
+          "matched_alternative": 0
+        },
+        {
+          "id": "c36aa7eb9e790cb53e37f1148f189ffcdb17695896a0b24b185b1b5f5d68f2d3",
+          "page": 113,
+          "section": "5.3.22 Temperature sensor characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0318）",
+            "召回：向量第 4",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.0103"
+          ],
+          "content_sha256": "8196e9b68bc6d4aface71c253f2e111e913c613ca1d024b5f69777e69abd20f7",
+          "matched_alternative": null
+        },
+        {
+          "id": "5205bf23d1f77905510ff4ea332cc417f3da165236ca1b7b74c81c371ec4be15",
+          "page": 113,
+          "section": "5.3.22 Temperature sensor characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 3（RRF×权重 0.0308）",
+            "召回：向量第 7",
+            "召回：BM25 第 3",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.0072"
+          ],
+          "content_sha256": "0c05c087b11670c7c601e4e477cbd78c5a8c64daeb9509e408fc9be67e98b10f",
+          "matched_alternative": null
+        },
+        {
+          "id": "cccabc59e5ed6d38f1b04549a5fab3e387d4d476a3538655508bce49af1d26bc",
+          "page": 64,
+          "section": "5.1.1 Minimum and maximum values",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 10（RRF×权重 0.0147）",
+            "召回：向量第 8",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.0035"
+          ],
+          "content_sha256": "e6826afc8345397a4b20f8e6d93828bf9b84cb4f77bd9d8b32b59c0f4a0cf2f6",
+          "matched_alternative": null
+        },
+        {
+          "id": "157ae7a29d009830992efe04e693045c6705b9b638b486cff312f619e26e341e",
+          "page": 68,
+          "section": "5.3.1 General operating conditions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 16（RRF×权重 0.0135）",
+            "召回：向量第 14",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0034"
+          ],
+          "content_sha256": "45d750b840d3de38bb4283aad198cbd086df851dc2dfd968dfc817b7b7f9dbe5",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "io_supply",
+      "hits": [
+        {
+          "id": "b340ea37fab5129c95737ebf91f5b27581e5c5df226438fc9fdb336ce2e9d57c",
+          "page": 17,
+          "section": "3.7.1 Power supply schemes",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0479）",
+            "召回：向量第 1",
+            "召回：BM25 第 1",
+            "召回：标识符第 6（命中 1 个）",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.9821"
+          ],
+          "content_sha256": "b6c33b7a96591ee37f989d2934f9b89dbbc78fd7b4480ac5c1704aa5e1d48736",
+          "matched_alternative": null
+        },
+        {
+          "id": "396d77b95a08504c449cc8f99d92176539876cace5e980738ae1c8f63da7eb10",
+          "page": 67,
+          "section": "5.3.1 General operating conditions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 6（RRF×权重 0.0306）",
+            "召回：向量第 9",
+            "召回：BM25 第 2",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.9756"
+          ],
+          "content_sha256": "7f6519c3d4e1a73bbcadd1bb88fbefed1b1232521ac3b036ab033b45e9b6b284",
+          "matched_alternative": 0
+        },
+        {
+          "id": "7beab6c9673ed68a894d07b4881ebbe167a6d41621aecbabb27f99802699b7a5",
+          "page": 66,
+          "section": "5.2 Absolute maximum ratings",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 5（RRF×权重 0.0310）",
+            "召回：向量第 3",
+            "召回：BM25 第 6",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.9514"
+          ],
+          "content_sha256": "6bc36677dbd0bae0f0a6292d7ff5a470091a541bd07ff22612e73f5c55cbf628",
+          "matched_alternative": null
+        },
+        {
+          "id": "da03fbd1c4b4d91961c4aca553fa22c36ec6f94a12c70d84d6b3d5858a3a4e0a",
+          "page": 66,
+          "section": "5.2 Absolute maximum ratings",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0430）",
+            "召回：向量第 7",
+            "召回：BM25 第 16",
+            "召回：标识符第 7（命中 1 个）",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.3649"
+          ],
+          "content_sha256": "992d7ccbe788d0eba831d1f605669884457def81572f774ca386da4b391fbc18",
+          "matched_alternative": null
+        },
+        {
+          "id": "d96749b4f756e6ece98d2c106b975450cd8e0f646ba632b6abe932a37e0baf17",
+          "page": 92,
+          "section": "5.3.13 I/O current injection characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 13（RRF×权重 0.0233）",
+            "召回：向量第 13",
+            "召回：BM25 第 44",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.2759"
+          ],
+          "content_sha256": "a1e22f3480d2e1746ea134ce9cf5021f9ae8705005e06449c1ede8e213b84da5",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "ahb_limit",
+      "hits": [
+        {
+          "id": "396d77b95a08504c449cc8f99d92176539876cace5e980738ae1c8f63da7eb10",
+          "page": 67,
+          "section": "5.3.1 General operating conditions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 1（RRF×权重 0.0320）",
+            "召回：向量第 1",
+            "召回：BM25 第 4",
+            "重排：第 1（BAAI/bge-reranker-v2-m3），分数 0.9772"
+          ],
+          "content_sha256": "7f6519c3d4e1a73bbcadd1bb88fbefed1b1232521ac3b036ab033b45e9b6b284",
+          "matched_alternative": 0
+        },
+        {
+          "id": "d898c318bf33cde5ae94a6040cad0738cf092e7c65e194dc70ae9f664c1bfd24",
+          "page": 22,
+          "section": "3.9 Clocks and startup",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 7（RRF×权重 0.0159）",
+            "召回：BM25 第 3",
+            "重排：第 2（BAAI/bge-reranker-v2-m3），分数 0.4138"
+          ],
+          "content_sha256": "205b67610ebb28c4f3a19ee7427c4e248be159722b94a2eb87d084a0c24dfd8d",
+          "matched_alternative": null
+        },
+        {
+          "id": "157ae7a29d009830992efe04e693045c6705b9b638b486cff312f619e26e341e",
+          "page": 68,
+          "section": "5.3.1 General operating conditions",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 16（RRF×权重 0.0132）",
+            "召回：向量第 16",
+            "重排：第 3（BAAI/bge-reranker-v2-m3），分数 0.1237"
+          ],
+          "content_sha256": "45d750b840d3de38bb4283aad198cbd086df851dc2dfd968dfc817b7b7f9dbe5",
+          "matched_alternative": null
+        },
+        {
+          "id": "30701eef91830b32c736bb74cc6867362cccb2d54da5d2c0e20fb4d760b59085",
+          "page": 78,
+          "section": "On-chip peripheral current consumption",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 2（RRF×权重 0.0313）",
+            "召回：向量第 7",
+            "召回：BM25 第 1",
+            "重排：第 4（BAAI/bge-reranker-v2-m3），分数 0.1033"
+          ],
+          "content_sha256": "9ffa5ed39bc18a1bafb33eb30de6fcf2734a5bd0b4f7f42b29474851a5d58853",
+          "matched_alternative": null
+        },
+        {
+          "id": "ac63b6abccaaa7bf19195407dbb3686258306cb5f3eaf7fafbca80380d91006b",
+          "page": 114,
+          "section": "5.3.24 Timer characteristics",
+          "kind": "text",
+          "reasons": [
+            "范围：显式锁定文档 st-ds13560",
+            "融合：第 12（RRF×权重 0.0141）",
+            "召回：向量第 11",
+            "重排：第 5（BAAI/bge-reranker-v2-m3），分数 0.0747"
+          ],
+          "content_sha256": "63f3b1cd5b8e7bb7900a65e035c20a29d471ec33e8147ca15cf12d2fd8b284f0",
+          "matched_alternative": null
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hit_at_1": 11,
+    "hit_at_5": 12,
+    "mrr_at_5": 0.9583333333333334,
+    "questions": 12
+  }
+}

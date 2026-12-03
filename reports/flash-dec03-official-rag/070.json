@@ -1,0 +1,75 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "key-identifier",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-bitlocker-key"
+  ],
+  "initial_documents": [
+    "ref-bitlocker-key",
+    "endpoint",
+    "licensing",
+    "lab-dns",
+    "licensing",
+    "lab-sync",
+    "ref-entra-conditional",
+    "lab-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "583aad001a03",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 681,
+        "output_tokens": 117,
+        "cache_read_input_tokens": 640,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1321
+      },
+      "observations": [],
+      "seconds": 1.265
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2a46183c6e80",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 736,
+        "output_tokens": 453,
+        "cache_read_input_tokens": 640,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1376
+      },
+      "observations": [],
+      "seconds": 3.016
+    }
+  ]
+}

@@ -4,6 +4,7 @@ from typing import Literal
 from fastapi import Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from core.model_client import MAX_CONTEXT_WINDOW_TOKENS
 from resolvedesk.identity import demo_enabled
 
 
@@ -40,7 +41,14 @@ class Profile(Input):
     api_key: str = Field(default='',max_length=8192)
     currency: Literal['CNY','USD'] = 'CNY'
     prices: dict[str,str|None] = Field(default_factory=dict)
+    context_window_tokens: int|None = Field(default=None, ge=1, le=MAX_CONTEXT_WINDOW_TOKENS)
     revision: int|None = Field(default=None,ge=1)
+
+    def values(self):
+        exclude = {'revision'}
+        if 'context_window_tokens' not in self.model_fields_set:
+            exclude.add('context_window_tokens')
+        return self.model_dump(exclude=exclude)
 
 
 class Revision(Input):
@@ -109,11 +117,11 @@ def install_admin(app, principal):
 
     @app.post('/admin/models',status_code=201)
     def save_profile(data:Profile,request:Request,p=Depends(principal)):
-        return models(request).save(p,data.model_dump(exclude={'revision'}))
+        return models(request).save(p,data.values())
 
     @app.put('/admin/models/{profile_id}')
     def update_profile(profile_id:str,data:Profile,request:Request,p=Depends(principal)):
-        return models(request).save(p,data.model_dump(exclude={'revision'}),profile_id,data.revision)
+        return models(request).save(p,data.values(),profile_id,data.revision)
 
     @app.post('/admin/models/{profile_id}/activate')
     def activate(profile_id:str,data:Revision,request:Request,p=Depends(principal)):

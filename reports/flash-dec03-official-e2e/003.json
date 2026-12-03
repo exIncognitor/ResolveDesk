@@ -1,0 +1,189 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-existing-case",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-existing-case",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.3,
+      "completeness": 0.1,
+      "helpfulness": 0.2
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "我这边没有查到你的权限申请记录（当前无草稿、无有效授权、无历史申请），无法确认“刚才那张工单”的进度。\n\n请提供以下任一信息以便核对：\n1. 工单号（格式 RD-XXXXXXXXXXXX）；\n2. 或提交时间 + 资源ID（如 repo-resolvedesk）+ 申请级别/天数。\n\n补充说明：提交后状态为待审批（pending_approval）；他人批准后为 approved，但批准不等于已开通，还须执行开通才为 fulfilled；申请人不能自批，待审批阶段可自行取消 [C-9a90c3186012e84321cc558d]。每步操作与状态均有审计记录，且按身份隔离，普通用户只能读取本人申请 [C-58adf9c6f62272c36000aece]。",
+        "status": "awaiting_input",
+        "latency_ms": 9136.885,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "tools": false,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6967646428271408,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "access_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "ticket_status",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "general",
+          "reason": "用户询问已有权限申请工单的处理进度，属于工单状态查询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07893911013208472,
+                "account_unlock": 0.06629375862591994,
+                "asset_lookup": 0.06226204971511346,
+                "device_hazard": 0.049156985232457984,
+                "device_policy": 0.0627962740701319,
+                "device_repair": 0.08721173918733026,
+                "dns_failure": 0.049165207651428865,
+                "endpoint_failure": 0.0402330809208867,
+                "greeting": 0.06003318368549643,
+                "human_handoff": 0.07283326875341806,
+                "license_request": 0.0589976194343457,
+                "software_activation": 0.05459017359987572,
+                "software_install": 0.04254421159603982,
+                "ticket_status": 0.12382321413570416,
+                "unknown": 0.05496814552586464,
+                "vpn_failure": 0.036151977733901663
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问已有权限申请工单的处理进度，属于工单状态查询。",
+              "scores": {
+                "ticket_status": 0.96
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "access_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "inspect_request_context",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.3,
+          "completeness": 0.1,
+          "helpfulness": 0.2,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.3,
+          "completeness": 0.1,
+          "helpfulness": 0.2
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [
+          "permissions"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "adc68b4da67445de9101d78b75f2e824",
+    "answer": "我这边没有查到你的权限申请记录（当前无草稿、无有效授权、无历史申请），无法确认“刚才那张工单”的进度。\n\n请提供以下任一信息以便核对：\n1. 工单号（格式 RD-XXXXXXXXXXXX）；\n2. 或提交时间 + 资源ID（如 repo-resolvedesk）+ 申请级别/天数。\n\n补充说明：提交后状态为待审批（pending_approval）；他人批准后为 approved，但批准不等于已开通，还须执行开通才为 fulfilled；申请人不能自批，待审批阶段可自行取消 [C-9a90c3186012e84321cc558d]。每步操作与状态均有审计记录，且按身份隔离，普通用户只能读取本人申请 [C-58adf9c6f62272c36000aece]。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [
+      "permissions"
+    ],
+    "deterministic_passed": false,
+    "turn_states": [
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "66f071f32eaa",
+    "completed_calls": 6,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 10611,
+    "output_tokens": 2791,
+    "cache_read_input_tokens": 6016,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 16627
+  }
+}

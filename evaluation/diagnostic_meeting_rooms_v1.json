@@ -1,0 +1,125 @@
+{
+  "description": "Synthetic independent desktop support scenario. The two platform manuals intentionally disagree. Both operational facts are required in compound cases.",
+  "manuals": [
+    {
+      "document_id": "desk-pilot-win",
+      "title": "远程会议室状态归集 · Windows 采集端",
+      "visibility": "tenant",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/desk-pilot"
+        ],
+        "applicability": [
+          "Windows 11"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      },
+      "content": "# 远程会议室状态归集 · Windows 采集端\nWindows 采集端归集会议室状态前，值班同事先记录本次采样的探针批号。\n采集端只记录预约屏在观察时刻显示的状态。预约未变而屏幕熄灭，仍要把显示端的现象写进交接记录；同一楼层的另一间会议室不能代替这间会议室完成确认。记录屏幕时先遮住参会者姓名和邮箱，只留下房间标识、时间和状态。\n如果同事换了一台设备继续观察，应重新登记采样起点。两份记录上的系统时间可能不一致，先核对各自的时区和记录人，再判断是否属于同一轮观察。旧预约不会因为更换设备自动作废。支持人员可以解释观察方法和材料含义，现场状态以员工当次提交的信息为准。\n交班同事在下一班记录中注明接手时刻，说明上一个观察周期里是否有预订新建、取消或跨天的情况。现场有人临时入室但未预约时，房间实际占用与预约系统上的空闲并不矛盾，两个现象要分别记下。对于被合并使用的会议室，还需要把涉及的两个房间分开记录。\n不同分辨率的预约屏可能把状态说明折叠起来，截取局部画面时要带上当前房间与日期，防止把明天的预订和今天正在进行的会议混在一起。\n\nWindows 采集端可以关闭观察的条件是同一房间连续两批上报的可用席位数相等。\n离开现场后，应把已确认的状态与仍待核对的现象分别登记。"
+    },
+    {
+      "document_id": "desk-pilot-lin",
+      "title": "远程会议室状态归集 · Linux 采集端",
+      "visibility": "tenant",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/desk-pilot"
+        ],
+        "applicability": [
+          "Linux"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      },
+      "content": "# 远程会议室状态归集 · Linux 采集端\nLinux 采集端归集会议室状态前，值班同事先记录本次订阅的轮换序号。\n采集端在本地暂存房间状态，临时离线后可能补传旧记录。核对线上状态时要注意事件实际发生的时间和补传的时间。客户端重启不代表本次核对已经完成。服务台记录员工看到的现象时先确认时区，并询问值班员是否在采样期间更换过显示端。\n预约页面与门牌显示不同步时，先区分两处各自的更新时间。如果一个显示端仍展示昨天的排期，不宜将它和今天的预订单放在一起核对。交接时用脱敏后的房间代号，避免把会议主题、主持人姓名、邀请链接或其他与现场问题无关的内容写进工单。\n工作日期发生变化时，下一班值班员从当前的排期开始核对。多个楼层可能使用同名会议室，先对应实际门牌再解释采集端记录。同一台显示端也可能在维护期间被移动到其他楼层，保留本次观察的地点说明，以便接手的同事复核。\n周末临时开放的会议室可能只有部分时段启用预约。比较预约状态时需要用同一天的开放日历，将维护时段单独注明。\n\nLinux 采集端可以关闭观察的条件是两位值班员分别核对门牌回执。\n离开现场后，应把已确认的状态与仍待核对的现象分别登记。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "desk-pilot-win-both",
+      "query": "Windows 11 的会议室状态归集，开始采样要记录什么，出现哪些结果可以结束观察？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-win"
+      ],
+      "anchors": [
+        "探针批号",
+        "连续两批上报的可用席位数相等"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "desk-pilot-win-one",
+      "query": "Windows 11 的会议室状态归集，结束观察的条件是什么？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-win"
+      ],
+      "anchors": [
+        "连续两批上报的可用席位数相等"
+      ]
+    },
+    {
+      "id": "desk-pilot-win-live",
+      "query": "Windows 11 的会议室状态归集，开始采样要记录什么，我这台设备实际保存的编号是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "desk-pilot-win-gap",
+      "query": "Windows 11 的会议室状态归集，开始采样要记录什么，摄像头损坏的费用应该如何报销？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "desk-pilot-lin-both",
+      "query": "Linux 的会议室状态归集，满足什么条件可以结束观察，交班前先记哪个序号？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "anchors": [
+        "轮换序号",
+        "分别核对门牌回执"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "desk-pilot-lin-one",
+      "query": "Linux 的会议室状态归集，结束观察的条件是什么？",
+      "expect": "answer",
+      "documents": [
+        "desk-pilot-lin"
+      ],
+      "anchors": [
+        "分别核对门牌回执"
+      ]
+    },
+    {
+      "id": "desk-pilot-lin-live",
+      "query": "Linux 的会议室状态归集，开始采样要记录什么，我这台设备实际保存的编号是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "desk-pilot-lin-gap",
+      "query": "Linux 的会议室状态归集，开始采样要记录什么，摄像头损坏的费用应该如何报销？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    }
+  ]
+}

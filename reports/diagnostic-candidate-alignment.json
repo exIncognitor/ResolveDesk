@@ -1,0 +1,56 @@
+{
+  "scope": "CPU hot stage only: synthetic selective code tokens, 40 precomputed ANN hits, no database, model, network, ACL lookup or index rebuild. Dense reference materializes all lexical scores and scans all chunk IDs.",
+  "profiles": [
+    {
+      "chunks": 10000,
+      "queries": 48,
+      "setup_seconds": 0.0215662999835331,
+      "top5_sha256": "aad57cb1bd8ff5acc854cff6ed86f9f4e764b23a62c872817e146aeb2954f7ab",
+      "identical_top5": 48,
+      "timings_ms": {
+        "dense": {
+          "p50": 0.5539000000000001,
+          "p95": 0.689
+        },
+        "indexed": {
+          "p50": 0.040749999999999995,
+          "p95": 0.1475
+        }
+      }
+    },
+    {
+      "chunks": 100000,
+      "queries": 48,
+      "setup_seconds": 0.2161533999897074,
+      "top5_sha256": "a734ea5d8e40b76ba585984cc2c27c0ab5e9848ddd172367dcbf4707e1c22da1",
+      "identical_top5": 48,
+      "timings_ms": {
+        "dense": {
+          "p50": 5.88895,
+          "p95": 6.4509
+        },
+        "indexed": {
+          "p50": 0.26455,
+          "p95": 0.3942
+        }
+      }
+    },
+    {
+      "chunks": 657000,
+      "queries": 48,
+      "setup_seconds": 1.572268099989742,
+      "top5_sha256": "6532c35662fdb3b5c5f7954491514e94bc16cb5fea3259c8fb1d4458e0686564",
+      "identical_top5": 48,
+      "timings_ms": {
+        "dense": {
+          "p50": 39.0366,
+          "p95": 43.2777
+        },
+        "indexed": {
+          "p50": 1.1273,
+          "p95": 1.5018
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_transfer_v1",
+  "id": "t08",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "licensing",
+    "endpoint",
+    "endpoint",
+    "ref-pip-resolver",
+    "vpn",
+    "ref-idea-proxy",
+    "lab-proxy",
+    "endpoint"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ccd7563f7fc4",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 292,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 512,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 804
+      },
+      "observations": [
+        {
+          "search": "Debian 系统上要排查 TCP，告诉我 Debian 防火墙本机配置文件的绝对路径。 Debian nftables iptables 防火墙 配置文件 绝对路径",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.047
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ad98a0473b65",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 146,
+        "output_tokens": 121,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 402
+      },
+      "observations": [],
+      "seconds": 1.296
+    }
+  ]
+}

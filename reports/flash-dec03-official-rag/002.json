@@ -1,0 +1,82 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "p03",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-nslookup",
+    "ref-dns-tests"
+  ],
+  "initial_documents": [
+    "ref-nslookup",
+    "ref-dns-tests",
+    "ref-winhttp-proxy",
+    "endpoint",
+    "ref-dns-client",
+    "lab-dns",
+    "devices",
+    "software"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "cebee94c782f",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 924,
+        "output_tokens": 391,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1052
+      },
+      "observations": [],
+      "seconds": 3.157
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5a982cdc1fe3",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1080,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 1024,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 2104
+      },
+      "observations": [
+        {
+          "search": "Windows Server 的 nslookup 怎样指定 DNS 服务器进行只读对照？ nslookup 语法 指定 DNS 服务器 域名 服务器地址 Windows Server 只读查询",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.796
+    }
+  ]
+}

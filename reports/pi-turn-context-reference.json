@@ -1,0 +1,161 @@
+{
+  "commit": "cf563a48978ac0afc0b04b0873bd657d4d3fa0f2",
+  "source": "packages/coding-agent/src/core/session-manager.ts",
+  "source_lf_sha256": "18793b5463b045bebfb6af03a5426c964911ca20490e04f6105366ef15928708",
+  "functions": [
+    "buildEntryIndex",
+    "buildSessionPath",
+    "buildContextEntries"
+  ],
+  "input": [
+    {
+      "id": "ask",
+      "parentId": null,
+      "type": "message",
+      "message": {
+        "role": "user",
+        "content": "核对权限申请与设备维修"
+      }
+    },
+    {
+      "id": "old",
+      "parentId": "ask",
+      "type": "message",
+      "message": {
+        "role": "toolResult",
+        "content": "pending_approval"
+      }
+    },
+    {
+      "id": "repair",
+      "parentId": "old",
+      "type": "message",
+      "message": {
+        "role": "toolResult",
+        "content": "LT-1001"
+      }
+    },
+    {
+      "id": "cut",
+      "parentId": "repair",
+      "type": "compaction",
+      "firstKeptEntryId": "repair",
+      "summary": "access status: pending_approval",
+      "tokensBefore": 12000
+    }
+  ],
+  "output": [
+    {
+      "id": "cut",
+      "parentId": "repair",
+      "type": "compaction",
+      "firstKeptEntryId": "repair",
+      "summary": "access status: pending_approval",
+      "tokensBefore": 12000
+    },
+    {
+      "id": "repair",
+      "parentId": "old",
+      "type": "message",
+      "message": {
+        "role": "toolResult",
+        "content": "LT-1001"
+      }
+    }
+  ],
+  "scope": "Executed unmodified entry projection functions from the pinned Pi source. Static replay of an already supplied summary; neither the Pi agent nor its model generated a reply. No business connector or later approval event in this session.",
+  "cut_point_probe": {
+    "source": "packages/coding-agent/src/core/compaction/compaction.ts",
+    "source_lf_sha256": "d864d565e4f085a2783d32b548aa7a66f1e932e21afa8359f262b9da8e3fef3c",
+    "functions": [
+      "estimateTextAndImageContentChars",
+      "estimateTokens",
+      "isCutPointMessage",
+      "isTurnStartMessage",
+      "isTurnStartEntry",
+      "findValidCutPoints",
+      "findTurnStartIndex",
+      "findCutPoint",
+      "shouldCompact",
+      "sessionEntryToContextMessages"
+    ],
+    "input": [
+      {
+        "type": "message",
+        "message": {
+          "role": "user",
+          "content": "核对权限单的状态和维修设备"
+        }
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "toolCall",
+              "name": "get_service_case",
+              "id": "access",
+              "arguments": {
+                "ticket_id": "access"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "toolResult",
+          "content": "pending_approval"
+        }
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "toolCall",
+              "name": "get_service_case",
+              "id": "repair",
+              "arguments": {
+                "ticket_id": "repair"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "message",
+        "message": {
+          "role": "toolResult",
+          "content": "LT-1001 audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit audit"
+        }
+      }
+    ],
+    "keepRecentTokens": 128,
+    "cut": {
+      "firstKeptEntryIndex": 3,
+      "turnStartIndex": 0,
+      "isSplitTurn": true
+    },
+    "kept_roles": [
+      "assistant",
+      "toolResult"
+    ],
+    "window": 12000,
+    "reserveTokens": 1500,
+    "threshold": [
+      {
+        "input": 10500,
+        "trigger": false
+      },
+      {
+        "input": 10501,
+        "trigger": true
+      }
+    ],
+    "scope": "Pinned original pure functions, text-only synthetic tool trajectory. No summary generation, provider calls, or full Pi runtime."
+  }
+}

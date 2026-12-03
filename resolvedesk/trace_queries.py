@@ -12,7 +12,9 @@ def trace_page(store,p,run_id,turn_key=None,*,after=0,limit=200,through=None):
         cursor=max(after,current['event_cursor'])
         rows=db.execute('SELECT * FROM events WHERE run_id=? AND seq>? AND seq<=? ORDER BY seq LIMIT ?',(run_id,cursor,end,limit+1)).fetchall()
         more=len(rows)>limit
-        events=[dict(r,payload=redact(json.loads(r['payload']))) for r in rows[:limit]]
+        events=[store.public_event(row) for row in rows[:limit]]
+        for event in events:
+            event["payload"] = redact(event["payload"])
     calls=[];seen=set();fallbacks=[]
     for event in events:
         payload=event['payload']

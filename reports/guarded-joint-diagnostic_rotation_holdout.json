@@ -1,0 +1,459 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "98179d4bca19b801d61026429e45b476490f32d9b803ac13be5477f560c6cb92",
+  "source_hashes": {
+    "evaluate_diagnostic_contrast.py": "8cf04e67c189eeb733725cf08bbc25b6c40116fb4a8d4982cd70f59ed50d1aad",
+    "diagnostic_retrieval.py": "98179d4bca19b801d61026429e45b476490f32d9b803ac13be5477f560c6cb92",
+    "retrieval.py": "b1396da7c49ca2e74fe12a0c6efbba29220ab0f74fb1345dd7e5b46c927cc816"
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 27,
+  "initial_top_k": 5,
+  "manuals_sha256": "faddcb75faa3c5c99410a78c6b7d398fcf466905354f01270e50771a89698e9b",
+  "initial_candidates_deliberately_masked": false,
+  "case_sha256": "6e81c0421a3164384f80075d474f39c9fd3408a579a62f6a262bf97e9ebb0428",
+  "results": [
+    {
+      "id": "rotation-both",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 6.188,
+      "passed": true
+    },
+    {
+      "id": "rotation-both",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 0.003,
+      "passed": true
+    },
+    {
+      "id": "rotation-reverse",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-device-manager",
+        "ref-dns-client",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 1.155,
+      "passed": true
+    },
+    {
+      "id": "rotation-reverse",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-device-manager",
+        "ref-dns-client",
+        "ref-entra-conditional"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-3f5c71cc3e321c85ea78377c"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 0.002,
+      "passed": true
+    },
+    {
+      "id": "rotation-live",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "replayed_first_decision": false,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-1f69b3340975631aa0ee8d71",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.001,
+      "passed": true
+    },
+    {
+      "id": "rotation-live",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "replayed_first_decision": false,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-1f69b3340975631aa0ee8d71",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "rotation-fee",
+      "policy": "facet_decisions",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_joint_decision",
+        "use_recalled_section",
+        "check_two_questions",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-vault-capacity",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 3,
+      "replayed_first_decision": false,
+      "physical_model_calls": 3,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-cfbde6791def7ceabdb1e0ae",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 6.019,
+      "passed": true
+    },
+    {
+      "id": "rotation-fee",
+      "policy": "joint_decision",
+      "status": "awaiting_input",
+      "steps": [
+        "invalid_decision"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-vault-capacity",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-cfbde6791def7ceabdb1e0ae",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.002,
+      "passed": false
+    },
+    {
+      "id": "rotation-one",
+      "policy": "joint_decision",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": false,
+      "physical_model_calls": 1,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 2.513,
+      "passed": true
+    },
+    {
+      "id": "rotation-one",
+      "policy": "facet_decisions",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect",
+        "ref-dns-tests"
+      ],
+      "initial_answer_eligible_documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation",
+        "ref-dns-client",
+        "ref-tcp-connect"
+      ],
+      "answer": "轮换验收通过的条件是两次独立重连均选中新证书。每次重连分别在会话详情里核对证书标识；仅刷新证书列表或看到在线图标不能代替验收。 [C-1f69b3340975631aa0ee8d71]\n\n轮换开始前，把原证书末八位序列号写入变更记录。用户名称相同的证书可能有多张，只保留识别本次变更所需的最少字段。 [C-6ebec9f3aba6ffe69c6d161b]",
+      "documents": [
+        "training-vpn-rotation",
+        "training-vpn-rotation"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "replayed_first_decision": true,
+      "physical_model_calls": 0,
+      "initial_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b",
+        "C-2ae4866f4847b4e74dba0966",
+        "C-35cead929c8252d397cf2443",
+        "C-3f30fb49beb6dc8c7cea611f"
+      ],
+      "delivered_citations": [
+        "C-1f69b3340975631aa0ee8d71",
+        "C-6ebec9f3aba6ffe69c6d161b"
+      ],
+      "elapsed_seconds": 0.003,
+      "passed": true
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "joint_decision": 4,
+    "facet_decisions": 5
+  },
+  "paired_decisions": "Within each question, reuse the first real joint response when the entire request matches. Further decisions run locally. Per-arm latency includes replay and cannot compare deployment latency.",
+  "metrics": {
+    "joint_decision": {
+      "decision_p95_seconds": 6.188,
+      "model_calls": 4,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 6,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 1
+      }
+    },
+    "facet_decisions": {
+      "decision_p95_seconds": 6.019,
+      "model_calls": 6,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 6,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 2
+      }
+    }
+  }
+}

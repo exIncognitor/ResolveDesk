@@ -1,0 +1,159 @@
+{
+  "source": "http://47.122.110.137:8301/artifacts/parsed/GENERAL/PM0056.md",
+  "sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "document": "PM0056",
+  "peer_generation": 1,
+  "method": "Predeclared textual evidence in one ranked chunk, case-insensitive with markup and whitespace normalized. Any one complete alternative qualifies. Queries were written from the manual before sending scored searches. The unscored discovery query about SysTick counting is excluded.",
+  "cases": [
+    {
+      "id": "clz_zero",
+      "query": "What does CLZ return when the entire source register is zero?",
+      "alternatives": [
+        [
+          "32",
+          "no bits are set"
+        ],
+        [
+          "32",
+          "all bits",
+          "zero"
+        ]
+      ]
+    },
+    {
+      "id": "wfe_pending",
+      "query": "Cortex-M3 executes WFE with an already set event register. Will it block?",
+      "alternatives": [
+        [
+          "clears",
+          "returns immediately"
+        ],
+        [
+          "clears the register",
+          "continues execution"
+        ]
+      ]
+    },
+    {
+      "id": "exception_alignment",
+      "query": "How is the exception stack frame aligned when stack alignment is enabled?",
+      "alternatives": [
+        [
+          "stack frame",
+          "double-word"
+        ],
+        [
+          "stack",
+          "8-byte",
+          "aligned"
+        ]
+      ]
+    },
+    {
+      "id": "sdiv_round",
+      "query": "整数不能整除时，Cortex-M3 的 SDIV 和 UDIV 如何取整？",
+      "alternatives": [
+        [
+          "rounded toward",
+          "zero"
+        ],
+        [
+          "round towards zero"
+        ]
+      ]
+    },
+    {
+      "id": "saturation_q",
+      "query": "Which instruction is needed to clear the APSR Q flag after saturation?",
+      "alternatives": [
+        [
+          "clear the q flag",
+          "msr"
+        ],
+        [
+          "clear",
+          "q flag",
+          "msr instruction"
+        ]
+      ]
+    },
+    {
+      "id": "little_endian",
+      "query": "在 Cortex-M3 的 little-endian 格式里，一个 word 的哪个字节放在最低地址？",
+      "alternatives": [
+        [
+          "least significant byte",
+          "lowest"
+        ],
+        [
+          "least significant byte",
+          "low address"
+        ]
+      ]
+    },
+    {
+      "id": "prigroup",
+      "query": "What split is controlled by the PRIGROUP field in the AIRCR?",
+      "alternatives": [
+        [
+          "group priority",
+          "subpriority",
+          "split"
+        ],
+        [
+          "preemption priority",
+          "subpriority",
+          "binary point"
+        ]
+      ]
+    },
+    {
+      "id": "rbit",
+      "query": "RBIT reverses which part of the input, and how wide is the operand?",
+      "alternatives": [
+        [
+          "rbit",
+          "bit order",
+          "32-bit"
+        ],
+        [
+          "rbit",
+          "32-bit",
+          "bits in"
+        ]
+      ]
+    },
+    {
+      "id": "sleeponexit",
+      "query": "Which control bit lets an interrupt-driven application sleep instead of returning to an empty main program?",
+      "alternatives": [
+        [
+          "sleeponexit",
+          "empty main"
+        ],
+        [
+          "sleeponexit",
+          "sleep",
+          "return",
+          "thread mode"
+        ]
+      ]
+    },
+    {
+      "id": "countflag",
+      "query": "SysTick 的 COUNTFLAG 为 1 说明从哪个时刻起发生过什么？",
+      "alternatives": [
+        [
+          "counted to 0",
+          "last time",
+          "read"
+        ],
+        [
+          "counted to zero",
+          "last",
+          "read"
+        ]
+      ]
+    }
+  ]
+}

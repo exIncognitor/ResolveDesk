@@ -1,0 +1,80 @@
+{
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-winhttp-proxy"
+  ],
+  "initial_documents": [
+    "ref-winhttp-proxy",
+    "endpoint",
+    "ref-idea-proxy",
+    "ref-dns-client",
+    "ref-tcp-connect",
+    "lab-dns",
+    "lab-proxy",
+    "vpn"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5cdb89a013c7",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1235,
+        "output_tokens": 80,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1363
+      },
+      "observations": [],
+      "seconds": 1.078
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-winhttp-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "18f74efed512",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1040,
+        "output_tokens": 96,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1296
+      },
+      "observations": [],
+      "seconds": 1.906
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "proxy-b",
+  "first_k": 8
+}

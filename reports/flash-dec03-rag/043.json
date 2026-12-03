@@ -1,0 +1,83 @@
+{
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "bailu-mixed",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "lab-proxy",
+    "lab-proxy",
+    "lab-dns",
+    "endpoint",
+    "lab-agent",
+    "ref-winhttp-proxy",
+    "lab-sync",
+    "endpoint"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "facet_1_live_state_required",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-proxy"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "22c5f40248f7",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 0.016
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]\n\n第2个问题还需核实。请提供设备上的脱敏观察结果。",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "facet_1_live_state_required",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-proxy"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "1af90f398529",
+        "completed_calls": 0,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 0
+      },
+      "observations": [],
+      "seconds": 0.0
+    }
+  ]
+}

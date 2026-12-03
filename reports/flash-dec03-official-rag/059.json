@@ -1,0 +1,72 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "vault-again",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-vault-revoke"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "e7743935a6a1",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 320,
+        "output_tokens": 545,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 576
+      },
+      "observations": [
+        {
+          "search": "License Vault 回收后，那位同事又从 IDE 发起许可请求，回收能阻止再次申请吗？ License Vault 回收 许可证 再次申请 IDE 许可请求",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.062
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "072c086e1e8b",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 160,
+        "output_tokens": 161,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 288
+      },
+      "observations": [],
+      "seconds": 1.5
+    }
+  ]
+}

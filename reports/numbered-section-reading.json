@@ -1,0 +1,248 @@
+{
+  "pdf_sha256": "773eaa32930fcd54fb987316cb8edc2f0716c7957f36bb62e721b0fa0be29671",
+  "suite_sha256": {
+    "public_manual_pm0056": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "public_manual_pm0056_transfer": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "public_manual_pm0056_section_holdout": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072"
+  },
+  "method": "Seven explicit section numbers, with the existing literal fact groups. Combine all pages actually returned by the section reader. No search, model, or inference of section numbers.",
+  "page_bookmarks": {
+    "rows": [
+      {
+        "number": "3.4.8",
+        "id": "exclusive_result",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.4.8 LDREX and STREX",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          70
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 137429,
+        "end": 139431,
+        "text_sha256": "0b038d27404fb1ad07e9bfef5a011634aac4d29050f0d8160ca5c73c3cc265af"
+      },
+      {
+        "number": "3.5.4",
+        "id": "clz_zero",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.5.4 CLZ",
+        "section_pages_read": 1,
+        "chunks": 1,
+        "physical_pages": [
+          77
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 150709,
+        "end": 151229,
+        "text_sha256": "849b8f8317094c3706467be9175c4167df55b1a4018060a83dc5cbb21f9d4264"
+      },
+      {
+        "number": "3.6.3",
+        "id": "sdiv_round",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.6.3 SDIV and UDIV",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          86
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 164451,
+        "end": 165314,
+        "text_sha256": "1cf4e780ee26d17e81dda5de600442b089fd937ef12d0e881845c83a64a1cb66"
+      },
+      {
+        "number": "3.8.6",
+        "id": "cbz_reach",
+        "matches": 1,
+        "complete_evidence": false,
+        "heading": "3.8.6 CBZ and CBNZ",
+        "section_pages_read": 1,
+        "chunks": 1,
+        "physical_pages": [
+          93
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 176128,
+        "end": 176659,
+        "text_sha256": "aea9fbfd25b3f4636a57646350f9e11ff98e79f92e83501be5a6bdb10afe1ca1"
+      },
+      {
+        "number": "3.8.8",
+        "id": "byte_branch_offset",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.8.8 TBB and TBH",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          96
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 181504,
+        "end": 182719,
+        "text_sha256": "af1ebd52e52bfc52b68cf0e843ad762a71ffbd46b0764ec1b71e0db1ea7e4cbf"
+      },
+      {
+        "number": "3.9.4",
+        "id": "dsb_completion",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.9.4 DSB",
+        "section_pages_read": 1,
+        "chunks": 1,
+        "physical_pages": [
+          100
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 187299,
+        "end": 187817,
+        "text_sha256": "4d6b2d54658c2c0f2eaaf54704e89443535ecab636d8f155b71801ceaf65cddb"
+      },
+      {
+        "number": "3.9.11",
+        "id": "wfe_pending",
+        "matches": 1,
+        "complete_evidence": false,
+        "heading": "3.9.11 WFE",
+        "section_pages_read": 1,
+        "chunks": 1,
+        "physical_pages": [
+          103
+        ],
+        "version": "1ebb603a9d0b9bc8",
+        "start": 192324,
+        "end": 192493,
+        "text_sha256": "a6cbd3999e18228cfd550fea1db57e421aee4e16ee0c1acd64ae000005c53ff6"
+      }
+    ],
+    "complete": 5
+  },
+  "numbered_chapters": {
+    "rows": [
+      {
+        "number": "3.4.8",
+        "id": "exclusive_result",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.4.8 LDREX and STREX",
+        "section_pages_read": 1,
+        "chunks": 5,
+        "physical_pages": [
+          70,
+          71
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 137891,
+        "end": 140553,
+        "text_sha256": "0507ed355e303c01c1af4455f0ff03626eb490cb439c63f976fe5fdd1f60cbf9"
+      },
+      {
+        "number": "3.5.4",
+        "id": "clz_zero",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.5.4 CLZ",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          77,
+          78
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 151220,
+        "end": 151856,
+        "text_sha256": "b95eb1c19dab85ad7c36642369d5b6f2d95b08487b087e37e30cd32b7d014def"
+      },
+      {
+        "number": "3.6.3",
+        "id": "sdiv_round",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.6.3 SDIV and UDIV",
+        "section_pages_read": 1,
+        "chunks": 4,
+        "physical_pages": [
+          86,
+          87
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 165077,
+        "end": 166032,
+        "text_sha256": "7e1d0f53bd99a58217b6184d89fedbc4ae184d9d9d99dd065da54bb4fb96e2f7"
+      },
+      {
+        "number": "3.8.6",
+        "id": "cbz_reach",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.8.6 CBZ and CBNZ",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          93,
+          94
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 176863,
+        "end": 177909,
+        "text_sha256": "74afed0b08aa96f580f210a260aac9e629d0dafbc3e5043503d2cbb5deb1533e"
+      },
+      {
+        "number": "3.8.8",
+        "id": "byte_branch_offset",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.8.8 TBB and TBH",
+        "section_pages_read": 1,
+        "chunks": 3,
+        "physical_pages": [
+          96
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 182266,
+        "end": 183493,
+        "text_sha256": "5e99383ce3413c625402ed71859d13b49e632eaad9e52d8af0aea1caa4d3ddb6"
+      },
+      {
+        "number": "3.9.4",
+        "id": "dsb_completion",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.9.4 DSB",
+        "section_pages_read": 1,
+        "chunks": 2,
+        "physical_pages": [
+          100
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 188109,
+        "end": 188640,
+        "text_sha256": "fdc184e1fb898eb54f21dcd9792d441cd17b8be85af32f73e0c8192e265699d3"
+      },
+      {
+        "number": "3.9.11",
+        "id": "wfe_pending",
+        "matches": 1,
+        "complete_evidence": true,
+        "heading": "3.9.11 WFE",
+        "section_pages_read": 1,
+        "chunks": 4,
+        "physical_pages": [
+          103,
+          104
+        ],
+        "version": "a8d00c23d6de12e0",
+        "start": 193228,
+        "end": 194146,
+        "text_sha256": "d1a8d7fa2f301bfab8af239261c37155aaf01b6e9c6a56c44111701d9467355f"
+      }
+    ],
+    "complete": 7
+  }
+}

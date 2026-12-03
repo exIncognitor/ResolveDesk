@@ -101,7 +101,8 @@
                       <span v-if="item.error" class="error-label">请求失败</span>
                       <small v-else-if="item.role === 'assistant'">{{ currentBackend.label }} Agent</small>
                     </div>
-                    <p>{{ item.content }}</p>
+                    <RichText v-if="item.role === 'assistant' && !item.error" :text="item.content" :citation-labels="citationLabels" @citation="showCitation" />
+                    <p v-else>{{ item.content }}</p>
                     <span v-if="item.meta && !item.error" class="agent-tag">
                       <AppIcon name="route" />
                       {{ item.meta }}
@@ -117,7 +118,7 @@
                           <strong>{{ call.tool_name || 'unknown_tool' }}</strong>
                           <span :class="call.success ? 'success' : 'danger'">{{ call.success ? '成功' : '失败' }}</span>
                         </div>
-                        <pre>{{ formatJson(call.input || {}) }}</pre>
+                        <details><summary>查看请求参数</summary><pre>{{ formatJson(call.input || {}) }}</pre></details>
                       </div>
                       <p v-if="!item.trace.toolCalls?.length" class="muted">已调用：{{ item.trace.toolsUsed.join(' · ') }}</p>
                     </details>
@@ -185,6 +186,10 @@
                   <AppIcon class="prompt-arrow" name="northeast" />
                 </button>
               </div>
+              <div v-if="examples.length && !busy" class="intake-examples" aria-label="模拟演示示例">
+                <strong>模拟演示 · 填入一条示例</strong>
+                <div><button v-for="example in examples" :key="example.label" type="button" class="quiet-button" @click="usePrompt(example.text)">{{ example.label }} <small>{{ example.detail }}</small></button></div>
+              </div>
               <section v-if="activeRun" class="run-panel" aria-label="任务与工单">
                 <div class="run-panel-heading"><strong>{{ activeRun.draft ? '申请信息' : '本次服务' }}</strong><span class="state-badge">{{ runStatusLabels[activeRun.status] || activeRun.status }}</span></div>
                 <details v-if="activeRun.draft" class="draft-details" :open="activeRun.status === 'awaiting_confirmation'">
@@ -197,8 +202,6 @@
                 <p v-if="activeRun.ticket_id" class="ticket-receipt">工单号：{{ activeRun.ticket_id }} <button class="text-button" @click="activeView = 'service'">查看办理进度 <AppIcon name="northeast" /></button></p>
                 <button :disabled="busy" @click="submitFeedback('good')">有帮助</button>
                 <button :disabled="busy" @click="submitFeedback('bad')">需改进</button>
-                <button v-for="citation in citations" :key="citation" class="text-button" @click="showCitation(citation)">查看来源 {{ citation.slice(0,10) }}</button>
-                <pre v-if="citationText">{{ citationText }}</pre>
               </section>
               <p class="composer-note">申请提交前由你核对确认，审批与资源操作按服务流程办理。</p>
             </div>
@@ -224,7 +227,7 @@
             <span>知识片段</span>
           </div>
         </div>
-        <KnowledgeLibrary ref="libraryPanel" :settings="settings" />
+        <KnowledgeLibrary ref="libraryPanel" :settings="settings" :search-busy="busy" @search-document="setSearchDocument" @open-section="showSection" />
         <div class="knowledge-layout" :class="{ 'knowledge-reader': !isSupport }">
           <section class="workspace-card search-workspace">
             <div class="card-heading">
@@ -234,8 +237,10 @@
               </div>
               <AppIcon name="search" />
             </div>
+            <p v-if="searchDocument">搜索范围：{{ searchDocument.title }} <button type="button" class="text-button" :disabled="busy" @click="setSearchDocument(null)">恢复全库搜索</button></p>
+            <label v-if="searchDocument"><input type="checkbox" v-model="figureOnly" :disabled="busy" /> 只查这份文档的图示</label>
             <form class="search-line" @submit.prevent="performAction('search', searchKnowledge)">
-              <input v-model="searchQuery" aria-label="检索问题" placeholder="例如：VPN 错误 691 怎么排查" />
+              <input ref="knowledgeSearchInput" v-model="searchQuery" aria-label="检索问题" placeholder="例如：VPN 错误 691 怎么排查" />
               <button :disabled="busy || !searchQuery.trim()">
                 <AppIcon name="search" />
                 {{ busy && pendingAction === 'search' ? '检索中' : '搜索' }}
@@ -247,9 +252,10 @@
                 <div>
                   <div class="result-title">
                     <strong>{{ item.title || '未命名文档' }}</strong>
-                    <small>相关度 {{ item.score ?? '—' }}</small>
+                  <small>{{ item.section || '正文' }}</small>
                   </div>
-                  <p>{{ item.content }}</p>
+                  <RichText :text="item.content" @citation="showCitation" />
+                  <KnowledgeFigure v-for="fig in item.figures" :key="fig.id" :figure="fig" :settings="settings" />
                 </div>
               </article>
             </div>
@@ -276,6 +282,8 @@
                 <span>知识内容</span>
                 <textarea v-model="docContent" required rows="7" placeholder="输入客服规范、产品说明或排障流程"></textarea>
               </label>
+              <label><span>配图（可选，PNG，最大 1 MiB）</span><input type="file" accept="image/png" :disabled="busy" @change="docFigure = $event.target.files[0] || null" /></label>
+              <label v-if="docFigure"><span>图题（用于检索）</span><input v-model.trim="docFigureCaption" required maxlength="200" placeholder="例如：扩展坞接口位置" /></label>
               <div class="side-actions">
                 <button :disabled="busy || !docTitle.trim() || !docContent.trim()">
                   <AppIcon name="arrow" />
@@ -315,10 +323,21 @@
         </section>
       </section>
       <section v-else-if="activeView === 'operations'" class="page">
-        <div class="page-heading"><h1>任务与连接</h1><button @click="loadOperations">刷新</button></div>
-        <section class="workspace-card"><h2>我的任务</h2><p v-for="run in runList" :key="run.id"><button class="text-button" @click="restoreRun(run.id)">{{ run.message.slice(0,45) }} · {{ run.status }}</button></p></section>
-        <section class="workspace-card"><h2>我的长期记忆</h2><pre>{{ formatJson(memoryData) }}</pre></section>
-        <section v-if="isSupport" class="workspace-card"><h2>MCP 连接</h2><pre>{{ formatJson(mcpData) }}</pre></section>
+        <div class="page-heading"><div><h1>历史与记忆</h1><p>继续之前的对话，或查看当前账号的使用偏好。</p></div><button class="quiet-button" @click="loadOperations">刷新</button></div>
+        <section class="workspace-card history-card">
+          <div class="card-heading"><h2>历史对话</h2><span class="section-count">{{ runList.length }} 条</span></div>
+          <p v-if="!runList.length" class="workspace-empty">{{ historyLoaded ? '还没有可查看的历史对话。' : '正在读取历史对话…' }}</p>
+          <ul v-else class="history-list">
+            <li v-for="run in runList" :key="run.id">
+              <button class="history-open" :disabled="busy || deletingRun" @click="restoreRun(run.id)">
+                <strong>{{ run.message }}</strong><small>{{ new Date(run.updated * 1000).toLocaleString() }} · {{ runStatusLabels[run.status] || '待查看' }}</small>
+              </button>
+              <button class="icon-button history-delete" :disabled="busy || deletingRun || ['queued', 'running'].includes(run.status)" :title="['queued', 'running'].includes(run.status) ? '请先打开对话并暂停' : '删除对话'" :aria-label="`删除对话：${run.message}`" @click="askDelete(run)"><AppIcon name="trash" /></button>
+            </li>
+          </ul>
+        </section>
+        <MemoryProfile :data="memoryData" :loaded="operationsLoaded" />
+        <section v-if="isSupport" class="workspace-card"><div class="card-heading"><h2>MCP 连接</h2></div><p v-if="!mcpData.servers?.length" class="workspace-empty">{{ operationsLoaded ? '暂无已配置的连接。' : '正在读取连接状态…' }}</p><ul v-else class="connection-list"><li v-for="server in mcpData.servers" :key="server.name"><strong>{{ server.name }}</strong><span>{{ server.transport === 'stdio' ? '本机进程' : '远程服务' }} · {{ mcpStatusLabels[server.state] || '状态待确认' }} · {{ server.tools?.length || 0 }} 个工具</span></li></ul></section>
         <section v-if="isSupport" class="workspace-card"><h2>模型接入</h2><template v-if="modelInfo?.model"><p>协议：{{ modelInfo.model.protocol }} · 模型：{{ modelInfo.model.model }}</p><p>服务地址：{{ modelInfo.model.base_url }}</p><p>{{ modelInfo.model.configured ? '服务端已配置密钥' : '服务端尚未配置密钥' }}</p><p class="muted">在支持后台配置和切换模型，查看持久化用量与估算费用。密钥不返回浏览器。</p><button class="quiet-button" @click="activeView='admin'">进入支持后台</button></template><p v-else-if="modelInfo?.error" class="muted">{{ modelInfo.error }}</p><p v-else class="muted">正在读取服务端配置状态。</p></section>
       </section>
       <ServiceDesk v-else-if="activeView === 'service'" :settings="settings" :role="currentRole" @compose="message => { activeView = 'chat'; usePrompt(message) }" />
@@ -343,7 +362,7 @@
           <label>本次总时限（秒，1–3600）<input v-model.number="evaluationTimeout" type="number" min="1" max="3600" :disabled="busy" /></label>
           <button @click="saveEvaluationDataset" :disabled="busy || !evaluationDataset.trim()">保存评测集（客服）</button><p>{{ savedDatasetId ? `已保存：${savedDatasetId}` : '' }}</p>
         </section>
-        <section class="workspace-card"><h2>评测任务记录</h2><button @click="loadEvaluationJobs">加载记录（客服）</button><label>恢复时额外增加秒数（0–3600，0 表示只用剩余时间）<input v-model.number="evaluationExtraTime" type="number" min="0" max="3600" /></label><p>恢复会复用已完成结果；无法确认结果的付费步骤不会自动重调。</p><p v-for="job in evaluationJobs" :key="job.job_id">{{ job.options.kind || 'retrieval' }} · {{ job.status }} · {{ job.completed }}/{{ job.total }} · 用时 {{ Math.ceil(job.used_s || 0) }}/{{ job.budget_s }} 秒 <button @click="openEvaluationJob(job)" :disabled="busy">查看结果</button><button v-if="['paused','failed'].includes(job.status)" @click="continueEvaluationJob(job)" :disabled="busy">恢复未完成部分（可能产生模型费用）</button></p></section>
+        <section class="workspace-card"><h2>评测任务记录</h2><button @click="loadEvaluationJobs">加载记录</button><label>额外运行时长（秒，0 表示沿用剩余时间）<input v-model.number="evaluationExtraTime" type="number" min="0" max="3600" /></label><p>恢复会复用已完成结果；无法确认结果的模型请求待人工核对。</p><p v-for="job in evaluationJobs" :key="job.job_id">{{ job.options.kind === 'quality' ? '质量评测' : '检索回归' }} · {{ runStatusLabels[job.status] || job.status }} · {{ job.completed }}/{{ job.total }} 项 · 用时 {{ Math.ceil(job.used_s || 0) }}/{{ job.budget_s }} 秒 <button @click="openEvaluationJob(job)" :disabled="busy">查看结果</button><button v-if="['paused','failed'].includes(job.status)" @click="continueEvaluationJob(job)" :disabled="busy">恢复未完成部分（可能产生模型费用）</button></p></section>
         <div v-if="evalData" class="evaluation-content">
           <section class="workspace-card"><button @click="loadEvaluationRetention">预览评测保留（客服）</button><p>回收需在运维端核验备份后显式执行；已选基线、作者评测集和运行中任务会保留。</p><p v-if="evaluationRetention">当前可回收 {{ evaluationRetention.plans?.length || 0 }} 项，受保护 {{ evaluationRetention.protected?.length || 0 }} 项。</p><details v-if="evaluationRetention"><summary>查看范围与保护原因</summary><pre>{{ formatJson(evaluationRetention) }}</pre></details></section>
           <p v-if="evalData.kind === 'active_service_quality'">{{ evalData.provenance }} · 意图样本 {{ evalData.intent?.samples }} 条 · 对话 {{ evalData.total }} 组。评分错误不会记为有效评分。</p>
@@ -388,6 +407,7 @@
                   <strong>{{ Number(value).toFixed(2) }}</strong>
                 </div>
               </div>
+              <RetrievalEvidence :report="evalData" />
             </section>
             <section class="workspace-card">
               <div class="card-heading">
@@ -439,11 +459,49 @@
       </div>
       <RequestInspector :last-response="lastResponse" :last-trace="lastTrace" :busy="busy && pendingAction === 'chat'" :monitor-data="monitorData" @refresh="loadMonitor" />
     </dialog>
+    <dialog ref="citationDialog" class="connection-dialog citation-dialog" aria-labelledby="citation-title" @click="closeOnBackdrop" @close="clearCitation">
+      <div class="dialog-heading"><h2 id="citation-title">{{ citationSource?.title || '引用资料' }}</h2><button class="icon-button" aria-label="关闭引用" @click="citationDialog.close()"><AppIcon name="close" /></button></div>
+      <template v-if="citationSource?.pageTrail">
+        <p class="citation-section">{{ citationSource.heading }} · 第 {{ citationSource.pageTrail.length }} 页</p>
+        <RichText v-for="part in citationSource.items" :key="part.citation" :text="part.content" @citation="showCitation" />
+        <div class="actions">
+          <button type="button" @click="showCitation(citationSource.anchor)">返回命中片段</button>
+          <button v-if="citationSource.pageTrail.length > 1" type="button" @click="showSection(citationSource.anchor, citationSource.pageTrail.slice(0, -1))">上一页</button>
+          <button v-if="citationSource.next_cursor" type="button" @click="showSection(citationSource.anchor, [...citationSource.pageTrail, citationSource.next_cursor])">下一页</button>
+        </div>
+      </template>
+      <template v-else-if="citationSource">
+        <p class="citation-section">{{ citationSource.section }}</p>
+        <details v-if="citationSource.before.length">
+          <summary>查看上文</summary>
+          <button v-if="citationSource.more_before" @click="showCitation(citationSource.before[0].citation)">继续向前阅读</button>
+          <RichText v-for="part in citationSource.before" :key="part.citation" :text="part.content" @citation="showCitation" />
+        </details>
+        <RichText :text="citationSource.content" @citation="showCitation" />
+        <KnowledgeFigure v-for="fig in citationSource.figures" :key="fig.id" :figure="fig" :settings="settings" />
+        <details v-if="citationSource.after.length">
+          <summary>查看下文</summary>
+          <RichText v-for="part in citationSource.after" :key="part.citation" :text="part.content" @citation="showCitation" />
+          <button v-if="citationSource.more_after" @click="showCitation(citationSource.after.at(-1).citation)">继续向后阅读</button>
+        </details>
+        <p v-if="citationSource.publication" class="muted">{{ citationSource.publication.metadata.material_type === 'technical_reference' ? '技术参考' : '模拟制度' }} · {{ citationSource.publication.metadata.applicability.join('、') }}</p>
+        <button type="button" @click="showSection(citationSource.citation)">阅读所在章节</button>
+      </template>
+      <p v-else class="workspace-empty" role="status">{{ citationNotice }}</p>
+    </dialog>
+    <dialog ref="deleteDialog" class="connection-dialog" aria-labelledby="delete-title" @click="closeOnBackdrop" @close="pendingDelete = null">
+      <div class="dialog-heading"><h2 id="delete-title">删除此对话？</h2></div>
+      <p v-if="pendingDelete" class="delete-preview">{{ pendingDelete.message }}</p>
+      <p>删除后无法在工作台打开。已提交的工单和已提炼的长期记忆会保留。</p>
+      <div class="dialog-actions"><button class="quiet-button" autofocus @click="deleteDialog.close()">取消</button><button class="danger-button" :disabled="deletingRun" @click="deleteConversation">{{ deletingRun ? '删除中…' : '删除对话' }}</button></div>
+    </dialog>
   </div>
 </template>
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import KnowledgeFigure from './components/KnowledgeFigure.vue'
+import RetrievalEvidence from './components/RetrievalEvidence.vue'
 import {
   addKnowledge,
   backendMeta,
@@ -468,7 +526,10 @@ import RequestInspector from './components/RequestInspector.vue'
 import ServiceDesk from './components/ServiceDesk.vue'
 import KnowledgeGovernance from './components/KnowledgeGovernance.vue'
 import KnowledgeLibrary from './components/KnowledgeLibrary.vue'
-import { citationText as formatCitation } from './lib/knowledgePublication'
+import MemoryProfile from './components/MemoryProfile.vue'
+import RichText from './components/RichText.vue'
+import { citationIds } from './lib/richText.js'
+import { intakeExamples } from './lib/intakeExamples.js'
 
 import { createRequestState } from './lib/requestState'
 import { verifiedRole, visibleNavigation } from './lib/identity'
@@ -488,10 +549,14 @@ const modelInfo = ref(null)
 const authNotice = ref(''),demoLoginEnabled = ref(false),switchingIdentity = ref(false)
 let authenticationEpoch = 0
 const messages = ref([])
-const activeRun = ref(null), streamText = ref(''), progressText = ref(''), citationText = ref('')
+const activeRun = ref(null), streamText = ref(''), progressText = ref('')
 const runList = ref([]), memoryData = ref({}), mcpData = ref({}), candidates = ref([])
+const historyLoaded = ref(false), operationsLoaded = ref(false)
+const deleteDialog = ref(null), pendingDelete = ref(null), deletingRun = ref(false)
+const citationDialog = ref(null), citationSource = ref(null), citationNotice = ref(''), citationLabels = ref({})
+const examples = ref([])
 const expectedDocument = ref(''), expectedSection = ref('')
-const citations = computed(()=>[...new Set((lastResponse.value?.response||'').match(/C-[a-f0-9]{24}/g)||[])])
+const currentCitationIds = computed(() => [...new Set(messages.value.filter(item => item.role === 'assistant' && !item.error).flatMap(item => citationIds(item.content)))].slice(0, 256))
 let activeStreamController
 const draft = ref('')
 const busy = ref(false)
@@ -500,9 +565,14 @@ const healthLabel = ref('未检查')
 const statusText = ref('')
 const knowledgeCount = ref('-')
 const searchQuery = ref('')
+const searchDocument = ref(null)
+const figureOnly = ref(false)
+const knowledgeSearchInput = ref(null)
 const searchResults = ref([])
 const docTitle = ref('')
 const docContent = ref('')
+const docFigure = ref(null)
+const docFigureCaption = ref('')
 const messageList = ref(null)
 const composerInput = ref(null)
 const inspectorDialog = ref(null)
@@ -511,7 +581,7 @@ const searched = ref(false)
 const views = [
   { id: 'chat', label: '对话', icon: 'chat' },
   { id: 'knowledge', label: '知识库', icon: 'book' },
-  { id: 'operations', label: '任务与连接', icon: 'route' },
+  { id: 'operations', label: '历史与记忆', icon: 'route' },
   { id: 'service', label: '业务服务台', icon: 'route' },
   { id: 'evaluation', label: '评测', icon: 'chart' },
   { id: 'admin', label: '支持后台', icon: 'grid' }
@@ -526,6 +596,8 @@ const prompts = [
 const draftLabels = { summary: '申请摘要', description: '用途 / 问题描述', category: '服务类别', priority: '优先级', workflow: '办理流程', product: '软件产品', resource_id: '申请资源', access_level: '访问级别', duration_days: '使用天数', asset_id: '设备编号' }
 const draftValueLabels = { category: { software: '软件服务', network: '网络服务', access: '账号权限', hardware: '设备服务', other: '其他服务' }, priority: { low: '较低', normal: '普通', high: '紧急' }, access_level: { read: '只读', write: '读写' } }
 const workflowLabels = { access_request: '权限申请', device_repair: '设备维修', license_request: '软件授权', generic: '服务工单' }
+const intentLabels = { account_access: '账号权限', network_endpoint: '网络与终端', software_license: '软件授权', device_service: '设备服务', escalation: '人工协助' }
+const mcpStatusLabels = { connected: '已连接', ready: '可用', connecting: '连接中', disconnected: '未连接', closed: '已断开', degraded: '连接受限', failed: '连接失败' }
 const runStatusLabels = { running: '正在处理', queued: '等待处理', awaiting_input: '待补充信息', awaiting_confirmation: '待核对确认', completed: '本轮已完成', paused: '已暂停', failed: '处理失败' }
 const currentView = computed(() => views.find(view => view.id === activeView.value))
 const monitorData = ref({ agent_stats: {}, tool_stats: {}, active_alerts: [], suggestions: [] })
@@ -549,6 +621,8 @@ const docsUrl = computed(() => `${currentBackend.value.baseUrl}/docs`)
 const userInitial = computed(() => (settings.userId || 'U').slice(0, 1).toUpperCase())
 
 watch(() => settings.conversationId, persist)
+watch(currentCitationIds, loadCitationLabels)
+watch(() => activeRun.value?.status === 'awaiting_input' ? activeRun.value : null, loadIntakeExamples)
 watch(activeView, value=>{if(value==='operations')loadOperations()})
 watch([activeView, isSupport], ([view, support]) => { if (view === 'operations' && support) loadModelConfiguration() })
 watch(currentRole, role => { if (role !== 'support') { modelInfo.value = null; if (['evaluation','admin'].includes(activeView.value)) activeView.value = 'chat' } })
@@ -572,10 +646,12 @@ async function loadLoginOptions(){try{const options=await deskRequest(settings,'
 function clearIdentityWorkspace(){
   requestState.invalidate();activeStreamController?.abort();identity.value=null;settings.pythonToken='';settings.userId='未登录';settings.conversationId=''
   activeView.value='chat';busy.value=false;messages.value=[];activeRun.value=null;lastResponse.value=null;lastTrace.value=null
-  runList.value=[];memoryData.value={};mcpData.value={};candidates.value=[];searchResults.value=[];modelInfo.value=null;citationText.value=''
+  runList.value=[];memoryData.value={};mcpData.value={};candidates.value=[];searchResults.value=[];modelInfo.value=null
+  historyLoaded.value=false;operationsLoaded.value=false;pendingDelete.value=null;deletingRun.value=false;citationSource.value=null;citationLabels.value={};examples.value=[]
+  docFigure.value=null;docFigureCaption.value=''
   monitorData.value={agent_stats:{},tool_stats:{},active_alerts:[],suggestions:[]};skillsData.value={count:0,skills:[],errors:[]}
   evalData.value=null;evaluationJobs.value=[];evaluationRetention.value=null;evaluationDataset.value='';savedDatasetId.value='';docTitle.value='';docContent.value='';draft.value=''
-  searched.value=false;searchQuery.value='';knowledgeCount.value='-';healthOk.value=false;persist()
+  searched.value=false;searchQuery.value='';searchDocument.value=null;knowledgeCount.value='-';healthOk.value=false;persist()
 }
 
 async function applySession(session){
@@ -647,6 +723,7 @@ function switchBackend(type) {
   healthLabel.value = '未检查'
   messages.value = []
   searchResults.value = []
+  searchDocument.value = null
   lastResponse.value = null
   lastTrace.value = null
   refreshConsole()
@@ -744,7 +821,7 @@ async function sendMessage() {
   draft.value = ''
   lastResponse.value = null
   lastTrace.value = null
-  activeRun.value = null; streamText.value = ''; progressText.value = ''; citationText.value = ''
+  activeRun.value = null; streamText.value = ''; progressText.value = ''
   nextTick(() => messageList.value?.scrollTo({ top: messageList.value.scrollHeight, behavior: 'smooth' }))
   const request = requestState.begin('action')
   busy.value = true
@@ -761,7 +838,7 @@ async function sendMessage() {
     lastResponse.value = response
     activeRun.value = response.raw
     lastTrace.value = trace
-    const meta = [response.intent, response.primaryAgent || response.agentType, response.knowledgeUsed ? 'RAG' : '', response.escalated ? '需人工核验' : ''].filter(Boolean).join(' · ')
+    const meta = [intentLabels[response.intent], response.escalated ? '需人工核验' : ''].filter(Boolean).join(' · ')
     messages.value.push({ id: createMessageId(), role: 'assistant', content: response.response, meta, trace: lastTrace.value?.trace || null })
     await loadMonitor()
   } catch (error) {
@@ -785,9 +862,17 @@ function clearConversation() {
   lastResponse.value = null
   lastTrace.value = null
   activeRun.value = null
-  streamText.value = ''; progressText.value = ''; citationText.value = ''
+  streamText.value = ''; progressText.value = ''; examples.value = []
   settings.conversationId = ''
   persist()
+}
+
+function setSearchDocument(document) {
+  figureOnly.value = false
+  searchDocument.value = document
+  searchResults.value = []
+  searched.value = false
+  nextTick(() => knowledgeSearchInput.value?.focus())
 }
 
 async function searchKnowledge() {
@@ -795,7 +880,10 @@ async function searchKnowledge() {
   const request = requestState.begin('action')
   busy.value = true
   try {
-    const data = await requestSearch(request.backend, request.settings, searchQuery.value, 5)
+    const documentId = searchDocument.value?.document_id
+    const data = figureOnly.value && documentId
+      ? { results: (await deskRequest(request.settings, '/knowledge/search', 'POST', { query: searchQuery.value, document_id: documentId, figure_only: true })).items }
+      : await requestSearch(request.backend, request.settings, searchQuery.value, 5, documentId)
     if (!request.isCurrent()) return
     searchResults.value = data.results || []
     searched.value = true
@@ -812,7 +900,23 @@ async function submitKnowledge() {
   const request = requestState.begin('action')
   busy.value = true
   try {
-    const data = await addKnowledge(request.backend, request.settings, [{ title: docTitle.value.trim(), content: docContent.value.trim() }])
+    const document = { title: docTitle.value.trim(), content: docContent.value.trim() }
+    if (docFigure.value) {
+      if (docFigure.value.size > 1024 * 1024) throw new Error('请选择不超过 1 MiB 的 PNG 图片')
+      const caption = docFigureCaption.value.trim()
+      if (!caption) throw new Error('请填写图题')
+      if (!document.content.includes(caption)) document.content += '\n\n' + caption
+      const start = Array.from(document.content.slice(0, document.content.indexOf(caption))).length
+      const reader = new FileReader()
+      const dataUrl = await new Promise((resolve, reject) => {
+        reader.onload = () => resolve(reader.result)
+        reader.onerror = () => reject(new Error('无法读取所选图片'))
+        reader.readAsDataURL(docFigure.value)
+      })
+      if (!request.isCurrent()) return
+      document.figures = [{ caption, start, png_base64: dataUrl.split(',')[1] }]
+    }
+    const data = await addKnowledge(request.backend, request.settings, [document])
     if (!request.isCurrent()) return
     statusText.value = JSON.stringify(data, null, 2)
     await loadStats()
@@ -1040,8 +1144,114 @@ async function submitFeedback(rating){
   try { await deskRequest(request.settings, `/runs/${id}/feedback`, 'POST', { rating, note: '' }); if (current()) showToast('反馈已保存') }
   catch (error) { if (current()) showToast(error.message) }
 }
-async function showCitation(citation){const r=requestState.begin('citation');try{const source=await deskRequest(r.settings,`/knowledge/citations/${citation}`);if(r.isCurrent())citationText.value=formatCitation(source)}catch(e){if(r.isCurrent())showToast(e.message)}}
-async function loadOperations(){const r=requestState.begin('operations');try{const data=await Promise.all([deskRequest(r.settings,'/runs'),deskRequest(r.settings,'/memory'),isSupport.value?deskRequest(r.settings,'/mcp'):Promise.resolve({})]);if(r.isCurrent())[runList.value,memoryData.value,mcpData.value]=data}catch(e){if(r.isCurrent())showToast(e.message)}}
+async function loadCitationLabels(ids) {
+  const request = requestState.begin('citation-labels')
+  citationLabels.value = {}
+  if (!ids.length) return
+  try {
+    const labels = await deskRequest(request.settings, '/knowledge/citation-labels', 'POST', { citations: ids })
+    if (request.isCurrent()) citationLabels.value = Object.fromEntries(ids.map(id => [id, labels[id] || null]))
+  } catch { /* The citation itself can still be checked directly on click. */ }
+}
+
+function clearCitation() {
+  requestState.begin('citation')
+  citationSource.value = null
+}
+
+async function showCitation(citation) {
+  const request = requestState.begin('citation')
+  citationSource.value = null
+  citationNotice.value = '正在核对引用资料…'
+  if (!citationDialog.value.open) citationDialog.value.showModal()
+  try {
+    const window = await deskRequest(request.settings, `/knowledge/citations/${citation}/context`)
+    if (!request.isCurrent()) return
+    const index = window.items.findIndex(item => item.citation === citation)
+    if (index < 0) throw new Error('Citation missing in response')
+    citationSource.value = {
+      ...window.items[index], before: window.items.slice(0, index), after: window.items.slice(index + 1),
+      more_before: window.more_before, more_after: window.more_after
+    }
+  } catch (error) {
+    if (request.isCurrent()) citationNotice.value = error.status === 404 ? '这条引用已更新、撤回或超出当前账号的可见范围。' : '暂时无法读取引用，请稍后重试。'
+  }
+}
+
+async function showSection(citation, pageTrail = [null]) {
+  const request = requestState.begin('citation')
+  citationSource.value = null
+  citationNotice.value = '正在核对章节版本…'
+  if (!citationDialog.value.open) citationDialog.value.showModal()
+  const cursor = pageTrail.at(-1)
+  const query = cursor ? '?cursor=' + encodeURIComponent(cursor) : ''
+  try {
+    const page = await deskRequest(request.settings, `/knowledge/citations/${citation}/section${query}`)
+    if (request.isCurrent()) citationSource.value = { ...page, title: page.items[0].title, pageTrail }
+  } catch (error) {
+    if (request.isCurrent()) citationNotice.value = error.status === 404 ? '章节已更新、撤回或超出当前账号的可见范围。' : '暂时无法读取章节，请稍后重试。'
+  }
+}
+
+async function loadIntakeExamples(run) {
+  examples.value = []
+  const request = requestState.begin('intake-examples')
+  if (!run || !demoLoginEnabled.value) return
+  try {
+    const [catalog, state] = await Promise.all([
+      deskRequest(request.settings, '/service-catalog'),
+      deskRequest(request.settings, `/runs/${run.id}/state`)
+    ])
+    if (request.isCurrent() && catalog.simulation) examples.value = intakeExamples(catalog, state)
+  } catch { /* The server's clarification remains available in the conversation. */ }
+}
+
+async function loadHistory() {
+  const request = requestState.begin('history')
+  try {
+    const data = await deskRequest(request.settings, '/runs')
+    if (request.isCurrent()) { runList.value = data; historyLoaded.value = true }
+  } catch (error) { if (request.isCurrent()) showToast(error.message) }
+}
+
+async function loadOperations() {
+  const request = requestState.begin('operations')
+  const history = loadHistory()
+  try {
+    const data = await Promise.all([deskRequest(request.settings, '/memory'), isSupport.value ? deskRequest(request.settings, '/mcp') : Promise.resolve({})])
+    if (request.isCurrent()) {
+      [memoryData.value, mcpData.value] = data
+      operationsLoaded.value = true
+    }
+  } catch (error) { if (request.isCurrent()) showToast(error.message) }
+  await history
+}
+
+function askDelete(run) {
+  pendingDelete.value = run
+  deleteDialog.value.showModal()
+}
+
+async function deleteConversation() {
+  const target = pendingDelete.value
+  if (!target || deletingRun.value) return
+  const token = settings.pythonToken
+  const request = requestState.begin('delete')
+  deletingRun.value = true
+  try {
+    await deskRequest(request.settings, `/runs/${target.id}`, 'DELETE')
+    if (token !== settings.pythonToken) return
+    if (deleteDialog.value.open) deleteDialog.value.close()
+    runList.value = runList.value.filter(run => run.id !== target.id)
+    if (settings.conversationId === target.id) { clearConversation(); draft.value = '' }
+    showToast('对话已删除')
+    await loadHistory()
+  } catch (error) {
+    if (token === settings.pythonToken) showToast(error.status === 404 ? '未找到这条对话，请刷新后重试。' : error.message)
+  } finally {
+    if (token === settings.pythonToken) deletingRun.value = false
+  }
+}
 async function loadCandidates(){const r=requestState.begin('candidates');try{const data=await deskRequest(r.settings,'/evaluation/candidates');if(r.isCurrent())candidates.value=data}catch(e){if(r.isCurrent())showToast(e.message)}}
 async function promoteCandidate(id){try{await deskRequest(settings,`/evaluation/candidates/${id}/promote`,'POST',{document:expectedDocument.value,section:expectedSection.value});showToast('已加入回归集')}catch(e){showToast(e.message)}}
 </script>

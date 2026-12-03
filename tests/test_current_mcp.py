@@ -50,7 +50,7 @@ async def test_current_protocol_auth_resources_acl_token_switch_and_no_paid_call
                 async with ClientSession(read,write) as session:
                     await session.initialize()
                     catalog=await session.list_tools()
-                    assert [tool.name for tool in catalog.tools]==['search_local_knowledge']
+                    assert {tool.name for tool in catalog.tools}=={'search_local_knowledge','lookup_table_row','view_figure','find_manual_sections'}
                     assert catalog.tools[0].annotations.readOnlyHint
                     result=await session.call_tool('search_local_knowledge',{'query':'VPN','mode':'bm25'})
                     assert not result.isError and {i['document_id'] for i in result.structuredContent['results']}=={'shared','alice-private'}

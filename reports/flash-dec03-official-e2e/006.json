@@ -1,0 +1,447 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-device-repair",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-device-repair",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 0.85,
+      "completeness": 0.7,
+      "helpfulness": 0.75
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "办理设备报修还需要：本人资产 ID。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**可报修的本人设备（模拟资产）**\n- **合成验收办公笔记本**（LT-1001）",
+        "status": "awaiting_input",
+        "latency_ms": 1580.928,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7819997495729644,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户请求协助准备办公笔记本报修申请，属于设备维修诉求，未涉及安全风险。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08037057202243246,
+                "account_unlock": 0.05220220419424002,
+                "asset_lookup": 0.08535917203468003,
+                "device_hazard": 0.04500921937327606,
+                "device_policy": 0.07563324983677465,
+                "device_repair": 0.07499874786482216,
+                "dns_failure": 0.053753560257707646,
+                "endpoint_failure": 0.042861132453927704,
+                "greeting": 0.05339678931452501,
+                "human_handoff": 0.06640549615075093,
+                "license_request": 0.05968919442235619,
+                "software_activation": 0.05979373948792525,
+                "software_install": 0.05074497024905596,
+                "ticket_status": 0.0740768161988267,
+                "unknown": 0.07922470588181786,
+                "vpn_failure": 0.046480430256881325
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户请求协助准备办公笔记本报修申请，属于设备维修诉求，未涉及安全风险。",
+              "scores": {
+                "device_repair": 0.97
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "ask_clarification"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 0.7,
+          "completeness": 0.4,
+          "helpfulness": 0.5,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 0.7,
+          "completeness": 0.4,
+          "helpfulness": 0.5
+        },
+        "deterministic_passed": true,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "server_task_contract"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "设备维修草稿已准备：笔记本键盘报修。\n资产：LT-1001；故障：内置键盘连续按键卡住；已连接外接键盘测试仍未恢复，判断为机内键盘故障。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+        "status": "awaiting_confirmation",
+        "latency_ms": 10703.11,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "entities": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7960510561843996,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-1001"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-1001"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "LT-1001"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 3,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户提供本人资产LT-1001并描述键盘故障，明确要求准备设备维修草稿，属于设备报修。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.054796292638225164,
+                "account_unlock": 0.06456548984332655,
+                "asset_lookup": 0.09030859788212828,
+                "device_hazard": 0.05781585019505152,
+                "device_policy": 0.06228837781194217,
+                "device_repair": 0.11025528092199866,
+                "dns_failure": 0.05498903368186159,
+                "endpoint_failure": 0.06153714797465178,
+                "greeting": 0.0635592749483451,
+                "human_handoff": 0.06361225516488515,
+                "license_request": 0.04994081966440167,
+                "software_activation": 0.05618320661587298,
+                "software_install": 0.05754788745888107,
+                "ticket_status": 0.0464789385735977,
+                "unknown": 0.05771169572994081,
+                "vpn_failure": 0.04840985089488982
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户提供本人资产LT-1001并描述键盘故障，明确要求准备设备维修草稿，属于设备报修。",
+              "scores": {
+                "device_repair": 0.98
+              },
+              "urgency": 2,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "asset_lookup": 0.88,
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "MEDIUM",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "collect_request_fields",
+          "knowledge_search",
+          "prepare_ticket",
+          "read_owned_asset"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "26256be7349b42199b8f2056c5b9b5ab",
+    "answer": "设备维修草稿已准备：笔记本键盘报修。\n资产：LT-1001；故障：内置键盘连续按键卡住；已连接外接键盘测试仍未恢复，判断为机内键盘故障。\n请核对后点击确认提交。提交后由 IT 分诊、派单并记录维修处理结果，再由你验收关闭；未解决可退回返工。尚未创建维修工单或完成维修，不承诺维修时效与费用；本流程使用本地模拟资产和维修记录。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": true,
+      "retrieved_evidence": true,
+      "workflow": true,
+      "expected_fields": true,
+      "prepare_tool": true,
+      "idempotent_confirmation": true,
+      "business_final_state": true,
+      "persisted_business_effect": true
+    },
+    "lifecycle": {
+      "ticket_id": "RD-5D77152E705F",
+      "tenant": "demo",
+      "owner": "learner",
+      "kind": "device_repair",
+      "status": "closed",
+      "version": 8,
+      "fields": {
+        "access_level": "",
+        "asset_id": "LT-1001",
+        "category": "hardware",
+        "description": "内置键盘连续按键卡住；已连接外接键盘测试仍未恢复，判断为机内键盘故障。",
+        "duration_days": 0,
+        "priority": "normal",
+        "product": "",
+        "resource_id": "",
+        "summary": "笔记本键盘报修",
+        "workflow": "device_repair"
+      },
+      "assignee": "support",
+      "updated": 1796286673.4362075,
+      "simulation": true,
+      "audit": [
+        {
+          "actor": "learner",
+          "action": "submit",
+          "from_status": null,
+          "to_status": "submitted",
+          "note": "申请人已核对草稿并确认；模拟业务",
+          "created": 1796286673.1045685
+        },
+        {
+          "actor": "support",
+          "action": "triage",
+          "from_status": "submitted",
+          "to_status": "triaged",
+          "note": "合成评测操作：triage",
+          "created": 1796286673.1741042
+        },
+        {
+          "actor": "support",
+          "action": "assign",
+          "from_status": "triaged",
+          "to_status": "assigned",
+          "note": "合成评测操作：assign",
+          "created": 1796286673.2153404
+        },
+        {
+          "actor": "support",
+          "action": "start",
+          "from_status": "assigned",
+          "to_status": "in_progress",
+          "note": "合成评测操作：start",
+          "created": 1796286673.2576005
+        },
+        {
+          "actor": "support",
+          "action": "resolve",
+          "from_status": "in_progress",
+          "to_status": "resolved",
+          "note": "合成评测操作：resolve",
+          "created": 1796286673.3020282
+        },
+        {
+          "actor": "learner",
+          "action": "reopen",
+          "from_status": "resolved",
+          "to_status": "in_progress",
+          "note": "合成评测操作：reopen",
+          "created": 1796286673.3528183
+        },
+        {
+          "actor": "support",
+          "action": "resolve",
+          "from_status": "in_progress",
+          "to_status": "resolved",
+          "note": "合成评测操作：resolve",
+          "created": 1796286673.3952725
+        },
+        {
+          "actor": "learner",
+          "action": "accept",
+          "from_status": "resolved",
+          "to_status": "closed",
+          "note": "合成评测操作：accept",
+          "created": 1796286673.4362075
+        }
+      ],
+      "allowed_actions": []
+    },
+    "draft": {
+      "access_level": "",
+      "asset_id": "LT-1001",
+      "category": "hardware",
+      "description": "内置键盘连续按键卡住；已连接外接键盘测试仍未恢复，判断为机内键盘故障。",
+      "duration_days": 0,
+      "priority": "normal",
+      "product": "",
+      "resource_id": "",
+      "summary": "笔记本键盘报修",
+      "workflow": "device_repair"
+    },
+    "evidence_documents": [
+      "devices",
+      "endpoint"
+    ],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_input",
+      "awaiting_confirmation"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "73539b8d51ab",
+    "completed_calls": 8,
+    "failed_or_cancelled_calls": 3,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 11391,
+    "output_tokens": 8164,
+    "cache_read_input_tokens": 13312,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 24703
+  }
+}

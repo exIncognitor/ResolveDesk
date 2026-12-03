@@ -34,6 +34,24 @@ def test_literal_request_type_is_independent_of_misrouted_domain():
 
 
 @pytest.mark.asyncio
+async def test_partial_access_request_lists_real_demo_choices_without_writing(environment):
+    store, kb = environment
+    model = model_for(fine=('access_request',))
+    agent = DeskAgent(store, kb, model, DeskServices(store, kb, model, mcp_configs=[]))
+    try:
+        run, _ = store.create_run(USER, '请帮我准备权限申请，先核对可申请资源并询问缺少的信息。', 'intake-show-catalog')
+        await agent.execute(USER, run['id'])
+        current = store.get_run(USER, run['id'])
+        assert current['status'] == 'awaiting_input'
+        assert '资源 ID、权限级别、使用天数' in current['answer']
+        assert 'ResolveDesk 开发仓库' in current['answer'] and 'repo-resolvedesk' in current['answer']
+        assert '内部技术文档' in current['answer'] and 'docs-internal' in current['answer']
+        assert not current['ticket_id'] and not store.list_tickets(USER)
+    finally:
+        await agent.close()
+
+
+@pytest.mark.asyncio
 async def test_submitted_case_cancellation_does_not_claim_or_perform_a_reversal(environment):
     store,kb=environment
     run,_=store.create_run(USER,'请准备仓库权限申请','submitted-cancel')

@@ -1,0 +1,196 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-official-nslookup",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-official-nslookup",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.9,
+      "accuracy": 1.0,
+      "completeness": 0.6,
+      "helpfulness": 0.65
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+        "status": "completed",
+        "latency_ms": 14833.444,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5180451195832435,
+          "domains": [
+            "network_endpoint"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "dns_failure",
+          "intent": "network_endpoint",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "咨询DNS排查方法，关注nslookup能否替代应用实际访问测试，未报告具体故障",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07859460201033533,
+                "account_unlock": 0.06671351343049513,
+                "asset_lookup": 0.0668013922628481,
+                "device_hazard": 0.055544991745599306,
+                "device_policy": 0.05511455751552162,
+                "device_repair": 0.045987127287644494,
+                "dns_failure": 0.0702255979162173,
+                "endpoint_failure": 0.060330246428131416,
+                "greeting": 0.06749495781461161,
+                "human_handoff": 0.07552743320312853,
+                "license_request": 0.05354111883125757,
+                "software_activation": 0.07277800280838692,
+                "software_install": 0.06107032895059237,
+                "ticket_status": 0.04952849872184426,
+                "unknown": 0.05910909675701343,
+                "vpn_failure": 0.06163853431637267
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "咨询DNS排查方法，关注nslookup能否替代应用实际访问测试，未报告具体故障",
+              "scores": {
+                "dns_failure": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 0.9,
+          "accuracy": 1.0,
+          "completeness": 0.6,
+          "helpfulness": 0.65,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.9,
+          "accuracy": 1.0,
+          "completeness": 0.6,
+          "helpfulness": 0.65
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-dns-client"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "search",
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      }
+    ],
+    "run_id": "28d8629656394007993164d39488e56c",
+    "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": true,
+      "retrieved_evidence": true,
+      "cited_answer": false
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "endpoint",
+      "ref-dns-client",
+      "ref-dns-tests",
+      "ref-nslookup",
+      "ref-winhttp-proxy"
+    ],
+    "cited_documents": [
+      "ref-dns-client"
+    ],
+    "deterministic_passed": false,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "caae35ace144",
+    "completed_calls": 5,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 2867,
+    "output_tokens": 4137,
+    "cache_read_input_tokens": 2816,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 5683
+  }
+}

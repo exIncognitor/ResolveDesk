@@ -16,7 +16,7 @@
           </span>
           <div>
             <strong>意图识别</strong>
-            <p>{{ lastResponse?.intent || '理解客户的问题' }}</p>
+            <p>{{ lastResponse ? (intentNames[lastResponse.intent] || '通用咨询') : '理解员工的服务需求' }}</p>
           </div>
         </li>
         <li>
@@ -34,7 +34,7 @@
           </span>
           <div>
             <strong>Agent 路由</strong>
-            <p>{{ lastResponse ? lastResponse.primaryAgent || lastResponse.agentType || '未返回 Agent' : '分配给合适的 Agent' }}</p>
+            <p>{{ lastResponse ? (roleNames[lastResponse.primaryAgent || lastResponse.agentType] || '待确认') : '分配给合适的处理角色' }}</p>
           </div>
         </li>
         <li>
@@ -74,8 +74,7 @@
           </div>
           <p>{{ call.layer || '历史记录' }} · {{ call.agent_type || '未记录角色' }} · {{ call.success ? '成功' : '未成功' }}{{ call.cached ? ' · 缓存命中' : '' }}{{ call.fallback ? ' · 已回退' : '' }}{{ call.error_code ? ' · ' + call.error_code : '' }}</p>
           <p v-if="call.mcp_server">MCP：{{ call.mcp_server }} / {{ call.mcp_tool }}</p>
-          <pre>{{ formatJson(call.input ?? '未保存输入') }}</pre>
-          <pre>{{ formatJson(call.output_summary ?? '未保存结果摘要') }}</pre>
+          <details><summary>查看执行参数与结果</summary><pre>{{ formatJson(call.input ?? '未保存输入') }}</pre><pre>{{ formatJson(call.output_summary ?? '未保存结果摘要') }}</pre></details>
         </div>
         <p v-if="!lastTrace.trace.toolCalls?.length" class="muted">{{ lastTrace.trace.toolsUsed?.length ? lastTrace.trace.toolsUsed.join(' · ') : '本次没有记录到工具输入。' }}</p>
       </details>
@@ -129,4 +128,7 @@ function formatPercent(value) {
   return `${(number <= 1 ? number * 100 : number).toFixed(1)}%`
 }
 function formatJson(value) { return JSON.stringify(value ?? {}, null, 2) }
+
+const intentNames = { account_access: '账号权限', network_endpoint: '网络与终端故障', software_license: '软件授权', device_service: '设备服务', escalation: '人工协助', general: '通用服务' }
+const roleNames = { general: '通用支持', technical: '技术支持', billing: '软件与授权', escalation: '人工协助' }
 </script>

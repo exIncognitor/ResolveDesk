@@ -6,6 +6,7 @@ export async function deskRequest(settings,path,method='GET',body,signal) {
   const response=await fetch(backendMeta('python',settings).baseUrl+path,{method,
     headers:{Authorization:`Bearer ${settings.pythonToken}`,'Content-Type':'application/json'},
     body:body===undefined?undefined:JSON.stringify(body),signal:signal||AbortSignal.timeout(120000)})
+  if(response.status===204)return null
   const data=await response.json()
   if(!response.ok){if(response.status===401 && settings.pythonToken && typeof window!=='undefined')window.dispatchEvent(new CustomEvent('resolvedesk:unauthorized',{detail:{token:settings.pythonToken,endpoint:backendMeta('python',settings).baseUrl}}));const error=new Error(typeof data.detail==='string'?data.detail:JSON.stringify(data.detail));error.status=response.status;throw error}
   return data
@@ -15,7 +16,7 @@ export const requestMonitor=(_,s)=>deskRequest(s,'/monitor')
 export const requestSkills=(_,s)=>deskRequest(s,'/skills')
 export const reloadSkills=(_,s)=>deskRequest(s,'/skills/reload','POST')
 export const requestKnowledgeStats=(_,s)=>deskRequest(s,'/knowledge/stats')
-export const requestSearch=async(_,s,query,top_k=5)=>({results:(await deskRequest(s,'/knowledge/search','POST',{query,top_k})).items})
+export const requestSearch=async(_,s,query,top_k=5,document_id)=>({results:(await deskRequest(s,'/knowledge/search','POST',{query,top_k,document_id})).items})
 export async function requestToolTrace(_,s,id,turnKey){
   let result,after=0,through,turn=turnKey
   for(let page=0;page<100;page++){

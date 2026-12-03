@@ -1,0 +1,869 @@
+{
+  "suite_sha256": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072",
+  "manual_sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "capture_sha256": "71c03309eae04d57b1a721fb00dee10259549eb58a909373eb222c89e5e33704",
+  "peer": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_at_1": 9,
+    "hit_at_5": 9,
+    "mrr_at_5": 0.9,
+    "questions": 10
+  },
+  "local": {
+    "chunks": 1106,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "rows": [
+      {
+        "id": "lockup_nmi",
+        "hits": [
+          {
+            "id": "C-00b7c96f0cdfb97d10cb753d",
+            "section": "2.4.4 Lockup",
+            "start": 115943,
+            "end": 116349,
+            "content_sha256": "ca8f220af6ea20a968cb40c42ebfb54af34c43e000d4727f91d74de8b28c9676",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-27be1bb0ec562067b1cdd14f",
+            "section": "2.4.2 Fault escalation and hard faults",
+            "start": 114217,
+            "end": 114367,
+            "content_sha256": "b2a0622a5397165816dbd03883775a9985c0d64962045ac4d206483c42d0eae5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-91460f3e3e5df2a2f5241f68",
+            "section": "2.3.2 Exception types",
+            "start": 88246,
+            "end": 88604,
+            "content_sha256": "df2ce96e85464408625776c9f2d30ae3d38c7538bd32b3a49d98bfc6c28cc0fc",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-5560f1e0b95c67d4c8819090",
+            "section": "Read:",
+            "start": 316251,
+            "end": 316675,
+            "content_sha256": "d3e72de93f48dd4098e4fea9422d69828717d33e397fcbcc9b56a545a459293d",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-27a784fd01d1035d1f8c9bf4",
+            "section": "Write:",
+            "start": 316175,
+            "end": 316251,
+            "content_sha256": "f9279b18e14beb03abfc55da32837507a310a1be34dac63a33bdf38314394d9f",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "2.4.4 Lockup",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-00b7c96f0cdfb97d10cb753d",
+              "start": 115943,
+              "end": 116349,
+              "content_sha256": "ca8f220af6ea20a968cb40c42ebfb54af34c43e000d4727f91d74de8b28c9676",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "vector_thumb",
+        "hits": [
+          {
+            "id": "C-d02010608b7dd4ceb1c1961e",
+            "section": "Exception entry",
+            "start": 106126,
+            "end": 106784,
+            "content_sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a02b260e80393368eadeb703",
+            "section": "Wakeup from WFI or sleep-on-exit",
+            "start": 119027,
+            "end": 119697,
+            "content_sha256": "bfbf78e81a5c6ac7fd4bbc9379455ad6ff2cc5c1bc08eb9badd115cc8a523f58",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-464a87d869ed3f69c7c32072",
+            "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+            "start": 41957,
+            "end": 42588,
+            "content_sha256": "92cd1d8eddf6055788793e86cdd4d942f32a9f97c830b2e2428babd63919c894",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-6605b6a502db433927985c3a",
+            "section": "Bit 30 FORCED: Forced hard fault",
+            "start": 354205,
+            "end": 354573,
+            "content_sha256": "0078d7610318ab841591337027b7201a6c43f1117837ccec2a102857e0ba5c13",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c38fff6a2e7908aef65cca2f",
+            "section": "2.3.4 Vector table",
+            "start": 95461,
+            "end": 95825,
+            "content_sha256": "a017637eadec01cc6553d37dcdde2682c9892e6f288a5c123c5c1b087d648d77",
+            "matched_alternative": 0
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Exception entry",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-247cd644894420a4b00988ed",
+              "start": 103567,
+              "end": 103932,
+              "content_sha256": "a658aa7a3d4049a2514344f24ffe1b74327a076f7db7aa249f334c14d61f7551",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-488f72066454af2c79f47274",
+              "start": 103932,
+              "end": 104350,
+              "content_sha256": "100749d793c1618253765064f3eb51bb6d97b19eaef6100e7d0ad0363cc3eaef",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8b6ac9e1dff97b1603fa8025",
+              "start": 104350,
+              "end": 104919,
+              "content_sha256": "83119d18875fa7073a69cfef9502ee4dbfb1bcef0a984ffa29f271db8f75bf94",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-af2381face146bb8a3937720",
+              "start": 104919,
+              "end": 105590,
+              "content_sha256": "230ebb1b64b34fc2f85bca3a19aa54622fed8f6e686683745793d7debd4ad6bb",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8d6fc6e728abcb4cf09a095e",
+              "start": 105590,
+              "end": 106126,
+              "content_sha256": "3e14f94a21b9d29183ca503188b074bcc472da092adb56948aab63bb842443c5",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-d02010608b7dd4ceb1c1961e",
+              "start": 106126,
+              "end": 106784,
+              "content_sha256": "b914b178bb8f62b3b2e60c9d097b9e9b079cc48d13efd3fad634aa6eecc30463",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "dsb_completion",
+        "hits": [
+          {
+            "id": "C-9e49841e6c4297a8bb3ec16a",
+            "section": "3.9.4 DSB / Operation",
+            "start": 230362,
+            "end": 230698,
+            "content_sha256": "6d6244bd1794d0c68d5ac20e737d4fc68f3fb9f667149c72f53477ebbcfdca26",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-adf7b07436faf03c5f1eb2b9",
+            "section": "2.2.4 Software ordering of memory accesses",
+            "start": 76972,
+            "end": 77432,
+            "content_sha256": "c2288322a8bacec384651fd5662f8572d1125ea379880c89cd5a8bae1575748a",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-ae7226b879b91cf08616c0a7",
+            "section": "2.2.4 Software ordering of memory accesses",
+            "start": 75637,
+            "end": 76231,
+            "content_sha256": "4d5430e9675d198f66a2556cafe6af97a96c904b8fbbaab1a223bf99a5f71533",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-446416cc1a80294a02f039cf",
+            "section": "3.9.4 DSB / where:",
+            "start": 230267,
+            "end": 230362,
+            "content_sha256": "703eb1aa371c119a77e1fe7c11aefaffc1715f8bd189138a599d7cf212d3c677",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-62e20f72f61dc17206e70681",
+            "section": "3.9.4 DSB / Examples",
+            "start": 230698,
+            "end": 230751,
+            "content_sha256": "f096d32f12174396f587c282b1970c7b4e01672791d0b6f90e679f141a212687",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.9.4 DSB",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-db588d57d38b364b219c2317",
+              "start": 230190,
+              "end": 230239,
+              "content_sha256": "8f8d371115d13a788890c9b87565df1b83f64929b7e7e353ea68f502f92c8f72",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-8fbb8bdd52646deb7ecc744d",
+              "start": 230239,
+              "end": 230267,
+              "content_sha256": "672c0eb9f78bf6d27a6f30161cfe79db9e5faf1f20caab5e34b7330da45c0cb3",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-446416cc1a80294a02f039cf",
+              "start": 230267,
+              "end": 230362,
+              "content_sha256": "703eb1aa371c119a77e1fe7c11aefaffc1715f8bd189138a599d7cf212d3c677",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-9e49841e6c4297a8bb3ec16a",
+              "start": 230362,
+              "end": 230698,
+              "content_sha256": "6d6244bd1794d0c68d5ac20e737d4fc68f3fb9f667149c72f53477ebbcfdca26",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-62e20f72f61dc17206e70681",
+              "start": 230698,
+              "end": 230751,
+              "content_sha256": "f096d32f12174396f587c282b1970c7b4e01672791d0b6f90e679f141a212687",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "cbz_reach",
+        "hits": [
+          {
+            "id": "C-57bead4b33e7fb9396d7eeea",
+            "section": "3.8.6 CBZ and CBNZ / Restrictions",
+            "start": 219307,
+            "end": 219529,
+            "content_sha256": "aa21a77330fda52453c2901b67277a8e9fb7b8945946aaf662cef722216a7ab3",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-b134583b749bcf25273e2857",
+            "section": "3.8.6 CBZ and CBNZ / Examples",
+            "start": 219598,
+            "end": 219728,
+            "content_sha256": "0783dcf5cf74cbc71d4774988ec3a9073843d50ae83fb153dedb1d1e7acd8fc4",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-6ca096820e4019c46bb0d6c5",
+            "section": "3.8.7 IT / Restrictions",
+            "start": 221839,
+            "end": 222399,
+            "content_sha256": "b0d416cfe5636da8806db7a6347b170ad3946e62e94dd680bece2201811b153c",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-d3136845690378be2ff0ef1c",
+            "section": "3.8.7 IT / Restrictions",
+            "start": 222399,
+            "end": 222740,
+            "content_sha256": "5d2d2f8ee4bb119ab9b0b952c884e01cfd963277a5b47c2613a8fffd681beb74",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a81cae79c5b284ac0335008e",
+            "section": "3.8.4 Branch and control instructions",
+            "start": 215237,
+            "end": 215644,
+            "content_sha256": "b903e4a9f092d0256701b4aa09a89ab56139254f829df1cf0dbe88ab84e7b746",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.8.6 CBZ and CBNZ",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-fc462b11a22da5353265f4ba",
+              "start": 218673,
+              "end": 218761,
+              "content_sha256": "5f34d93c6df5722cb000f1b26d9819a15b0d5c624cfa0358aedfa715b56d7526",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-6a2f3663a6ff676ed71666da",
+              "start": 218761,
+              "end": 218818,
+              "content_sha256": "11a5874dee6a02573f5f316d84fe968af5ec4176878817ce29eb2075e32a4cd2",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-155a3616b96ead330466a30b",
+              "start": 218818,
+              "end": 218916,
+              "content_sha256": "b7ba27b77f82139bb1b35edddb03b5880bc97c9bd2594a3ef1b3a674aba2dfbc",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-fafc03cefcfaf6f653450320",
+              "start": 218916,
+              "end": 219307,
+              "content_sha256": "909f467ce61a3e73054f9c1572ae633744d4277d7a6383d5da12f56401fc19fc",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-57bead4b33e7fb9396d7eeea",
+              "start": 219307,
+              "end": 219529,
+              "content_sha256": "aa21a77330fda52453c2901b67277a8e9fb7b8945946aaf662cef722216a7ab3",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-bf1d14fa7efc40de8dee53cd",
+              "start": 219529,
+              "end": 219598,
+              "content_sha256": "4b84fc765933eff56857eaef3534e406b823c05a86e3df4467b8308e15c6713d",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "stack_aliases",
+        "hits": [
+          {
+            "id": "C-a6b93195a48dfe73d010333c",
+            "section": "3.4.7 PUSH and POP / where:",
+            "start": 174118,
+            "end": 174662,
+            "content_sha256": "8b72b325527985aed3417613cbd9a47a13bca49db70f27ca0ba2e5f11fafb56f",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-a79fae9f6101b9470add99e9",
+            "section": "3.4.7 PUSH and POP",
+            "start": 173959,
+            "end": 174055,
+            "content_sha256": "f2c1d5d88a63d34965c8235063c794b31b07ba9681b69365fb019eda35f1930c",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-2b2f461d60e9373a68042827",
+            "section": "3.4.7 PUSH and POP / Restrictions",
+            "start": 175192,
+            "end": 175666,
+            "content_sha256": "e06560a7d628c8da19c586f6280efc4e6941846a56da0a329104426c344f830a",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-45722053cd86b25e4b9870fe",
+            "section": "3.4.7 PUSH and POP / Examples",
+            "start": 175735,
+            "end": 175802,
+            "content_sha256": "58cdb226a636bf2b89fddbbfbe6172d0c716f31a8f315a841161b0b25f634aa1",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-b47ef343c4b9a5263e1188be",
+            "section": "3.4.7 PUSH and POP / Syntax",
+            "start": 174055,
+            "end": 174118,
+            "content_sha256": "9f15716206455b2e5dfc0df91f81439c9d2608a2609977861e22350c0d5f8624",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.4.7 PUSH and POP",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-a79fae9f6101b9470add99e9",
+              "start": 173959,
+              "end": 174055,
+              "content_sha256": "f2c1d5d88a63d34965c8235063c794b31b07ba9681b69365fb019eda35f1930c",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-b47ef343c4b9a5263e1188be",
+              "start": 174055,
+              "end": 174118,
+              "content_sha256": "9f15716206455b2e5dfc0df91f81439c9d2608a2609977861e22350c0d5f8624",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-a6b93195a48dfe73d010333c",
+              "start": 174118,
+              "end": 174662,
+              "content_sha256": "8b72b325527985aed3417613cbd9a47a13bca49db70f27ca0ba2e5f11fafb56f",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-8a211a50d9b10d30dc72eb99",
+              "start": 174662,
+              "end": 174698,
+              "content_sha256": "27567702fd419a696de586b661b70c2e47c0193916bf6c9d4ac3378f71872542",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-e22b7ad82bf93cbf14734810",
+              "start": 174698,
+              "end": 175140,
+              "content_sha256": "2d947d2e89e4fe2851df78da6ed506e2ba9aefe65fc4d471ad3a5c27f0f11079",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-44b2f12623994f37e0216466",
+              "start": 175140,
+              "end": 175192,
+              "content_sha256": "86132a50c2275581a80f6ec8a5051c9684281ef83790629bafc0595c2cb897c1",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "extract_name",
+        "hits": [
+          {
+            "id": "C-e10745ca7e01fce00c3276e8",
+            "section": "3.8.2 SBFX and UBFX / Syntax",
+            "start": 211880,
+            "end": 212009,
+            "content_sha256": "83519ff7c2e8f8b8e1b478085d432a72a6569f558c7f3d19af16285c2df34aad",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-ae3761fe981eb5459ba7d854",
+            "section": "3.8.2 SBFX and UBFX / Operation",
+            "start": 212362,
+            "end": 212630,
+            "content_sha256": "436b40ab688ca6984ff35849aa6b025cc07108185b78d78de55c7a7ff08819e0",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-7f9658ace86ad1aa879db12e",
+            "section": "3.8.2 SBFX and UBFX",
+            "start": 211794,
+            "end": 211880,
+            "content_sha256": "3f3bffd972c5138487ded5f0deea45dfb5492673aa81fff97221feed71bd3d0e",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-275863f61f13349b13aa2ee4",
+            "section": "3.8.2 SBFX and UBFX / Restrictions",
+            "start": 212630,
+            "end": 212685,
+            "content_sha256": "de823ec56ed6c8e03c332242f74166c95bcb50ebe04bb1f9ce6ef559e8023316",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-0b991642a3b33d57fc5a5465",
+            "section": "3.8.2 SBFX and UBFX / Condition flags",
+            "start": 212685,
+            "end": 212754,
+            "content_sha256": "cf84afd0a84c3e59286620bfdc2c704fe2205983cb6bf5ffe1770a570f1e70cc",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.8.2 SBFX and UBFX",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-7f9658ace86ad1aa879db12e",
+              "start": 211794,
+              "end": 211880,
+              "content_sha256": "3f3bffd972c5138487ded5f0deea45dfb5492673aa81fff97221feed71bd3d0e",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-e10745ca7e01fce00c3276e8",
+              "start": 211880,
+              "end": 212009,
+              "content_sha256": "83519ff7c2e8f8b8e1b478085d432a72a6569f558c7f3d19af16285c2df34aad",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-37ff5add3ed66e099c09aec5",
+              "start": 212009,
+              "end": 212362,
+              "content_sha256": "464c00f2b323a3d535d422faa7fb417329c4623b6bc774b364ee3cc862467828",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-ae3761fe981eb5459ba7d854",
+              "start": 212362,
+              "end": 212630,
+              "content_sha256": "436b40ab688ca6984ff35849aa6b025cc07108185b78d78de55c7a7ff08819e0",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-275863f61f13349b13aa2ee4",
+              "start": 212630,
+              "end": 212685,
+              "content_sha256": "de823ec56ed6c8e03c332242f74166c95bcb50ebe04bb1f9ce6ef559e8023316",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-0b991642a3b33d57fc5a5465",
+              "start": 212685,
+              "end": 212754,
+              "content_sha256": "cf84afd0a84c3e59286620bfdc2c704fe2205983cb6bf5ffe1770a570f1e70cc",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "byte_branch_offset",
+        "hits": [
+          {
+            "id": "C-a7b42983582e84266c551f1a",
+            "section": "3.8.8 TBB and TBH / Syntax",
+            "start": 224017,
+            "end": 224083,
+            "content_sha256": "95bf61f9730b2c0c1903c334280e7143c7f4d3c13fe269f3a0b8dce4d6c358e1",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-3a5da4247899d9f1071ce4c4",
+            "section": "3.8.8 TBB and TBH",
+            "start": 223945,
+            "end": 224017,
+            "content_sha256": "db9eb3b24c80d092111b51d3318de8d922db818e9836bb673b94af647cee4bc9",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-14829f3ad70be8f56c1256c8",
+            "section": "3.8.8 TBB and TBH / where:",
+            "start": 224083,
+            "end": 224460,
+            "content_sha256": "caa5ea7d517593dfa95dc84bb885879a5dac1bf446febcd7ea27340df891527d",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a81cae79c5b284ac0335008e",
+            "section": "3.8.4 Branch and control instructions",
+            "start": 215237,
+            "end": 215644,
+            "content_sha256": "b903e4a9f092d0256701b4aa09a89ab56139254f829df1cf0dbe88ab84e7b746",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-09668d533ab7678f03204f4c",
+            "section": "3.8.8 TBB and TBH / Operation",
+            "start": 224460,
+            "end": 224998,
+            "content_sha256": "f13f5bb2af0ecdaaf54de8d53110cbf9f501f714f2c7f178683875db3aac1aa1",
+            "matched_alternative": 0
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.8.8 TBB and TBH",
+          "has_more": true,
+          "hits": [
+            {
+              "id": "C-3a5da4247899d9f1071ce4c4",
+              "start": 223945,
+              "end": 224017,
+              "content_sha256": "db9eb3b24c80d092111b51d3318de8d922db818e9836bb673b94af647cee4bc9",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-a7b42983582e84266c551f1a",
+              "start": 224017,
+              "end": 224083,
+              "content_sha256": "95bf61f9730b2c0c1903c334280e7143c7f4d3c13fe269f3a0b8dce4d6c358e1",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-14829f3ad70be8f56c1256c8",
+              "start": 224083,
+              "end": 224460,
+              "content_sha256": "caa5ea7d517593dfa95dc84bb885879a5dac1bf446febcd7ea27340df891527d",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-09668d533ab7678f03204f4c",
+              "start": 224460,
+              "end": 224998,
+              "content_sha256": "f13f5bb2af0ecdaaf54de8d53110cbf9f501f714f2c7f178683875db3aac1aa1",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-ed8c237b70776eb144cc5f2d",
+              "start": 224998,
+              "end": 225252,
+              "content_sha256": "3279205b1636445e8fa3953d396ba138668c2f4804332d8bffa714892b0c7343",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-5879f0af147253e4f0c8475e",
+              "start": 225252,
+              "end": 225321,
+              "content_sha256": "4b84fc765933eff56857eaef3534e406b823c05a86e3df4467b8308e15c6713d",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "exti_sources",
+        "hits": [
+          {
+            "id": "C-998afea930deb11a3457813a",
+            "section": "2.5.3 The external event input",
+            "start": 120254,
+            "end": 120837,
+            "content_sha256": "af79fd5c2b7a524cab07d46786e32518ec92decaa827ffec950f2c14456d8945",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-67b3be59fe5d7a10e146ff1b",
+            "section": "Wakeup from WFE",
+            "start": 119733,
+            "end": 120254,
+            "content_sha256": "ed6fce42083b2c57626f16c48ba9172c0e2627d714ea7df7ab423902bb43cb68",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c0068a2c10d6fa3313b9a3be",
+            "section": "Wait for event",
+            "start": 118223,
+            "end": 118589,
+            "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a73352e3ce4e23ef79de637d",
+            "section": "4.3 Nested vectored interrupt controller (NVIC)",
+            "start": 269666,
+            "end": 270316,
+            "content_sha256": "c92d4017e28f19d066e80d21eb9c713cd4e8f7c43903e813076588fd4ce95c6e",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-a320f98bcf64a9dc1b46b24d",
+            "section": "Wait for event",
+            "start": 117788,
+            "end": 118223,
+            "content_sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "2.5.3 The external event input",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-998afea930deb11a3457813a",
+              "start": 120254,
+              "end": 120837,
+              "content_sha256": "af79fd5c2b7a524cab07d46786e32518ec92decaa827ffec950f2c14456d8945",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "push_order",
+        "hits": [
+          {
+            "id": "C-68915b72ab9305ba03951e64",
+            "section": "3.2 Intrinsic functions",
+            "start": 135735,
+            "end": 136110,
+            "content_sha256": "2fb5822f32f711ea20a03a2e1b044974cea15639b0e89ec4e4861e6076f85e0c",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-0d513b6512328aff8f391397",
+            "section": "4.3.1 The CMSIS mapping of the Cortex ® -M3 NVIC registers",
+            "start": 272908,
+            "end": 272915,
+            "content_sha256": "7f86c55d4c9caca38e7f173acd88217e6fe75c2ab02af502753ee907e9f3d2d9",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-92a4f4d24f690e7855d23dc5",
+            "section": "3.4.6 LDM and STM / where:",
+            "start": 171359,
+            "end": 171782,
+            "content_sha256": "1b247017f89f702ddc7c3c1d3d401f55aa2a681c99ef0ad0ce2bbb461c68949d",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-90b70fb84ceaeda8e195d58c",
+            "section": "2.2.2 Memory system ordering of memory accesses",
+            "start": 72295,
+            "end": 72320,
+            "content_sha256": "f759c341fae765ee82a82d2baf08fb9ab5e5c39b36945e68eb07ade75789447a",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-afd852cc498898766ce81753",
+            "section": "2.1.2 Stacks",
+            "start": 47738,
+            "end": 48177,
+            "content_sha256": "c5595decd8fbf41a92d5034aa7daf23a566410cfedfbb91dfd82e4681b5d5c38",
+            "matched_alternative": 0
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.2 Intrinsic functions",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-68915b72ab9305ba03951e64",
+              "start": 135735,
+              "end": 136110,
+              "content_sha256": "2fb5822f32f711ea20a03a2e1b044974cea15639b0e89ec4e4861e6076f85e0c",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-172bb869bde27123dbb65268",
+              "start": 136110,
+              "end": 136777,
+              "content_sha256": "12bc649ab767375eacfc1ed01e90ac05f3d04933ad1eda0b4a424a53b817308f",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-236bc5a46e2491cd32984c6a",
+              "start": 136777,
+              "end": 137243,
+              "content_sha256": "6b859040b70ee1f88f0f94ebb32423c5fa46de1db1915963f9433cfbef5bac67",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-e8a86192713a3bd26248fab8",
+              "start": 137243,
+              "end": 137922,
+              "content_sha256": "bba23610c966191bc2b543c62352a3f048c30ca95486cc3c5025ea8650a7636b",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-f04b5beca5992c78219dcd99",
+              "start": 137922,
+              "end": 138548,
+              "content_sha256": "02b60786284886540877116977a916ec668a1713358a036a1dd31a47aabcbb30",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "nop_time",
+        "hits": [
+          {
+            "id": "C-c0068a2c10d6fa3313b9a3be",
+            "section": "Wait for event",
+            "start": 118223,
+            "end": 118589,
+            "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-01881b4f8bc2c5e38aa630ca",
+            "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+            "start": 43333,
+            "end": 43496,
+            "content_sha256": "1b1967f57811448dfe03ae126e5ff06934723925eca170c332599296512a09cf",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-320ca0077173ad7d30840346",
+            "section": "3.9.8 NOP / Operation",
+            "start": 233897,
+            "end": 234159,
+            "content_sha256": "09868f00f3a216b3dddb2195b682bc54cb5cf3a40b2818c8f995c7b324511e9a",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-a02b260e80393368eadeb703",
+            "section": "Wakeup from WFI or sleep-on-exit",
+            "start": 119027,
+            "end": 119697,
+            "content_sha256": "bfbf78e81a5c6ac7fd4bbc9379455ad6ff2cc5c1bc08eb9badd115cc8a523f58",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-d9e420cada893e254a273998",
+            "section": "3.9.8 NOP / where:",
+            "start": 233802,
+            "end": 233897,
+            "content_sha256": "703eb1aa371c119a77e1fe7c11aefaffc1715f8bd189138a599d7cf212d3c677",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Wait for event",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-a320f98bcf64a9dc1b46b24d",
+              "start": 117788,
+              "end": 118223,
+              "content_sha256": "e46358ae14b211b518b225733fb346215130563aa72c69b2c76ba278be46d4d2",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c0068a2c10d6fa3313b9a3be",
+              "start": 118223,
+              "end": 118589,
+              "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+              "matched_alternative": null
+            }
+          ]
+        }
+      }
+    ],
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        5,
+        1,
+        1,
+        1,
+        3,
+        5,
+        1,
+        5,
+        3
+      ],
+      "hit_at_1": 5,
+      "hit_at_5": 10,
+      "mrr_at_5": 0.6266666666666667,
+      "questions": 10
+    }
+  },
+  "retrieval_sha256": "cbf7985402b81d1d78a9ac6a170b73e5ebc63ae489ceb1d7fdc77f36137a3c5f",
+  "section_reader_sha256": "612ff45967a759e7b268bb22d0089a7a372d1eb02ef83a0b2c2c3d098736caf5",
+  "flat_label_ablation": false,
+  "scope": "Top 5 single-hit fact evidence. Public deployed search versus local native hybrid with published SQL scope and Chroma; no generation, no local LLM rewrite/rerank, no time comparison."
+}

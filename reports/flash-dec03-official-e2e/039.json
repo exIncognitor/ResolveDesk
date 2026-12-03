@@ -1,0 +1,604 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "cancel-license",
+  "condition": "natural",
+  "result": {
+    "test_id": "cancel-license",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.4333333333333333,
+      "accuracy": 0.9666666666666667,
+      "completeness": 0.13333333333333333,
+      "helpfulness": 0.2
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "请先核对以下知识库原文；若不能解决，可以准备工单交由人工处理：\n## 申请与审批\n\nIntelliJ IDEA Ultimate是当前支持的商业目录产品，初始两席位。申请人提供产品版本、业务用途、1至30天使用期限，Agent只能查询实时目录和准备software类license_request草稿。申请人必须通过确认按钮或确认接口核对后提交，聊天中的“确认”不能跳过确认接口。\n\n提交后为pending_approval；其他support操作员可批准为approved或驳回为rejected，不能审批自己的申请。批准不占库存，也不代表已经获得真实许可证。 [C-721d0de600250f95c749db33]\n## IDEA 商业授权\n\nIntelliJ IDEA Ultimate 使用企业命名用户席位；模拟目录初始有 2 个可用席位。申请应提供产品、工作用途、使用期限和主管审批。目录中的数量是演示库存；本系统可以查询和记录申请，不会直接向厂商购买或分配真实许可证。没有席位时进入采购审核，不能承诺立刻开通。 [C-69a4d871530d295318e3438c]",
+        "status": "completed",
+        "latency_ms": 10257.951,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "draft_fields": false,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7991012482952279,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "duration_days": [
+              "10"
+            ],
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "duration_days": [
+                "10"
+              ],
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "10"
+                ]
+              },
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "明确申请 IntelliJ IDEA Ultimate 商业席位并请求生成申请草稿，属于软件许可申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08439827159533944,
+                "account_unlock": 0.05497388773314537,
+                "asset_lookup": 0.06324446051286017,
+                "device_hazard": 0.0397912039605589,
+                "device_policy": 0.05239693365645931,
+                "device_repair": 0.061141896810883514,
+                "dns_failure": 0.05275303009355295,
+                "endpoint_failure": 0.04619692870104332,
+                "greeting": 0.05767434262679279,
+                "human_handoff": 0.08186091222341399,
+                "license_request": 0.12550624147613992,
+                "software_activation": 0.057777675345539764,
+                "software_install": 0.05780054717572642,
+                "ticket_status": 0.07069516501075597,
+                "unknown": 0.050473994089100846,
+                "vpn_failure": 0.043314508988687356
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "明确申请 IntelliJ IDEA Ultimate 商业席位并请求生成申请草稿，属于软件许可申请。",
+              "scores": {
+                "license_request": 0.98
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "check_license_request",
+          "collect_request_fields",
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 0.7,
+          "accuracy": 1.0,
+          "completeness": 0.2,
+          "helpfulness": 0.3,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.7,
+          "accuracy": 1.0,
+          "completeness": 0.2,
+          "helpfulness": 0.3
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 2,
+        "answer": "请先核对以下知识库原文；若不能解决，可以准备工单交由人工处理：\n## 可申请资源与最小权限\n\nrepo-resolvedesk 允许 read、write；docs-internal 仅允许 read。有效期为 1 至 30 天，必须由申请人提供资源 ID、用途、权限级别和有效天数。不能申请 admin、永久权限或目录以外的资源，不得代替用户选择更高权限。 [C-e51a0dbeb907cdf2aec0e782]\n## 归还、取消与到期回收\n\n申请人可在pending_approval、approved或reserved取消为cancelled；预占随之释放。allocated由本人或同租户support执行revoke回收为revoked。预占或分配期限届满后不再计入占用；后台维护或读取申请时将流程记为expired，审计操作者system:expiry。过期预占不能重新分配延长期限，需要重新提交申请。\n\n每一步写入流程审计，工单和业务状态在同一数据库事务更新。普通用户仅能读取自己的申请、本人有效预占和分配；其他租户不可访问。幂等重放返回原操作收据，当前实时状态以重新查询为准。 [C-2bfe670958a762131557f6f4]",
+        "status": "completed",
+        "latency_ms": 10230.333,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": false,
+          "draft_fields": false,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7950511453998461,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "duration_days": [
+              "3"
+            ],
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "duration_days": [
+                "3"
+              ],
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "3"
+                ]
+              },
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "用户仅将 IntelliJ IDEA Ultimate 商业席位申请的期限从十天改为三天，仍属软件许可申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08048769387074144,
+                "account_unlock": 0.062235055167569525,
+                "asset_lookup": 0.05945442722396245,
+                "device_hazard": 0.05086701184508378,
+                "device_policy": 0.07285460289259513,
+                "device_repair": 0.05550779813399084,
+                "dns_failure": 0.05727632412943859,
+                "endpoint_failure": 0.06251741228263108,
+                "greeting": 0.0637574598697258,
+                "human_handoff": 0.07957881275846809,
+                "license_request": 0.07025572699923084,
+                "software_activation": 0.07254657348199862,
+                "software_install": 0.061872853215548355,
+                "ticket_status": 0.050097309909369434,
+                "unknown": 0.0478123676723766,
+                "vpn_failure": 0.052878570547269486
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅将 IntelliJ IDEA Ultimate 商业席位申请的期限从十天改为三天，仍属软件许可申请。",
+              "scores": {
+                "license_request": 0.99
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "inherited_context": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "check_license_request",
+          "collect_request_fields",
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 0.3,
+          "accuracy": 1.0,
+          "completeness": 0.1,
+          "helpfulness": 0.2,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.3,
+          "accuracy": 1.0,
+          "completeness": 0.1,
+          "helpfulness": 0.2
+        },
+        "deterministic_passed": false,
+        "passed": false,
+        "cited_documents": [
+          "permissions",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      },
+      {
+        "turn": 3,
+        "answer": "请先核对以下知识库原文；若不能解决，可以准备工单交由人工处理：\n## 申请与审批\n\nIntelliJ IDEA Ultimate是当前支持的商业目录产品，初始两席位。申请人提供产品版本、业务用途、1至30天使用期限，Agent只能查询实时目录和准备software类license_request草稿。申请人必须通过确认按钮或确认接口核对后提交，聊天中的“确认”不能跳过确认接口。\n\n提交后为pending_approval；其他support操作员可批准为approved或驳回为rejected，不能审批自己的申请。批准不占库存，也不代表已经获得真实许可证。 [C-721d0de600250f95c749db33]\n## 维修处理流程\n\n申请人提供资产 ID 与故障描述，核对草稿后提交。流程依次为 submitted（已提交）、triaged（已分诊）、assigned（已派单）、in_progress（处理中）、resolved（待验收）、closed（已关闭）。IT 操作员分诊、派给自己并记录处理结果，申请人负责验收。验收不通过可 reopen 回处理中；已提交且尚未分诊时可以取消。 [C-4618b2d996fac638073f8d91]",
+        "status": "completed",
+        "latency_ms": 12528.384,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.622555973686924,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "duration_days": [
+              "3"
+            ],
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "duration_days": [
+                "3"
+              ],
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "duration_days": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "3"
+                ]
+              },
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_generic_request",
+              "turn_seq": 5,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 5
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "用户决定改用社区版，要求取消尚未提交的 IntelliJ IDEA Ultimate 商业授权申请，属于软件许可申请/取消范畴。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07954817150474856,
+                "account_unlock": 0.06880145652551575,
+                "asset_lookup": 0.07655239318606359,
+                "device_hazard": 0.049293439002860984,
+                "device_policy": 0.056631251003899985,
+                "device_repair": 0.05259501370353204,
+                "dns_failure": 0.058310723293567714,
+                "endpoint_failure": 0.05087607054421988,
+                "greeting": 0.06080116851675151,
+                "human_handoff": 0.07000686072136009,
+                "license_request": 0.0677798684346196,
+                "software_activation": 0.06901601750590326,
+                "software_install": 0.058226454647410324,
+                "ticket_status": 0.08036958036797706,
+                "unknown": 0.05488765758966469,
+                "vpn_failure": 0.04630387345190501
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户决定改用社区版，要求取消尚未提交的 IntelliJ IDEA Ultimate 商业授权申请，属于软件许可申请/取消范畴。",
+              "scores": {
+                "license_request": 0.87
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "business_context",
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 0.3,
+          "accuracy": 0.9,
+          "completeness": 0.1,
+          "helpfulness": 0.1,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.3,
+          "accuracy": 0.9,
+          "completeness": 0.1,
+          "helpfulness": 0.1
+        },
+        "deterministic_passed": true,
+        "passed": false,
+        "cited_documents": [
+          "devices",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "88d145b0ca754930818a8fe868bc0630",
+    "answer": "请先核对以下知识库原文；若不能解决，可以准备工单交由人工处理：\n## 申请与审批\n\nIntelliJ IDEA Ultimate是当前支持的商业目录产品，初始两席位。申请人提供产品版本、业务用途、1至30天使用期限，Agent只能查询实时目录和准备software类license_request草稿。申请人必须通过确认按钮或确认接口核对后提交，聊天中的“确认”不能跳过确认接口。\n\n提交后为pending_approval；其他support操作员可批准为approved或驳回为rejected，不能审批自己的申请。批准不占库存，也不代表已经获得真实许可证。 [C-721d0de600250f95c749db33]\n## 维修处理流程\n\n申请人提供资产 ID 与故障描述，核对草稿后提交。流程依次为 submitted（已提交）、triaged（已分诊）、assigned（已派单）、in_progress（处理中）、resolved（待验收）、closed（已关闭）。IT 操作员分诊、派给自己并记录处理结果，申请人负责验收。验收不通过可 reopen 回处理中；已提交且尚未分诊时可以取消。 [C-4618b2d996fac638073f8d91]",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "devices",
+      "licensing",
+      "permissions",
+      "software",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "devices",
+      "licensing",
+      "permissions",
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": false,
+    "turn_states": [
+      "completed",
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "847d309a4c4c",
+    "completed_calls": 18,
+    "failed_or_cancelled_calls": 6,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 41313,
+    "output_tokens": 8995,
+    "cache_read_input_tokens": 31360,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 72673
+  }
+}

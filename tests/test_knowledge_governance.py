@@ -76,6 +76,103 @@ def test_content_and_metadata_updates_return_to_draft_without_omission_bypass(kn
     assert not kb.search(USER,'VPN')['items']
 
 
+@pytest.mark.parametrize('state', ['draft', 'published', 'withdrawn'])
+def test_import_replay_preserves_exact_review_and_visibility(knowledge, state):
+    kb = knowledge
+    add(kb)
+    if state != 'draft':
+        change(kb)
+    if state == 'withdrawn':
+        change(kb, 'withdraw')
+    before = kb.publications(SUPPORT)
+    audit = kb.governance.audit_list(SUPPORT, 'policy')
+    result = add(kb)
+    assert result['unchanged']
+    assert kb.publications(SUPPORT) == before
+    assert kb.governance.audit_list(SUPPORT, 'policy') == audit
+    assert bool(kb.search(USER, 'VPN')['items']) == (state == 'published')
+
+
+@pytest.mark.parametrize('field', ['title', 'content', 'metadata', 'visibility', 'owner'])
+def test_reviewed_input_change_requires_new_review(knowledge, field):
+    kb = knowledge
+    add(kb)
+    published = change(kb)
+    doc = dict(document_id='policy', title='VPN Windows 11', content='# VPN\n\nVPN 连接超时排查，不修改真实企业制度。',
+               visibility='tenant', metadata=metadata())
+    alterations = dict(title='Changed', content='Changed', metadata=metadata(applicability=['Windows 10']), visibility='private')
+    actor = SUPPORT
+    if field == 'owner':
+        actor = Principal(SUPPORT.tenant, 'another-support', 'support')
+    else:
+        doc[field] = alterations[field]
+    result = kb.add_many(actor, [doc])
+    current, = kb.publications(actor)
+    assert not result['results'][0]['unchanged'] and current['state'] == 'draft'
+    assert current['revision'] == published['revision'] + 1
+    assert kb.stats(USER)['total_chunks'] == 0
+
+
+def test_retry_reuses_vectors_and_missing_metadata_preserves_review(knowledge, monkeypatch):
+    from unittest.mock import Mock
+
+    kb = knowledge
+    encoder = Mock(wraps=kb.embedding.embed)
+    monkeypatch.setattr(kb.embedding, 'embed', encoder)
+    add(kb)
+    reviewed = change(kb)
+    doc = dict(document_id='policy', title='VPN Windows 11', content='# VPN\n\nVPN 连接超时排查，不修改真实企业制度。', visibility='tenant')
+    result = kb.add_many(SUPPORT, [doc])
+    assert result['added_chunks'] == 0 and encoder.call_count == 1
+    assert kb.publications(SUPPORT) == [reviewed]
+    monkeypatch.setattr(kb.embedding, 'identity', 'test-new-encoder-version')
+    result = kb.add_many(SUPPORT, [doc])
+    assert result['added_chunks'] == 1 and encoder.call_count == 2
+    current, = kb.publications(SUPPORT)
+    assert current['revision'] == reviewed['revision'] and current['state'] == 'published'
+    assert current['generation'] == reviewed['generation'] + 1
+
+
+def test_withdrawal_after_vector_preparation_wins_over_retry(knowledge, monkeypatch):
+    kb = knowledge
+    add(kb)
+    change(kb)
+    prepare = kb._import_vectors
+    def withdraw_in_window(*args):
+        result = prepare(*args)
+        change(kb, 'withdraw')
+        return result
+    monkeypatch.setattr(kb, '_import_vectors', withdraw_in_window)
+    assert add(kb)['unchanged']
+    row, = kb.publications(SUPPORT)
+    assert row['state'] == 'withdrawn' and row['revision'] == 3
+    assert kb.stats(USER)['total_chunks'] == 0
+
+
+@pytest.mark.services
+def test_postgres_simultaneous_replays_preserve_review_and_outbox(postgres_store, vectors):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    kb = HybridKnowledge(postgres_store, FakeEmbedding(), vectors)
+    gate = Barrier(4)
+    def replay(_):
+        gate.wait(timeout=20)
+        return add(kb)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        first = list(pool.map(replay, range(4)))
+        assert sum(not r['unchanged'] for r in first) == 1
+        reviewed = change(kb)
+        with kb.store.db() as db:
+            jobs = [dict(r) for r in db.execute('SELECT * FROM index_outbox ORDER BY id')]
+        assert all(r['unchanged'] for r in pool.map(replay, range(4)))
+    assert kb.publications(SUPPORT) == [reviewed]
+    assert len(kb.governance.audit_list(SUPPORT, 'policy')) == 2
+    with kb.store.db() as db:
+        assert [dict(r) for r in db.execute('SELECT * FROM index_outbox ORDER BY id')] == jobs
+    assert kb.stats(USER)['total_chunks'] == vectors.count() == 1
+
+
 def test_sql_time_expiry_invalidates_warm_lexical_cache_without_write(knowledge):
     kb=knowledge
     kb.add(SUPPORT,'policy','VPN','# VPN\nVPN',metadata=metadata(expires_at=time.time()+.5))

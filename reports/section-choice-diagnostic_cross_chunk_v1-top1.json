@@ -1,0 +1,479 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "9c24676902eb28a823c08b9c1dde384aba7b1e3d143baa97b51f8a54042207a9",
+  "source_hashes": {
+    "evaluate_diagnostic_contrast.py": "be0a9c983b4c56efff859d10fbed79500302fcbd06397418ac6536c72f1e056c",
+    "diagnostic_retrieval.py": "9c24676902eb28a823c08b9c1dde384aba7b1e3d143baa97b51f8a54042207a9",
+    "retrieval.py": "755e74e833ec902afda900d8b59ad3716a4988a0d1ff5966cfc48e84ecebb5a3"
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 30,
+  "initial_top_k": 1,
+  "manuals_sha256": "7ab832853d59befc91dea2a904d9a4e665f5b9ed3ff75ceefb8f0aed9e4a3f1d",
+  "initial_candidates_deliberately_masked": false,
+  "case_sha256": "1b2158e52da59d77809f645618aeca9f31a64f0c1640ce009e5ede10edc4d401",
+  "results": [
+    {
+      "id": "sync-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-sync"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-sync"
+      ],
+      "answer": "结束青禾同步观察要等连续三个周期均显示已对齐。 [C-98e0ac25541a607cbf77d175]",
+      "documents": [
+        "lab-sync"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-98e0ac25541a607cbf77d175"
+      ],
+      "delivered_citations": [
+        "C-98e0ac25541a607cbf77d175"
+      ],
+      "elapsed_seconds": 1.454,
+      "passed": false
+    },
+    {
+      "id": "sync-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-sync"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-sync"
+      ],
+      "answer": "复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。 [C-4804826e9ca2870472ddbba8]\n\n观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。 [C-4804826e9ca2870472ddbba8]",
+      "documents": [
+        "lab-sync"
+      ],
+      "verified_citations": 1,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-98e0ac25541a607cbf77d175"
+      ],
+      "delivered_citations": [
+        "C-4804826e9ca2870472ddbba8"
+      ],
+      "elapsed_seconds": 2.176,
+      "passed": false
+    },
+    {
+      "id": "sync-unknown",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-sync"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-sync"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-4804826e9ca2870472ddbba8"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "sync-unknown",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-sync"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-sync"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-4804826e9ca2870472ddbba8"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "proxy-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-proxy"
+      ],
+      "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-488e986e56c98644905f2894]",
+      "documents": [
+        "lab-proxy"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-488e986e56c98644905f2894"
+      ],
+      "delivered_citations": [
+        "C-488e986e56c98644905f2894"
+      ],
+      "elapsed_seconds": 3.41,
+      "passed": false
+    },
+    {
+      "id": "proxy-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-proxy"
+      ],
+      "answer": "白露代理开始复测时，第一项记录是配置快照编号。 [C-488e986e56c98644905f2894]\n\n白露代理交接前必须取得两次相同的出口标签。 [C-0e5b3fc93673b35d66f37cb2]",
+      "documents": [
+        "lab-proxy",
+        "lab-proxy"
+      ],
+      "verified_citations": 2,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-488e986e56c98644905f2894"
+      ],
+      "delivered_citations": [
+        "C-488e986e56c98644905f2894",
+        "C-0e5b3fc93673b35d66f37cb2"
+      ],
+      "elapsed_seconds": 1.722,
+      "passed": true
+    },
+    {
+      "id": "proxy-unknown",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-proxy"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-0e5b3fc93673b35d66f37cb2"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 1.56,
+      "passed": true
+    },
+    {
+      "id": "proxy-unknown",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-proxy"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-0e5b3fc93673b35d66f37cb2"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 1.199,
+      "passed": true
+    },
+    {
+      "id": "dns-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-dns"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-dns"
+      ],
+      "answer": "栖木解析的采样验收条件是两组短名均返回同一条测试记录。 [C-2f4c69eb7ed379294a7231d2]",
+      "documents": [
+        "lab-dns"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-2f4c69eb7ed379294a7231d2"
+      ],
+      "delivered_citations": [
+        "C-2f4c69eb7ed379294a7231d2"
+      ],
+      "elapsed_seconds": 1.369,
+      "passed": false
+    },
+    {
+      "id": "dns-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-dns"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-dns"
+      ],
+      "answer": "栖木解析采样开始前，要保存当前后缀列表编号。 [C-3e533aabd8d8d8d6a9a475ae]",
+      "documents": [
+        "lab-dns"
+      ],
+      "verified_citations": 1,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-2f4c69eb7ed379294a7231d2"
+      ],
+      "delivered_citations": [
+        "C-3e533aabd8d8d8d6a9a475ae"
+      ],
+      "elapsed_seconds": 2.503,
+      "passed": false
+    },
+    {
+      "id": "dns-unknown",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-dns"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-dns"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-3e533aabd8d8d8d6a9a475ae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 3.473,
+      "passed": true
+    },
+    {
+      "id": "dns-unknown",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-dns"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-dns"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-3e533aabd8d8d8d6a9a475ae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 2.805,
+      "passed": true
+    },
+    {
+      "id": "agent-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-agent"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-agent"
+      ],
+      "answer": "云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-f46b23e4760dcfd9eb0ff5ec]",
+      "documents": [
+        "lab-agent"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-f46b23e4760dcfd9eb0ff5ec"
+      ],
+      "delivered_citations": [
+        "C-f46b23e4760dcfd9eb0ff5ec"
+      ],
+      "elapsed_seconds": 1.661,
+      "passed": false
+    },
+    {
+      "id": "agent-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "lab-agent"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-agent"
+      ],
+      "answer": "云汀终端离线检查的起始标记为队列水位截图。 [C-43cc0c65d4c425f341f19056]\n\n需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。 [C-43cc0c65d4c425f341f19056]",
+      "documents": [
+        "lab-agent"
+      ],
+      "verified_citations": 1,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-f46b23e4760dcfd9eb0ff5ec"
+      ],
+      "delivered_citations": [
+        "C-43cc0c65d4c425f341f19056"
+      ],
+      "elapsed_seconds": 2.549,
+      "passed": false
+    },
+    {
+      "id": "agent-unknown",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-agent"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-agent"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-43cc0c65d4c425f341f19056"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 2.566,
+      "passed": true
+    },
+    {
+      "id": "agent-unknown",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "lab-agent"
+      ],
+      "initial_answer_eligible_documents": [
+        "lab-agent"
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-43cc0c65d4c425f341f19056"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 2.49,
+      "passed": true
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "without_context": 4,
+    "with_context": 5
+  },
+  "metrics": {
+    "without_context": {
+      "decision_p95_seconds": 3.41,
+      "model_calls": 7,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 4,
+      "by_expected_action": {
+        "answer": 0,
+        "clarify": 0,
+        "no_instruction": 4
+      }
+    },
+    "with_context": {
+      "decision_p95_seconds": 3.473,
+      "model_calls": 11,
+      "searches": 0,
+      "context_reads": 4,
+      "verified_citations": 5,
+      "by_expected_action": {
+        "answer": 1,
+        "clarify": 0,
+        "no_instruction": 4
+      }
+    }
+  }
+}

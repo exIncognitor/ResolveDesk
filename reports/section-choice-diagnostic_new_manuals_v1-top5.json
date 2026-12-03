@@ -1,0 +1,500 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct-GGUF Q4_K_M",
+  "model_revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "decision_source_sha256": "bb1337a21f4b76af95181945fba131e6c77d1df99e76427d1c489d5549f10e25",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "controlled_generation": false,
+  "api_cost": 0,
+  "corpus_documents": 28,
+  "initial_top_k": 5,
+  "manuals_sha256": "aa50a52f2d10e9b9a51c6f22609e26ecf439dc5eb0965f72f0a7889cb3b95e94",
+  "initial_candidates_deliberately_masked": false,
+  "case_sha256": "583d702dc3519d1df53785d953f600393a42ea93f3b36d4aaa4ddf6200c78c61",
+  "results": [
+    {
+      "id": "lan-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "ref-tcp-connect",
+        "blind-ling",
+        "ref-idea-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "answer": "夕岚巡检开始时须保存基线卡编号。 [C-44c1306a1ca42e69570296e3]\n\n夕岚签收时须看到连续四轮探测均标为稳定。 [C-b5ad83b37760efcc02c0d221]",
+      "documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221",
+        "C-35cead929c8252d397cf2443",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-c9027ba762deab604ca1838a"
+      ],
+      "delivered_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221"
+      ],
+      "elapsed_seconds": 6.923,
+      "passed": true
+    },
+    {
+      "id": "lan-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "ref-tcp-connect",
+        "blind-ling",
+        "ref-idea-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "answer": "夕岚巡检开始时须保存基线卡编号。 [C-44c1306a1ca42e69570296e3]\n\n夕岚签收时须看到连续四轮探测均标为稳定。 [C-b5ad83b37760efcc02c0d221]",
+      "documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "verified_citations": 2,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221",
+        "C-35cead929c8252d397cf2443",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-c9027ba762deab604ca1838a"
+      ],
+      "delivered_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221"
+      ],
+      "elapsed_seconds": 2.635,
+      "passed": true
+    },
+    {
+      "id": "lan-mixed",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "blind-ling",
+        "ref-device-manager",
+        "ref-entra-signin"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan",
+        "blind-ling"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-a1df1bb34e0b95f2909fd0a7"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.001,
+      "passed": true
+    },
+    {
+      "id": "lan-mixed",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "blind-ling",
+        "ref-device-manager",
+        "ref-entra-signin"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan",
+        "blind-ling"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-44c1306a1ca42e69570296e3",
+        "C-b5ad83b37760efcc02c0d221",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-a1df1bb34e0b95f2909fd0a7"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "lan-single",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "ref-tcp-connect",
+        "blind-ling",
+        "ref-winhttp-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "answer": "夕岚签收时须看到连续四轮探测均标为稳定。 [C-b5ad83b37760efcc02c0d221]\n\n夕岚巡检开始时须保存基线卡编号。 [C-44c1306a1ca42e69570296e3]",
+      "documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-b5ad83b37760efcc02c0d221",
+        "C-44c1306a1ca42e69570296e3",
+        "C-35cead929c8252d397cf2443",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-3c5b13987255bc2b4807db49"
+      ],
+      "delivered_citations": [
+        "C-b5ad83b37760efcc02c0d221",
+        "C-44c1306a1ca42e69570296e3"
+      ],
+      "elapsed_seconds": 8.058,
+      "passed": true
+    },
+    {
+      "id": "lan-single",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-lan",
+        "blind-lan",
+        "ref-tcp-connect",
+        "blind-ling",
+        "ref-winhttp-proxy"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-lan",
+        "blind-lan"
+      ],
+      "answer": "夕岚签收时须看到连续四轮探测均标为稳定。 [C-b5ad83b37760efcc02c0d221]",
+      "documents": [
+        "blind-lan"
+      ],
+      "verified_citations": 1,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-b5ad83b37760efcc02c0d221",
+        "C-44c1306a1ca42e69570296e3",
+        "C-35cead929c8252d397cf2443",
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-3c5b13987255bc2b4807db49"
+      ],
+      "delivered_citations": [
+        "C-b5ad83b37760efcc02c0d221"
+      ],
+      "elapsed_seconds": 8.812,
+      "passed": true
+    },
+    {
+      "id": "ling-both",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan",
+        "ref-surface-service",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "泠溪的桌面任务转交前先记录会话标记。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。 [C-4498f5e7a41ee5de8c3b35ee]",
+      "documents": [
+        "blind-ling"
+      ],
+      "verified_citations": 1,
+      "model_calls": 2,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-44c1306a1ca42e69570296e3",
+        "C-162e81552499e81bd930bf75",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee"
+      ],
+      "elapsed_seconds": 2.926,
+      "passed": false
+    },
+    {
+      "id": "ling-both",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan",
+        "ref-surface-service",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "泠溪的桌面任务转交前先记录会话标记。 [C-4498f5e7a41ee5de8c3b35ee]\n\n泠溪任务的收方确认条件为收到三组相同的回显标签。 [C-fc64fea778239cbcd7cd407e]",
+      "documents": [
+        "blind-ling",
+        "blind-ling"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-44c1306a1ca42e69570296e3",
+        "C-162e81552499e81bd930bf75",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e"
+      ],
+      "elapsed_seconds": 7.19,
+      "passed": true
+    },
+    {
+      "id": "ling-mixed",
+      "policy": "without_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-lan",
+        "blind-ling",
+        "ref-device-manager",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-44c1306a1ca42e69570296e3",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "ling-mixed",
+      "policy": "with_context",
+      "status": "awaiting_input",
+      "steps": [
+        "live_state_required",
+        "abstain"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-lan",
+        "blind-ling",
+        "ref-device-manager",
+        "ref-battery-report"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "手册可以说明核对方法，但我无法从手册读取设备或企业环境的实际值。请补充脱敏后的观察结果。",
+      "documents": [],
+      "verified_citations": 0,
+      "model_calls": 0,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-44c1306a1ca42e69570296e3",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-2ae26d10d3b663eea3e95e58",
+        "C-c63ca789fe60a1275b9d5cae"
+      ],
+      "delivered_citations": [],
+      "elapsed_seconds": 0.0,
+      "passed": true
+    },
+    {
+      "id": "ling-single",
+      "policy": "with_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan",
+        "ref-battery-report",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "泠溪的桌面任务转交前先记录会话标记。 [C-4498f5e7a41ee5de8c3b35ee]\n\n泠溪任务的收方确认条件为收到三组相同的回显标签。 [C-fc64fea778239cbcd7cd407e]",
+      "documents": [
+        "blind-ling",
+        "blind-ling"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-44c1306a1ca42e69570296e3",
+        "C-c63ca789fe60a1275b9d5cae",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e"
+      ],
+      "elapsed_seconds": 7.241,
+      "passed": true
+    },
+    {
+      "id": "ling-single",
+      "policy": "without_context",
+      "status": "completed",
+      "steps": [
+        "answer"
+      ],
+      "initial_ranked_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan",
+        "ref-battery-report",
+        "ref-entra-sspr"
+      ],
+      "initial_answer_eligible_documents": [
+        "blind-ling",
+        "blind-ling",
+        "blind-lan"
+      ],
+      "answer": "泠溪的桌面任务转交前先记录会话标记。 [C-4498f5e7a41ee5de8c3b35ee]\n\n泠溪任务的收方确认条件为收到三组相同的回显标签。 [C-fc64fea778239cbcd7cd407e]",
+      "documents": [
+        "blind-ling",
+        "blind-ling"
+      ],
+      "verified_citations": 2,
+      "model_calls": 1,
+      "initial_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e",
+        "C-44c1306a1ca42e69570296e3",
+        "C-c63ca789fe60a1275b9d5cae",
+        "C-5521e88243caf25fea1ed17e"
+      ],
+      "delivered_citations": [
+        "C-4498f5e7a41ee5de8c3b35ee",
+        "C-fc64fea778239cbcd7cd407e"
+      ],
+      "elapsed_seconds": 0.986,
+      "passed": true
+    }
+  ],
+  "scope": "Initial read is native hybrid; local generator performs evidence decision. Stage evaluation, not production chat quality. Invalid decisions are failures even on unsupported cases.",
+  "scores": {
+    "without_context": 6,
+    "with_context": 5
+  },
+  "metrics": {
+    "without_context": {
+      "decision_p95_seconds": 8.058,
+      "model_calls": 4,
+      "searches": 0,
+      "context_reads": 0,
+      "verified_citations": 8,
+      "by_expected_action": {
+        "answer": 4,
+        "clarify": 0,
+        "no_instruction": 2
+      }
+    },
+    "with_context": {
+      "decision_p95_seconds": 8.812,
+      "model_calls": 6,
+      "searches": 0,
+      "context_reads": 2,
+      "verified_citations": 6,
+      "by_expected_action": {
+        "answer": 3,
+        "clarify": 0,
+        "no_instruction": 2
+      }
+    }
+  }
+}

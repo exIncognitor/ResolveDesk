@@ -1,0 +1,926 @@
+{
+  "suite_sha256": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+  "manual_sha256": "4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "capture_sha256": "58f3cd1b922f934f38d8f5f4037228336023360bc4a08f0d15c373cc9cb1e7f3",
+  "peer": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "hit_at_1": 11,
+    "hit_at_5": 12,
+    "mrr_at_5": 0.9583333333333334,
+    "questions": 12
+  },
+  "local": {
+    "chunks": 1116,
+    "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "rows": [
+      {
+        "id": "empty_main_flash",
+        "hits": [
+          {
+            "id": "C-0c9f25152232ac7c45156d4d",
+            "section": "3.5 Boot modes",
+            "start": 112461,
+            "end": 112950,
+            "content_sha256": "f3c235857a8469d12bd115bbda2f7f4e1643d30e8abd34f877e29bda7bb6f33e",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-d8c1776077304b723e09a5cc",
+            "section": "2 Description",
+            "start": 69507,
+            "end": 70207,
+            "content_sha256": "95af675e39cddcc10be34a36eecc336ca06ceaf5bf2fe88f69024c6604db82a3",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-7f5100445650b82184966a69",
+            "section": "Typical and maximum current consumption",
+            "start": 305327,
+            "end": 305811,
+            "content_sha256": "51c0d753b06c93ba99f00dc5c413cd519dde66c390b1ccdab001f7dbe138e0fa",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-78118dae7e43bb338c654781",
+            "section": "5.3.10 Flash memory characteristics",
+            "start": 367028,
+            "end": 367706,
+            "content_sha256": "50a1d2158eb903771b5d74a6bcc0bcbd683d7ae87fa9ffad6df3152266e01ed0",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-f694e2c57eff1993d2e3ed63",
+            "section": "5.3.6 Wakeup time from low-power modes and voltage scaling transition times",
+            "start": 345848,
+            "end": 346362,
+            "content_sha256": "a79bb57b3b63514766b2dcb7f041839ffa1cb6718a953bf8aa3ab563fa8731fd",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.5 Boot modes",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-0c9f25152232ac7c45156d4d",
+              "start": 112461,
+              "end": 112950,
+              "content_sha256": "f3c235857a8469d12bd115bbda2f7f4e1643d30e8abd34f877e29bda7bb6f33e",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-d3026e14c337b4aebcdafb77",
+              "start": 112950,
+              "end": 113507,
+              "content_sha256": "1bc8b90374242b3104c04941792726e1ce762232695d5e45d7f404835b998b9f",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "watchdog_clock",
+        "hits": [
+          {
+            "id": "C-638b73cb04427965a51f6d15",
+            "section": "3.18.5 Independent watchdog (IWDG)",
+            "start": 148095,
+            "end": 148635,
+            "content_sha256": "02d0a4ea149f213288c0ba9e7fae8058dec1d373564281032c1900f6f287ddd2",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-e5c3e793b5e30dcdcde8fc54",
+            "section": "3.9 Clocks and startup",
+            "start": 128570,
+            "end": 129193,
+            "content_sha256": "aa463defbac09cdb2e6c00c2005adfb74d405ee17175f4bb0dead9b45b54959e",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-014615f44eb6b72d764de9a6",
+            "section": "3.18.6 System window watchdog (WWDG)",
+            "start": 148635,
+            "end": 148960,
+            "content_sha256": "ed2f423cbce2e288c12dcae495b12a283294565b6ed5cd66dc26f901e30ab58b",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-9163596fbaf7e94a46ddbcd4",
+            "section": "Standby mode",
+            "start": 120066,
+            "end": 120565,
+            "content_sha256": "35ce5b958f7fe60c4c6e0daa2fe3694a7ce1cb6f8c27ecb81407ae4ddd1669ec",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-f5e0e1024df51f94693bee37",
+            "section": "3.9 Clocks and startup",
+            "start": 127334,
+            "end": 128000,
+            "content_sha256": "fcceaea630a0eab11b3a1a96df1ea59c49b4619bc758dcafb79adfcd3b712182",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.18.5 Independent watchdog (IWDG)",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-638b73cb04427965a51f6d15",
+              "start": 148095,
+              "end": 148635,
+              "content_sha256": "02d0a4ea149f213288c0ba9e7fae8058dec1d373564281032c1900f6f287ddd2",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "temperature_trim",
+        "hits": [
+          {
+            "id": "C-3c4d7f87cd911dc62b5dbce4",
+            "section": "3.14.1 Temperature sensor",
+            "start": 137677,
+            "end": 138247,
+            "content_sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-83a70606d0f331ead593dfec",
+            "section": "",
+            "start": 0,
+            "end": 18,
+            "content_sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-293c2c21ddacf8ed2c475aad",
+            "section": "2 Description",
+            "start": 67205,
+            "end": 67905,
+            "content_sha256": "3b204f664d55462ff1e281ce419d21d64166d7eaa6c8d2c1089e8f577029cd9e",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-7c4d01485df9f4f6479f1d74",
+            "section": "5.3.22 Temperature sensor characteristics",
+            "start": 459059,
+            "end": 459276,
+            "content_sha256": "f1bee7535e2f19300de26c3255e99bc76ae28b6c1d18cf3a31e0765255ae8a4a",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-6c2623aa3205d6c3e4e6dc53",
+            "section": "Contents",
+            "start": 14512,
+            "end": 14530,
+            "content_sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.14.1 Temperature sensor",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-d1c4dec382d9f72f55afaea4",
+              "start": 137100,
+              "end": 137677,
+              "content_sha256": "7c75d35339aa3cce38269a39f96bc0cb18ee2c14cee3687e76563cb16019dcb2",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-3c4d7f87cd911dc62b5dbce4",
+              "start": 137677,
+              "end": 138247,
+              "content_sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-c94ee89b975f856ab8b0681f",
+              "start": 138247,
+              "end": 138559,
+              "content_sha256": "67aa32dc21ba99c0816611b01483132a81b251d72e3ae40470480c0b34d13697",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "backup_capacity",
+        "hits": [
+          {
+            "id": "C-818adba7cb3987e0673757bb",
+            "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+            "start": 149274,
+            "end": 149631,
+            "content_sha256": "6c90875334c9e38f891c17316dc8fb68d603858fab295f378c0ac05908857c1a",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-ddf9f424e994009c28b69b7d",
+            "section": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+            "start": 150767,
+            "end": 151383,
+            "content_sha256": "96c31cba6f6784b391c79650aee179fc76541d8bba7b3369cf75d65c3c1fac68",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-cfb92c68cc245671b54f3fa4",
+            "section": "3.7.6 VBAT operation",
+            "start": 122176,
+            "end": 122561,
+            "content_sha256": "8a75db878890cd009f0c9f73ebb99c30a7e11f78261e91db28f1aca7ee203eef",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-4eb065e45ccb960bec0ed4ef",
+            "section": "3.7.6 VBAT operation",
+            "start": 122561,
+            "end": 123010,
+            "content_sha256": "686a6fa0baf15d07dd4e89994225f69787bfcffafc5311c63c0f4b7d33414b98",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-fec78b03a055cb259fc385c5",
+            "section": "Shutdown mode",
+            "start": 121164,
+            "end": 121661,
+            "content_sha256": "1c2f97144a122c6043a15ff44505cbc34d77f48a7d44b34b24edc31de86289cd",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.19 Real-time clock (RTC), tamper (TAMP) and backup registers",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-818adba7cb3987e0673757bb",
+              "start": 149274,
+              "end": 149631,
+              "content_sha256": "6c90875334c9e38f891c17316dc8fb68d603858fab295f378c0ac05908857c1a",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-0ec15ba59d1d962ab9816c76",
+              "start": 149631,
+              "end": 150259,
+              "content_sha256": "0ad5d2205940733b959439032eeea4cd184f95f43ef0f89e0d74239f81eaf759",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-017d24348d6766747280d80d",
+              "start": 150259,
+              "end": 150767,
+              "content_sha256": "92ed18475e2a367f9d33bb2dbc975bcdc6c84df17eb5a0b882336754f80966f8",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-ddf9f424e994009c28b69b7d",
+              "start": 150767,
+              "end": 151383,
+              "content_sha256": "96c31cba6f6784b391c79650aee179fc76541d8bba7b3369cf75d65c3c1fac68",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "shutdown_retention",
+        "hits": [
+          {
+            "id": "C-3dd8adcd615abcfa99991a35",
+            "section": "Shutdown mode",
+            "start": 121661,
+            "end": 121936,
+            "content_sha256": "55f5ca178def32c4a8b45341ef0cc98a1ab0266f54a59434c19ad2fceec6340e",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-c54079dc959057819e00925b",
+            "section": "Typical and maximum current consumption",
+            "start": 331173,
+            "end": 331719,
+            "content_sha256": "5498c627415b0d2433c7306a42ea8febe3bdfc5e6e4e24f43ac81c6502f1a177",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-612e4ac33dff21c8dcc95af7",
+            "section": "Typical and maximum current consumption",
+            "start": 314330,
+            "end": 314965,
+            "content_sha256": "d8d8b2fdf742b0ea612dc04cc9049a5bd7a89849538781bdfa5fe4d6eb64e8ac",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-40f863b492aaeb1d0c882236",
+            "section": "Typical and maximum current consumption",
+            "start": 331719,
+            "end": 332267,
+            "content_sha256": "1709b0893f20d80df47f8a34901c566bf9600f515e7f8869fc16589b8412e095",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-dff31c495407d61bd6ffb7a2",
+            "section": "Typical and maximum current consumption",
+            "start": 329272,
+            "end": 329803,
+            "content_sha256": "2e5b1e575f36979c22640ad34387de008bc0ca3b2de98a7fa6e2bec998260822",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Shutdown mode",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-fec78b03a055cb259fc385c5",
+              "start": 121164,
+              "end": 121661,
+              "content_sha256": "1c2f97144a122c6043a15ff44505cbc34d77f48a7d44b34b24edc31de86289cd",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-3dd8adcd615abcfa99991a35",
+              "start": 121661,
+              "end": 121936,
+              "content_sha256": "55f5ca178def32c4a8b45341ef0cc98a1ab0266f54a59434c19ad2fceec6340e",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "dma_trigger",
+        "hits": [
+          {
+            "id": "C-869746a21c2783c7c8e82b0b",
+            "section": "3.12 DMA request multiplexer (DMAMUX)",
+            "start": 132024,
+            "end": 132424,
+            "content_sha256": "4b98590f996ae3c4c83aa3fed446e7eb7c5207ea222fa9baf9a7d403e15f0c26",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-9551734f4bddd941aec280e0",
+            "section": "Contents",
+            "start": 10682,
+            "end": 11378,
+            "content_sha256": "7b6146b68eab502abb6f962e4c5bbc7a1be1d9878debc8865a10a3d6872057cc",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-5cd398268b99dcd6d62662f8",
+            "section": "3.11 Direct memory access controller (DMA)",
+            "start": 130751,
+            "end": 131282,
+            "content_sha256": "ce1dc7ecab29cbc96b49795cc205600de0679a8ebf9d9ea466d791149ccefc99",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-30b1d2a5551cdc2f99d1c89a",
+            "section": "3.11 Direct memory access controller (DMA)",
+            "start": 131850,
+            "end": 132024,
+            "content_sha256": "1740eb24ff77b67da7f3e5eb96037bd73e788aedfa97e2efae86c0d973444d68",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-119479d6c0a52a2707937574",
+            "section": "3.23 Serial peripheral interface (SPI)",
+            "start": 157356,
+            "end": 157970,
+            "content_sha256": "ce8847230860afd34df2000681ca3622998fb133a286c62647173ba2b8f2b772",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.12 DMA request multiplexer (DMAMUX)",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-869746a21c2783c7c8e82b0b",
+              "start": 132024,
+              "end": 132424,
+              "content_sha256": "4b98590f996ae3c4c83aa3fed446e7eb7c5207ea222fa9baf9a7d403e15f0c26",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-d7301c9d91fb08dc4e1b1330",
+              "start": 132424,
+              "end": 132442,
+              "content_sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "crc_config",
+        "hits": [
+          {
+            "id": "C-c0de2eb6e8b7cd782e5acd60",
+            "section": "3.6 Cyclic redundancy check calculation unit (CRC)",
+            "start": 113507,
+            "end": 114103,
+            "content_sha256": "686780905f89a92e6a6aabd382367af89078319e1535e337a5ca3319666d6ce7",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-22e40a9b35e80ad0300f5c65",
+            "section": "Contents",
+            "start": 6506,
+            "end": 7202,
+            "content_sha256": "36a23cb304161475d52a0dab3d71812d5617b7e78396cec8cd418cc140b3e1ab",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-2908ed1dd1114a5d4b0ff5e9",
+            "section": "3.6 Cyclic redundancy check calculation unit (CRC)",
+            "start": 114103,
+            "end": 114121,
+            "content_sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-3b732b67474945e7d02b5ace",
+            "section": "3.23 Serial peripheral interface (SPI)",
+            "start": 157970,
+            "end": 158379,
+            "content_sha256": "0f353111ef4d21539656a065495e3e5316931d9065730dc8edeb2f3f89e74c0f",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-4108edd281398b5d4d44c785",
+            "section": "5.3.3 Embedded reset and power control block characteristics",
+            "start": 300228,
+            "end": 300474,
+            "content_sha256": "8d45d491b632757d5a96b8ecc86cefb722d3bd443ee6681af8efb13929490c86",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.6 Cyclic redundancy check calculation unit (CRC)",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-c0de2eb6e8b7cd782e5acd60",
+              "start": 113507,
+              "end": 114103,
+              "content_sha256": "686780905f89a92e6a6aabd382367af89078319e1535e337a5ca3319666d6ce7",
+              "matched_alternative": 0
+            },
+            {
+              "id": "C-2908ed1dd1114a5d4b0ff5e9",
+              "start": 114103,
+              "end": 114121,
+              "content_sha256": "c534760ec7aece88081307c7bcb4933bdb7e841a73dd1fa2f546a8a9d9a0dc78",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "systick_underflow",
+        "hits": [
+          {
+            "id": "C-8e1ded144fe0e81a069190b1",
+            "section": "3.18.7 SysTick timer",
+            "start": 148960,
+            "end": 149274,
+            "content_sha256": "98ed73446eb56fa08ac968c9e283ad43015d3648f7756c73db0ce3e47d58bda6",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-638b73cb04427965a51f6d15",
+            "section": "3.18.5 Independent watchdog (IWDG)",
+            "start": 148095,
+            "end": 148635,
+            "content_sha256": "02d0a4ea149f213288c0ba9e7fae8058dec1d373564281032c1900f6f287ddd2",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-f38ca7ccddb70710b5f7521d",
+            "section": "3.7.2 Power supply supervisor",
+            "start": 117560,
+            "end": 117997,
+            "content_sha256": "7c72141fa6ce03b0a1d63594bf1ff751fad1b1fa0a5fa40b5efa4c257e359af5",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-014615f44eb6b72d764de9a6",
+            "section": "3.18.6 System window watchdog (WWDG)",
+            "start": 148635,
+            "end": 148960,
+            "content_sha256": "ed2f423cbce2e288c12dcae495b12a283294565b6ed5cd66dc26f901e30ab58b",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-10433eee146f2c5ad6c7c7e8",
+            "section": "3.13.1 Nested vectored interrupt controller (NVIC)",
+            "start": 133504,
+            "end": 134204,
+            "content_sha256": "d332227f35f2a71733ffe6e9c1a72019058baf1148977bbcbdee4ca3bbd5ffb2",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.18.7 SysTick timer",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-8e1ded144fe0e81a069190b1",
+              "start": 148960,
+              "end": 149274,
+              "content_sha256": "98ed73446eb56fa08ac968c9e283ad43015d3648f7756c73db0ce3e47d58bda6",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "adc_typical",
+        "hits": [
+          {
+            "id": "C-066297d34e9edc4a122a49a7",
+            "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+            "start": 422524,
+            "end": 423182,
+            "content_sha256": "915cb8a76455264083413fa2920d7fc0bd5c98426ef0af151465919d2c38329f",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-60d1142a3238265024268a25",
+            "section": "5.1.2 Typical values",
+            "start": 287026,
+            "end": 287463,
+            "content_sha256": "4e652ec9e936eeb106ccc1822ec9d6a372cd8438cbebac37423371f6899a65e6",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-baf625f118d93adf10288bde",
+            "section": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+            "start": 421992,
+            "end": 422524,
+            "content_sha256": "e735aa11638e0728f5a6c4609d83728ebc2e5bbb2f4023df771e5be6d59ca8e8",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-11d906306d43470cab1bd121",
+            "section": "List of figures",
+            "start": 59375,
+            "end": 60047,
+            "content_sha256": "01964e5eae680d46a26e99f600d3c6edd50a48b312dd53f3acf7a620ecb9f9b2",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-2a874bb053cd0a41a7b47f09",
+            "section": "3.14 Analog-to-digital converter (ADC)",
+            "start": 135850,
+            "end": 136248,
+            "content_sha256": "fd134161ad0e89939a316d04545e8aa0576afd665b8bc1441a846a0d0662b9f8",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "Table 65. ADC accuracy (1)(2)(3)  (continued)",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-0da2aab4a728ef3f4e48ad73",
+              "start": 419496,
+              "end": 419992,
+              "content_sha256": "039887d07c974f493cc0b6db3a18f8dee66cf3da2b1945a31663edf6806f4b73",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-d1d7a41f62e54783fa2cb27d",
+              "start": 419992,
+              "end": 420658,
+              "content_sha256": "a50409edb568f92010736b4d99b224d023d7a37d0dfebdd5d03be3760d8ac285",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-4a4d80894cce9f79ec7478d2",
+              "start": 420658,
+              "end": 421324,
+              "content_sha256": "8f8c11520cad1a96daa8a162da43f7bf57b025fc36bdf6018d89b470d2419d53",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-f79db995dcdc8ba011e24aa2",
+              "start": 421324,
+              "end": 421992,
+              "content_sha256": "87962e77ad8ed6a2e4388df78e9c3ea8f55b49c3a4c6baab1ea6dd05c6500bd0",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-baf625f118d93adf10288bde",
+              "start": 421992,
+              "end": 422524,
+              "content_sha256": "e735aa11638e0728f5a6c4609d83728ebc2e5bbb2f4023df771e5be6d59ca8e8",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-066297d34e9edc4a122a49a7",
+              "start": 422524,
+              "end": 423182,
+              "content_sha256": "915cb8a76455264083413fa2920d7fc0bd5c98426ef0af151465919d2c38329f",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ts_cal2",
+        "hits": [
+          {
+            "id": "C-c94ee89b975f856ab8b0681f",
+            "section": "3.14.1 Temperature sensor",
+            "start": 138247,
+            "end": 138559,
+            "content_sha256": "67aa32dc21ba99c0816611b01483132a81b251d72e3ae40470480c0b34d13697",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-dbefeaec8bbafab336a71cd0",
+            "section": "6.9 LQFP80 package information (9X)",
+            "start": 517914,
+            "end": 518607,
+            "content_sha256": "6199f1671804429530a7e4bdaad7ced411103528e29b12767e603d332a73b793",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-3c4d7f87cd911dc62b5dbce4",
+            "section": "3.14.1 Temperature sensor",
+            "start": 137677,
+            "end": 138247,
+            "content_sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-31b41c429707df36c08b1aad",
+            "section": "4 Pinouts, pin description and alternate functions",
+            "start": 273817,
+            "end": 274429,
+            "content_sha256": "3e259dca7d4392086e267d06b3f49dacb75a0ee0180ff5d27878a0bd546b5ea8",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-15bcc24eb71b63598d8da730",
+            "section": "4 Pinouts, pin description and alternate functions",
+            "start": 269652,
+            "end": 270284,
+            "content_sha256": "19203df5b1bc8712a3c64be1f8ae6216561f8fdd73c159dcc54fd0c722c71af9",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.14.1 Temperature sensor",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-d1c4dec382d9f72f55afaea4",
+              "start": 137100,
+              "end": 137677,
+              "content_sha256": "7c75d35339aa3cce38269a39f96bc0cb18ee2c14cee3687e76563cb16019dcb2",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-3c4d7f87cd911dc62b5dbce4",
+              "start": 137677,
+              "end": 138247,
+              "content_sha256": "d799eda1843e7914b24186e964f3c0ac6da40dce9b3c7018b299423f348bdcfb",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c94ee89b975f856ab8b0681f",
+              "start": 138247,
+              "end": 138559,
+              "content_sha256": "67aa32dc21ba99c0816611b01483132a81b251d72e3ae40470480c0b34d13697",
+              "matched_alternative": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "io_supply",
+        "hits": [
+          {
+            "id": "C-55c895943a1885ff450c92d7",
+            "section": "3.7.1 Power supply schemes",
+            "start": 115104,
+            "end": 115568,
+            "content_sha256": "89abe1127d8abee6491acd1ae4d36e2811c3f44d7317d715f089b2ba96ef9180",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-e14d5f1f6a5553359b5b9966",
+            "section": "3.7.1 Power supply schemes",
+            "start": 114155,
+            "end": 114570,
+            "content_sha256": "2902169659e8fbda5c14c9becf8d3334a4580dee79d9f70af678d90437111ae8",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-4eb065e45ccb960bec0ed4ef",
+            "section": "3.7.6 VBAT operation",
+            "start": 122561,
+            "end": 123010,
+            "content_sha256": "686a6fa0baf15d07dd4e89994225f69787bfcffafc5311c63c0f4b7d33414b98",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-c7bed8166277c0d87c3d00be",
+            "section": "5.3.1 General operating conditions",
+            "start": 293399,
+            "end": 293971,
+            "content_sha256": "941570d44ca29ff5b0f9cd8323d7e7cf2c900bb2b9ab0a9f447b5bef6317ce67",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-b37d56cfa879f646a0442167",
+            "section": "5.2 Absolute maximum ratings",
+            "start": 289092,
+            "end": 289705,
+            "content_sha256": "fb43cffa8cc3fd842f9440f6998eb64bf14cb5a5a43a95a8fcc11321381cca00",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.7.1 Power supply schemes",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-e14d5f1f6a5553359b5b9966",
+              "start": 114155,
+              "end": 114570,
+              "content_sha256": "2902169659e8fbda5c14c9becf8d3334a4580dee79d9f70af678d90437111ae8",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-2563601e1b28aa1bbad8e08e",
+              "start": 114570,
+              "end": 115104,
+              "content_sha256": "6e34369c5a8a431ecc6ee5ca465ce3e3ff3a28e8010ee79bba2640d98ea0b742",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-55c895943a1885ff450c92d7",
+              "start": 115104,
+              "end": 115568,
+              "content_sha256": "89abe1127d8abee6491acd1ae4d36e2811c3f44d7317d715f089b2ba96ef9180",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-e05c8c1bfaf3a722511c1aa7",
+              "start": 115568,
+              "end": 116228,
+              "content_sha256": "2a42bb836713a538eb8a4efd0dc1ce4dcdeb512033ee7d4a514fc8f024091a4c",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-012949ee6b70bfe6a273e3fa",
+              "start": 116228,
+              "end": 116747,
+              "content_sha256": "f762a18d37d7eb5359c1079adf1de8f65cc11853381f5b0b5d20f40973a30079",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-f4dc942d04258b6ea94af777",
+              "start": 116747,
+              "end": 117020,
+              "content_sha256": "37e797833c1d20205279de8cb4eecc8869a8c5ad3fb9be17fa375da097ffa25e",
+              "matched_alternative": null
+            }
+          ]
+        }
+      },
+      {
+        "id": "ahb_limit",
+        "hits": [
+          {
+            "id": "C-9af91d46ee0ea76da76b542d",
+            "section": "3.9 Clocks and startup",
+            "start": 129709,
+            "end": 129841,
+            "content_sha256": "00a2eaac162073a6ebb9b27ed6b5eb0aff0681a34b85e6fc806831fecb39eeb7",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-1a49aeb2aacd4930b6130259",
+            "section": "On-chip peripheral current consumption",
+            "start": 338950,
+            "end": 339634,
+            "content_sha256": "4b2c406d7a3a61a5ad98045ab2b34887acf764c343a68cd8458af11fc9893301",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-63650ef1fd0ea862c9be0ec0",
+            "section": "5.3.1 General operating conditions",
+            "start": 292746,
+            "end": 293399,
+            "content_sha256": "ee7047ac41dd5ca75cbab819ea3ce1d37e8c6a2556fb19184956ebd900847213",
+            "matched_alternative": 0
+          },
+          {
+            "id": "C-803ab818ee2f71f606d5bd27",
+            "section": "SPI/I 2 S characteristics",
+            "start": 471234,
+            "end": 471934,
+            "content_sha256": "0d20a83371ec7fd1bbd0f699f61d711f9100b23b91deb6adf04b4229bcb66e6c",
+            "matched_alternative": null
+          },
+          {
+            "id": "C-fa1d8ddadd0d31631f7d1e2c",
+            "section": "On-chip peripheral current consumption",
+            "start": 338266,
+            "end": 338950,
+            "content_sha256": "9c674ab39d438fbc00a4e9e893514833ca2bb162298a4d3e776d15d16e0bd0d5",
+            "matched_alternative": null
+          }
+        ],
+        "first_hit_section": {
+          "heading": "3.9 Clocks and startup",
+          "has_more": false,
+          "hits": [
+            {
+              "id": "C-f5e0e1024df51f94693bee37",
+              "start": 127334,
+              "end": 128000,
+              "content_sha256": "fcceaea630a0eab11b3a1a96df1ea59c49b4619bc758dcafb79adfcd3b712182",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-7c31f3cfebd0feb44eb8797e",
+              "start": 128000,
+              "end": 128570,
+              "content_sha256": "41086f7ae86e2a8b972c378c246065b12838dbd2cababf5bdd38a064b95df545",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-e5c3e793b5e30dcdcde8fc54",
+              "start": 128570,
+              "end": 129193,
+              "content_sha256": "aa463defbac09cdb2e6c00c2005adfb74d405ee17175f4bb0dead9b45b54959e",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-c51660063475cee35f78281b",
+              "start": 129193,
+              "end": 129709,
+              "content_sha256": "f9a96748f2ac4b111038453d053e9428281c064eee5b6caec7b0d27086a41f9a",
+              "matched_alternative": null
+            },
+            {
+              "id": "C-9af91d46ee0ea76da76b542d",
+              "start": 129709,
+              "end": 129841,
+              "content_sha256": "00a2eaac162073a6ebb9b27ed6b5eb0aff0681a34b85e6fc806831fecb39eeb7",
+              "matched_alternative": null
+            }
+          ]
+        }
+      }
+    ],
+    "metrics": {
+      "first_evidence_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        4,
+        3
+      ],
+      "hit_at_1": 9,
+      "hit_at_5": 12,
+      "mrr_at_5": 0.8402777777777778,
+      "questions": 12
+    }
+  },
+  "retrieval_sha256": "cbf7985402b81d1d78a9ac6a170b73e5ebc63ae489ceb1d7fdc77f36137a3c5f",
+  "section_reader_sha256": "612ff45967a759e7b268bb22d0089a7a372d1eb02ef83a0b2c2c3d098736caf5",
+  "flat_label_ablation": false,
+  "scope": "Top 5 single-hit fact evidence. Public deployed search versus local native hybrid with published SQL scope and Chroma; no generation, no local LLM rewrite/rerank, no time comparison."
+}

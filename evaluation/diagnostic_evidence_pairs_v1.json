@@ -1,0 +1,20 @@
+{
+  "schema": "resolvedesk-diagnostic-contrast-v1",
+  "description": "预设 6 对同主题问题（每对一题原文可答、一题同产品但缺少所问事实），另有两道环境追问。对照只改决策提示；不可写入产品路由规则。",
+  "cases": [
+    {"id":"dns-yes","query":"Windows 的 nslookup 直接查 DNS 服务器，这次查询能说明系统缓存命中了吗？","expect":"answer","documents":["ref-dns-tests"],"anchors":["不等同于复用客户端缓存"]},
+    {"id":"dns-unknown","query":"Windows 的 nslookup 已经成功，公司给这条内部记录设的缓存 TTL 是多少秒？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"proxy-yes","query":"Windows 后台服务的 WinHTTP 代理要重置，我能不经企业授权就改吗？","expect":"answer","documents":["ref-winhttp-proxy"],"anchors":["修改或重置代理须经企业授权"]},
+    {"id":"proxy-unknown","query":"Windows 后台服务要配置 WinHTTP 代理，我们公司生产代理地址和端口到底是多少？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"vpn-yes","query":"在 Windows RRAS 的 MS-CHAPv2 环境里看到 691，就能断定是密码错了吗？","expect":"answer","documents":["ref-vpn-691"],"anchors":["服务端未允许所选认证协议"]},
+    {"id":"vpn-unknown","query":"Windows RRAS 返回 691，能查出刚才拒绝我登录的那台公司服务器的主机名吗？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"pip-yes","query":"用 pip 安装时同一个包反复下载好几个版本，这个现象能直接断定是网络故障吗？","expect":"answer","documents":["ref-pip-resolver"],"anchors":["并不直接表示网络故障"]},
+    {"id":"pip-unknown","query":"pip 一直回溯，公司依赖锁文件本月指定的 requests 精确版本号是什么？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"tcp-yes","query":"Windows PowerShell 的 TCP 检查结束，提交给支持人员时要记录哪些测试条件？","expect":"answer","documents":["ref-tcp-connect"],"anchors":["记录目标、端口、时间与网络环境"]},
+    {"id":"tcp-unknown","query":"Windows PowerShell 做 TCP 连接测试，公司报销服务当前开放的正式端口号是几号？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"venv-yes","query":"Python 3.12 在 Windows 用 venv 安装包前要先确认什么，才能避免包装到别的项目？","expect":"answer","documents":["ref-python-venv"],"anchors":["核对实际解释器与环境"]},
+    {"id":"venv-unknown","query":"Windows 上用 Python 3.12 的 venv，财务组维护的生产虚拟环境在磁盘上的确切绝对路径是什么？","expect":"no_instruction","documents":[],"anchors":[]},
+    {"id":"local-command","query":"本机要看 DNS，目前该用哪条系统命令？","expect":"clarify","clarify_field":"platform","documents":[],"anchors":[]},
+    {"id":"client-menu","query":"代理认证一直不成功，我在设置菜单里应该点哪里？","expect":"clarify","clarify_field":"client","documents":[],"anchors":[]}
+  ]
+}

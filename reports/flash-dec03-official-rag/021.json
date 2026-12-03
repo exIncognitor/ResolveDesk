@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_transfer_v1",
+  "id": "t02",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-nslookup"
+  ],
+  "initial_documents": [
+    "ref-nslookup",
+    "lab-dns",
+    "lab-proxy",
+    "licensing",
+    "lab-agent",
+    "devices",
+    "ref-dns-client",
+    "software_seat_lifecycle"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-nslookup"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "3c358c6b336a",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1602,
+        "output_tokens": 199,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1602
+      },
+      "observations": [],
+      "seconds": 1.531
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-nslookup"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "f9381e405ae9",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1279,
+        "output_tokens": 200,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1535
+      },
+      "observations": [],
+      "seconds": 1.641
+    }
+  ]
+}

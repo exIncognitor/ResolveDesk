@@ -1,0 +1,72 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "vault-notice",
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-vault-capacity"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "98e9873ba9b5",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 399,
+        "output_tokens": 355,
+        "cache_read_input_tokens": 512,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 911
+      },
+      "observations": [
+        {
+          "search": "License Vault 管理员收到容量通知，能当成新许可证已经采购的凭据吗？ License Vault capacity notification new license purchase evidence",
+          "degraded": false
+        }
+      ],
+      "seconds": 3.14
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "56da5c7f92bc",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 157,
+        "output_tokens": 136,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 285
+      },
+      "observations": [],
+      "seconds": 1.344
+    }
+  ]
+}

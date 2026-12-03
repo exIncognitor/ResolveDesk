@@ -1,0 +1,80 @@
+{
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-nslookup"
+  ],
+  "initial_documents": [
+    "ref-nslookup",
+    "ref-dns-client",
+    "ref-dns-tests",
+    "ref-winhttp-proxy",
+    "endpoint",
+    "devices",
+    "access",
+    "devices"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-nslookup"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "859932174fd0",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 461,
+        "output_tokens": 71,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 717
+      },
+      "observations": [],
+      "seconds": 0.969
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "nslookup可查询域名，并可显式指定获批准的DNS服务器。保留查询名、服务器和错误摘要，区分超时、无记录和格式错误。不要把未经允许的内部名称发往公网服务器；查询不等于修改DNS配置。 [C-4ee7d06aa93c60163f2a41bf]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-nslookup"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "de7f7a18c76f",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 461,
+        "output_tokens": 68,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 717
+      },
+      "observations": [],
+      "seconds": 0.75
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "lookup-b",
+  "first_k": 8
+}

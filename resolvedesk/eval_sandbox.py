@@ -16,11 +16,16 @@ def freeze(state,p,dataset,root):
     def prepare(db):
         rows=[dict(r) for r in db.execute("SELECT * FROM chunks c WHERE tenant=? AND visibility='tenant' AND "+readable(db)+" ORDER BY id",(p.tenant,))]
         documents={r['document_id'] for r in rows}
+        figures=[dict(r) for r in db.execute("SELECT f.* FROM knowledge_figures f JOIN chunks c ON c.id=f.chunk_id "
+            "WHERE c.tenant=? AND c.visibility='tenant' AND "+readable(db)+" ORDER BY f.chunk_id,f.source_start",(p.tenant,))]
+        ranges = [dict(r) for r in db.execute(
+            "SELECT b.* FROM knowledge_chapter_ranges b JOIN chunks c ON c.id=b.chunk_id "
+            "WHERE c.tenant=? AND c.visibility='tenant' AND "+readable(db)+" ORDER BY b.chunk_id",(p.tenant,))]
         publications=[dict(r) for r in db.execute('SELECT * FROM knowledge_publications WHERE tenant=? ORDER BY document_id',(p.tenant,)) if r['document_id'] in documents]
         identity='eval_rd_'+uuid.uuid4().hex
         collection=identity.replace('_','-')
         namespace=getattr(state,'redis_namespace',None)
-        return {'dataset':dataset,'evidence':rows,'publications':publications,'identity':identity,'backend':state.store.backend,
+        return {'dataset':dataset,'evidence':rows,'publications':publications,'figures':figures,'chapter_ranges':ranges,'identity':identity,'backend':state.store.backend,
                 'resources':{'schema':identity,'knowledge_collection':collection,
                     'memory_collection':'resolvedesk-memory-'+hashlib.sha256(collection.encode()).hexdigest()[:16],
                     'redis_namespace':namespace+':'+identity if namespace else None},
@@ -73,6 +78,11 @@ class EvalSandbox:
                     item=next(r for r in m['evidence'] if r['document_id']==doc)
                     db.execute('INSERT INTO knowledge_documents VALUES(?,?,?,?,?,1,?)',(p.tenant,doc,item['owner'],item['visibility'],item['version'],db.now()))
                     if self.vectors:db.execute("INSERT INTO index_outbox VALUES(?,?,?,1,'pending',0,?,NULL,?)",(uuid.uuid4().hex,p.tenant,doc,db.now(),db.now()))
+                for span in m.get('chapter_ranges', []):
+                    db.execute('INSERT INTO knowledge_chapter_ranges VALUES(?,?)',(span['chunk_id'],span['end_offset']))
+                for f in m.get('figures',[]):
+                    db.execute('INSERT INTO knowledge_figures VALUES(?,?,?,?,?,?,?)',
+                               (f['chunk_id'],f['figure_id'],f['caption'],f['source_start'],f['width'],f['height'],f['png_base64']))
                 for publication in m.get('publications',[]):
                     columns=list(publication)
                     db.execute('INSERT INTO knowledge_publications('+','.join(columns)+') VALUES('+','.join('?' for _ in columns)+')',tuple(publication[c] for c in columns))

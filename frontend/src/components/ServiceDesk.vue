@@ -27,10 +27,10 @@
       </article>
     </section>
     <aside class="service-resources workspace-card"><div class="card-heading"><div><span class="kicker">MY RESOURCES</span><h2>资源与本人资产</h2></div><AppIcon name="grid" /></div>
-      <h3>可申请权限</h3><div v-for="(resource, id) in catalog.resources || {}" :key="id" class="resource-row"><strong>{{ resource.name || id }}</strong><code>{{ id }}</code><span>{{ resource.levels?.join(' / ') }} · 最长 {{ resource.max_days }} 天</span></div>
+      <h3>可申请权限</h3><div v-for="(resource, id) in catalog.resources || {}" :key="id" class="resource-row"><strong>{{ resource.name || id }}</strong><span>{{ resource.levels?.map(level => accessLevelLabel[level] || level).join(' / ') }} · 最长 {{ resource.max_days }} 天</span><small>资源编号 {{ id }}</small></div>
       <h3>本人设备</h3><div v-for="asset in catalog.my_assets || []" :key="asset.id" class="resource-row"><strong>{{ asset.id }} · {{ asset.model }}</strong><span>{{ asset.warranty === 'in_warranty' ? '保修期内' : '已过保' }} · {{ asset.status === 'in_repair' ? '维修中' : '可用' }}</span></div><p v-if="loaded && !catalog.my_assets?.length" class="muted">当前身份暂无设备记录。</p>
       <h3>软件席位</h3><div v-for="license in catalog.licenses || []" :key="license.product" class="resource-row"><strong>{{ license.product }}</strong><span>{{ license.available_seats == null ? '按软件白名单安装' : `可用 ${license.available_seats} / 总计 ${license.total_seats}` }}</span><small v-if="license.total_seats != null">预占 {{ license.reserved_seats }} · 分配 {{ license.allocated_seats }} · 预占 {{ license.reservation_seconds / 60 }} 分钟</small></div>
-      <template v-if="catalog.my_grants?.length"><h3>有效权限</h3><div v-for="grant in catalog.my_grants" :key="grant.resource" class="resource-row"><strong>{{ grant.resource }} / {{ grant.level }}</strong><span>到期 {{ new Date(grant.expires * 1000).toLocaleString() }}</span></div></template>
+      <template v-if="catalog.my_grants?.length"><h3>有效权限</h3><div v-for="grant in catalog.my_grants" :key="grant.resource" class="resource-row"><strong>{{ catalog.resources?.[grant.resource]?.name || grant.resource }} · {{ accessLevelLabel[grant.level] || grant.level }}</strong><span>到期 {{ new Date(grant.expires * 1000).toLocaleString() }}</span></div></template>
     </aside>
     </div>
     <section v-if="role === 'support' && monitor.window_seconds" class="workspace-card"><h2>监控与告警</h2><p>统计窗口 {{ monitor.window_seconds }} 秒，至少 {{ monitor.min_samples }} 个样本；累计主执行 {{ monitor.total_requests }} 次、会话 {{ monitor.total_conversations ?? '—' }} 个。角色和工具分别统计。</p>
@@ -48,6 +48,7 @@ import { onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import { deskRequest } from '../lib/resolvedesk.js'
 import { createRequestState } from '../lib/requestState.js'
+import { accessLevelLabel } from '../lib/intakeExamples.js'
 const props = defineProps({ settings: { type: Object, required: true }, role: { type: String, default: '' } })
 defineEmits(['compose'])
 const requests = createRequestState(props.settings)

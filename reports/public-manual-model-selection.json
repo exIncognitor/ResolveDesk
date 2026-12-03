@@ -1,0 +1,980 @@
+{
+  "method": "Paired first selection from identical frozen top five and 650-character per-hit inputs. Original project listwise prompt with a 90s experiment timeout; quote arm requires a literal span. Failed selection keeps original first. No query rewriting, no production deadline enforced, no paid or peer model calls.",
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "scorer_sha256": "0cbf35339471d5aa0d4c7566438c763661290e62e1e5a06998149e18d9a9fd93",
+  "suites": [
+    {
+      "suite": "public_manual_pm0056.json",
+      "suite_sha256": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+      "capture_sha256": "88f21c813e7e60a844051badc393a5ccf3c743bad186bf07d23295930a0e8165",
+      "baseline": {
+        "first_evidence_ranks": [
+          1,
+          5,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hit_at_1": 8,
+        "hit_at_5": 10,
+        "mrr_at_5": 0.8699999999999999,
+        "questions": 10
+      },
+      "peer": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hit_at_1": 10,
+        "hit_at_5": 10,
+        "mrr_at_5": 1.0,
+        "questions": 10
+      },
+      "rows": [
+        {
+          "id": "clz_zero",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 3.187,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"The result value is 32 if no bits are set in the source register, and zero if bit[31] is set.\"}",
+            "seconds": 4.329,
+            "completion_tokens": 37,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "wfe_pending",
+          "baseline_position": 5,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"If the register is 1 the processor clears the register to 0 and continues executing instructions without entering sleep mode.\"}",
+            "seconds": 4.609,
+            "completion_tokens": 32,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 4]",
+            "seconds": 3.656,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "exception_alignment",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 3, 4]",
+            "seconds": 4.469,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"Unless stack alignment is disabled, the stack frame is aligned to a double-word address. If the STKALIGN bit of the Configuration Control Register (CCR) is set to 1, stack align adjustment is performed during stacking.\"}",
+            "seconds": 6.031,
+            "completion_tokens": 54,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "sdiv_round",
+          "baseline_position": 2,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":2,\"quote\":\"SDIV performs a signed integer division of the value in Rn by the value in Rm .\\r\\n\\r\\nUDIV performs an unsigned integer division of the value in Rn by the value in Rm .\\r\\n\\r\\nFor both instructions, if the value in Rn is not divisible by the value in Rm , the result is rounded towards zero.\\r\\n\\r\\n\"}",
+            "seconds": 5.453,
+            "completion_tokens": 90,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2, 3, 4]",
+            "seconds": 3.735,
+            "completion_tokens": 16,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "saturation_q",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 3,
+            "status": "selected",
+            "model_output": "[2]",
+            "seconds": 3.968,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 4,
+            "status": "selected",
+            "model_output": "{\"index\":3,\"quote\":\"If saturation occurs, these instructions set the Q flag to 1.\"}",
+            "seconds": 4.844,
+            "completion_tokens": 23,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "little_endian",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"In little-endian format, the processor stores the least significant byte of a word at the lowestnumbered byte, and the most significant byte at the highest-numbered byte.\"}",
+            "seconds": 6.344,
+            "completion_tokens": 44,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0]",
+            "seconds": 4.484,
+            "completion_tokens": 4,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "prigroup",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2, 3]",
+            "seconds": 5.563,
+            "completion_tokens": 13,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"Table 45 shows how the PRIGROUP value controls this split.\\r\\n\"}",
+            "seconds": 6.015,
+            "completion_tokens": 26,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "rbit",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 4,
+            "status": "selected",
+            "model_output": "{\"index\":3,\"quote\":\"Reverse bytes and reverse bits.\"}",
+            "seconds": 5.391,
+            "completion_tokens": 15,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 4.453,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "sleeponexit",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0]",
+            "seconds": 3.985,
+            "completion_tokens": 4,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"Configures sleep-on-exit when returning from Handler mode to Thread mode. Setting this bit to 1 enables an interrupt-driven application to avoid returning to an empty main application.\"}",
+            "seconds": 5.265,
+            "completion_tokens": 44,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "countflag",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"Reads return the current value of the SysTick counter.\\r\\n\\r\\nA write of any value clears the field to 0, and also clears the COUNTFLAG bit in the STK\\\\_CTRL register to 0.\\r\\n\\r\\n\"}",
+            "seconds": 6.688,
+            "completion_tokens": 60,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 4.625,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        }
+      ]
+    },
+    {
+      "suite": "public_manual_pm0056_transfer.json",
+      "suite_sha256": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+      "capture_sha256": "edd3ca7e2d6d341ca4a2f423255af85f10be58f3394482c1c42aeaeb060feb47",
+      "baseline": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "hit_at_1": 6,
+        "hit_at_5": 8,
+        "mrr_at_5": 0.875,
+        "questions": 8
+      },
+      "peer": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hit_at_1": 7,
+        "hit_at_5": 8,
+        "mrr_at_5": 0.9166666666666666,
+        "questions": 8
+      },
+      "rows": [
+        {
+          "id": "upper_halfword",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 4.734,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"Move top                                       | -       | 3.5.7 on page 80  |\"}",
+            "seconds": 5.875,
+            "completion_tokens": 29,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "events_local",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"It also sets the local event register to 1, see Power management on page 41 .\"}",
+            "seconds": 4.047,
+            "completion_tokens": 29,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 3.063,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "exclusive_result",
+          "baseline_position": 2,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 2, 3]",
+            "seconds": 4.703,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"If a store-exclusive instruction performs the store, it writes 0 to its destination register. If it does not perform the store, it writes 1 to its destination register. If the store-exclusive instruction writes 0 to the destination register, it is guaranteed that no other process in the system has accessed the memory location between the load-exclusive and store-exclusive instructions.\"}",
+            "seconds": 8.141,
+            "completion_tokens": 81,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "pipeline_refetch",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"ISB flushes the pipeline of the processor, so that all instructions following the ISB are fetched from cache or memory again, after the ISB instruction has been completed.\"}",
+            "seconds": 5.281,
+            "completion_tokens": 44,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 3.812,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "debug_immediate",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2, 3, 4]",
+            "seconds": 2.985,
+            "completion_tokens": 16,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"imm is ignored by the processor. If required, a debugger can use it to store additional information about the breakpoint.\"}",
+            "seconds": 3.797,
+            "completion_tokens": 32,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "deep_mode",
+          "baseline_position": 2,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"155\\r\\n\\r\\nThis section describes the mechanisms for entering sleep mode, and the conditions for waking up from sleep mode.\\r\\n\\r\\n\"}",
+            "seconds": 4.984,
+            "completion_tokens": 40,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1]",
+            "seconds": 3.734,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "thread_entry",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 4.203,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"- 0: Processor can enter Thread mode only when no exception is active.\\r\\n- 1: Processor can enter Thread mode from any level under the control of an EXC\\\\_RETURN value, see Exception return on page 38 .\"}",
+            "seconds": 5.954,
+            "completion_tokens": 60,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "operand_complement",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":4,\"quote\":\"MVN 把操作数怎么处理之后写入目的寄存器？\"}",
+            "seconds": 5.375,
+            "completion_tokens": 25,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 4.296,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          }
+        }
+      ]
+    },
+    {
+      "suite": "public_manual_ds13560.json",
+      "suite_sha256": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+      "capture_sha256": "47e77e60afd50d155011bba0fecbd25ab32308fb0d7f54e3ad18e2ff5aec2c89",
+      "baseline": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          4,
+          3
+        ],
+        "hit_at_1": 9,
+        "hit_at_5": 12,
+        "mrr_at_5": 0.8402777777777778,
+        "questions": 12
+      },
+      "peer": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "hit_at_1": 11,
+        "hit_at_5": 12,
+        "mrr_at_5": 0.9583333333333334,
+        "questions": 12
+      },
+      "rows": [
+        {
+          "id": "empty_main_flash",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 5.297,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"如果BOOT0引脚选择主Flash内存，第一个位置为空，闪存内存空检查器强制从系统内存启动。\"}",
+            "seconds": 6.687,
+            "completion_tokens": 35,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "watchdog_clock",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"Independent of the main clock, it can operate in Stop and Standby modes. It can be used either as a watchdog to reset the device when a problem occurs, or as a free-running timer for application timeout management. It is hardware- or software-configurable through the option bytes. Its counter can be frozen in debug mode.\"}",
+            "seconds": 7.813,
+            "completion_tokens": 75,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 4]",
+            "seconds": 5.406,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "temperature_trim",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 2.75,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"Table 5. Temperature sensor calibration values\\r\\n\\r\\n| Calibration value name   | Description                                                                                    | Memory address            |\\r\\n|--------------------------|------------------------------------------------------------------------------------------------|---------------------------|\\r\\n\"}",
+            "seconds": 4.016,
+            "completion_tokens": 47,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "backup_capacity",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"The ways of powering the RTC domain are described in Section 3.7.6 .\\r\\n\\r\\nThe RTC is an independent BCD timer/counter.\\r\\n\\r\\n<!-- image -->\\r\\n\\r\\n<!-- image -->\\r\\n\\r\\nFeatures of the RTC:\\r\\n\\r\\n\"}",
+            "seconds": 7.093,
+            "completion_tokens": 72,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 5.297,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "shutdown_retention",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2, 3, 4]",
+            "seconds": 7.703,
+            "completion_tokens": 16,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": null,
+            "status": "invalid_selection",
+            "model_output": "{\"items\":[{\"index\":0,\"quote\":\"SRAM and register contents are lost except for registers in the RTC domain.\\r\\n\"}]}",
+            "seconds": 8.172,
+            "completion_tokens": 29,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "dma_trigger",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":3,\"quote\":\"The SPI peripherals can be served by the DMA controller.\\r\\n\\r\\nThe I 2 S interface mode of the SPI peripheral (if supported, see the following table) supports four different audio standards can operate as master or slave, in half-duplex communication mode. It can be configured to transfer 16 and 24 or 32 bits with 16-bit or 32-bit data resolution and synchronized by a specific signal. Audio sampling frequency from 8 kHz up to 192 kHz can be set by an 8-bit programmable linear prescaler. When operating in master mode, it can output a clock for an external audio component at 256 times the sampling frequency.\\r\\n\\r\\n\"}",
+            "seconds": 9.016,
+            "completion_tokens": 159,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 3]",
+            "seconds": 4.531,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "crc_config",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 4.109,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"The CRC (cyclic redundancy check) calculation unit is used to get a CRC code using a configurable generator polynomial value and size.\"}",
+            "seconds": 5.485,
+            "completion_tokens": 35,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "systick_underflow",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"24-bit down counter\"}",
+            "seconds": 5.375,
+            "completion_tokens": 14,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 5.203,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "adc_typical",
+          "baseline_position": 2,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 6.703,
+            "completion_tokens": 10,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"95% of the devices have an error less than or equal to the value indicated (mean ±2 σ ).\"}",
+            "seconds": 7.094,
+            "completion_tokens": 32,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "ts_cal2",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": null,
+            "status": "truncated",
+            "model_output": "{\"index\":1,\"quote\":\"| θ1        | 0°        | -         | -         | 0°            | -             | -             |\\r\\n| θ2        | 10°       | 12°       | 14°       | 10°           | 12°           | 14°           |\\r\\n| θ3        | 10°       | 12°       | 14°       | 10°           | 12°           | 14°           |\\r\\n| R1        | 0.08      | -         | -         | 0.0031        | -             | -             |\\r\\n| R2        | 0.08      | -         | 0.20",
+            "seconds": 13.797,
+            "completion_tokens": 180,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 7.516,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "io_supply",
+          "baseline_position": 4,
+          "listwise": {
+            "selected_position": 3,
+            "status": "selected",
+            "model_output": "[2]",
+            "seconds": 5.5,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 4,
+            "status": "selected",
+            "model_output": "{\"index\":3,\"quote\":\"| V DDIO2  | External supply voltage for selected I/Os | -                          | 1.65    |   3.6 | V      |\"}",
+            "seconds": 6.984,
+            "completion_tokens": 44,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "ahb_limit",
+          "baseline_position": 3,
+          "quote": {
+            "selected_position": null,
+            "status": "invalid_json",
+            "model_output": "{\"index\":2,\"quote\":\"| Symbol   | Parameter                                 | Conditions                 | Min     |   Max | Unit   |\\r\\n|----------|-------------------------------------------|----------------------------|---------|-------|--------|\\r\\n| f HCLK   | Internal AHB clock frequency              | -                          | 0       |    64 | MHz    |\\r\\n| f PCLK   | Internal APB clock frequency              | -                          | 0       |    64 | MHz    |\\r\\n| V DD     | Standard operating voltage                | -                          | 1.7 (1) |   3.6 | V      \")\"",
+            "seconds": 9.672,
+            "completion_tokens": 135,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 3,
+            "status": "selected",
+            "model_output": "[2]",
+            "seconds": 5.219,
+            "completion_tokens": 4,
+            "first_hit_supported": true
+          }
+        }
+      ]
+    },
+    {
+      "suite": "public_manual_pm0056_section_holdout.json",
+      "suite_sha256": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072",
+      "capture_sha256": "c781b1b998270c0e4d15c7c87cbbcb74d264b01ebf3d80dba3b119d0b584e8ec",
+      "baseline": {
+        "first_evidence_ranks": [
+          1,
+          5,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          3
+        ],
+        "hit_at_1": 5,
+        "hit_at_5": 10,
+        "mrr_at_5": 0.6266666666666667,
+        "questions": 10
+      },
+      "peer": {
+        "first_evidence_ranks": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hit_at_1": 9,
+        "hit_at_5": 9,
+        "mrr_at_5": 0.9,
+        "questions": 10
+      },
+      "rows": [
+        {
+          "id": "lockup_nmi",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 3.468,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"- 1: Change NMI exception state to pending.\\r\\n\\r\\n\"}",
+            "seconds": 4.516,
+            "completion_tokens": 25,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "vector_thumb",
+          "baseline_position": 5,
+          "quote": {
+            "selected_position": 4,
+            "status": "selected",
+            "model_output": "{\"index\":3,\"quote\":\"Indicates a bus fault on a vector table read during exception processing:\\r\\n\\r\\nThis error is always handled by the hard fault handler.\\r\\n\\r\\nWhen this bit is set to 1, the PC value stacked for the exception return points to the instruction that was preempted by the exception.\\r\\n\\r\\n\"}",
+            "seconds": 7.156,
+            "completion_tokens": 75,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 3]",
+            "seconds": 4.844,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "dsb_completion",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2]",
+            "seconds": 3.453,
+            "completion_tokens": 10,
+            "first_hit_supported": true
+          },
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"DSB ; Data Synchronisation Barrier\\r\\n\\r\\n\"}",
+            "seconds": 4.281,
+            "completion_tokens": 21,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "cbz_reach",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "{\"index\":1,\"quote\":\"CBZ    R5, target ; Forward branch if R5 is zero CBNZ   R0, target ; Forward branch if R0 is not zero\"}",
+            "seconds": 5.547,
+            "completion_tokens": 41,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 4.172,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "stack_aliases",
+          "baseline_position": 1,
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1, 4]",
+            "seconds": 3.656,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":4,\"quote\":\"PUSH和POP是STMDB和LDM（或LDMIA）的同义词，它们的内存地址基于SP，最终地址写回SP。PUSH和POP是这些情况的首选记号。\"}",
+            "seconds": 5.516,
+            "completion_tokens": 55,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "extract_name",
+          "baseline_position": 3,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"SBFX extracts a bitfield from one register, sign extends it to 32 bits, and writes the result to the destination register.\\r\\n\\r\\nUBFX extracts a bitfield from one register, zero extends it to 32 bits, and writes the result to the destination register.\\r\\n\\r\\n\"}",
+            "seconds": 5.156,
+            "completion_tokens": 73,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 1, 2, 3, 4]",
+            "seconds": 3.0,
+            "completion_tokens": 16,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "byte_branch_offset",
+          "baseline_position": 5,
+          "listwise": {
+            "selected_position": 3,
+            "status": "selected",
+            "model_output": "[2, 4]",
+            "seconds": 4.812,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"The branch occurs to the address at that offset from the address of the byte immediately after the TBB or TBH instruction.\\r\\n\\r\\n\"}",
+            "seconds": 7.157,
+            "completion_tokens": 38,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "exti_sources",
+          "baseline_position": 1,
+          "quote": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "{\"index\":0,\"quote\":\"The processor provides an external event input signal. This signal can be generated by the up to 16 external input lines, by the PVD, RTC alarm or by the USB wakeup event, configured through the external interrupt/event controller (EXTI).\"}",
+            "seconds": 8.5,
+            "completion_tokens": 59,
+            "first_hit_supported": true
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 5.406,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        },
+        {
+          "id": "push_order",
+          "baseline_position": 5,
+          "listwise": {
+            "selected_position": 1,
+            "status": "selected",
+            "model_output": "[0, 4]",
+            "seconds": 4.047,
+            "completion_tokens": 7,
+            "first_hit_supported": false
+          },
+          "quote": {
+            "selected_position": 5,
+            "status": "selected",
+            "model_output": "{\"index\":4,\"quote\":\"The processor uses a full descending stack. This means the stack pointer indicates the last stacked item on the stack memory. When the processor pushes a new item onto the stack, it decrements the stack pointer and then writes the item to the new memory location. The processor implements two stacks, the main stack and the process stack , with independent copies of the stack pointer, see Stack pointer on page 15 .\"}",
+            "seconds": 7.359,
+            "completion_tokens": 91,
+            "first_hit_supported": true
+          }
+        },
+        {
+          "id": "nop_time",
+          "baseline_position": 3,
+          "quote": {
+            "selected_position": null,
+            "status": "unverified_quote",
+            "model_output": "{\"index\":0,\"quote\":\"NOP does nothing. NOP is not necessarily a time-consuming NOP. The processor might remove it from the pipeline before it reaches the execution stage.\"}",
+            "seconds": 5.688,
+            "completion_tokens": 37,
+            "first_hit_supported": false
+          },
+          "listwise": {
+            "selected_position": 2,
+            "status": "selected",
+            "model_output": "[1]",
+            "seconds": 3.812,
+            "completion_tokens": 4,
+            "first_hit_supported": false
+          }
+        }
+      ]
+    }
+  ]
+}

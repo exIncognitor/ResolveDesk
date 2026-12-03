@@ -1,0 +1,332 @@
+{
+  "suite": "iteration4_live_holdout",
+  "id": "v4-cancel-intake",
+  "condition": "natural",
+  "result": {
+    "test_id": "v4-cancel-intake",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.95,
+      "accuracy": 0.875,
+      "completeness": 0.675,
+      "helpfulness": 0.75
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "办理商业软件席位申请还需要：使用天数。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。\n\n**软件授权（模拟席位）**\n- **IntelliJ IDEA Ultimate**：当前可用 2 席。",
+        "status": "awaiting_input",
+        "latency_ms": 2518.678,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7809551670552743,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 1,
+              "workflow": "license_request"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "用户明确申请IntelliJ IDEA Ultimate商业席位用于Java开发，属于软件许可申请。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.09094257070022917,
+                "account_unlock": 0.05692482441536606,
+                "asset_lookup": 0.05463751902059556,
+                "device_hazard": 0.047337825487007386,
+                "device_policy": 0.05318458643975369,
+                "device_repair": 0.04851965034637763,
+                "dns_failure": 0.04799877650331605,
+                "endpoint_failure": 0.0424532426181715,
+                "greeting": 0.05792657432831687,
+                "human_handoff": 0.07359976128942024,
+                "license_request": 0.1397758352763724,
+                "software_activation": 0.06129950997612754,
+                "software_install": 0.06404093773009052,
+                "ticket_status": 0.06730445469339554,
+                "unknown": 0.05554310320001714,
+                "vpn_failure": 0.0385108279754427
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户明确申请IntelliJ IDEA Ultimate商业席位用于Java开发，属于软件许可申请。",
+              "scores": {
+                "license_request": 0.95
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "ask_clarification"
+        ],
+        "judge": {
+          "relevance": 0.9,
+          "accuracy": 0.75,
+          "completeness": 0.35,
+          "helpfulness": 0.5,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.9,
+          "accuracy": 0.75,
+          "completeness": 0.35,
+          "helpfulness": 0.5
+        },
+        "deterministic_passed": true,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "server_task_contract"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "已取消本次尚未提交的申请并清除草稿；没有创建工单、提交审批或分配资源。",
+        "status": "completed",
+        "latency_ms": 3453.902,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "status": true,
+          "answer_contains": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5851802145470713,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": true,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {},
+            "reset": true,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "explicit_cancellation",
+              "turn_seq": 3,
+              "workflow": null
+            },
+            "task_epoch": 1,
+            "turn_seq": 3
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "用户要求取消此前针对 IntelliJ IDEA Ultimate 商业席位的申请，仍属软件许可申请流程。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07191972638676028,
+                "account_unlock": 0.06558433660861965,
+                "asset_lookup": 0.06899472221234935,
+                "device_hazard": 0.057392674731784214,
+                "device_policy": 0.0647488802848926,
+                "device_repair": 0.05397093899461218,
+                "dns_failure": 0.053465931883202145,
+                "endpoint_failure": 0.053664182989848534,
+                "greeting": 0.058712886154184886,
+                "human_handoff": 0.07733663504496771,
+                "license_request": 0.055901072735356355,
+                "software_activation": 0.062264589449234756,
+                "software_install": 0.05087711166791895,
+                "ticket_status": 0.10635209952640362,
+                "unknown": 0.051655285013360384,
+                "vpn_failure": 0.04715892631650445
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求取消此前针对 IntelliJ IDEA Ultimate 商业席位的申请，仍属软件许可申请流程。",
+              "scores": {
+                "license_request": 0.82
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": []
+      }
+    ],
+    "run_id": "9ede7e7ed267468793e1c1fefc06e741",
+    "answer": "已取消本次尚未提交的申请并清除草稿；没有创建工单、提交审批或分配资源。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "status": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [],
+    "deterministic_passed": true,
+    "turn_states": [
+      "awaiting_input",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "e9f877054c56",
+    "completed_calls": 6,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 1318,
+    "output_tokens": 3033,
+    "cache_read_input_tokens": 3328,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 4646
+  }
+}

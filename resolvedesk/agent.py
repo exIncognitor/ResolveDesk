@@ -10,9 +10,14 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from core.model_client import ModelClient, model_identity, model_scope
-from resolvedesk.harness import ContextTooLarge, OUTPUT_RESERVE, bounded_request, repeated_reads
+from core.model_client import ModelClient, ProviderOutputError, model_identity, model_scope, token_usage
+from resolvedesk.business import CATALOG_INPUT
+from resolvedesk.harness import ContextTooLarge, OUTPUT_RESERVE, invoke_bounded, repeated_reads
 from resolvedesk.store import Conflict, encode
+from resolvedesk.working_set import (
+    BUSINESS_TOOLS, KNOWLEDGE_TOOLS, PAGE_SPEC, PAGE_TOOL, STABLE_READS, is_external,
+    referenced_citations, require_result, result_page, validate_source_snapshot, withheld_after_resume,
+)
 
 
 class TicketFields(BaseModel):
@@ -49,12 +54,16 @@ TOOLS = [
          "product": {"type": "string", "maxLength":100},
          "resource_id": {"type": "string", "maxLength": 100}, "access_level": {"type": "string", "enum": ["read", "write"]},
          "duration_days": {"type": "integer", "minimum": 1, "maximum": 30}, "asset_id": {"type": "string", "maxLength": 100}}, "additionalProperties": False}},
-    {"name": "business_context", "description": "读取当前用户模拟企业的可申请资源、有效权限、本人资产、软件授权目录。不能写入。",
-     "input_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
+    {"name": "business_context", "description": "读取本人模拟业务目录。较大目录按 section、offset、version 分页；第一页可省略 offset。",
+     "input_schema": {"type": "object", "properties": CATALOG_INPUT, "additionalProperties": False}},
+    {"name": "read_knowledge_citation", "description": "用已授权的引用编号重新读取知识库原文。超长原文通过 read_tool_result 按位置重读。",
+     "input_schema": {"type": "object", "properties": {"citation": {"type": "string", "pattern": "^C-[a-f0-9]{24}$"}},
+                      "required": ["citation"], "additionalProperties": False}},
     {"name": "get_service_case", "description": "查询模拟权限申请或设备维修的实际状态与审计记录。",
      "input_schema": {"type": "object", "properties": {"ticket_id": {"type": "string", "pattern": "^RD-[A-F0-9]{12}$"}}, "required": ["ticket_id"], "additionalProperties": False}},
     {"name": "get_ticket", "description": "查询当前用户有权限的工单；客服角色可查看同租户工单。",
      "input_schema": {"type": "object", "properties": {"ticket_id": {"type": "string", "pattern": "^RD-[A-F0-9]{12}$"}}, "required": ["ticket_id"], "additionalProperties": False}},
+    PAGE_SPEC,
 ]
 
 SYSTEM = """你是 ResolveDesk 内部 IT 支持 Agent，用中文简洁回答。
@@ -179,6 +188,77 @@ class DeskAgent:
                     try:self.store.event(p,run_id,"memory_error",{"phase":"enqueue","type":type(exc).__name__})
                     except Conflict:pass
 
+    async def _call_main_model(self, p, run_id, step, system, messages, tools, state, sources, external):
+        observed_stream_text = False
+
+        async def send(prompt, turns):
+            nonlocal observed_stream_text
+            await self._validate_sources(p, sources)
+            # Persist the dispatch boundary before network I/O. A process loss
+            # here cannot tell us whether the upstream accepted the request.
+            state["model_dispatch"] = {"id": uuid.uuid4().hex, "step": step + 1}
+            self.store.checkpoint(p, run_id, state)
+            kwargs = dict(model=getattr(self.client, "model", "deepseek-flash"), max_tokens=OUTPUT_RESERVE,
+                          temperature=0, system=prompt, messages=turns, tools=tools,
+                          tool_choice={"type": "any"}, thinking={"type": "disabled"})
+            if not self.services or not hasattr(self.client.messages, "stream"):
+                return await self.client.messages.create(**kwargs)
+            async with self.client.messages.stream(**kwargs) as stream:
+                async for delta in stream.text_stream:
+                    if delta and not observed_stream_text:
+                        self.store.event(p, run_id, "model_generating", {"step": step + 1})
+                        observed_stream_text = True
+                await self._validate_sources(p, sources)
+                return await stream.get_final_message()
+
+        def budget_event(budget, retry):
+            self.store.event(p, run_id, "context_budget", dict(budget, step=step + 1, retry=retry))
+
+        return await invoke_bounded(
+            self.client, system, messages, tools, state.get("context", {}), send,
+            output_reserve=OUTPUT_RESERVE, stable_tools=external,
+            retry_allowed=lambda: not observed_stream_text, on_budget=budget_event,
+            anchor_state=state.setdefault("input_token_anchor", {}), anchor_scope=("main", run_id),
+            turn_state=state.setdefault("turn_compaction", {}),
+            model=getattr(self.client, "model", "deepseek-flash"),
+        )
+
+    async def _read_business_tool(self, p, name, args):
+        if name == "business_context":
+            return await asyncio.to_thread(self.business.read_catalog, p, **args)
+        if name == "get_ticket":
+            return await asyncio.to_thread(self.store.get_ticket, p, args["ticket_id"])
+        return await asyncio.to_thread(self.business.get, p, args["ticket_id"])
+
+    async def _read_tool_page(self, p, args, messages, sources, role, external, live_external):
+        call, content = require_result(messages, args, STABLE_READS | set(external))
+        name = call["name"]
+        if name in KNOWLEDGE_TOOLS:
+            citations = referenced_citations(call, content)
+            if not citations <= sources.keys():
+                raise ValueError("原结果包含无法核验的知识引用，请重新查询。")
+            await self._validate_sources(p, {citation: sources[citation] for citation in citations})
+        elif name in BUSINESS_TOOLS:
+            current = await self._read_business_tool(p, name, call.get("input", {}))
+            if encode(current) != content:
+                raise ValueError("目录或工单数据已变化，请重新查询。")
+        elif name in external and (call["id"] not in live_external or name not in self.services.external_tools(role)):
+            raise ValueError("外部资料不在本次活跃执行范围内，请重新查询。")
+        return result_page(call, content, offset=args["offset"], find=args.get("find"))
+
+    async def _resume_needs_live_observations(self, p, state):
+        if state.get("stalled"):
+            return False  # The run will emit only the fixed no-progress question.
+        context = state.get("context", {})
+        if withheld_after_resume(state["messages"]) or context.get("current_service_case"):
+            return True
+        for consultation in state.get("consultations", {}).values():
+            if any(is_external(name) or name in BUSINESS_TOOLS for name in consultation.get("tools_used", ())):
+                return True
+        if context.get("business"):
+            return context["business"] != await asyncio.to_thread(self.business.context, p)
+        return False
+
     async def _loop(self, p, run_id):
         run = self.store.get_run(p, run_id)
         def observe_tool(name,success,started):
@@ -186,10 +266,15 @@ class DeskAgent:
             self.monitor.safe_record(p.tenant,'tool',name,success,seconds,owner=p.user,run_id=run_id,
                 turn_key=run.get('turn_key'),instance='desk-'+self.worker_id,detail={'layer':'main'})
             return seconds
-        history = self.store.history(p, run_id)
+        turn_seq = run.get("turn_seq") or self.store.latest_user_seq(p, run_id)
+        history = self.store.history(p, run_id, through=turn_seq)
         state = self.store.load_checkpoint(p,run_id)
-        if state and state.get('model_identity') is not None and state['model_identity'] != model_identity(self.client):
-            raise ValueError('Model configuration changed; use a new conversation instead of replaying this checkpoint')
+        if state:
+            if state.get("model_dispatch") and not state.get("pending"):
+                self.store.event(p, run_id, "model_dispatch_unconfirmed", state["model_dispatch"])
+            from core.model_client import checkpoint_model_matches
+            if not checkpoint_model_matches(state.get("model_identity"), self.client):
+                raise ValueError("Model configuration changed; use a new conversation instead of replaying this checkpoint")
         if state:
             # Revalidate every source against current permissions and document version.
             try:
@@ -200,12 +285,16 @@ class DeskAgent:
                         break
             except KeyError:
                 state = None
+        if state and await self._resume_needs_live_observations(p, state):
+            self.store.event(p, run_id, "working_set_refresh", {"reason": "live_observation_on_resume"})
+            state = None
         if state is None or state.get("phase")=="bootstrap":
             state=await self._bootstrap(p,run_id,run,history,state)
             if state is None:return
         messages,sources,system,role = (state[k] for k in ("messages","sources","system","role"))
         external = self.services.external_tools(role) if self.services else {}
         tools = TOOLS+[{"name":name,"description":spec.description,"input_schema":spec.input_schema} for name,spec in external.items()]
+        live_external = set()
         for step in range(state["step"],5):
             if self.store.get_run(p, run_id)["status"] != "running":
                 return
@@ -214,38 +303,30 @@ class DeskAgent:
             if state.get("pending"):
                 blocks,stop_reason = state["pending"]["blocks"],state["pending"]["stop_reason"]
             else:
-                await self._validate_sources(p,sources)
                 try:
-                    prompt, turns, budget = bounded_request(system, messages, tools, state.get("context", {}))
+                    response = await self._call_main_model(p, run_id, step, system, messages, tools, state, sources, external)
                 except ContextTooLarge:
                     self.store.finish(p,run_id,"awaiting_input","当前问题的必要资料超出模型窗口。请指定要处理的单个问题或手册章节。","context_limit")
                     return
-                self.store.event(p,run_id,"context_budget",dict(budget, step=step+1))
-                kwargs = dict(model=getattr(self.client,"model","deepseek-flash"),max_tokens=OUTPUT_RESERVE,temperature=0,system=prompt,messages=turns,tools=tools,tool_choice={'type':'any'},thinking={'type':'disabled'})
-                if self.services and hasattr(self.client.messages,"stream"):
-                    async with self.client.messages.stream(**kwargs) as stream:
-                        buffer = ""
-                        async for delta in stream.text_stream:
-                            buffer += delta
-                            if len(buffer)>=48:
-                                await self._validate_sources(p,sources)
-                                self.store.event(p,run_id,"answer_delta",{"text":buffer,"validated":False})
-                                buffer = ""
-                        if buffer:
-                            await self._validate_sources(p,sources)
-                            self.store.event(p,run_id,"answer_delta",{"text":buffer,"validated":False})
-                        response = await stream.get_final_message()
-                else:
-                    response = await self.client.messages.create(**kwargs)
+                except ProviderOutputError as exc:
+                    state.pop("model_dispatch", None)
+                    self.store.checkpoint(p, run_id, state)
+                    self.store.finish(p,run_id,"failed","模型未返回完整可用的答复。你可以恢复本次处理。",
+                                      "model_" + exc.reason)
+                    return
                 stop_reason = response.stop_reason
                 if stop_reason == "max_tokens":raise ValueError("Model output truncated")
                 blocks = [b.model_dump(exclude_none=True) if hasattr(b,"model_dump") else b for b in response.content]
+                self._validate_model_blocks(blocks,stop_reason)
                 state["pending"] = {"blocks":blocks,"stop_reason":stop_reason}
+                dispatch = state.pop("model_dispatch", {})
                 self.store.checkpoint(p,run_id,state)
+                inputs, outputs, cache_read, cache_write, total = token_usage(
+                    getattr(response, "usage", None), getattr(self.client, "protocol", None))
                 self.store.event(p,run_id,"model_step",{"step":step+1,"tools":[b["name"] for b in blocks if b.get("type")=="tool_use"],
-                    "input_tokens":getattr(response.usage,"input_tokens",None),"output_tokens":getattr(response.usage,"output_tokens",None)})
-            if any(not isinstance(b, dict) for b in blocks):
-                raise ValueError("Invalid model response")
+                    "dispatch_id":dispatch.get("id"),"input_tokens":inputs,"output_tokens":outputs,
+                    "cache_read_tokens":cache_read,"cache_write_tokens":cache_write,"total_input_tokens":total})
+            self._validate_model_blocks(blocks,stop_reason)
             calls = [b for b in blocks if b.get("type") == "tool_use"]
             if not calls:
                 if stop_reason != "end_turn":
@@ -269,8 +350,6 @@ class DeskAgent:
                         with self.store.db(True) as db:
                             self.store._event(db,run_id,"memory_error",{"type":type(exc).__name__})
                 return
-            if len(calls) > 3:
-                raise ValueError("Too many tool calls")
             messages.append({"role": "assistant", "content": blocks})
             outputs = []
             for call in calls:
@@ -358,14 +437,17 @@ class DeskAgent:
                         data = await self.services.search(p,args["query"],5,role=role) if self.services else await asyncio.to_thread(self.knowledge.search,p,args["query"],5)
                         sources.update({item["citation"]: item for item in data["items"]})
                         self.store.event(p, run_id, "retrieval", {"citations": [i["citation"] for i in data["items"]], "degraded": data["degraded"], "mode": data["mode"]})
-                    elif name == "get_ticket":
-                        data = await asyncio.to_thread(self.store.get_ticket,p,args["ticket_id"])
-                    elif name == "business_context":
-                        data = self.business.context(p)
-                    elif name == "get_service_case":
-                        data = self.business.get(p, args["ticket_id"])
+                    elif name == "read_knowledge_citation":
+                        item=await asyncio.to_thread(self.knowledge.citation,p,args["citation"])
+                        data={"citation":args["citation"],**item}
+                        sources[args["citation"]]=data
+                    elif name in BUSINESS_TOOLS:
+                        data = await self._read_business_tool(p, name, args)
+                    elif name == PAGE_TOOL:
+                        data = await self._read_tool_page(p, args, messages, sources, role, external, live_external)
                     elif name in external:
                         data = await self.services.call_external(p,name,args,role)
+                        live_external.add(call["id"])
                     else:
                         raise ValueError("Tool is not allowed")
                     tool_success=True
@@ -387,13 +469,26 @@ class DeskAgent:
                     try:self.store.trace_tool(p,run_id,run.get('turn_key'),trace)
                     except Exception:pass  # Trace failure cannot undo an answer or a confirmed draft.
             messages.append({"role": "user", "content": outputs})
-            state["stalled"] = repeated_reads(state, calls, outputs)
+            state["stalled"] = repeated_reads(state, calls, outputs, external)
             state.update(step=step+1,pending=None,messages=messages,sources=sources)
             self.store.checkpoint(p,run_id,state)
         if state.get("stalled"):
             self.store.finish(p,run_id,"awaiting_input","查询只返回了本轮已经看过的资料。请补充新的现象、错误码或要核对的具体对象。","no_progress")
             return
         self.store.finish(p, run_id, "awaiting_input", "已达到本轮处理上限，请补充具体故障信息或明确是否需要准备工单。")
+
+    @staticmethod
+    def _validate_model_blocks(blocks, stop_reason):
+        if any(not isinstance(block,dict) for block in blocks):
+            raise ValueError("Invalid model response")
+        calls=[block for block in blocks if block.get("type")=="tool_use"]
+        if bool(calls) != (stop_reason=="tool_use") or len(calls)>3:
+            raise ValueError("Model response has an invalid tool batch")
+        ids=[call.get("id") for call in calls]
+        if any(not isinstance(key,str) or not key for key in ids) or len(set(ids))!=len(ids):
+            raise ValueError("Model response has invalid tool identifiers")
+        if any(not isinstance(call.get("name"),str) or not isinstance(call.get("input",{}),dict) for call in calls):
+            raise ValueError("Model response has invalid tool inputs")
 
     async def _bootstrap(self,p,run_id,run,history,state):
         from resolvedesk.diagnostic_retrieval import NO_EVIDENCE, SEARCH_UNAVAILABLE, followup_query, investigate, references, may_probe_route, network_observation
@@ -453,9 +548,6 @@ class DeskAgent:
                 self.store.event(p,run_id,'turn_action',{'action':'clarify','source':'live_network_observation_required','field':field})
                 self.store.finish(p,run_id,'awaiting_input',f'我无法读取这台设备或企业现网的{field}。服务台手册提供核对方法，无法确认当前配置。请在本机网络配置中查看，或请网络管理员通过授权渠道核验。')
                 return None
-            if routing.get("needs_clarification") and not may_probe_route(routing,task,latest):
-                self.store.finish(p,run_id,"awaiting_input","当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。")
-                return None
             if context['fact_source']=='intake':
                 missing=missing_slots(task,state.get('entities',{}))
                 if task.get('workflow')=='ambiguous':missing=['本次先办理权限、维修还是软件席位申请（一次一个流程）']
@@ -463,12 +555,16 @@ class DeskAgent:
                     clarification_started=time.monotonic()
                     label={'access_request':'权限申请','device_repair':'设备报修','license_request':'商业软件席位申请'}.get(task.get('workflow'),'本次申请')
                     question='办理'+label+'还需要：'+ '、'.join(missing)+'。请提供明确的信息，我再准备草稿；目前没有提交申请，也未开通权限或分配资源。'
+                    question+=self.business.intake_options(context['business'],task.get('workflow'))
                     self.store.event(p,run_id,'turn_action',{'action':'clarify','source':'server_task_contract','missing':missing})
-                    self.store.finish(p,run_id,'awaiting_input',question)
                     from resolvedesk.tracing import tool_trace
                     trace=tool_trace('ask_clarification',{'question':question},{'status':'awaiting_input'},trace_id=uuid.uuid4().hex,tool_use_id=None,layer='server_contract',role=state['role'],instance='desk-'+self.worker_id,seconds=time.monotonic()-clarification_started,success=True)
                     self.store.trace_tool(p,run_id,run.get('turn_key'),trace)
+                    self.store.finish(p,run_id,'awaiting_input',question)
                     return None
+            if routing.get("needs_clarification") and not may_probe_route(routing,task,latest):
+                self.store.finish(p,run_id,"awaiting_input","当前服务范围是账号权限、网络终端、软件授权和设备服务，还没有足够信息确认这个问题的处理依据。若咨询其他企业制度，当前资料不能支持具体标准，请向负责部门核实或提供有权使用的制度材料；若是 IT 问题，请补充要处理的事项和现象。")
+                return None
             if routing.get('fine_intent')=='ticket_status' and run.get('ticket_id'):
                 read_started=time.monotonic()
                 current_case=await asyncio.to_thread(self.business.get,p,run['ticket_id'])
@@ -593,6 +689,4 @@ class DeskAgent:
             item["content"].strip()+" ["+key+"]" for key,item in list(sources.items())[:2])
 
     async def _validate_sources(self,p,sources):
-        current=await asyncio.to_thread(self.knowledge.validate_citations,p,list(sources))
-        if len(current)!=len(sources) or any(current[c]!={k:sources[c].get(k) for k in current[c]} for c in current):
-            raise RuntimeError("Knowledge authorization or version changed")
+        await validate_source_snapshot(self.knowledge,p,sources)

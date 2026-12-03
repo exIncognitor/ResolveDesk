@@ -1,0 +1,85 @@
+{
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "qimu-both",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-dns"
+  ],
+  "initial_documents": [
+    "lab-dns",
+    "lab-dns",
+    "lab-agent",
+    "software_seat_lifecycle",
+    "lab-sync",
+    "ref-bitlocker-key",
+    "lab-proxy",
+    "devices"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "栖木解析的采样验收条件是两组短名均返回同一条测试记录。 [C-bd7cd957db8f2b2aa399bc53]\n\n栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-dns",
+        "lab-dns"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "6a56b72e8dcb",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 186,
+        "output_tokens": 72,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 186
+      },
+      "observations": [],
+      "seconds": 0.907
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "栖木解析的采样验收条件是两组短名均返回同一条测试记录。 [C-bd7cd957db8f2b2aa399bc53]\n\n栖木解析采样开始前，要保存当前后缀列表编号。 [C-aaeb191f7c4555dcd5aae929]",
+      "steps": [
+        "use_recalled_section",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-dns",
+        "lab-dns"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2d5bf6633da2",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 186,
+        "output_tokens": 80,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 186
+      },
+      "observations": [],
+      "seconds": 0.89
+    }
+  ]
+}

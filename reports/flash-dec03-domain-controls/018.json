@@ -1,0 +1,80 @@
+{
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-vpn-691"
+  ],
+  "initial_documents": [
+    "ref-vpn-691",
+    "permissions",
+    "vpn",
+    "access",
+    "ref-entra-sspr",
+    "lab-dns",
+    "licensing",
+    "software"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "e8af1374bcf3",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 157,
+        "output_tokens": 121,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 413
+      },
+      "observations": [],
+      "seconds": 1.359
+    },
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "691可能与用户名密码组合不匹配或服务端未允许所选认证协议有关。确认这是RRAS与MS-CHAPv2适用场景，由IT核验账号状态、客户端配置和服务端策略；不要求把密码发到工单，不擅自降低认证安全要求。 [C-a6bb0368544c914e93e39b57]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-vpn-691"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "60efe47a5622",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 157,
+        "output_tokens": 149,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 413
+      },
+      "observations": [],
+      "seconds": 1.187
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "vpn-b",
+  "first_k": 8
+}

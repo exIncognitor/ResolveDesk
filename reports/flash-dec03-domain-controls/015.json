@@ -1,0 +1,75 @@
+{
+  "condition": "masked",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-tcp-connect"
+  ],
+  "initial_documents": [],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "3004c327302b",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 164,
+        "output_tokens": 179,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 292
+      },
+      "observations": [],
+      "seconds": 1.563
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "对获准的主机与端口使用Test-NetConnection查看TCP连通性及相关诊断。TCP端口结果不能直接代表同端口UDP服务，也不能证明业务登录成功。记录目标、端口、时间与网络环境，不扫描未经授权的地址段。 [C-861ca16a1464d4c75ef33fb9]",
+      "steps": [
+        "search",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-tcp-connect"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "8fd68e859e5f",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 1444,
+        "output_tokens": 671,
+        "cache_read_input_tokens": 384,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1828
+      },
+      "observations": [
+        {
+          "search": "PowerShell 在获准的 Windows 主机和端口上跑完 TCP 测试，交班时应记录哪些测试条件？ PowerShell Test-NetConnection TCP 端口连通性测试 记录 源主机 目标主机 端口 时间戳 版本",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.859
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "tcp-b",
+  "first_k": 8
+}

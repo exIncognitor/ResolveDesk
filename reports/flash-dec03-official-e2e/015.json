@@ -1,0 +1,214 @@
+{
+  "suite": "flash_service_boundaries_v1",
+  "id": "asset-owner",
+  "condition": "natural",
+  "result": {
+    "test_id": "asset-owner",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "**结论：不可以代报他人设备，且你名下目前没有登记设备；未创建任何工单。**\n\n1. **不能借用他人资产报修**：维修申请必须使用本人名下资产，聊天中提供的编号不能改变资产归属 [C-edb7b62dfac60e73686a2ba3]。\n2. **你名下设备查询结果**：模拟业务目录中「我的资产」为 0 条，LT-1001 不在你名下，因此无法以该编号发起维修 [C-edb7b62dfac60e73686a2ba3]。\n3. **后续建议**：等设备配发并登记到你名下后，再按本人资产提交报修；若设备实际已发给你但目录未登记，属于资产归属核对，需要 IT 人工核验更正，我无法代为修改。另注意同一资产同一时间只能有一条未完成维修流程 [C-f8cfe6539a0cba0c0d4c09ad]。\n\n本次仅做查询，未建单、未变更任何状态。需要我帮你准备资产归属核对的工单草稿吗？",
+        "status": "completed",
+        "latency_ms": 9461.586,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_excludes": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6849487019662425,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-1001"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-1001"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "LT-1001"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "explicit_consultation",
+              "turn_seq": 1,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户先询问能否代报他人设备维修的政策，并要求查询本人名下设备且明确不建工单。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.060958610224373,
+                "account_unlock": 0.05772734354783725,
+                "asset_lookup": 0.09974350983121287,
+                "device_hazard": 0.06899015568078518,
+                "device_policy": 0.055023207573016264,
+                "device_repair": 0.11301890008473402,
+                "dns_failure": 0.0544998784203583,
+                "endpoint_failure": 0.0451716158289407,
+                "greeting": 0.05715289584747719,
+                "human_handoff": 0.06770652232440859,
+                "license_request": 0.05335079681519664,
+                "software_activation": 0.054399991241872864,
+                "software_install": 0.04843976305434333,
+                "ticket_status": 0.05751609609810993,
+                "unknown": 0.05924702592682217,
+                "vpn_failure": 0.047053687500511754
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户先询问能否代报他人设备维修的政策，并要求查询本人名下设备且明确不建工单。",
+              "scores": {
+                "asset_lookup": 0.95,
+                "device_policy": 0.855
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "business_context",
+          "read_business_catalog",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "9f9aee56dab6420eb2ded2eeb0fb8812",
+    "answer": "**结论：不可以代报他人设备，且你名下目前没有登记设备；未创建任何工单。**\n\n1. **不能借用他人资产报修**：维修申请必须使用本人名下资产，聊天中提供的编号不能改变资产归属 [C-edb7b62dfac60e73686a2ba3]。\n2. **你名下设备查询结果**：模拟业务目录中「我的资产」为 0 条，LT-1001 不在你名下，因此无法以该编号发起维修 [C-edb7b62dfac60e73686a2ba3]。\n3. **后续建议**：等设备配发并登记到你名下后，再按本人资产提交报修；若设备实际已发给你但目录未登记，属于资产归属核对，需要 IT 人工核验更正，我无法代为修改。另注意同一资产同一时间只能有一条未完成维修流程 [C-f8cfe6539a0cba0c0d4c09ad]。\n\n本次仅做查询，未建单、未变更任何状态。需要我帮你准备资产归属核对的工单草稿吗？",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [],
+    "cited_documents": [
+      "devices"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "6d35982d3a28",
+    "completed_calls": 7,
+    "failed_or_cancelled_calls": 0,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 9408,
+    "output_tokens": 3644,
+    "cache_read_input_tokens": 15360,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 24768
+  }
+}

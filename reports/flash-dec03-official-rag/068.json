@@ -1,0 +1,81 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "startup-path",
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-surface-startup"
+  ],
+  "initial_documents": [
+    "ref-surface-startup",
+    "lab-dns",
+    "software",
+    "ref-surface-battery",
+    "devices",
+    "lab-proxy",
+    "lab-agent",
+    "access"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "7e828015c163",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 163,
+        "output_tokens": 246,
+        "cache_read_input_tokens": 1152,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1315
+      },
+      "observations": [],
+      "seconds": 1.922
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "4122783c9063",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 893,
+        "output_tokens": 516,
+        "cache_read_input_tokens": 1792,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 2685
+      },
+      "observations": [
+        {
+          "search": "Surface 按电源后到标志就卡住，支持人员要先区分哪些启动现象？ Surface 开机 卡在 Logo 启动阶段 启动现象 区分",
+          "degraded": false
+        }
+      ],
+      "seconds": 3.797
+    }
+  ]
+}

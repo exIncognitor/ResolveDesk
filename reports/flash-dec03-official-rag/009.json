@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_contrast_v1",
+  "id": "n02",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "ref-winhttp-proxy",
+    "ref-idea-proxy",
+    "endpoint",
+    "lab-proxy",
+    "ref-tcp-connect",
+    "devices",
+    "ref-dns-client",
+    "ref-entra-sspr"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "2875e74c7f22",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 318,
+        "output_tokens": 561,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 574
+      },
+      "observations": [
+        {
+          "search": "Ubuntu 上想用系统自带命令查看服务的代理，能照抄 WinHTTP 的操作吗？ Ubuntu systemd 服务 代理环境变量 proxy 查看",
+          "degraded": false
+        }
+      ],
+      "seconds": 4.828
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "5a6529685992",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 159,
+        "output_tokens": 466,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 287
+      },
+      "observations": [],
+      "seconds": 3.406
+    }
+  ]
+}

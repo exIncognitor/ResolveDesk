@@ -1,0 +1,17 @@
+{
+  "document":"DS13560",
+  "title":"意法半导体 STM32G0B1xB/xC/xE 数据手册 DS13560 Rev 6（英文）",
+  "source":"http://47.122.110.137:8301/artifacts/parsed/STM32G0/DS13560.md",
+  "sha256":"4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "method":"Local-only held-out questions on other rows and sections of DS13560, specified after writing the column-label experiment and before inspecting either group's results. Table questions require the complete raw row in the evidence span; prose controls use the listed facts. Do not use verbatim Markdown row labels to score other renderings.",
+  "cases":[
+    {"id":"hsi16_30","query":"What are the minimum and maximum HSI16 frequencies at 3.0 V and 30 °C?","alternatives":[["| f HSI16 | HSI16 Frequency | V DD =3.0 V, T A =30 °C | 15.88 | - | 16.08 | MHz |"]]},
+    {"id":"iwdg_div16","query":"IWDG 用 32 kHz 时钟并设置 /16 分频，表中的最短和最长超时时间分别是多少？","alternatives":[["| /16 | 2 | 0.500 | 2048 | ms |"]]},
+    {"id":"reset_pullup","query":"Give the minimum, typical and maximum resistance of the weak pull-up on NRST when the pin is low.","alternatives":[["| R PU | Weak pull-up equivalent resistor (2) | V IN = V SS | 25 | 40 | 55 | k Ω |"]]},
+    {"id":"reset_filter","query":"NRST 输入滤波能够滤掉的脉冲，表中给出的最长时间是多少？","alternatives":[["| V F(NRST) | NRST input filtered pulse | - | - | - | 70 | ns |"]]},
+    {"id":"battery_divider","query":"为什么用内部 ADC 看 VBAT 电池电压时，读到的电压只有实际值的一部分？","alternatives":[["divider by three","one third"]]},
+    {"id":"uart_wakeup","query":"Which three received signal conditions can wake LPUART from Stop mode?","alternatives":[["start bit detection","any received data frame","a specific programmed data frame"]]},
+    {"id":"debug_port","query":"Which Arm interface permits a serial-wire debugging tool to connect to this MCU?","alternatives":[["SW-DP interface","serial wire debugging tool"]]},
+    {"id":"dac_architecture","query":"DAC 两个通道的模拟结构分别由哪两部分组成？","alternatives":[["integrated resistor string","inverting amplifier"]]}
+  ]
+}

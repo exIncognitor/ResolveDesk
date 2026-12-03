@@ -1,0 +1,13 @@
+{
+  "browser": "Google Chrome headless",
+  "input": "Vite production build, isolated synthetic HTTP replies",
+  "verified": [
+    "open citation from restored conversation",
+    "expand next context",
+    "follow edge citation and display new anchor"
+  ],
+  "requests": [
+    "/knowledge/citations/C-333333333333333333333333/context",
+    "/knowledge/citations/C-444444444444444444444444/context"
+  ]
+}

@@ -1,0 +1,4363 @@
+{
+  "method": "Known-item lookup. All 105 externally published SQLite codes, asked once by symbol and once by tagged number. One document in PostgreSQL and Chroma. Native hybrid asks across the single indexed reference; compare selected-manual automatic search and direct directory navigation followed by reading. 14 independent historical questions are separate; selectors extracted without using answer labels. A unique linked definition does not establish the cause of a fault.",
+  "fixture_sha256": "d7fd12b355b61f1a7bc78c50dcf23cf3884b3643694b776d9b09155818d3baa2",
+  "script_sha256": "0be494df41dc91a8c132562c6ca267b267f278863618746c3a0b4e1af55bbc25",
+  "version": "af2f6ef72ea41bce",
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "chunks": 115,
+  "metrics": {
+    "name": {
+      "n": 105,
+      "hybrid_first": 103,
+      "hybrid_five": 104,
+      "scoped_search_exact": 105,
+      "directory_exact": 105
+    },
+    "number": {
+      "n": 105,
+      "hybrid_first": 92,
+      "hybrid_five": 105,
+      "scoped_search_exact": 105,
+      "directory_exact": 105
+    }
+  },
+  "rows": {
+    "name": [
+      {
+        "target": "SQLITE_OK",
+        "query": "SQLITE_OK",
+        "ranked_sections": [
+          "SQLITE_OK",
+          "SQLITE_OK_LOAD_PERMANENTLY",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(0) SQLITE_OK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR",
+        "query": "SQLITE_ERROR",
+        "ranked_sections": [
+          "SQLITE_ERROR",
+          "SQLITE_IOERR_READ",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1) SQLITE_ERROR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_INTERNAL",
+        "query": "SQLITE_INTERNAL",
+        "ranked_sections": [
+          "SQLITE_INTERNAL",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_ERROR_RETRY",
+          "SQLITE_INTERRUPT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2) SQLITE_INTERNAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_PERM",
+        "query": "SQLITE_PERM",
+        "ranked_sections": [
+          "SQLITE_PERM",
+          "SQLITE_OK_LOAD_PERMANENTLY",
+          "SQLITE_MISMATCH",
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_FORMAT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3) SQLITE_PERM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ABORT",
+        "query": "SQLITE_ABORT",
+        "ranked_sections": [
+          "SQLITE_ABORT",
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_INTERRUPT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_AUTH_USER"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4) SQLITE_ABORT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY",
+        "query": "SQLITE_BUSY",
+        "ranked_sections": [
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_BUSY_RECOVERY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5) SQLITE_BUSY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED",
+        "query": "SQLITE_LOCKED",
+        "ranked_sections": [
+          "SQLITE_LOCKED",
+          "SQLITE_LOCKED",
+          "SQLITE_BUSY",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_IOERR_UNLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6) SQLITE_LOCKED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOMEM",
+        "query": "SQLITE_NOMEM",
+        "ranked_sections": [
+          "SQLITE_NOMEM",
+          "SQLITE_IOERR_NOMEM",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_MISMATCH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7) SQLITE_NOMEM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY",
+        "query": "SQLITE_READONLY",
+        "ranked_sections": [
+          "SQLITE_READONLY",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_READONLY_CANTLOCK",
+          "SQLITE_READONLY_RECOVERY",
+          "SQLITE_READONLY_DBMOVED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8) SQLITE_READONLY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_INTERRUPT",
+        "query": "SQLITE_INTERRUPT",
+        "ranked_sections": [
+          "SQLITE_INTERRUPT",
+          "SQLITE_ABORT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_CORRUPT_SEQUENCE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(9) SQLITE_INTERRUPT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR",
+        "query": "SQLITE_IOERR",
+        "ranked_sections": [
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_IOERR_CLOSE",
+          "SQLITE_IOERR_DELETE",
+          "SQLITE_IOERR_CONVPATH"
+        ],
+        "hybrid_rank": null,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(10) SQLITE_IOERR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT",
+        "query": "SQLITE_CORRUPT",
+        "ranked_sections": [
+          "SQLITE_CORRUPT",
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_CORRUPT_INDEX",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_IOERR_CORRUPTFS"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(11) SQLITE_CORRUPT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTFOUND",
+        "query": "SQLITE_NOTFOUND",
+        "ranked_sections": [
+          "SQLITE_NOTFOUND",
+          "SQLITE_NOTADB",
+          "SQLITE_CONSTRAINT_NOTNULL",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_DELETE_NOENT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(12) SQLITE_NOTFOUND"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_FULL",
+        "query": "SQLITE_FULL",
+        "ranked_sections": [
+          "SQLITE_FULL",
+          "SQLITE_IOERR",
+          "SQLITE_IOERR_WRITE",
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(13) SQLITE_FULL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN",
+        "query": "SQLITE_CANTOPEN",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN",
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(14) SQLITE_CANTOPEN"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_PROTOCOL",
+        "query": "SQLITE_PROTOCOL",
+        "ranked_sections": [
+          "SQLITE_PROTOCOL",
+          "SQLITE_PROTOCOL",
+          "SQLITE_FORMAT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_BUSY_SNAPSHOT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(15) SQLITE_PROTOCOL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_EMPTY",
+        "query": "SQLITE_EMPTY",
+        "ranked_sections": [
+          "SQLITE_EMPTY",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_OK_LOAD_PERMANENTLY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(16) SQLITE_EMPTY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_SCHEMA",
+        "query": "SQLITE_SCHEMA",
+        "ranked_sections": [
+          "SQLITE_SCHEMA",
+          "SQLITE_SCHEMA",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_IOERR_SHMSIZE",
+          "SQLITE_IOERR_SHMOPEN"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(17) SQLITE_SCHEMA"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_TOOBIG",
+        "query": "SQLITE_TOOBIG",
+        "ranked_sections": [
+          "SQLITE_TOOBIG",
+          "SQLITE_TOOBIG",
+          "SQLITE_NOTADB",
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(18) SQLITE_TOOBIG"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT",
+        "query": "SQLITE_CONSTRAINT",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(19) SQLITE_CONSTRAINT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_MISMATCH",
+        "query": "SQLITE_MISMATCH",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_MISMATCH",
+          "SQLITE_MISUSE",
+          "SQLITE_EMPTY",
+          "SQLITE_CONSTRAINT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(20) SQLITE_MISMATCH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_MISUSE",
+        "query": "SQLITE_MISUSE",
+        "ranked_sections": [
+          "SQLITE_MISUSE",
+          "SQLITE_MISUSE",
+          "SQLITE_MISMATCH",
+          "SQLITE_MISMATCH",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(21) SQLITE_MISUSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOLFS",
+        "query": "SQLITE_NOLFS",
+        "ranked_sections": [
+          "SQLITE_NOLFS",
+          "SQLITE_CONSTRAINT_NOTNULL",
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(22) SQLITE_NOLFS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_AUTH",
+        "query": "SQLITE_AUTH",
+        "ranked_sections": [
+          "SQLITE_AUTH",
+          "SQLITE_AUTH_USER",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_MISMATCH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(23) SQLITE_AUTH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_FORMAT",
+        "query": "SQLITE_FORMAT",
+        "ranked_sections": [
+          "SQLITE_FORMAT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_READONLY_CANTINIT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(24) SQLITE_FORMAT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_RANGE",
+        "query": "SQLITE_RANGE",
+        "ranked_sections": [
+          "SQLITE_RANGE",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_TOOBIG",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(25) SQLITE_RANGE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTADB",
+        "query": "SQLITE_NOTADB",
+        "ranked_sections": [
+          "SQLITE_NOTADB",
+          "SQLITE_TOOBIG",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(26) SQLITE_NOTADB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE",
+        "query": "SQLITE_NOTICE",
+        "ranked_sections": [
+          "SQLITE_NOTICE",
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_NOTADB",
+          "SQLITE_CONSTRAINT_NOTNULL",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(27) SQLITE_NOTICE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_WARNING",
+        "query": "SQLITE_WARNING",
+        "ranked_sections": [
+          "SQLITE_WARNING",
+          "SQLITE_WARNING_AUTOINDEX",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_IOERR_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(28) SQLITE_WARNING"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ROW",
+        "query": "SQLITE_ROW",
+        "ranked_sections": [
+          "SQLITE_ROW",
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_MISMATCH",
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_READONLY_CANTINIT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(100) SQLITE_ROW"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_DONE",
+        "query": "SQLITE_DONE",
+        "ranked_sections": [
+          "SQLITE_DONE",
+          "SQLITE_EMPTY",
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_TOOBIG",
+          "SQLITE_IOERR_VNODE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(101) SQLITE_DONE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_OK_LOAD_PERMANENTLY",
+        "query": "SQLITE_OK_LOAD_PERMANENTLY",
+        "ranked_sections": [
+          "SQLITE_OK_LOAD_PERMANENTLY",
+          "SQLITE_PERM",
+          "SQLITE_OK",
+          "SQLITE_FORMAT",
+          "SQLITE_READONLY_DIRECTORY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(256) SQLITE_OK_LOAD_PERMANENTLY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_MISSING_COLLSEQ",
+        "query": "SQLITE_ERROR_MISSING_COLLSEQ",
+        "ranked_sections": [
+          "SQLITE_ERROR_MISSING_COLLSEQ",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_CLOSE",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(257) SQLITE_ERROR_MISSING_COLLSEQ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_RECOVERY",
+        "query": "SQLITE_BUSY_RECOVERY",
+        "ranked_sections": [
+          "SQLITE_BUSY_RECOVERY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY_SNAPSHOT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(261) SQLITE_BUSY_RECOVERY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED_SHAREDCACHE",
+        "query": "SQLITE_LOCKED_SHAREDCACHE",
+        "ranked_sections": [
+          "SQLITE_LOCKED_SHAREDCACHE",
+          "SQLITE_LOCKED",
+          "SQLITE_LOCKED",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_READONLY_CANTLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(262) SQLITE_LOCKED_SHAREDCACHE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_RECOVERY",
+        "query": "SQLITE_READONLY_RECOVERY",
+        "ranked_sections": [
+          "SQLITE_READONLY_RECOVERY",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_READONLY_DBMOVED",
+          "SQLITE_READONLY_DIRECTORY",
+          "SQLITE_READONLY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(264) SQLITE_READONLY_RECOVERY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_READ",
+        "query": "SQLITE_IOERR_READ",
+        "ranked_sections": [
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(266) SQLITE_IOERR_READ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_VTAB",
+        "query": "SQLITE_CORRUPT_VTAB",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_CONSTRAINT_VTAB",
+          "SQLITE_LOCKED_VTAB",
+          "SQLITE_IOERR_CORRUPTFS",
+          "SQLITE_CORRUPT_SEQUENCE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(267) SQLITE_CORRUPT_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_NOTEMPDIR",
+        "query": "SQLITE_CANTOPEN_NOTEMPDIR",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_CANTOPEN",
+          "SQLITE_CANTOPEN_CONVPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(270) SQLITE_CANTOPEN_NOTEMPDIR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_CHECK",
+        "query": "SQLITE_CONSTRAINT_CHECK",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_FOREIGNKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(275) SQLITE_CONSTRAINT_CHECK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_AUTH_USER",
+        "query": "SQLITE_AUTH_USER",
+        "ranked_sections": [
+          "SQLITE_AUTH_USER",
+          "SQLITE_AUTH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_EMPTY",
+          "SQLITE_FORMAT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(279) SQLITE_AUTH_USER"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE_RECOVER_WAL",
+        "query": "SQLITE_NOTICE_RECOVER_WAL",
+        "ranked_sections": [
+          "SQLITE_NOTICE_RECOVER_WAL",
+          "SQLITE_READONLY_RECOVERY",
+          "SQLITE_BUSY_RECOVERY",
+          "SQLITE_NOTICE_RECOVER_ROLLBACK",
+          "SQLITE_READONLY_CANTINIT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(283) SQLITE_NOTICE_RECOVER_WAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_WARNING_AUTOINDEX",
+        "query": "SQLITE_WARNING_AUTOINDEX",
+        "ranked_sections": [
+          "SQLITE_WARNING_AUTOINDEX",
+          "SQLITE_AUTH",
+          "SQLITE_CORRUPT_INDEX",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_WARNING"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(284) SQLITE_WARNING_AUTOINDEX"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_RETRY",
+        "query": "SQLITE_ERROR_RETRY",
+        "ranked_sections": [
+          "SQLITE_ERROR_RETRY",
+          "SQLITE_SCHEMA",
+          "SQLITE_ERROR_MISSING_COLLSEQ",
+          "SQLITE_IOERR_READ",
+          "SQLITE_ERROR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(513) SQLITE_ERROR_RETRY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ABORT_ROLLBACK",
+        "query": "SQLITE_ABORT_ROLLBACK",
+        "ranked_sections": [
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_ABORT",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_NOTICE_RECOVER_ROLLBACK",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(516) SQLITE_ABORT_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_SNAPSHOT",
+        "query": "SQLITE_BUSY_SNAPSHOT",
+        "ranked_sections": [
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(517) SQLITE_BUSY_SNAPSHOT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED_VTAB",
+        "query": "SQLITE_LOCKED_VTAB",
+        "ranked_sections": [
+          "SQLITE_LOCKED_VTAB",
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_LOCKED",
+          "SQLITE_CONSTRAINT_VTAB",
+          "SQLITE_LOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(518) SQLITE_LOCKED_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_CANTLOCK",
+        "query": "SQLITE_READONLY_CANTLOCK",
+        "ranked_sections": [
+          "SQLITE_READONLY_CANTLOCK",
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_LOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(520) SQLITE_READONLY_CANTLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHORT_READ",
+        "query": "SQLITE_IOERR_SHORT_READ",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHORT_READ",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(522) SQLITE_IOERR_SHORT_READ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_SEQUENCE",
+        "query": "SQLITE_CORRUPT_SEQUENCE",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_CORRUPT",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_CORRUPTFS",
+          "SQLITE_CORRUPT_VTAB"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(523) SQLITE_CORRUPT_SEQUENCE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_ISDIR",
+        "query": "SQLITE_CANTOPEN_ISDIR",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_CANTOPEN_FULLPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(526) SQLITE_CANTOPEN_ISDIR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_COMMITHOOK",
+        "query": "SQLITE_CONSTRAINT_COMMITHOOK",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_COMMITHOOK",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_UNIQUE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(531) SQLITE_CONSTRAINT_COMMITHOOK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE_RECOVER_ROLLBACK",
+        "query": "SQLITE_NOTICE_RECOVER_ROLLBACK",
+        "ranked_sections": [
+          "SQLITE_NOTICE_RECOVER_ROLLBACK",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_NOTICE_RECOVER_WAL",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(539) SQLITE_NOTICE_RECOVER_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_SNAPSHOT",
+        "query": "SQLITE_ERROR_SNAPSHOT",
+        "ranked_sections": [
+          "SQLITE_ERROR_SNAPSHOT",
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_ERROR",
+          "SQLITE_BUSY_SNAPSHOT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(769) SQLITE_ERROR_SNAPSHOT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_TIMEOUT",
+        "query": "SQLITE_BUSY_TIMEOUT",
+        "ranked_sections": [
+          "SQLITE_BUSY_TIMEOUT",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY",
+          "SQLITE_BUSY_SNAPSHOT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(773) SQLITE_BUSY_TIMEOUT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_ROLLBACK",
+        "query": "SQLITE_READONLY_ROLLBACK",
+        "ranked_sections": [
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_NOTICE_RECOVER_ROLLBACK",
+          "SQLITE_READONLY_DBMOVED",
+          "SQLITE_READONLY_CANTLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(776) SQLITE_READONLY_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_WRITE",
+        "query": "SQLITE_IOERR_WRITE",
+        "ranked_sections": [
+          "SQLITE_IOERR_WRITE",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(778) SQLITE_IOERR_WRITE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_INDEX",
+        "query": "SQLITE_CORRUPT_INDEX",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_INDEX",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_CORRUPT",
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_CONSTRAINT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(779) SQLITE_CORRUPT_INDEX"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_FULLPATH",
+        "query": "SQLITE_CANTOPEN_FULLPATH",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(782) SQLITE_CANTOPEN_FULLPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "query": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_FUNCTION"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(787) SQLITE_CONSTRAINT_FOREIGNKEY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_DBMOVED",
+        "query": "SQLITE_READONLY_DBMOVED",
+        "ranked_sections": [
+          "SQLITE_READONLY_DBMOVED",
+          "SQLITE_READONLY_RECOVERY",
+          "SQLITE_READONLY_DIRECTORY",
+          "SQLITE_READONLY",
+          "SQLITE_READONLY_CANTINIT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1032) SQLITE_READONLY_DBMOVED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_FSYNC",
+        "query": "SQLITE_IOERR_FSYNC",
+        "ranked_sections": [
+          "SQLITE_IOERR_FSYNC",
+          "SQLITE_IOERR_DIR_FSYNC",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_FSTAT",
+          "SQLITE_IOERR_ACCESS"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1034) SQLITE_IOERR_FSYNC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_CONVPATH",
+        "query": "SQLITE_CANTOPEN_CONVPATH",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_CANTOPEN",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1038) SQLITE_CANTOPEN_CONVPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_FUNCTION",
+        "query": "SQLITE_CONSTRAINT_FUNCTION",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_FUNCTION",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1043) SQLITE_CONSTRAINT_FUNCTION"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_CANTINIT",
+        "query": "SQLITE_READONLY_CANTINIT",
+        "ranked_sections": [
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_READONLY_CANTLOCK",
+          "SQLITE_READONLY",
+          "SQLITE_CANTOPEN"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1288) SQLITE_READONLY_CANTINIT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DIR_FSYNC",
+        "query": "SQLITE_IOERR_DIR_FSYNC",
+        "ranked_sections": [
+          "SQLITE_IOERR_DIR_FSYNC",
+          "SQLITE_IOERR_FSYNC",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_FSTAT",
+          "SQLITE_IOERR_GETTEMPPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1290) SQLITE_IOERR_DIR_FSYNC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_DIRTYWAL",
+        "query": "SQLITE_CANTOPEN_DIRTYWAL",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN",
+          "SQLITE_CANTOPEN_CONVPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1294) SQLITE_CANTOPEN_DIRTYWAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_NOTNULL",
+        "query": "SQLITE_CONSTRAINT_NOTNULL",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_NOTNULL",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1299) SQLITE_CONSTRAINT_NOTNULL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_DIRECTORY",
+        "query": "SQLITE_READONLY_DIRECTORY",
+        "ranked_sections": [
+          "SQLITE_READONLY_DIRECTORY",
+          "SQLITE_READONLY",
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_READONLY_RECOVERY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1544) SQLITE_READONLY_DIRECTORY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_TRUNCATE",
+        "query": "SQLITE_IOERR_TRUNCATE",
+        "ranked_sections": [
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_RDLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1546) SQLITE_IOERR_TRUNCATE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_SYMLINK",
+        "query": "SQLITE_CANTOPEN_SYMLINK",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_SYMLINK",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_CANTOPEN"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1550) SQLITE_CANTOPEN_SYMLINK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_PRIMARYKEY",
+        "query": "SQLITE_CONSTRAINT_PRIMARYKEY",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_CHECK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1555) SQLITE_CONSTRAINT_PRIMARYKEY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_FSTAT",
+        "query": "SQLITE_IOERR_FSTAT",
+        "ranked_sections": [
+          "SQLITE_IOERR_FSTAT",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_FSYNC",
+          "SQLITE_IOERR_DATA",
+          "SQLITE_IOERR_TRUNCATE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1802) SQLITE_IOERR_FSTAT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_TRIGGER",
+        "query": "SQLITE_CONSTRAINT_TRIGGER",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_TRIGGER",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_CHECK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1811) SQLITE_CONSTRAINT_TRIGGER"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_UNLOCK",
+        "query": "SQLITE_IOERR_UNLOCK",
+        "ranked_sections": [
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2058) SQLITE_IOERR_UNLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_UNIQUE",
+        "query": "SQLITE_CONSTRAINT_UNIQUE",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_CHECK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2067) SQLITE_CONSTRAINT_UNIQUE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_RDLOCK",
+        "query": "SQLITE_IOERR_RDLOCK",
+        "ranked_sections": [
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2314) SQLITE_IOERR_RDLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_VTAB",
+        "query": "SQLITE_CONSTRAINT_VTAB",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_VTAB",
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_LOCKED_VTAB",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_DATATYPE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2323) SQLITE_CONSTRAINT_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DELETE",
+        "query": "SQLITE_IOERR_DELETE",
+        "ranked_sections": [
+          "SQLITE_IOERR_DELETE",
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_CLOSE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2570) SQLITE_IOERR_DELETE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_ROWID",
+        "query": "SQLITE_CONSTRAINT_ROWID",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_ROW"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2579) SQLITE_CONSTRAINT_ROWID"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_BLOCKED",
+        "query": "SQLITE_IOERR_BLOCKED",
+        "ranked_sections": [
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2826) SQLITE_IOERR_BLOCKED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_PINNED",
+        "query": "SQLITE_CONSTRAINT_PINNED",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_PINNED",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2835) SQLITE_CONSTRAINT_PINNED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_NOMEM",
+        "query": "SQLITE_IOERR_NOMEM",
+        "ranked_sections": [
+          "SQLITE_IOERR_NOMEM",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_DATA",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3082) SQLITE_IOERR_NOMEM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_DATATYPE",
+        "query": "SQLITE_CONSTRAINT_DATATYPE",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CONSTRAINT_ROWID"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3091) SQLITE_CONSTRAINT_DATATYPE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_ACCESS",
+        "query": "SQLITE_IOERR_ACCESS",
+        "ranked_sections": [
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3338) SQLITE_IOERR_ACCESS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CHECKRESERVEDLOCK",
+        "query": "SQLITE_IOERR_CHECKRESERVEDLOCK",
+        "ranked_sections": [
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_UNLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3594) SQLITE_IOERR_CHECKRESERVEDLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_LOCK",
+        "query": "SQLITE_IOERR_LOCK",
+        "ranked_sections": [
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3850) SQLITE_IOERR_LOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CLOSE",
+        "query": "SQLITE_IOERR_CLOSE",
+        "ranked_sections": [
+          "SQLITE_IOERR_CLOSE",
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_DELETE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4106) SQLITE_IOERR_CLOSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DIR_CLOSE",
+        "query": "SQLITE_IOERR_DIR_CLOSE",
+        "ranked_sections": [
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_IOERR_CLOSE",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4362) SQLITE_IOERR_DIR_CLOSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMOPEN",
+        "query": "SQLITE_IOERR_SHMOPEN",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_SHMMAP",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_SHMSIZE",
+          "SQLITE_IOERR_DATA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4618) SQLITE_IOERR_SHMOPEN"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMSIZE",
+        "query": "SQLITE_IOERR_SHMSIZE",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMSIZE",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_DATA",
+          "SQLITE_IOERR_SHMMAP"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4874) SQLITE_IOERR_SHMSIZE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMLOCK",
+        "query": "SQLITE_IOERR_SHMLOCK",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_IOERR_SHMMAP"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5130) SQLITE_IOERR_SHMLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMMAP",
+        "query": "SQLITE_IOERR_SHMMAP",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMMAP",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_MMAP",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_SHMSIZE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5386) SQLITE_IOERR_SHMMAP"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SEEK",
+        "query": "SQLITE_IOERR_SEEK",
+        "ranked_sections": [
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_DELETE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5642) SQLITE_IOERR_SEEK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DELETE_NOENT",
+        "query": "SQLITE_IOERR_DELETE_NOENT",
+        "ranked_sections": [
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_IOERR_DELETE",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5898) SQLITE_IOERR_DELETE_NOENT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_MMAP",
+        "query": "SQLITE_IOERR_MMAP",
+        "ranked_sections": [
+          "SQLITE_IOERR_MMAP",
+          "SQLITE_IOERR_SHMMAP",
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6154) SQLITE_IOERR_MMAP"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_GETTEMPPATH",
+        "query": "SQLITE_IOERR_GETTEMPPATH",
+        "ranked_sections": [
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_MMAP",
+          "SQLITE_IOERR_SHMOPEN"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6410) SQLITE_IOERR_GETTEMPPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CONVPATH",
+        "query": "SQLITE_IOERR_CONVPATH",
+        "ranked_sections": [
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6666) SQLITE_IOERR_CONVPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_VNODE",
+        "query": "SQLITE_IOERR_VNODE",
+        "ranked_sections": [
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_IOERR_WRITE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6922) SQLITE_IOERR_VNODE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_AUTH",
+        "query": "SQLITE_IOERR_AUTH",
+        "ranked_sections": [
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_AUTH_USER",
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_IOERR_READ",
+          "SQLITE_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7178) SQLITE_IOERR_AUTH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_BEGIN_ATOMIC",
+        "query": "SQLITE_IOERR_BEGIN_ATOMIC",
+        "ranked_sections": [
+          "SQLITE_IOERR_BEGIN_ATOMIC",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_MMAP"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7434) SQLITE_IOERR_BEGIN_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_COMMIT_ATOMIC",
+        "query": "SQLITE_IOERR_COMMIT_ATOMIC",
+        "ranked_sections": [
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_IOERR_BEGIN_ATOMIC",
+          "SQLITE_IOERR_SHMMAP",
+          "SQLITE_IOERR_DATA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7690) SQLITE_IOERR_COMMIT_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_ROLLBACK_ATOMIC",
+        "query": "SQLITE_IOERR_ROLLBACK_ATOMIC",
+        "ranked_sections": [
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_IOERR_BEGIN_ATOMIC",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7946) SQLITE_IOERR_ROLLBACK_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DATA",
+        "query": "SQLITE_IOERR_DATA",
+        "ranked_sections": [
+          "SQLITE_IOERR_DATA",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_LOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8202) SQLITE_IOERR_DATA"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CORRUPTFS",
+        "query": "SQLITE_IOERR_CORRUPTFS",
+        "ranked_sections": [
+          "SQLITE_IOERR_CORRUPTFS",
+          "SQLITE_IOERR_READ",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_IOERR_WRITE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8458) SQLITE_IOERR_CORRUPTFS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      }
+    ],
+    "number": [
+      {
+        "target": "SQLITE_OK",
+        "query": "错误码 0",
+        "ranked_sections": [
+          "SQLITE_OK",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_COMMIT_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(0) SQLITE_OK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR",
+        "query": "错误码 1",
+        "ranked_sections": [
+          "SQLITE_ERROR",
+          "SQLITE_MISMATCH",
+          "SQLITE_TOOBIG",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1) SQLITE_ERROR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_INTERNAL",
+        "query": "错误码 2",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_INTERNAL",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2) SQLITE_INTERNAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_PERM",
+        "query": "错误码 3",
+        "ranked_sections": [
+          "SQLITE_PERM",
+          "SQLITE_MISMATCH",
+          "SQLITE_RANGE",
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3) SQLITE_PERM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ABORT",
+        "query": "错误码 4",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_ABORT",
+          "SQLITE_IOERR_BEGIN_ATOMIC",
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_IOERR_SHMSIZE"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4) SQLITE_ABORT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY",
+        "query": "错误码 5",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_BUSY",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_BUSY",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5) SQLITE_BUSY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED",
+        "query": "错误码 6",
+        "ranked_sections": [
+          "SQLITE_LOCKED",
+          "SQLITE_MISMATCH",
+          "SQLITE_LOCKED",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_UNIQUE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6) SQLITE_LOCKED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOMEM",
+        "query": "错误码 7",
+        "ranked_sections": [
+          "SQLITE_NOMEM",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_BEGIN_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7) SQLITE_NOMEM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY",
+        "query": "错误码 8",
+        "ranked_sections": [
+          "SQLITE_READONLY",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_FOREIGNKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8) SQLITE_READONLY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_INTERRUPT",
+        "query": "错误码 9",
+        "ranked_sections": [
+          "SQLITE_INTERRUPT",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_IOERR_CORRUPTFS"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(9) SQLITE_INTERRUPT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR",
+        "query": "错误码 10",
+        "ranked_sections": [
+          "SQLITE_IOERR",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_GETTEMPPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(10) SQLITE_IOERR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT",
+        "query": "错误码 11",
+        "ranked_sections": [
+          "SQLITE_CORRUPT",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(11) SQLITE_CORRUPT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTFOUND",
+        "query": "错误码 12",
+        "ranked_sections": [
+          "SQLITE_NOTFOUND",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(12) SQLITE_NOTFOUND"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_FULL",
+        "query": "错误码 13",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_FULL",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(13) SQLITE_FULL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN",
+        "query": "错误码 14",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_EMPTY",
+          "SQLITE_IOERR_DIR_CLOSE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(14) SQLITE_CANTOPEN"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_PROTOCOL",
+        "query": "错误码 15",
+        "ranked_sections": [
+          "SQLITE_PROTOCOL",
+          "SQLITE_PROTOCOL",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(15) SQLITE_PROTOCOL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_EMPTY",
+        "query": "错误码 16",
+        "ranked_sections": [
+          "SQLITE_EMPTY",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_CONSTRAINT_PRIMARYKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(16) SQLITE_EMPTY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_SCHEMA",
+        "query": "错误码 17",
+        "ranked_sections": [
+          "SQLITE_SCHEMA",
+          "SQLITE_SCHEMA",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(17) SQLITE_SCHEMA"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_TOOBIG",
+        "query": "错误码 18",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_TOOBIG",
+          "SQLITE_TOOBIG",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_TRIGGER"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(18) SQLITE_TOOBIG"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT",
+        "query": "错误码 19",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(19) SQLITE_CONSTRAINT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_MISMATCH",
+        "query": "错误码 20",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(20) SQLITE_MISMATCH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_MISUSE",
+        "query": "错误码 21",
+        "ranked_sections": [
+          "SQLITE_MISUSE",
+          "SQLITE_MISUSE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(21) SQLITE_MISUSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOLFS",
+        "query": "错误码 22",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_NOLFS",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(22) SQLITE_NOLFS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_AUTH",
+        "query": "错误码 23",
+        "ranked_sections": [
+          "SQLITE_AUTH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHORT_READ",
+          "SQLITE_CONSTRAINT_PRIMARYKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(23) SQLITE_AUTH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_FORMAT",
+        "query": "错误码 24",
+        "ranked_sections": [
+          "SQLITE_FORMAT",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(24) SQLITE_FORMAT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_RANGE",
+        "query": "错误码 25",
+        "ranked_sections": [
+          "SQLITE_RANGE",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(25) SQLITE_RANGE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTADB",
+        "query": "错误码 26",
+        "ranked_sections": [
+          "SQLITE_NOTADB",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(26) SQLITE_NOTADB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE",
+        "query": "错误码 27",
+        "ranked_sections": [
+          "SQLITE_NOTICE",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(27) SQLITE_NOTICE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_WARNING",
+        "query": "错误码 28",
+        "ranked_sections": [
+          "SQLITE_WARNING",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_NOMEM"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(28) SQLITE_WARNING"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ROW",
+        "query": "错误码 100",
+        "ranked_sections": [
+          "SQLITE_ROW",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(100) SQLITE_ROW"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_DONE",
+        "query": "错误码 101",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_DONE",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(101) SQLITE_DONE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_OK_LOAD_PERMANENTLY",
+        "query": "错误码 256",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_OK_LOAD_PERMANENTLY",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(256) SQLITE_OK_LOAD_PERMANENTLY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_MISSING_COLLSEQ",
+        "query": "错误码 257",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_ERROR_MISSING_COLLSEQ",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_RANGE"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(257) SQLITE_ERROR_MISSING_COLLSEQ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_RECOVERY",
+        "query": "错误码 261",
+        "ranked_sections": [
+          "SQLITE_BUSY_RECOVERY",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(261) SQLITE_BUSY_RECOVERY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED_SHAREDCACHE",
+        "query": "错误码 262",
+        "ranked_sections": [
+          "SQLITE_LOCKED_SHAREDCACHE",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_RANGE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(262) SQLITE_LOCKED_SHAREDCACHE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_RECOVERY",
+        "query": "错误码 264",
+        "ranked_sections": [
+          "SQLITE_READONLY_RECOVERY",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHMOPEN"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(264) SQLITE_READONLY_RECOVERY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_READ",
+        "query": "错误码 266",
+        "ranked_sections": [
+          "SQLITE_IOERR_READ",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(266) SQLITE_IOERR_READ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_VTAB",
+        "query": "错误码 267",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_VTAB",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_RANGE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(267) SQLITE_CORRUPT_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_NOTEMPDIR",
+        "query": "错误码 270",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_DATA",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(270) SQLITE_CANTOPEN_NOTEMPDIR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_CHECK",
+        "query": "错误码 275",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(275) SQLITE_CONSTRAINT_CHECK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_AUTH_USER",
+        "query": "错误码 279",
+        "ranked_sections": [
+          "SQLITE_AUTH_USER",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_IOERR_DATA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(279) SQLITE_AUTH_USER"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE_RECOVER_WAL",
+        "query": "错误码 283",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_NOTICE_RECOVER_WAL",
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(283) SQLITE_NOTICE_RECOVER_WAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_WARNING_AUTOINDEX",
+        "query": "错误码 284",
+        "ranked_sections": [
+          "SQLITE_WARNING_AUTOINDEX",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_PERM"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(284) SQLITE_WARNING_AUTOINDEX"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_RETRY",
+        "query": "错误码 513",
+        "ranked_sections": [
+          "SQLITE_ERROR_RETRY",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(513) SQLITE_ERROR_RETRY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ABORT_ROLLBACK",
+        "query": "错误码 516",
+        "ranked_sections": [
+          "SQLITE_ABORT_ROLLBACK",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(516) SQLITE_ABORT_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_SNAPSHOT",
+        "query": "错误码 517",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_BUSY_SNAPSHOT",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(517) SQLITE_BUSY_SNAPSHOT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_LOCKED_VTAB",
+        "query": "错误码 518",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_LOCKED_VTAB",
+          "SQLITE_RANGE",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(518) SQLITE_LOCKED_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_CANTLOCK",
+        "query": "错误码 520",
+        "ranked_sections": [
+          "SQLITE_READONLY_CANTLOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(520) SQLITE_READONLY_CANTLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHORT_READ",
+        "query": "错误码 522",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHORT_READ",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_CANTOPEN_ISDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(522) SQLITE_IOERR_SHORT_READ"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_SEQUENCE",
+        "query": "错误码 523",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHORT_READ",
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(523) SQLITE_CORRUPT_SEQUENCE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_ISDIR",
+        "query": "错误码 526",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_ISDIR",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_IOERR_SHORT_READ",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(526) SQLITE_CANTOPEN_ISDIR"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_COMMITHOOK",
+        "query": "错误码 531",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_COMMITHOOK",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CANTOPEN_ISDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(531) SQLITE_CONSTRAINT_COMMITHOOK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_NOTICE_RECOVER_ROLLBACK",
+        "query": "错误码 539",
+        "ranked_sections": [
+          "SQLITE_NOTICE_RECOVER_ROLLBACK",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_CONSTRAINT_PINNED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(539) SQLITE_NOTICE_RECOVER_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_ERROR_SNAPSHOT",
+        "query": "错误码 769",
+        "ranked_sections": [
+          "SQLITE_ERROR_SNAPSHOT",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_COMMIT_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(769) SQLITE_ERROR_SNAPSHOT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_BUSY_TIMEOUT",
+        "query": "错误码 773",
+        "ranked_sections": [
+          "SQLITE_BUSY_TIMEOUT",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_READONLY_ROLLBACK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(773) SQLITE_BUSY_TIMEOUT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_ROLLBACK",
+        "query": "错误码 776",
+        "ranked_sections": [
+          "SQLITE_READONLY_ROLLBACK",
+          "SQLITE_SCHEMA",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(776) SQLITE_READONLY_ROLLBACK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_WRITE",
+        "query": "错误码 778",
+        "ranked_sections": [
+          "SQLITE_IOERR_WRITE",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(778) SQLITE_IOERR_WRITE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CORRUPT_INDEX",
+        "query": "错误码 779",
+        "ranked_sections": [
+          "SQLITE_CORRUPT_INDEX",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(779) SQLITE_CORRUPT_INDEX"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_FULLPATH",
+        "query": "错误码 782",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_SCHEMA",
+          "SQLITE_READONLY_ROLLBACK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(782) SQLITE_CANTOPEN_FULLPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_FOREIGNKEY",
+        "query": "错误码 787",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_FOREIGNKEY",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(787) SQLITE_CONSTRAINT_FOREIGNKEY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_DBMOVED",
+        "query": "错误码 1032",
+        "ranked_sections": [
+          "SQLITE_READONLY_DBMOVED",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_DIRTYWAL"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1032) SQLITE_READONLY_DBMOVED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_FSYNC",
+        "query": "错误码 1034",
+        "ranked_sections": [
+          "SQLITE_IOERR_FSYNC",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_BEGIN_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1034) SQLITE_IOERR_FSYNC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_CONVPATH",
+        "query": "错误码 1038",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_CONVPATH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_ACCESS"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1038) SQLITE_CANTOPEN_CONVPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_FUNCTION",
+        "query": "错误码 1043",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_FUNCTION",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1043) SQLITE_CONSTRAINT_FUNCTION"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_CANTINIT",
+        "query": "错误码 1288",
+        "ranked_sections": [
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_FULLPATH",
+          "SQLITE_READONLY_CANTINIT",
+          "SQLITE_CANTOPEN_DIRTYWAL"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1288) SQLITE_READONLY_CANTINIT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DIR_FSYNC",
+        "query": "错误码 1290",
+        "ranked_sections": [
+          "SQLITE_IOERR_DIR_FSYNC",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_DIRTYWAL"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1290) SQLITE_IOERR_DIR_FSYNC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_DIRTYWAL",
+        "query": "错误码 1294",
+        "ranked_sections": [
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_IOERR_CHECKRESERVEDLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1294) SQLITE_CANTOPEN_DIRTYWAL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_NOTNULL",
+        "query": "错误码 1299",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_NOTNULL",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_COMMIT_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1299) SQLITE_CONSTRAINT_NOTNULL"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_READONLY_DIRECTORY",
+        "query": "错误码 1544",
+        "ranked_sections": [
+          "SQLITE_READONLY_DIRECTORY",
+          "SQLITE_MISMATCH",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_DIRTYWAL"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1544) SQLITE_READONLY_DIRECTORY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_TRUNCATE",
+        "query": "错误码 1546",
+        "ranked_sections": [
+          "SQLITE_IOERR_TRUNCATE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1546) SQLITE_IOERR_TRUNCATE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CANTOPEN_SYMLINK",
+        "query": "错误码 1550",
+        "ranked_sections": [
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_SYMLINK",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 2,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1550) SQLITE_CANTOPEN_SYMLINK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_PRIMARYKEY",
+        "query": "错误码 1555",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1555) SQLITE_CONSTRAINT_PRIMARYKEY"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_FSTAT",
+        "query": "错误码 1802",
+        "ranked_sections": [
+          "SQLITE_IOERR_FSTAT",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_CANTOPEN_DIRTYWAL"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1802) SQLITE_IOERR_FSTAT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_TRIGGER",
+        "query": "错误码 1811",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_TRIGGER",
+          "SQLITE_SCHEMA",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(1811) SQLITE_CONSTRAINT_TRIGGER"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_UNLOCK",
+        "query": "错误码 2058",
+        "ranked_sections": [
+          "SQLITE_IOERR_UNLOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_IOERR_VNODE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2058) SQLITE_IOERR_UNLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_UNIQUE",
+        "query": "错误码 2067",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_UNIQUE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_CONSTRAINT_FOREIGNKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2067) SQLITE_CONSTRAINT_UNIQUE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_RDLOCK",
+        "query": "错误码 2314",
+        "ranked_sections": [
+          "SQLITE_IOERR_RDLOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2314) SQLITE_IOERR_RDLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_VTAB",
+        "query": "错误码 2323",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_VTAB",
+          "SQLITE_MISMATCH",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_CONSTRAINT_FUNCTION"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2323) SQLITE_CONSTRAINT_VTAB"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DELETE",
+        "query": "错误码 2570",
+        "ranked_sections": [
+          "SQLITE_IOERR_DELETE",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2570) SQLITE_IOERR_DELETE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_ROWID",
+        "query": "错误码 2579",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_CHECK",
+          "SQLITE_SCHEMA"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2579) SQLITE_CONSTRAINT_ROWID"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_BLOCKED",
+        "query": "错误码 2826",
+        "ranked_sections": [
+          "SQLITE_IOERR_BLOCKED",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_IOERR_NOMEM"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2826) SQLITE_IOERR_BLOCKED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_PINNED",
+        "query": "错误码 2835",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_PINNED",
+          "SQLITE_MISMATCH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_GETTEMPPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(2835) SQLITE_CONSTRAINT_PINNED"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_NOMEM",
+        "query": "错误码 3082",
+        "ranked_sections": [
+          "SQLITE_IOERR_NOMEM",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3082) SQLITE_IOERR_NOMEM"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_CONSTRAINT_DATATYPE",
+        "query": "错误码 3091",
+        "ranked_sections": [
+          "SQLITE_CONSTRAINT_DATATYPE",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3091) SQLITE_CONSTRAINT_DATATYPE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_ACCESS",
+        "query": "错误码 3338",
+        "ranked_sections": [
+          "SQLITE_IOERR_ACCESS",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_NOMEM",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_GETTEMPPATH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3338) SQLITE_IOERR_ACCESS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CHECKRESERVEDLOCK",
+        "query": "错误码 3594",
+        "ranked_sections": [
+          "SQLITE_IOERR_CHECKRESERVEDLOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_CONSTRAINT_ROWID",
+          "SQLITE_CONSTRAINT_PINNED",
+          "SQLITE_IOERR_DIR_CLOSE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3594) SQLITE_IOERR_CHECKRESERVEDLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_LOCK",
+        "query": "错误码 3850",
+        "ranked_sections": [
+          "SQLITE_IOERR_LOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_CONSTRAINT_PRIMARYKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(3850) SQLITE_IOERR_LOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CLOSE",
+        "query": "错误码 4106",
+        "ranked_sections": [
+          "SQLITE_IOERR_CLOSE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_FORMAT"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4106) SQLITE_IOERR_CLOSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DIR_CLOSE",
+        "query": "错误码 4362",
+        "ranked_sections": [
+          "SQLITE_IOERR_DIR_CLOSE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4362) SQLITE_IOERR_DIR_CLOSE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMOPEN",
+        "query": "错误码 4618",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMOPEN",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_RANGE",
+          "SQLITE_EMPTY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4618) SQLITE_IOERR_SHMOPEN"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMSIZE",
+        "query": "错误码 4874",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMSIZE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_AUTH"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(4874) SQLITE_IOERR_SHMSIZE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMLOCK",
+        "query": "错误码 5130",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_EMPTY",
+          "SQLITE_CANTOPEN_NOTEMPDIR"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5130) SQLITE_IOERR_SHMLOCK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SHMMAP",
+        "query": "错误码 5386",
+        "ranked_sections": [
+          "SQLITE_IOERR_SHMMAP",
+          "SQLITE_MISMATCH",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_CORRUPT_SEQUENCE",
+          "SQLITE_CONSTRAINT_COMMITHOOK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5386) SQLITE_IOERR_SHMMAP"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_SEEK",
+        "query": "错误码 5642",
+        "ranked_sections": [
+          "SQLITE_IOERR_SEEK",
+          "SQLITE_MISMATCH",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_MMAP"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5642) SQLITE_IOERR_SEEK"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DELETE_NOENT",
+        "query": "错误码 5898",
+        "ranked_sections": [
+          "SQLITE_IOERR_DELETE_NOENT",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_RANGE",
+          "SQLITE_CONSTRAINT_PRIMARYKEY"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(5898) SQLITE_IOERR_DELETE_NOENT"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_MMAP",
+        "query": "错误码 6154",
+        "ranked_sections": [
+          "SQLITE_IOERR_MMAP",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_DIRTYWAL",
+          "SQLITE_LOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6154) SQLITE_IOERR_MMAP"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_GETTEMPPATH",
+        "query": "错误码 6410",
+        "ranked_sections": [
+          "SQLITE_IOERR_GETTEMPPATH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_IOERR_SHMLOCK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6410) SQLITE_IOERR_GETTEMPPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CONVPATH",
+        "query": "错误码 6666",
+        "ranked_sections": [
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CONSTRAINT_PRIMARYKEY",
+          "SQLITE_LOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6666) SQLITE_IOERR_CONVPATH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_VNODE",
+        "query": "错误码 6922",
+        "ranked_sections": [
+          "SQLITE_IOERR_VNODE",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_CONVPATH",
+          "SQLITE_IOERR_SHORT_READ"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(6922) SQLITE_IOERR_VNODE"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_AUTH",
+        "query": "错误码 7178",
+        "ranked_sections": [
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_BEGIN_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7178) SQLITE_IOERR_AUTH"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_BEGIN_ATOMIC",
+        "query": "错误码 7434",
+        "ranked_sections": [
+          "SQLITE_IOERR_BEGIN_ATOMIC",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_READONLY_ROLLBACK"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7434) SQLITE_IOERR_BEGIN_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_COMMIT_ATOMIC",
+        "query": "错误码 7690",
+        "ranked_sections": [
+          "SQLITE_IOERR_COMMIT_ATOMIC",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_AUTH",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7690) SQLITE_IOERR_COMMIT_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_ROLLBACK_ATOMIC",
+        "query": "错误码 7946",
+        "ranked_sections": [
+          "SQLITE_IOERR_ROLLBACK_ATOMIC",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_IOERR_SHMLOCK",
+          "SQLITE_IOERR_BLOCKED"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(7946) SQLITE_IOERR_ROLLBACK_ATOMIC"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_DATA",
+        "query": "错误码 8202",
+        "ranked_sections": [
+          "SQLITE_IOERR_DATA",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_VNODE"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8202) SQLITE_IOERR_DATA"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      },
+      {
+        "target": "SQLITE_IOERR_CORRUPTFS",
+        "query": "错误码 8458",
+        "ranked_sections": [
+          "SQLITE_IOERR_CORRUPTFS",
+          "SQLITE_MISMATCH",
+          "SQLITE_SCHEMA",
+          "SQLITE_CANTOPEN_NOTEMPDIR",
+          "SQLITE_IOERR_ROLLBACK_ATOMIC"
+        ],
+        "hybrid_rank": 1,
+        "directory": {
+          "total": 1,
+          "titles": [
+            "(8458) SQLITE_IOERR_CORRUPTFS"
+          ]
+        },
+        "automatic_search": true,
+        "exact": true
+      }
+    ]
+  },
+  "independent_questions": [
+    {
+      "id": "26546150",
+      "selectors": [
+        "SQLITE_CANTOPEN",
+        "SQLITE_ERROR",
+        "SQLITE_OK"
+      ],
+      "resolved": [
+        "SQLITE_CANTOPEN",
+        "SQLITE_ERROR",
+        "SQLITE_OK"
+      ],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "30082008",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "39050936",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "41081895",
+      "selectors": [
+        "SQLITE_IOEERR",
+        "SQLITE_IOERR"
+      ],
+      "resolved": [
+        "SQLITE_IOERR"
+      ],
+      "unresolved": [
+        "SQLITE_IOEERR"
+      ],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "41549933",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "46325415",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "46511610",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "47838907",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "57123453",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "64878314",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "66675204",
+      "selectors": [
+        "错误码 266"
+      ],
+      "resolved": [
+        "SQLITE_IOERR_READ"
+      ],
+      "unresolved": [],
+      "unique": "SQLITE_IOERR_READ",
+      "linked_target": true
+    },
+    {
+      "id": "70735599",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "72774707",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    },
+    {
+      "id": "77817972",
+      "selectors": [],
+      "resolved": [],
+      "unresolved": [],
+      "unique": null,
+      "linked_target": false
+    }
+  ]
+}

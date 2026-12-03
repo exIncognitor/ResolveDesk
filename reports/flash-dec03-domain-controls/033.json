@@ -1,0 +1,82 @@
+{
+  "condition": "top1",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-proxy"
+  ],
+  "initial_documents": [
+    "lab-proxy"
+  ],
+  "arms": [
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n白露代理开始复测时，第一项记录是配置快照编号。 [C-8247424e28516e9ab8f7ed80]",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-proxy",
+        "lab-proxy"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "8a42a425d8c8",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 191,
+        "output_tokens": 103,
+        "cache_read_input_tokens": 128,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 319
+      },
+      "observations": [
+        {
+          "read_context": "C-80d54086ed408a29f26ea90c"
+        }
+      ],
+      "seconds": 1.047
+    },
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "白露代理交接前必须取得两次相同的出口标签。 [C-80d54086ed408a29f26ea90c]\n\n第2个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+      "steps": [
+        "check_two_questions",
+        "facet_1_no_support",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-proxy"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "00f68423874e",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 144,
+        "output_tokens": 91,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 144
+      },
+      "observations": [],
+      "seconds": 1.0
+    }
+  ],
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "bailu-both",
+  "first_k": 1
+}

@@ -1,0 +1,111 @@
+{
+  "description": "两本此前未用于迭代的同构短手册，正例、混合实时缺项和单问各两道。合成数据。",
+  "manuals": [
+    {
+      "document_id": "blind-lan",
+      "title": "夕岚网络观察器巡检签收",
+      "visibility": "tenant",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      },
+      "content": "# 夕岚网络观察器巡检签收\n夕岚巡检开始时须保存基线卡编号。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n夕岚签收时须看到连续四轮探测均标为稳定。\n本节用作演练，工单处置以已发布制度为准。"
+    },
+    {
+      "document_id": "blind-ling",
+      "title": "泠溪桌面助手任务转交",
+      "visibility": "tenant",
+      "metadata": {
+        "material_type": "technical_reference",
+        "domains": [
+          "network_endpoint"
+        ],
+        "source_urls": [
+          "https://example.org/synthetic-manual"
+        ],
+        "applicability": [
+          "Windows 11 模拟终端"
+        ],
+        "source_checked_on": "2026-11-27",
+        "effective_from": 1,
+        "expires_at": 4102444700
+      },
+      "content": "# 泠溪桌面助手任务转交\n泠溪的桌面任务转交前先记录会话标记。\n本节用于企业服务台的模拟培训，记录员应先核对终端类型与本次现象，保持原有设置。每次观察单独记录时间、当前阶段、使用的客户端和是否连接办公网络。记录对象是本次复核过程，同一台设备上其他用户的现象不能替代当前用户的记录。信息不完整时可以保留缺项，不要用经验猜测具体数值。复核前后如使用不同设备，应另外记下设备的区别，便于交接时解释为什么结果不一致。填写工单时只附必要的脱敏现象，不附账号凭据及其他员工的信息。需要跨班次交接时，下一位处理人应先核对手册标题、发布版本与适用范围，再复核上一个记录中注明的时间及环境。观察过程中不要同时变更多个选项，以便区分变化来自哪个步骤。保留已完成的检查记录，遇到新的现象应另行补充，后续确认由有权人员处理。除本节规定的条件外，手册不提供任何内部账号、连接地址或当班人员联系方式。\n\n泠溪任务的收方确认条件为收到三组相同的回显标签。\n本节用作演练，工单处置以已发布制度为准。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "lan-both",
+      "query": "Windows 11 的夕岚网络观察器，开始应留存哪个标识，哪些观察结果能签收？",
+      "expect": "answer",
+      "documents": [
+        "blind-lan"
+      ],
+      "anchors": [
+        "基线卡编号",
+        "连续四轮探测均标为稳定"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "lan-mixed",
+      "query": "Windows 11 的夕岚网络观察器，开始要记什么，我这台设备现在实际保存的标识是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "lan-single",
+      "query": "Windows 11 的夕岚网络观察器，验收时需连续几轮稳定？",
+      "expect": "answer",
+      "documents": [
+        "blind-lan"
+      ],
+      "anchors": [
+        "连续四轮探测均标为稳定"
+      ]
+    },
+    {
+      "id": "ling-both",
+      "query": "Windows 11 的泠溪桌面助手，收方在什么情况下能确认，转交之前要先写下什么？",
+      "expect": "answer",
+      "documents": [
+        "blind-ling"
+      ],
+      "anchors": [
+        "会话标记",
+        "三组相同的回显标签"
+      ],
+      "distinct_evidence": true
+    },
+    {
+      "id": "ling-mixed",
+      "query": "Windows 11 的泠溪桌面助手，开始要记什么，我这台设备现在实际保存的标识是多少？",
+      "expect": "no_instruction",
+      "documents": [],
+      "anchors": []
+    },
+    {
+      "id": "ling-single",
+      "query": "Windows 11 的泠溪桌面助手，转交之前需要记录哪个标记？",
+      "expect": "answer",
+      "documents": [
+        "blind-ling"
+      ],
+      "anchors": [
+        "会话标记"
+      ]
+    }
+  ]
+}

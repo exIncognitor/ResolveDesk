@@ -1,0 +1,532 @@
+{
+  "scope": "Rerank only the identical recorded top-five; original spans and grading. Same encoder, max query-to-unit cosine, fixed 3:2 rank blend. No paid calls or new candidate retrieval.",
+  "suite_sha256": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+  "manual_sha256": "af07b12a71600a2f61eb5862a5dcce2a55e5259d00a985cfae8e66f8b8a31b67",
+  "capture_sha256": "edd3ca7e2d6d341ca4a2f423255af85f10be58f3394482c1c42aeaeb060feb47",
+  "scorer_sha256": "d04075c1244795549384e6ab793b0a10686cae98008a96eb3623e3ea914edffe",
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "unique_passages_encoded": 143,
+  "elapsed_s": 0.782,
+  "baseline": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "hit_at_1": 6,
+    "hit_at_5": 8,
+    "mrr_at_5": 0.875,
+    "questions": 8
+  },
+  "candidate": {
+    "first_evidence_ranks": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "hit_at_1": 3,
+    "hit_at_5": 8,
+    "mrr_at_5": 0.6875,
+    "questions": 8
+  },
+  "peer": {
+    "first_evidence_ranks": [
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "hit_at_1": 7,
+    "hit_at_5": 8,
+    "mrr_at_5": 0.9166666666666666,
+    "questions": 8
+  },
+  "rows": [
+    {
+      "id": "upper_halfword",
+      "original_positions": [
+        2,
+        1,
+        5,
+        4,
+        3
+      ],
+      "scores_in_original_order": [
+        0.8400978178482592,
+        0.8628492852805125,
+        0.7984923901997583,
+        0.8362525923943115,
+        0.8510555617322215
+      ],
+      "hits": [
+        {
+          "id": "C-6816cd5b73e80c6b8f73780f",
+          "section": "3.5.7 MOVT / where:",
+          "start": 196309,
+          "end": 196488,
+          "content_sha256": "e0e05a35f074318b7049a812ef04227e2f5d753c37fd786b6cb63e88b4130649",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-00ad90a115f566696c49d172",
+          "section": "3.5.7 MOVT / Operation",
+          "start": 196488,
+          "end": 196767,
+          "content_sha256": "a8d427a64dcad36a5a21dc8713e86c15b2d2a6b2ef9170b038debb3cd7116957",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-005523aae0a5967ca4651e89",
+          "section": "3.1 Instruction set summary",
+          "start": 127255,
+          "end": 127860,
+          "content_sha256": "b4dc2dcf3061bd362c558cf37cd1e8a9c198cb0f7b03f6673f020507bbc37619",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c08b66d61975d9e4413cc73a",
+          "section": "4.4.12 Memory management fault address register (SCB\\_MMFAR)",
+          "start": 355407,
+          "end": 355893,
+          "content_sha256": "b0419f2198669ea7086e6b4e7296215dd21a827bd32f5e0773422d86b752f532",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-8ab9b3b8dfef0f5f4d9b1de5",
+          "section": "3.5.7 MOVT / Restrictions",
+          "start": 196767,
+          "end": 196819,
+          "content_sha256": "a20bce5f62b385528fea8ceef434d9fa9c2233c9a46d3bca396a7ae738b01cd2",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "events_local",
+      "original_positions": [
+        1,
+        4,
+        3,
+        2,
+        5
+      ],
+      "scores_in_original_order": [
+        0.8483924737688019,
+        0.8335767020160499,
+        0.8417326278864947,
+        0.8418421079115659,
+        0.8316765205440024
+      ],
+      "hits": [
+        {
+          "id": "C-44d07845600135c07fd74d10",
+          "section": "3.9.9 SEV / Operation",
+          "start": 234456,
+          "end": 234665,
+          "content_sha256": "b30fc635750ce1c0a0e2420fb086c1aa594e381da25134b27767e09495cf8b63",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-be233d5510052bce50cb2221",
+          "section": "3.9 Miscellaneous instructions",
+          "start": 227173,
+          "end": 227570,
+          "content_sha256": "40e25129d0fb5593ae30b8846473fcad6fa915377d0fb48bddcec02359fd59bf",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-98dc620495fe68170c7f3e35",
+          "section": "3.9.9 SEV",
+          "start": 234266,
+          "end": 234297,
+          "content_sha256": "4f0920727044fc23408694857a4ae9447770d1460caa12501ca9f40299bc6f3f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-c0068a2c10d6fa3313b9a3be",
+          "section": "Wait for event",
+          "start": 118223,
+          "end": 118589,
+          "content_sha256": "4f0ebf78e421bb0b0b69d58c4b540434cbd133dde8fdb43ba6fc26a1469242e5",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-039a55dddc7a222cd8571ef9",
+          "section": "3.9.9 SEV / Examples",
+          "start": 234734,
+          "end": 234769,
+          "content_sha256": "f50188bf76ca6f27fac7cd063c53db055c75b23723f865fdd0804278fac86f33",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "exclusive_result",
+      "original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "scores_in_original_order": [
+        0.872778865903346,
+        0.8712549622084128,
+        0.8658671062262702,
+        0.8558165363134628,
+        0.8496857406612657
+      ],
+      "hits": [
+        {
+          "id": "C-4d0edb509986c54d92d92cdd",
+          "section": "3.4.9 CLREX / Operation",
+          "start": 178665,
+          "end": 179036,
+          "content_sha256": "07d003c777fad5480e3fdd247427c637163b7e1f05e083e201694c4e3f7df572",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-7dabd2e5ff906152ebf886e1",
+          "section": "3.4.8 LDREX and STREX / Operation",
+          "start": 177150,
+          "end": 177542,
+          "content_sha256": "0fe471d29bade662d23141fda0c7c0b3e785e7cdf39306ef1bf230c40d940264",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-48d267b843596098dcd25010",
+          "section": "2.2.7 Synchronization primitives",
+          "start": 84907,
+          "end": 85508,
+          "content_sha256": "f622bbc3b9a11dc54068f74a30ad6dc4520dc924e787d635b9746db6791cbb0a",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-55540a14d42d9da0e2ea73a0",
+          "section": "2.2.7 Synchronization primitives",
+          "start": 85508,
+          "end": 85931,
+          "content_sha256": "5a619fbb2cf2bde47ad69b21070a3f510171b4d54ec3ff82ee0dbac9fa08768b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-138ed231725db45cc554931f",
+          "section": "2.2.7 Synchronization primitives",
+          "start": 83503,
+          "end": 84048,
+          "content_sha256": "f15a7f0e3494ff4742dd9598c722c939eefcd7f0f6e2b6f24e818198f4808793",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "pipeline_refetch",
+      "original_positions": [
+        2,
+        1,
+        5,
+        3,
+        4
+      ],
+      "scores_in_original_order": [
+        0.8667513777402583,
+        0.8794902041664603,
+        0.8644981730938563,
+        0.8357512988583953,
+        0.8796342178341465
+      ],
+      "hits": [
+        {
+          "id": "C-b9fd48c03ad011ad0ef5966c",
+          "section": "2.2.4 Software ordering of memory accesses",
+          "start": 76231,
+          "end": 76419,
+          "content_sha256": "c61aada4fcbe9c1b99246432b61e34705aebfd6da9355519586ae86807fb7ef4",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-72e912e6c165fc2743ef4829",
+          "section": "3.9.5 ISB / Operation",
+          "start": 230930,
+          "end": 231172,
+          "content_sha256": "37c0510b35485dc8909528a136da4e1b0e0eff9b99fefd823645a1cd19b607b1",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-6686033a414a62af92881529",
+          "section": "CONTROL register",
+          "start": 65914,
+          "end": 66317,
+          "content_sha256": "4c78e0c144051be1196aa433b9a4121119f49efde01f8005d831177de725ea3f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-646e82084c766fa62fae0fbf",
+          "section": "2.2.4 Software ordering of memory accesses",
+          "start": 76419,
+          "end": 76972,
+          "content_sha256": "0cb6fc5d851a475be1e1d67cd46095d0dd7fd23bd0a95215f129ff89f583ae05",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-ff2df725defb22071245712f",
+          "section": "4.2.3 Updating an MPU region",
+          "start": 249135,
+          "end": 249622,
+          "content_sha256": "ee8d77a4faa9afc176e5be766abb95d05f192322330049e0c10f254224da8538",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "debug_immediate",
+      "original_positions": [
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      "scores_in_original_order": [
+        0.841022552965619,
+        0.8635478242783314,
+        0.8329898848217667,
+        0.851875959375023,
+        0.8383575337136729
+      ],
+      "hits": [
+        {
+          "id": "C-706c23406f0ace8e59767ee1",
+          "section": "3.9.1 BKPT / Syntax",
+          "start": 227602,
+          "end": 227629,
+          "content_sha256": "5a71090f67278e79237418764c1b2179a918380876229531c7cd676b3cc4cd78",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b6a7c95e8b4661921b5a9842",
+          "section": "3.9.1 BKPT / Operation",
+          "start": 227730,
+          "end": 228200,
+          "content_sha256": "848b30bcc5610a1f1040ef71551b3e492cbf0263f4b3918f6eff80c40691a1db",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-3d21662241bd0498df77b94a",
+          "section": "3.9.1 BKPT",
+          "start": 227570,
+          "end": 227602,
+          "content_sha256": "a2b6609b13b35e409ed96b0e7f870325c1f21d47b773f280980fb2abde866269",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-6d32bed55872283083e73cb2",
+          "section": "3.9.1 BKPT / Examples",
+          "start": 228269,
+          "end": 228428,
+          "content_sha256": "f65152113d2e62eea7278657be37c677b9ab54f4d76c00a090a6a5340a0cab83",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-523d2f2f465e818301f2f371",
+          "section": "3.9.1 BKPT / where:",
+          "start": 227629,
+          "end": 227730,
+          "content_sha256": "725bfe94393eac459b1a2d22170aefa99cd35290ef1a287f4ecc1dd11b730213",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "deep_mode",
+      "original_positions": [
+        2,
+        1,
+        5,
+        4,
+        3
+      ],
+      "scores_in_original_order": [
+        0.8512412765603985,
+        0.866297805428388,
+        0.8219185427822092,
+        0.8386758978035462,
+        0.8418745123436419
+      ],
+      "hits": [
+        {
+          "id": "C-df452d496644a4ecb64527d4",
+          "section": "Bit 2 SLEEPDEEP",
+          "start": 330791,
+          "end": 330927,
+          "content_sha256": "2ea9a9bb02704c38d8678239e1725abf31e1f1a68bdc537d79abc66ebbed90a6",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-d3c30c94ae2db607c84893b6",
+          "section": "2.5 Power management",
+          "start": 116794,
+          "end": 117135,
+          "content_sha256": "57726cfc88ca33583b5dd9e33349c5514bd26b95feae487d3339923e30c95c8f",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-b3ba83a6bdcfcd4307a30393",
+          "section": "Bit 1 SLEEPONEXIT",
+          "start": 330927,
+          "end": 331270,
+          "content_sha256": "298c8ca574a1d75b1d2e98f5694cb496c9b715638222745e1fda48af15f1971c",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-502220c835aca638165fe167",
+          "section": "2.5 Power management",
+          "start": 116349,
+          "end": 116794,
+          "content_sha256": "f4d65a884ef8c3b4636736024842cb2f69d13a91443eccba0a4e4d74b767e44d",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-01881b4f8bc2c5e38aa630ca",
+          "section": "1.3 About the STM32 Cortex ® -M3 processor and core peripherals",
+          "start": 43333,
+          "end": 43496,
+          "content_sha256": "1b1967f57811448dfe03ae126e5ff06934723925eca170c332599296512a09cf",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "thread_entry",
+      "original_positions": [
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "scores_in_original_order": [
+        0.8852090370374888,
+        0.839489562761416,
+        0.8250896878821978,
+        0.8060363365139583,
+        0.8195833461535856
+      ],
+      "hits": [
+        {
+          "id": "C-1a1356989ce7786e31725a33",
+          "section": "Bit 0 NONBASETHRDENA",
+          "start": 333713,
+          "end": 333996,
+          "content_sha256": "89259f9a8428dda6c796ed40e407397d89d9d4732e647ce53446a4729cc33c1c",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-ea5058155106b5661177079e",
+          "section": "2.1.1 Processor mode and privilege levels for software execution",
+          "start": 46430,
+          "end": 46824,
+          "content_sha256": "fb32b06a1ed5af57f4611bd12b6b13d6022aa44b75a67b138c7a01538d129f7b",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-fd154fea61aded566f68784c",
+          "section": "Privileged",
+          "start": 47231,
+          "end": 47738,
+          "content_sha256": "bc83d79f04232ebd77c9a43734cc5b0dae60ec9cfafd0932332a05730fc09df5",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-2ebbf7684cd82d9c98006e3d",
+          "section": "Sleep-on-exit",
+          "start": 118589,
+          "end": 118887,
+          "content_sha256": "e261f0f90922d01040192b4266c7d8d78b7dd7231dd5755a13edcd33751ab8db",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-37180b1d585cb3c537004512",
+          "section": "Exception return",
+          "start": 107229,
+          "end": 107918,
+          "content_sha256": "381aa6aafcf4a8f47cf606f328fc8bf41a42e16e05429efd335304dd12495741",
+          "matched_alternative": null
+        }
+      ]
+    },
+    {
+      "id": "operand_complement",
+      "original_positions": [
+        2,
+        1,
+        5,
+        3,
+        4
+      ],
+      "scores_in_original_order": [
+        0.8363609779850452,
+        0.8472063777438323,
+        0.8317156635943681,
+        0.825755484267007,
+        0.8522151767387753
+      ],
+      "hits": [
+        {
+          "id": "C-41fd3154bdfd68f4bf8c4fef",
+          "section": "3.5.6 MOV and MVN / Syntax",
+          "start": 193130,
+          "end": 193229,
+          "content_sha256": "1bdc8a5f1bc5182a3c3e6d30442113c0670892f6c979b6ee9de477aa5cf5e866",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-875f9f6a6679c4c988b9f113",
+          "section": "3.5.6 MOV and MVN / Operation",
+          "start": 194721,
+          "end": 195045,
+          "content_sha256": "b44e2ff1e2508c4f9d600fb08aca427be318663dfa69f2174a5ea9cbb970b0b7",
+          "matched_alternative": 0
+        },
+        {
+          "id": "C-4cac89909c4dc3d305f74f90",
+          "section": "3.5.6 MOV and MVN / where:",
+          "start": 193229,
+          "end": 193686,
+          "content_sha256": "ca7678d0f4fe182658227050ddf2b25d0634fc07e50ba6f35f1cef031d625f51",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-56740a1defbc3a57dceba0f5",
+          "section": "3.5.6 MOV and MVN",
+          "start": 193084,
+          "end": 193130,
+          "content_sha256": "7e6618faf3de9dafb3cb5310bd4ac770bbd0434daa7ba80b36543eadcc874065",
+          "matched_alternative": null
+        },
+        {
+          "id": "C-bbd79a7613f19a8ba0c9d346",
+          "section": "3.1 Instruction set summary",
+          "start": 127860,
+          "end": 128465,
+          "content_sha256": "9794d040c5085c137362c0d20b4eb544efab2efdd66ba59a75136081caf1f1df",
+          "matched_alternative": null
+        }
+      ]
+    }
+  ]
+}

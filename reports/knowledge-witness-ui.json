@@ -1,0 +1,12 @@
+{
+  "browser": "158.0.8127.37",
+  "mode": "Live Chrome, Vite, FastAPI and temporary SQLite with test reference documents and a controlled embedding. No model calls.",
+  "total": 20,
+  "counts": {
+    "none": 18,
+    "other_only": 2,
+    "target": 0,
+    "unmeasured": 0
+  },
+  "expanded_rows": 20
+}

@@ -1,0 +1,24 @@
+{
+  "document":"DS13560",
+  "title":"意法半导体 STM32G0B1xB/xC/xE 数据手册 DS13560 Rev 6（英文）",
+  "applicability":["STM32G0B1xB/xC/xE"],
+  "publisher_url":"https://www.st.com/resource/en/datasheet/stm32g0b1re.pdf",
+  "source":"http://47.122.110.137:8301/artifacts/parsed/STM32G0/DS13560.md",
+  "sha256":"4871fba6ff6bd6cb50bb632b509fc36e8b8ea0ca5226d8738fa61fe4194fec9f",
+  "peer_generation":1,
+  "method":"Cross-manual transfer from PM0056 to DS13560. First single-file datasheet returned by discovery. All twelve bilingual text/table questions fixed from the raw source before any scoped search on these items. Same frozen product code in both arms, five candidates, literal evidence in a single chunk. Character offsets checked locally. No figure, latency or generation evaluation.",
+  "cases":[
+    {"id":"empty_main_flash","query":"启动引脚选择主 Flash 但第一个位置为空时，芯片最后从哪里启动？","alternatives":[["first location is empty","forces the boot from the system memory"]]},
+    {"id":"watchdog_clock","query":"Why can the independent watchdog continue operating in Standby, and what clock drives it?","alternatives":[["32 kHz internal RC","Independent of the main clock","Stop and Standby"]]},
+    {"id":"temperature_trim","query":"在哪里读取每颗芯片自己的温度传感器校准数据，软件能改这些字节吗？","alternatives":[["engineering bytes","accessible in read-only mode"]]},
+    {"id":"backup_capacity","query":"How many backup registers does the RTC domain have, and how many bits does each hold?","alternatives":[["five 32-bit backup registers"]]},
+    {"id":"shutdown_retention","query":"进入 Shutdown 模式后 SRAM 和寄存器会保留吗？哪里是例外？","alternatives":[["SRAM and register contents are lost","except for registers in the RTC domain"]]},
+    {"id":"dma_trigger","query":"Can the DMA multiplexer originate a request itself, and what would trigger it?","alternatives":[["DMA request generator","programmable events","input trigger signals"]]},
+    {"id":"crc_config","query":"计算 CRC 的生成多项式有哪些属性可以配置？","alternatives":[["configurable generator polynomial value and size"]]},
+    {"id":"systick_underflow","query":"How wide is the SysTick down counter, and what interrupt can it generate at zero?","alternatives":[["24-bit down counter","Maskable system interrupt","reaches 0"]]},
+    {"id":"adc_typical","query":"The typical ADC accuracy figure corresponds to what fraction of devices and how many standard deviations?","alternatives":[["95% of the devices","mean ±2 σ"]]},
+    {"id":"ts_cal2","query":"表里 TS_CAL2 的出厂校准温度是多少，对应的两个地址是什么？","alternatives":[["TS_CAL2","130 °C","0x1FFF 75CA - 0x1FFF 75CB"]]},
+    {"id":"io_supply","query":"What operating range is specified for the external supply voltage for selected I/Os (VDDIO2)?","alternatives":[["External supply voltage for selected I/Os","1.65","3.6"]]},
+    {"id":"ahb_limit","query":"在通用工作条件表里，AHB 内部时钟的最高频率和单位是什么？","alternatives":[["Internal AHB clock frequency","64","MHz"]]}
+  ]
+}

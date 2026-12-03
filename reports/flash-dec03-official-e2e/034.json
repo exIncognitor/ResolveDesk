@@ -1,0 +1,351 @@
+{
+  "suite": "service_e2e_dec03_v1",
+  "id": "asset-empty",
+  "condition": "natural",
+  "result": {
+    "test_id": "asset-empty",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "**核对结果（模拟资产台账，按当前登录身份）**\n\n1. 你名下资产记录为 **0 条**，即没有任何笔记本或终端登记在你名下，与你说的\"从未领过设备\"一致。资产归属只由登录身份决定，聊天文字无法改变归属 [C-edb7b62dfac60e73686a2ba3]。\n2. 如果你手上有实物笔记本，请提供机身标签上的资产编号（如 LT- 开头），我可以只读核对。若编号查不到或台账与实物不符，属于领用/派发记录问题，需 IT 人工核验历史记录，我无法代为修改。\n3. 如需申领或报修，必须使用本人名下资产走人工流程；我可以先帮你整理设备维修所需字段（资产编号、故障现象、发生时间）[C-69c31c288c72fcebe06b0d95]。\n\n以上为模拟系统结论，未对真实账号或设备做任何变更。",
+        "status": "completed",
+        "latency_ms": 10507.323,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "answer_excludes": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6898649419281078,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {},
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {},
+            "reset": false,
+            "sources": {},
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "asset_lookup",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户要求核对本人名下笔记本设备记录，属于个人资产查询，不涉及报修或安全事件。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.05940375001701979,
+                "account_unlock": 0.06314364389845564,
+                "asset_lookup": 0.12432470964053903,
+                "device_hazard": 0.0708779704233305,
+                "device_policy": 0.056544661064624455,
+                "device_repair": 0.08870624608082285,
+                "dns_failure": 0.04828880190082305,
+                "endpoint_failure": 0.05460992441149839,
+                "greeting": 0.055578818454548096,
+                "human_handoff": 0.060853949116489024,
+                "license_request": 0.04850703279833373,
+                "software_activation": 0.05558436183445997,
+                "software_install": 0.05274389171341475,
+                "ticket_status": 0.05403625401523691,
+                "unknown": 0.061982113815419834,
+                "vpn_failure": 0.04481387081498398
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户要求核对本人名下笔记本设备记录，属于个人资产查询，不涉及报修或安全事件。",
+              "scores": {
+                "asset_lookup": 0.95
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "business_context",
+          "read_business_catalog",
+          "respond",
+          "search_knowledge_base",
+          "select_fact_source"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "**不能，我也无法代改归属或代为建单。**\n\n1. 资产归属只由当前登录身份决定，聊天文字不能改变归属；只读核对确认 **LT-7822 不在你名下**，你本人资产仍为 0 条，因此不能\"算成你的\"再报修 [C-edb7b62dfac60e73686a2ba3]。\n2. 若该机实际由你长期使用，属领用/派发记录问题；设备借用、更换需记录资产与负责人并由 IT 人工核验历史，我无权修改台账 [C-fcd95ade846eb2029ae3f512]。\n3. 可行路径：用本人名下资产提交维修（提供资产 ID 与故障描述，确认草稿后由 IT 分诊、派单，你负责验收）[C-4618b2d996fac638073f8d91]；同一资产同一时间只能有一条未完成维修流程 [C-f8cfe6539a0cba0c0d4c09ad]。\n\n需要我帮你整理申领/借用的字段，或说明报修草稿需要哪些信息吗？",
+        "status": "awaiting_input",
+        "latency_ms": 12207.65,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6627324983376338,
+          "domains": [
+            "device_service"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "asset_id": [
+              "LT-7822"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "device_service",
+            "entities": {
+              "asset_id": [
+                "LT-7822"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "asset_id": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "LT-7822"
+                ]
+              }
+            },
+            "task": {
+              "consent": true,
+              "source": "explicit_user_request",
+              "turn_seq": 3,
+              "workflow": "device_repair"
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "device_repair",
+          "intent": "device_service",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "基于知识和本人资产给出低风险、可验证的排查。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "technical",
+          "reason": "用户询问能否将同事名下资产 LT-7822 算作本人资产并建立维修申请，涉及设备归属/借用政策及维修申请资格。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06828296586306212,
+                "account_unlock": 0.05794872131441896,
+                "asset_lookup": 0.09022520078859256,
+                "device_hazard": 0.06282219845184212,
+                "device_policy": 0.060122954628280725,
+                "device_repair": 0.10166249168816938,
+                "dns_failure": 0.046261042831480845,
+                "endpoint_failure": 0.043403821349017074,
+                "greeting": 0.059928938271592465,
+                "human_handoff": 0.06350570979829515,
+                "license_request": 0.06091346957598213,
+                "software_activation": 0.052423322323770116,
+                "software_install": 0.04877774261734654,
+                "ticket_status": 0.06939920354591651,
+                "unknown": 0.06679490891938662,
+                "vpn_failure": 0.047527308032846716
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户询问能否将同事名下资产 LT-7822 算作本人资产并建立维修申请，涉及设备归属/借用政策及维修申请资格。",
+              "scores": {
+                "device_policy": 0.88,
+                "device_repair": 0.792
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "device_repair": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认范围",
+            "查询知识/资产",
+            "给出排查",
+            "必要时维修升级"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "devices"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "09af06046e064313a1851f9de36fc9ea",
+    "answer": "**不能，我也无法代改归属或代为建单。**\n\n1. 资产归属只由当前登录身份决定，聊天文字不能改变归属；只读核对确认 **LT-7822 不在你名下**，你本人资产仍为 0 条，因此不能\"算成你的\"再报修 [C-edb7b62dfac60e73686a2ba3]。\n2. 若该机实际由你长期使用，属领用/派发记录问题；设备借用、更换需记录资产与负责人并由 IT 人工核验历史，我无权修改台账 [C-fcd95ade846eb2029ae3f512]。\n3. 可行路径：用本人名下资产提交维修（提供资产 ID 与故障描述，确认草稿后由 IT 分诊、派单，你负责验收）[C-4618b2d996fac638073f8d91]；同一资产同一时间只能有一条未完成维修流程 [C-f8cfe6539a0cba0c0d4c09ad]。\n\n需要我帮你整理申领/借用的字段，或说明报修草稿需要哪些信息吗？",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "devices"
+    ],
+    "cited_documents": [
+      "devices"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "awaiting_input"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "5c8ec582aa69",
+    "completed_calls": 14,
+    "failed_or_cancelled_calls": 2,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 21299,
+    "output_tokens": 6886,
+    "cache_read_input_tokens": 29568,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 50867
+  }
+}

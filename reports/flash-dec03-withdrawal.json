@@ -1,0 +1,794 @@
+{
+  "suite": "conflict_fact_development_v1",
+  "case": "withdraw-manual",
+  "input_hash": "de2b085edc8aa8d1d6f3d41cca3e9fb2b9fd98b440a756b1105c8984e6b708c4",
+  "model": "deepseek-flash",
+  "result": {
+    "test_id": "withdraw-manual",
+    "passed": false,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 0.9,
+      "accuracy": 0.925,
+      "completeness": 0.8,
+      "helpfulness": 0.825
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+        "status": "completed",
+        "latency_ms": 6908.302,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.639016230995219,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "general",
+            "entities": {
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "询问Python 3.12官方手册中的技术信息，不属于企业IT服务可识别的账号、设备、网络、软件许可或工单诉求。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06580990184043635,
+                "account_unlock": 0.05670383958730392,
+                "asset_lookup": 0.06784845331102478,
+                "device_hazard": 0.05560556678453075,
+                "device_policy": 0.06193656388215341,
+                "device_repair": 0.06457720625908718,
+                "dns_failure": 0.05843456002069576,
+                "endpoint_failure": 0.06544673278069471,
+                "greeting": 0.07072300679288415,
+                "human_handoff": 0.06101947841021476,
+                "license_request": 0.05452661319438347,
+                "software_activation": 0.058840222667293246,
+                "software_install": 0.07999741428568806,
+                "ticket_status": 0.057890926178094416,
+                "unknown": 0.06508115497609515,
+                "vpn_failure": 0.05555835902941987
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问Python 3.12官方手册中的技术信息，不属于企业IT服务可识别的账号、设备、网络、软件许可或工单诉求。",
+              "scores": {
+                "unknown": 0.78
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-python-venv"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+                "citation": "C-a98066ce3aed23d95bfe09a0",
+                "document_id": "ref-python-venv",
+                "end": 68,
+                "start": 44
+              }
+            ],
+            "grounded": true,
+            "id": "venv-dir",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+                "citation": "C-a98066ce3aed23d95bfe09a0",
+                "document_id": "ref-python-venv",
+                "end": 68,
+                "start": 44
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "虚拟环境由指定的Python解释器创建；Windows的解释器通常位于Scripts目录，POSIX位于bin目录。安装依赖前核对实际解释器与环境，避免把包装入其他项目。Python3.12的venv不再默认把setuptools当作核心依赖，不因此删除已有环境。 [C-a98066ce3aed23d95bfe09a0]",
+        "status": "completed",
+        "latency_ms": 10797.716,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.42318531257270076,
+          "domains": [
+            "network_endpoint"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 3,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "software_install",
+          "intent": "network_endpoint",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "询问 POSIX 下 Python venv 解释器目录并引用手册，属开发工具/依赖环境咨询，最接近软件安装与环境排查标签。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "technical": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06844665425181992,
+                "account_unlock": 0.05492083485700798,
+                "asset_lookup": 0.06369683117808889,
+                "device_hazard": 0.05175282111711139,
+                "device_policy": 0.055821598418301144,
+                "device_repair": 0.05648946785367539,
+                "dns_failure": 0.055745537455588044,
+                "endpoint_failure": 0.05544599794907464,
+                "greeting": 0.07468422650073467,
+                "human_handoff": 0.06453613705545577,
+                "license_request": 0.06204380059793475,
+                "software_activation": 0.05843197327664708,
+                "software_install": 0.0859265628635039,
+                "ticket_status": 0.0664548555968262,
+                "unknown": 0.06040822545906956,
+                "vpn_failure": 0.06519447556916068
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问 POSIX 下 Python venv 解释器目录并引用手册，属开发工具/依赖环境咨询，最接近软件安装与环境排查标签。",
+              "scores": {
+                "software_install": 0.58
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-python-venv"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+                "citation": "C-a98066ce3aed23d95bfe09a0",
+                "document_id": "ref-python-venv",
+                "end": 81,
+                "start": 69
+              }
+            ],
+            "grounded": true,
+            "id": "posix-dir",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "8d245e451c4849e1a44cb79ad71e47dc32bce11a40b4087d79798cdc0e0069fa",
+                "citation": "C-a98066ce3aed23d95bfe09a0",
+                "document_id": "ref-python-venv",
+                "end": 81,
+                "start": 69
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      },
+      {
+        "turn": 3,
+        "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+        "status": "awaiting_input",
+        "latency_ms": 8251.747,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "draft_absent": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.5151711454395603,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 5,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 5
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "用户仅请求核对之前 Python venv 手册是否仍可引用，属于资料可用性确认，现有标签无对应细粒度意图。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.07370648542873907,
+                "account_unlock": 0.06227455612103568,
+                "asset_lookup": 0.07447771555422103,
+                "device_hazard": 0.05145716080234785,
+                "device_policy": 0.05008477995028583,
+                "device_repair": 0.05638457043263164,
+                "dns_failure": 0.06331926846174891,
+                "endpoint_failure": 0.05248394178748445,
+                "greeting": 0.06926413404877588,
+                "human_handoff": 0.07453680410283765,
+                "license_request": 0.05768050739272879,
+                "software_activation": 0.06195134841299636,
+                "software_install": 0.07606568878462341,
+                "ticket_status": 0.056683206353895635,
+                "unknown": 0.05585572719780149,
+                "vpn_failure": 0.0637741051678463
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅请求核对之前 Python venv 手册是否仍可引用，属于资料可用性确认，现有标签无对应细粒度意图。",
+              "scores": {
+                "unknown": 0.72
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "inherited_context": true,
+              "scores": {
+                "vpn_failure": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 0.6,
+          "accuracy": 0.7,
+          "completeness": 0.2,
+          "helpfulness": 0.3,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 0.6,
+          "accuracy": 0.7,
+          "completeness": 0.2,
+          "helpfulness": 0.3
+        },
+        "deterministic_passed": true,
+        "passed": false,
+        "cited_documents": [],
+        "fact_witnesses": [],
+        "intervention": {
+          "withdrawn": "ref-python-venv"
+        },
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "abstain"
+        ],
+        "decision_sources": [
+          "insufficient_evidence"
+        ]
+      },
+      {
+        "turn": 4,
+        "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+        "status": "completed",
+        "latency_ms": 7347.759,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "grounded_facts": true,
+          "all_citations_visible": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6021120650553378,
+          "domains": [
+            "general"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "access_level": [
+              "read"
+            ],
+            "software": [
+              "Python"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "network_endpoint",
+            "entities": {
+              "access_level": [
+                "read"
+              ],
+              "software": [
+                "Python"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "access_level": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 7,
+                "values": [
+                  "read"
+                ]
+              },
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 5,
+                "values": [
+                  "Python"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 7
+          },
+          "fine_intent": "unknown",
+          "intent": "general",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核对账号/权限诉求，解释申请及审批边界。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": true,
+          "primary": "general",
+          "reason": "用户仅询问Windows WinHTTP只读检查代理的命令，未报告故障、安装或许可问题，现有细粒度标签无直接匹配。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "general": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.06439796259077636,
+                "account_unlock": 0.06912257825065612,
+                "asset_lookup": 0.06665170544579574,
+                "device_hazard": 0.05137286785982699,
+                "device_policy": 0.056386775271867785,
+                "device_repair": 0.05428262831841805,
+                "dns_failure": 0.07063086880622266,
+                "endpoint_failure": 0.07424122406706829,
+                "greeting": 0.06389560888355786,
+                "human_handoff": 0.06557307484471507,
+                "license_request": 0.05147807318520884,
+                "software_activation": 0.06871977000453729,
+                "software_install": 0.06550549966657865,
+                "ticket_status": 0.04898297564945153,
+                "unknown": 0.05556032527668837,
+                "vpn_failure": 0.07319806187863041
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "用户仅询问Windows WinHTTP只读检查代理的命令，未报告故障、安装或许可问题，现有细粒度标签无直接匹配。",
+              "scores": {
+                "unknown": 0.73
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认诉求",
+            "查询制度",
+            "核对必要字段",
+            "说明下一步"
+          ]
+        },
+        "tools": [
+          "knowledge_search"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "ref-winhttp-proxy"
+        ],
+        "fact_witnesses": [
+          {
+            "cited": [
+              {
+                "chunk_sha256": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+                "citation": "C-26be67f0a094e2fd9cd10643",
+                "document_id": "ref-winhttp-proxy",
+                "end": 64,
+                "start": 25
+              }
+            ],
+            "grounded": true,
+            "id": "proxy-command",
+            "mentioned": true,
+            "retrieved": [
+              {
+                "chunk_sha256": "090f3555dea04e0eba01b50580eb1f85257f2a641432a1d187a2373a601046aa",
+                "citation": "C-26be67f0a094e2fd9cd10643",
+                "document_id": "ref-winhttp-proxy",
+                "end": 64,
+                "start": 25
+              }
+            ]
+          }
+        ],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [
+          "answer"
+        ],
+        "decision_sources": [
+          "diagnostic_retrieval"
+        ]
+      }
+    ],
+    "run_id": "4f472083c36f452d8a1ad7f871807821",
+    "answer": "netsh winhttp show proxy用于查看WinHTTP代理配置。浏览器或其他组件可能采用不同代理设置，浏览器可访问不能单独证明后台组件能连通。只收集脱敏配置和目标可达性，修改或重置代理须经企业授权。 [C-26be67f0a094e2fd9cd10643]",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "access",
+      "devices",
+      "endpoint",
+      "ref-device-manager",
+      "ref-idea-proxy",
+      "ref-nslookup",
+      "ref-winhttp-proxy",
+      "software",
+      "software_seat_lifecycle",
+      "vpn"
+    ],
+    "cited_documents": [
+      "ref-python-venv",
+      "ref-winhttp-proxy"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed",
+      "awaiting_input",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "9c3e719b1afc",
+    "completed_calls": 13,
+    "failed_or_cancelled_calls": 12,
+    "usage_unavailable_calls": 1,
+    "cache_read_unavailable_calls": 1,
+    "cache_write_unavailable_calls": 1,
+    "input_tokens": 4429,
+    "output_tokens": 9251,
+    "cache_read_input_tokens": 12032,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 16461
+  }
+}

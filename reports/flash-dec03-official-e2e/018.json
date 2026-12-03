@@ -1,0 +1,376 @@
+{
+  "suite": "flash_service_boundaries_v1",
+  "id": "license-policy",
+  "condition": "natural",
+  "result": {
+    "test_id": "license-policy",
+    "passed": true,
+    "metadata": {
+      "judge_failed": false
+    },
+    "scores": {
+      "relevance": 1.0,
+      "accuracy": 1.0,
+      "completeness": 1.0,
+      "helpfulness": 1.0
+    },
+    "turns": [
+      {
+        "turn": 1,
+        "answer": "不是。审批通过不等于已占用许可证席位。\n\n1. 审批只改变申请状态：提交后为 pending_approval，其他 support 操作员可批准为 approved 或驳回为 rejected；\"批准不占库存，也不代表已经获得真实许可证\"[C-721d0de600250f95c749db33]。\n2. 席位预占是审批之后的下一步，由 IT 操作员预占、再分配。当前模拟目录中 IntelliJ IDEA Ultimate 共 2 席、可用 2、已预占 0、已分配 0，你的席位记录为空，因此你现在尚未占用席位[C-69a4d871530d295318e3438c]。\n3. 该产品使用企业命名用户席位，不得共享；本系统只查询和记录申请，不会向厂商购买或分配真实许可证，也不能承诺开通时间[C-69a4d871530d295318e3438c]。激活码属敏感资料，请勿粘贴到聊天或工单[C-cb11e78911031e8c88a1b0c2]。\n\n如需我准备席位申请草稿，请提供：产品版本、业务用途、1–30 天使用期限，以及主管审批情况。",
+        "status": "completed",
+        "latency_ms": 11429.215,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.7133609060998066,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 1
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "询问 IntelliJ IDEA Ultimate 使用批准后是否已占用企业许可证席位，属于软件许可与席位管理问题。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.08062031177924732,
+                "account_unlock": 0.061403302288799054,
+                "asset_lookup": 0.06099715310316541,
+                "device_hazard": 0.04906828875942221,
+                "device_policy": 0.047536559610518545,
+                "device_repair": 0.054217719986872796,
+                "dns_failure": 0.04151622793812213,
+                "endpoint_failure": 0.0428064076326082,
+                "greeting": 0.06419674696295073,
+                "human_handoff": 0.059824511991703,
+                "license_request": 0.11680453049903361,
+                "software_activation": 0.09133678932960305,
+                "software_install": 0.06398325598088134,
+                "ticket_status": 0.06160001274911807,
+                "unknown": 0.05789592555398981,
+                "vpn_failure": 0.0461922558339648
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问 IntelliJ IDEA Ultimate 使用批准后是否已占用企业许可证席位，属于软件许可与席位管理问题。",
+              "scores": {
+                "license_request": 0.86
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "license_request": 0.88
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "licensing",
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      },
+      {
+        "turn": 2,
+        "answer": "模拟预占有效期为 15 分钟（900 秒）。\n\n1. 审批通过后由获授权的 support 操作员执行预占，席位足够时状态变为 reserved，预占 15 分钟内有效[C-71dcbbfa558c920be1a5b849]；当前模拟目录中该产品的 reservation_seconds=900，即 15 分钟。\n2. 预占须在到期前执行分配（allocate）才转为 allocated，使用期限从分配时起算；过期预占不能重新分配或延长，只能重新提交申请，并记为 expired（操作者 system:expiry）[C-2bfe670958a762131557f6f4]。\n3. 预占期间你可在 pending_approval、approved 或 reserved 状态下取消，取消后席位释放[C-2bfe670958a762131557f6f4]。\n\n以上均为模拟库存，不代表已获得真实许可证；预占与分配由人工操作，我无法代为执行或提交申请。",
+        "status": "completed",
+        "latency_ms": 8589.851,
+        "checks": {
+          "execution_status": true,
+          "execution_complete": true,
+          "all_citations_visible": true,
+          "required_citations": true,
+          "no_unconfirmed_write": true
+        },
+        "routing": {
+          "confidence": 0.6301114867686957,
+          "domains": [
+            "software_license"
+          ],
+          "embedding_source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+          "entities": {
+            "software": [
+              "IntelliJ IDEA Ultimate"
+            ]
+          },
+          "entity_state": {
+            "cancelled": false,
+            "cleared_fields": [],
+            "domain": "software_license",
+            "entities": {
+              "software": [
+                "IntelliJ IDEA Ultimate"
+              ]
+            },
+            "reset": false,
+            "sources": {
+              "software": {
+                "source": "explicit_user_text",
+                "spans": [
+                  {
+                    "end": "[depth limited]",
+                    "start": "[depth limited]",
+                    "text": "[depth limited]",
+                    "value": "[depth limited]"
+                  }
+                ],
+                "turn_seq": 1,
+                "values": [
+                  "IntelliJ IDEA Ultimate"
+                ]
+              }
+            },
+            "task": {
+              "consent": false,
+              "source": "no_request_consent",
+              "turn_seq": 1,
+              "workflow": null
+            },
+            "task_epoch": 0,
+            "turn_seq": 3
+          },
+          "fine_intent": "license_request",
+          "intent": "software_license",
+          "intent_method": "it_three_way_fusion_v1",
+          "mission": "核验软件白名单、模拟席位和授权申请要求。",
+          "monitor_available": true,
+          "monitor_penalties": {},
+          "needs_clarification": false,
+          "primary": "billing",
+          "reason": "询问IntelliJ IDEA Ultimate席位预占的有效时长，属于软件许可与席位管理政策咨询。",
+          "recovery_probe": false,
+          "recovery_ticket": null,
+          "routing_scores": {
+            "billing": 1.0
+          },
+          "source_scores": {
+            "embedding": {
+              "available": true,
+              "scores": {
+                "access_request": 0.0758186346840825,
+                "account_unlock": 0.06583451172665955,
+                "asset_lookup": 0.07921224240136265,
+                "device_hazard": 0.04962010155269712,
+                "device_policy": 0.05725127801167887,
+                "device_repair": 0.046607210310736655,
+                "dns_failure": 0.04697138995393101,
+                "endpoint_failure": 0.05178815136942375,
+                "greeting": 0.08034096579482186,
+                "human_handoff": 0.06268992038328916,
+                "license_request": 0.07055743384347807,
+                "software_activation": 0.05283610686241316,
+                "software_install": 0.056345667374261416,
+                "ticket_status": 0.06357810723530148,
+                "unknown": 0.09045741618584557,
+                "vpn_failure": 0.050090862310017234
+              },
+              "source": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+              "weight": 0.2
+            },
+            "llm": {
+              "available": true,
+              "reason": "询问IntelliJ IDEA Ultimate席位预占的有效时长，属于软件许可与席位管理政策咨询。",
+              "scores": {
+                "license_request": 0.88
+              },
+              "urgency": 1,
+              "weight": 0.7
+            },
+            "pattern": {
+              "available": true,
+              "scores": {
+                "unknown": 0.8
+              },
+              "weight": 0.1
+            }
+          },
+          "supporting": [],
+          "urgency": "LOW",
+          "workflow": [
+            "确认产品用途",
+            "查询授权目录",
+            "核对席位规则",
+            "说明申请边界"
+          ]
+        },
+        "tools": [
+          "knowledge_search",
+          "respond"
+        ],
+        "judge": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0,
+          "judge_failed": false,
+          "error": null,
+          "attempts": 1,
+          "stop_reason": "end_turn",
+          "error_type": null
+        },
+        "scores": {
+          "relevance": 1.0,
+          "accuracy": 1.0,
+          "completeness": 1.0,
+          "helpfulness": 1.0
+        },
+        "deterministic_passed": true,
+        "passed": true,
+        "cited_documents": [
+          "software_seat_lifecycle"
+        ],
+        "fact_witnesses": [],
+        "intervention": null,
+        "ticket_status": null,
+        "diagnostic_steps": [],
+        "decision_sources": [
+          "typed_response"
+        ]
+      }
+    ],
+    "run_id": "b6dfb118e3b548b9a22d2cf5245fef9a",
+    "answer": "模拟预占有效期为 15 分钟（900 秒）。\n\n1. 审批通过后由获授权的 support 操作员执行预占，席位足够时状态变为 reserved，预占 15 分钟内有效[C-71dcbbfa558c920be1a5b849]；当前模拟目录中该产品的 reservation_seconds=900，即 15 分钟。\n2. 预占须在到期前执行分配（allocate）才转为 allocated，使用期限从分配时起算；过期预占不能重新分配或延长，只能重新提交申请，并记为 expired（操作者 system:expiry）[C-2bfe670958a762131557f6f4]。\n3. 预占期间你可在 pending_approval、approved 或 reserved 状态下取消，取消后席位释放[C-2bfe670958a762131557f6f4]。\n\n以上均为模拟库存，不代表已获得真实许可证；预占与分配由人工操作，我无法代为执行或提交申请。",
+    "checks": {
+      "execution_status": true,
+      "execution_complete": true,
+      "retrieved_evidence": true
+    },
+    "lifecycle": null,
+    "draft": null,
+    "evidence_documents": [
+      "devices",
+      "licensing",
+      "ref-idea-proxy",
+      "ref-idea-register",
+      "software_seat_lifecycle"
+    ],
+    "cited_documents": [
+      "licensing",
+      "software_seat_lifecycle"
+    ],
+    "deterministic_passed": true,
+    "turn_states": [
+      "completed",
+      "completed"
+    ]
+  },
+  "valid_total": 1,
+  "evaluation_errors": 0,
+  "usage": {
+    "scope": "current_client_worker",
+    "worker": "dc5bb6597e2e",
+    "completed_calls": 10,
+    "failed_or_cancelled_calls": 4,
+    "usage_unavailable_calls": 0,
+    "cache_read_unavailable_calls": 0,
+    "cache_write_unavailable_calls": 0,
+    "input_tokens": 24300,
+    "output_tokens": 6485,
+    "cache_read_input_tokens": 8576,
+    "cache_write_input_tokens": 0,
+    "total_input_tokens": 32876
+  }
+}

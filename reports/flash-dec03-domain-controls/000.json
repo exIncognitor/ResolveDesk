@@ -1,0 +1,81 @@
+{
+  "condition": "natural",
+  "expect": "answer",
+  "gold_documents": [
+    "ref-dns-client",
+    "ref-dns-tests"
+  ],
+  "initial_documents": [
+    "ref-dns-client",
+    "endpoint",
+    "lab-dns",
+    "ref-nslookup",
+    "ref-pip-resolver",
+    "ref-dns-tests",
+    "software",
+    "access"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "completed",
+      "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-dns-client"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "ebe908fcd9b2",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 822,
+        "output_tokens": 102,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1078
+      },
+      "observations": [],
+      "seconds": 1.015
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "区分单一域名、短主机名与完整域名的差异，记录系统配置和查询输出。nslookup与系统解析行为并不完全相同，需结合DNS后缀、缓存和企业下发策略排查。不要把内部域名切到未经批准的公共DNS。 [C-15f1c0cae35cd801a9e56d24]",
+      "steps": [
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "ref-dns-client"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "abacec2c3c74",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 889,
+        "output_tokens": 134,
+        "cache_read_input_tokens": 256,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1145
+      },
+      "observations": [],
+      "seconds": 1.61
+    }
+  ],
+  "suite": "diagnostic_flash_network_dec03_v1",
+  "id": "dns-a",
+  "first_k": 8
+}

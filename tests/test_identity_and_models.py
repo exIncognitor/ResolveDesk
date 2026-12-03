@@ -98,9 +98,12 @@ async def test_model_switch_pins_inflight_run_and_records_actual_tokens_without_
         bound._http_client=httpx.AsyncClient(transport=httpx.MockTransport(transport))
         b=models.save(SUPPORT,dict(PROFILE,model='model-b'));models.activate(SUPPORT,b['id'],1)
         assert managed.model=='model-a' and model_identity(managed)['model']=='model-a'
+        assert managed.profile_revision == (a['id'], a['revision'])
         await managed.messages.create(max_tokens=100,messages=[{'role':'user','content':'synthetic'}])
     async with model_scope(managed,USER,'run:next'):
         assert managed.model=='model-b'
+        assert managed.profile_revision == (b['id'], b['revision'])
+    assert managed.profile_revision is None
     report=models.usage(SUPPORT)
     assert report['calls']==1 and report['unknown_cost_calls']==0
     assert report['estimated_costs']=={'CNY':'0.000131'}

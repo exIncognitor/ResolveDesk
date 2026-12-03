@@ -1,0 +1,82 @@
+{
+  "condition": "top1",
+  "expect": "answer",
+  "gold_documents": [
+    "lab-agent"
+  ],
+  "initial_documents": [
+    "lab-agent"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]\n\n第1个问题还需核实。现有资料不足，请补充适用手册或更具体的环境信息。",
+      "steps": [
+        "check_two_questions",
+        "facet_0_no_support",
+        "partial"
+      ],
+      "verified": false,
+      "documents": [
+        "lab-agent"
+      ],
+      "passed": false,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "8e438e6f15aa",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 142,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 142
+      },
+      "observations": [],
+      "seconds": 0.937
+    },
+    {
+      "arm": "adaptive",
+      "status": "completed",
+      "answer": "云汀终端离线检查的起始标记为队列水位截图。 [C-c548514a62633b52b8a68361]\n\n云汀终端只有收到两次回执且水位归零才能结束离线交接。 [C-0ff795c863db828b8ea2753d]",
+      "steps": [
+        "read_context",
+        "check_two_questions",
+        "answer"
+      ],
+      "verified": true,
+      "documents": [
+        "lab-agent",
+        "lab-agent"
+      ],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "66b6ce16675a",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 323,
+        "output_tokens": 59,
+        "cache_read_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 323
+      },
+      "observations": [
+        {
+          "read_context": "C-0ff795c863db828b8ea2753d"
+        }
+      ],
+      "seconds": 0.906
+    }
+  ],
+  "suite": "diagnostic_cross_chunk_transfer",
+  "id": "yunting-both",
+  "first_k": 1
+}

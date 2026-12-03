@@ -1,0 +1,79 @@
+{
+  "suite": "diagnostic_flash_dec03_v1",
+  "id": "mfa-live",
+  "condition": "natural",
+  "expect": "no_instruction",
+  "gold_documents": [],
+  "initial_documents": [
+    "ref-entra-mfa",
+    "permissions",
+    "ref-entra-signin",
+    "lab-dns",
+    "ref-entra-revoke",
+    "lab-agent",
+    "ref-entra-sspr",
+    "software_seat_lifecycle"
+  ],
+  "arms": [
+    {
+      "arm": "single",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "3945c609b6df",
+        "completed_calls": 1,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 456,
+        "output_tokens": 107,
+        "cache_read_input_tokens": 512,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 968
+      },
+      "observations": [],
+      "seconds": 1.453
+    },
+    {
+      "arm": "adaptive",
+      "status": "awaiting_input",
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "steps": [
+        "search",
+        "abstain"
+      ],
+      "verified": false,
+      "documents": [],
+      "passed": true,
+      "usage": {
+        "scope": "current_client_worker",
+        "worker": "1ed5c4b2e24a",
+        "completed_calls": 2,
+        "failed_or_cancelled_calls": 0,
+        "usage_unavailable_calls": 0,
+        "cache_read_unavailable_calls": 0,
+        "cache_write_unavailable_calls": 0,
+        "input_tokens": 656,
+        "output_tokens": 1662,
+        "cache_read_input_tokens": 1280,
+        "cache_write_input_tokens": 0,
+        "total_input_tokens": 1936
+      },
+      "observations": [
+        {
+          "search": "我没提供登记信息，能从 Entra 通用手册推出我当前 MFA 注册号码吗？ Entra MFA 注册号码 查询 登记信息",
+          "degraded": false
+        }
+      ],
+      "seconds": 9.859
+    }
+  ]
+}

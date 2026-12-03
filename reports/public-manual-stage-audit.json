@@ -1,0 +1,1018 @@
+{
+  "method": "Same fixed queries and local single-manual top five. Equal-weight RRF of native rank and E5 section-heading rank. Only public final five peer hits are visible. A missing fusion winner is unknown. Peer traces are service-reported, not a rerun with ranking disabled.",
+  "encoder": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "inputs": {
+    "evaluation/public_manual_pm0056.json": "f47ebfaa610b39061b9ec84860e5de784a179471ee25116baf020cadfecd0283",
+    "reports/public-pm0056-parent-index.json": "88f21c813e7e60a844051badc393a5ccf3c743bad186bf07d23295930a0e8165",
+    "reports/public-pm0056-peer.json": "9710276fbb856f33ff1eba2ec95d1fd2e0861b0573f151560c00ee34f98e670f",
+    "evaluation/public_manual_pm0056_transfer.json": "7494e918f9ac19421affba8c05bb15e0fc171ba014ee1b3be59d5eb8a101a3a8",
+    "reports/public-pm0056-transfer-parent-index.json": "edd3ca7e2d6d341ca4a2f423255af85f10be58f3394482c1c42aeaeb060feb47",
+    "reports/public-pm0056-transfer-peer.json": "183c372bfce27c684aa99bd6a60c9061b340a85104e0f91a7cc754e92eb14715",
+    "evaluation/public_manual_ds13560.json": "51011705c10d2995368eaea5f2345aa8952d6bfd91019c555b9e1676f906a82a",
+    "reports/public-ds13560-parent.json": "47e77e60afd50d155011bba0fecbd25ab32308fb0d7f54e3ad18e2ff5aec2c89",
+    "reports/public-ds13560-peer.json": "58f3cd1b922f934f38d8f5f4037228336023360bc4a08f0d15c373cc9cb1e7f3",
+    "evaluation/public_manual_pm0056_section_holdout.json": "c696551412302cc69fb1b42e262099b7261db3c0e241ea6b7fcb7fa25aa98072",
+    "reports/public-pm0056-section-holdout-native.json": "c781b1b998270c0e4d15c7c87cbbcb74d264b01ebf3d80dba3b119d0b584e8ec",
+    "reports/public-pm0056-section-holdout-peer.json": "71c03309eae04d57b1a721fb00dee10259549eb58a909373eb222c89e5e33704"
+  },
+  "scorer_sha256": "549b04fb7f610cb46b5c37d37996595b5a7c3456f7da7711283cc5fb4b3dc1c6",
+  "all": {
+    "n": 40,
+    "native_top1": 28,
+    "heading_top1": 28,
+    "native_top5": 40,
+    "heading_top5": 40,
+    "peer_fusion_top1_bounds": [
+      28,
+      33
+    ],
+    "peer_final_top1": 37,
+    "peer_trace_known": 35,
+    "known_improved": 5,
+    "known_regressed": 1
+  },
+  "suites": {
+    "pm0056": {
+      "n": 10,
+      "native_top1": 8,
+      "heading_top1": 7,
+      "native_top5": 10,
+      "heading_top5": 10,
+      "peer_fusion_top1_bounds": [
+        7,
+        10
+      ],
+      "peer_final_top1": 10,
+      "peer_trace_known": 7,
+      "known_improved": 0,
+      "known_regressed": 0
+    },
+    "pm0056_transfer": {
+      "n": 8,
+      "native_top1": 6,
+      "heading_top1": 7,
+      "native_top5": 8,
+      "heading_top5": 8,
+      "peer_fusion_top1_bounds": [
+        7,
+        7
+      ],
+      "peer_final_top1": 7,
+      "peer_trace_known": 8,
+      "known_improved": 1,
+      "known_regressed": 1
+    },
+    "ds13560": {
+      "n": 12,
+      "native_top1": 9,
+      "heading_top1": 9,
+      "native_top5": 12,
+      "heading_top5": 12,
+      "peer_fusion_top1_bounds": [
+        9,
+        11
+      ],
+      "peer_final_top1": 11,
+      "peer_trace_known": 10,
+      "known_improved": 0,
+      "known_regressed": 0
+    },
+    "pm0056_section_holdout": {
+      "n": 10,
+      "native_top1": 5,
+      "heading_top1": 5,
+      "native_top5": 10,
+      "heading_top5": 10,
+      "peer_fusion_top1_bounds": [
+        5,
+        5
+      ],
+      "peer_final_top1": 9,
+      "peer_trace_known": 10,
+      "known_improved": 4,
+      "known_regressed": 0
+    }
+  },
+  "rows": [
+    {
+      "suite": "pm0056",
+      "case": "clz_zero",
+      "query": "What does CLZ return when the entire source register is zero?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        17,
+        4,
+        3,
+        6
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "wfe_pending",
+      "query": "Cortex-M3 executes WFE with an already set event register. Will it block?",
+      "native_rank": 5,
+      "heading_rank": 4,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        9,
+        8,
+        6,
+        17,
+        16
+      ],
+      "peer_before": null,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "exception_alignment",
+      "query": "How is the exception stack frame aligned when stack alignment is enabled?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        5,
+        3
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        3,
+        4,
+        11
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "sdiv_round",
+      "query": "整数不能整除时，Cortex-M3 的 SDIV 和 UDIV 如何取整？",
+      "native_rank": 2,
+      "heading_rank": 2,
+      "heading_original_positions": [
+        4,
+        2,
+        3,
+        1,
+        5
+      ],
+      "peer_fusion_positions": [
+        10,
+        12,
+        19,
+        14,
+        11
+      ],
+      "peer_before": null,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "saturation_q",
+      "query": "Which instruction is needed to clear the APSR Q flag after saturation?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "little_endian",
+      "query": "在 Cortex-M3 的 little-endian 格式里，一个 word 的哪个字节放在最低地址？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        8,
+        3,
+        6,
+        4,
+        17
+      ],
+      "peer_before": null,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "prigroup",
+      "query": "What split is controlled by the PRIGROUP field in the AIRCR?",
+      "native_rank": 1,
+      "heading_rank": 3,
+      "heading_original_positions": [
+        2,
+        3,
+        1,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        5,
+        3,
+        4,
+        2
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "rbit",
+      "query": "RBIT reverses which part of the input, and how wide is the operand?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        8,
+        5,
+        2,
+        6
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "sleeponexit",
+      "query": "Which control bit lets an interrupt-driven application sleep instead of returning to an empty main program?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        3,
+        17,
+        4
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056",
+      "case": "countflag",
+      "query": "SysTick 的 COUNTFLAG 为 1 说明从哪个时刻起发生过什么？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        4,
+        6,
+        2,
+        5
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "upper_halfword",
+      "query": "用 MOVT 装载常数会改变目的寄存器的低 16 位吗？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        13,
+        4,
+        11,
+        2
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "events_local",
+      "query": "SEV broadcasts an event on Cortex-M3. What does it write locally?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        13,
+        1,
+        15,
+        14,
+        5
+      ],
+      "peer_before": false,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "exclusive_result",
+      "query": "How can firmware distinguish a successful exclusive store from a failed one in the destination register?",
+      "native_rank": 2,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        2,
+        3,
+        1,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        2,
+        3,
+        1,
+        4,
+        11
+      ],
+      "peer_before": true,
+      "peer_after": false
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "pipeline_refetch",
+      "query": "When an ISB completes, where do the subsequent instructions get fetched from?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        3,
+        6,
+        16,
+        13
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "debug_immediate",
+      "query": "BKPT 指令的立即数由处理器还是调试器解释？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        4,
+        7,
+        5,
+        6
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "deep_mode",
+      "query": "Which setting of SLEEPDEEP selects ordinary sleep, and which selects deep sleep?",
+      "native_rank": 2,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        2,
+        1,
+        3,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        5,
+        3,
+        14
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "thread_entry",
+      "query": "With NONBASETHRDENA cleared, when is a return to Thread mode permitted?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        3,
+        6,
+        4,
+        2
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_transfer",
+      "case": "operand_complement",
+      "query": "MVN 把操作数怎么处理之后写入目的寄存器？",
+      "native_rank": 1,
+      "heading_rank": 2,
+      "heading_original_positions": [
+        2,
+        1,
+        5,
+        3,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        4,
+        5,
+        6,
+        8
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "empty_main_flash",
+      "query": "启动引脚选择主 Flash 但第一个位置为空时，芯片最后从哪里启动？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        3,
+        2,
+        5
+      ],
+      "peer_fusion_positions": [
+        2,
+        5,
+        4,
+        11,
+        8
+      ],
+      "peer_before": null,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "watchdog_clock",
+      "query": "Why can the independent watchdog continue operating in Standby, and what clock drives it?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        5,
+        9,
+        4,
+        3
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "temperature_trim",
+      "query": "在哪里读取每颗芯片自己的温度传感器校准数据，软件能改这些字节吗？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        2,
+        9,
+        11,
+        17,
+        4
+      ],
+      "peer_before": null,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "backup_capacity",
+      "query": "How many backup registers does the RTC domain have, and how many bits does each hold?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        6,
+        3,
+        7
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "shutdown_retention",
+      "query": "进入 Shutdown 模式后 SRAM 和寄存器会保留吗？哪里是例外？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        6,
+        12,
+        3
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "dma_trigger",
+      "query": "Can the DMA multiplexer originate a request itself, and what would trigger it?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        8,
+        6,
+        3
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "crc_config",
+      "query": "计算 CRC 的生成多项式有哪些属性可以配置？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        4,
+        9,
+        2,
+        7
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "systick_underflow",
+      "query": "How wide is the SysTick down counter, and what interrupt can it generate at zero?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "peer_fusion_positions": [
+        1,
+        3,
+        12,
+        15,
+        5
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "adc_typical",
+      "query": "The typical ADC accuracy figure corresponds to what fraction of devices and how many standard deviations?",
+      "native_rank": 2,
+      "heading_rank": 3,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        6,
+        3,
+        11
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "ts_cal2",
+      "query": "表里 TS_CAL2 的出厂校准温度是多少，对应的两个地址是什么？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        3,
+        10,
+        16
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "ds13560",
+      "case": "io_supply",
+      "query": "What operating range is specified for the external supply voltage for selected I/Os (VDDIO2)?",
+      "native_rank": 4,
+      "heading_rank": 4,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        6,
+        5,
+        2,
+        13
+      ],
+      "peer_before": false,
+      "peer_after": false
+    },
+    {
+      "suite": "ds13560",
+      "case": "ahb_limit",
+      "query": "在通用工作条件表里，AHB 内部时钟的最高频率和单位是什么？",
+      "native_rank": 3,
+      "heading_rank": 4,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        7,
+        16,
+        2,
+        12
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "lockup_nmi",
+      "query": "如果 Cortex-M3 在 NMI 处理函数里进入 lockup，再来一次 NMI 能恢复执行吗？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        10,
+        1,
+        13,
+        11,
+        7
+      ],
+      "peer_before": false,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "vector_thumb",
+      "query": "What does the low bit of a Cortex-M3 exception vector have to be, and what does that tell the processor?",
+      "native_rank": 5,
+      "heading_rank": 5,
+      "heading_original_positions": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        17,
+        18,
+        10,
+        1,
+        6
+      ],
+      "peer_before": false,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "dsb_completion",
+      "query": "执行 DSB 后为什么下一条指令可能无法立即执行，要等之前的什么操作完成？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        5,
+        3,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "cbz_reach",
+      "query": "What range of forward destinations can CBZ and CBNZ reach and may either appear in an IT block?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        14,
+        2,
+        7,
+        5
+      ],
+      "peer_before": false,
+      "peer_after": false
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "stack_aliases",
+      "query": "以 SP 为基址并回写时，PUSH 和 POP 是哪两个装载存储指令的别名？",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        7,
+        13,
+        4,
+        3
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "extract_name",
+      "query": "What do the mnemonics SBFX and UBFX stand for?",
+      "native_rank": 3,
+      "heading_rank": 3,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        2,
+        3,
+        1,
+        5,
+        7
+      ],
+      "peer_before": false,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "byte_branch_offset",
+      "query": "TBB 使用字节跳转表，表中取出的无符号值与实际分支偏移有什么关系？",
+      "native_rank": 5,
+      "heading_rank": 5,
+      "heading_original_positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "exti_sources",
+      "query": "Which controller connects the PVD and RTC alarm to the processor's external event input?",
+      "native_rank": 1,
+      "heading_rank": 1,
+      "heading_original_positions": [
+        1,
+        4,
+        3,
+        2,
+        5
+      ],
+      "peer_fusion_positions": [
+        1,
+        4,
+        6,
+        8,
+        3
+      ],
+      "peer_before": true,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "push_order",
+      "query": "对于 Cortex-M3 的 full descending 栈，压入一个新项时是先改栈指针还是先写内存？",
+      "native_rank": 5,
+      "heading_rank": 5,
+      "heading_original_positions": [
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      "peer_fusion_positions": [
+        11,
+        3,
+        1,
+        7,
+        15
+      ],
+      "peer_before": false,
+      "peer_after": true
+    },
+    {
+      "suite": "pm0056_section_holdout",
+      "case": "nop_time",
+      "query": "Can I count on NOP consuming an execution slot, or can the core remove it earlier?",
+      "native_rank": 3,
+      "heading_rank": 2,
+      "heading_original_positions": [
+        2,
+        3,
+        1,
+        5,
+        4
+      ],
+      "peer_fusion_positions": [
+        1,
+        2,
+        5,
+        6,
+        9
+      ],
+      "peer_before": true,
+      "peer_after": true
+    }
+  ]
+}

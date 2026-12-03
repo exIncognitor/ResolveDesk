@@ -1,0 +1,61 @@
+{
+  "scope": "Same message, fresh process, vector unconfigured, one injected model failure then success. Measures cache recovery only; labels differ by domain.",
+  "reference": {
+    "source_sha256": "0888b018e6f621c2898567a8aa134a38cf8c538b28fcf90c148a50f87fbe3a35",
+    "rows": [
+      {
+        "elapsed_s": 0,
+        "model_attempts": 1,
+        "label": "other",
+        "confidence": 0.0
+      },
+      {
+        "elapsed_s": 1,
+        "model_attempts": 1,
+        "label": "other",
+        "confidence": 0.0
+      },
+      {
+        "elapsed_s": 4,
+        "model_attempts": 1,
+        "label": "other",
+        "confidence": 0.0
+      },
+      {
+        "elapsed_s": 5,
+        "model_attempts": 1,
+        "label": "other",
+        "confidence": 0.0
+      }
+    ]
+  },
+  "resolvedesk": {
+    "source_sha256": "a2b910817781bad2e227e155798866054d9f12358cb0bbe957d84fb965753b20",
+    "rows": [
+      {
+        "elapsed_s": 0,
+        "model_attempts": 1,
+        "label": "unknown",
+        "confidence": 0.8
+      },
+      {
+        "elapsed_s": 1,
+        "model_attempts": 1,
+        "label": "unknown",
+        "confidence": 0.8
+      },
+      {
+        "elapsed_s": 4,
+        "model_attempts": 2,
+        "label": "account_unlock",
+        "confidence": 0.84
+      },
+      {
+        "elapsed_s": 5,
+        "model_attempts": 2,
+        "label": "account_unlock",
+        "confidence": 0.84
+      }
+    ]
+  }
+}
