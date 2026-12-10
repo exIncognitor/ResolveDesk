@@ -1,0 +1,18 @@
+[
+  ["员工换了手机，原来的 Authenticator 验证方式怎么迁移？","ref-entra-mfa"],
+  ["离职后想让已经登录的应用会话失效，该看哪份资料？","ref-entra-revoke"],
+  ["我想指定递归服务器查一个名字，用哪个命令？","ref-nslookup"],
+  ["端口能不能连通，用 PowerShell 在客户端怎么测？","ref-tcp-connect"],
+  ["设备加密恢复界面要一串数字，到哪里找 BitLocker 密钥？","ref-bitlocker-key"],
+  ["电池续航变短，如何在 Windows 导出历史使用情况？","ref-battery-report"],
+  ["包管理器来回尝试不同版本，是哪些依赖约束冲突？","ref-pip-resolver"],
+  ["License Vault 里收回一个授权后，用户还可以重新领吗？","ref-vault-revoke"],
+  ["没有显式声明存储类的申请应该使用哪种 StorageClass，管理员怎么切换？","administer-cluster/change-default-storage-class.md"],
+  ["想从笔记本临时映射一个本地端口到集群里的 Pod 做调试","access-application-cluster/port-forward-access-application-cluster.md"],
+  ["一个 namespace 里各个容器默认的 CPU request 和 limit 怎么统一设置？","administer-cluster/manage-resources/cpu-default-namespace.md"],
+  ["要审计集群正在运行哪些镜像，有没有列出镜像名称的命令？","access-application-cluster/list-all-running-container-images.md"],
+  ["同一个 Pod 里的两个容器要靠共享目录传文件怎么配？","access-application-cluster/communicate-containers-same-pod-shared-volume.md"],
+  ["希望用一个 kubeconfig 在不同集群之间切上下文","access-application-cluster/configure-access-multiple-clusters.md"],
+  ["怎样让 DNS 副本随集群规模自动增减？","administer-cluster/dns-horizontal-autoscaling.md"],
+  ["怎样用 NetworkPolicy 限制哪些 Pod 可以互相通信？","administer-cluster/declare-network-policy.md"]
+]

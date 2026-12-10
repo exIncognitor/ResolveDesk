@@ -27,7 +27,9 @@ async def test_versioned_synthetic_intent_corpus_has_observed_predictions():
     from resolvedesk.eval_metrics import measure_intent
     model=client_with(response('{"fine_intents":["vpn_failure"],"confidence":0.99,"urgency":1}'),response('{"fine_intents":["vpn_failure"],"confidence":0.99,"urgency":1}'))
     recognizer=ITIntentRecognizer(model,None)
-    results=[await measure_intent(recognizer,{'id':str(i),'message':message,'expected_intent':expected}) for i,(message,expected) in enumerate([('你好','network_endpoint'),('再见','software_license')])]
+    # One fused positive and one deliberately wrong prediction exercise the
+    # evaluator. A standalone greeting now legitimately bypasses the model.
+    results=[await measure_intent(recognizer,{'id':str(i),'message':message,'expected_intent':expected}) for i,(message,expected) in enumerate([('远程接入时断时续','network_endpoint'),('再见','software_license')])]
     report = intent_report(results)
     assert report['accuracy']==.5 and report['macro_f1']==pytest.approx(1/3)
     assert report['channel_coverage']=={'llm':2,'embedding':0,'pattern':2}

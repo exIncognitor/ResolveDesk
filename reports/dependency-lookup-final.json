@@ -1,0 +1,314 @@
+{
+  "design": "Six synthetic dependency/owner pairs and six distractors. Same corpus, actor, hybrid top-5 and composer. Both policies require both gold sources, correct owner and two citations. Negative cases never allow partial answers.",
+  "positive": [
+    {
+      "question": "青栎门户依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-青栎门户",
+        "notes-0",
+        "owner-GW-LINNET",
+        "app-清泉排班",
+        "app-紫藤仓储"
+      ],
+      "single_has_both": true,
+      "single_grounded": true,
+      "steps": [
+        "dependency_lookup",
+        "answer"
+      ],
+      "searches": [],
+      "answer": "青栎门户依赖网关：GW-LINNET。 [C-2ed1046bef7de79e04a993ea]\n\nGW-LINNET 的维护团队：北区网络组。 [C-6e1cde6604be067d771a8da8]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-青栎门户",
+        "owner-GW-LINNET"
+      ]
+    },
+    {
+      "question": "桥西工时依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-桥西工时",
+        "notes-1",
+        "owner-GW-LINNET",
+        "app-清泉排班",
+        "app-紫藤仓储"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "answer"
+      ],
+      "searches": [
+        {
+          "terms": "GW-ASTER 维护团队 值班小组",
+          "documents": [
+            "owner-GW-ASTER",
+            "owner-GW-DIVER",
+            "owner-GW-ALDER",
+            "owner-GW-CEDAR",
+            "owner-GW-PIPIT"
+          ]
+        }
+      ],
+      "answer": "桥西工时依赖网关：GW-ASTER。 [C-b673bd0eecbda5f65cb7b914]\n\nGW-ASTER 的维护团队：远程接入组。 [C-0cb6f9069e9f2f9487f3525f]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-桥西工时",
+        "owner-GW-ASTER"
+      ]
+    },
+    {
+      "question": "琥珀档案依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-琥珀档案",
+        "notes-2",
+        "owner-GW-LINNET",
+        "app-紫藤仓储",
+        "owner-GW-ASTER"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "answer"
+      ],
+      "searches": [
+        {
+          "terms": "GW-CEDAR 维护团队 值班小组",
+          "documents": [
+            "owner-GW-CEDAR",
+            "owner-GW-DIVER",
+            "owner-GW-ASTER",
+            "owner-GW-ALDER",
+            "owner-GW-LINNET"
+          ]
+        }
+      ],
+      "answer": "琥珀档案依赖网关：GW-CEDAR。 [C-27aa0cbfb042620e91fa67ca]\n\nGW-CEDAR 的维护团队：园区运维组。 [C-a2e21a9c78926359985287ae]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-琥珀档案",
+        "owner-GW-CEDAR"
+      ]
+    },
+    {
+      "question": "清泉排班依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-清泉排班",
+        "notes-3",
+        "app-紫藤仓储",
+        "owner-GW-DIVER",
+        "app-云杉派车"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "answer"
+      ],
+      "searches": [
+        {
+          "terms": "GW-PIPIT 维护团队 值班小组",
+          "documents": [
+            "owner-GW-PIPIT",
+            "owner-GW-DIVER",
+            "owner-GW-ASTER",
+            "owner-GW-CEDAR",
+            "owner-GW-ALDER"
+          ]
+        }
+      ],
+      "answer": "清泉排班依赖网关：GW-PIPIT。 [C-6c59cc18ca291e138fdcd074]\n\nGW-PIPIT 的维护团队：基础服务组。 [C-d32009b11757f8a0c43d7c3f]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-清泉排班",
+        "owner-GW-PIPIT"
+      ]
+    },
+    {
+      "question": "紫藤仓储依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-紫藤仓储",
+        "notes-4",
+        "owner-GW-LINNET",
+        "app-琥珀档案",
+        "owner-GW-ASTER"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "answer"
+      ],
+      "searches": [
+        {
+          "terms": "GW-ALDER 维护团队 值班小组",
+          "documents": [
+            "owner-GW-ALDER",
+            "owner-GW-DIVER",
+            "owner-GW-ASTER",
+            "owner-GW-CEDAR",
+            "owner-GW-PIPIT"
+          ]
+        }
+      ],
+      "answer": "紫藤仓储依赖网关：GW-ALDER。 [C-4742a96f1e7b1a7ce22b6f1c]\n\nGW-ALDER 的维护团队：终端接入组。 [C-452be98e273b9dba51b919bf]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-紫藤仓储",
+        "owner-GW-ALDER"
+      ]
+    },
+    {
+      "question": "云杉派车依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-云杉派车",
+        "notes-5",
+        "owner-GW-LINNET",
+        "owner-GW-ASTER",
+        "app-清泉排班"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "answer"
+      ],
+      "searches": [
+        {
+          "terms": "GW-DIVER 维护团队 值班小组",
+          "documents": [
+            "owner-GW-DIVER",
+            "owner-GW-ASTER",
+            "owner-GW-CEDAR",
+            "owner-GW-ALDER",
+            "owner-GW-PIPIT"
+          ]
+        }
+      ],
+      "answer": "云杉派车依赖网关：GW-DIVER。 [C-12097faeb84c3b7f6347eb85]\n\nGW-DIVER 的维护团队：骨干值班组。 [C-f9efe84b8dfe5080194ea8b2]",
+      "status": "completed",
+      "grounded": true,
+      "sources": [
+        "app-云杉派车",
+        "owner-GW-DIVER"
+      ]
+    }
+  ],
+  "negative": {
+    "foreign_reader": {
+      "question": "青栎门户依赖的网关由哪个团队维护？",
+      "first_docs": [],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "missing_dependency"
+      ],
+      "searches": [],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "status": "awaiting_input",
+      "grounded": false,
+      "sources": []
+    },
+    "withdraw_during_join": {
+      "question": "青栎门户依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-青栎门户",
+        "notes-0",
+        "owner-GW-LINNET",
+        "app-清泉排班",
+        "app-紫藤仓储"
+      ],
+      "single_has_both": true,
+      "single_grounded": null,
+      "steps": [
+        "dependency_lookup",
+        "source_changed"
+      ],
+      "searches": [],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "status": "awaiting_input",
+      "grounded": false,
+      "sources": []
+    },
+    "withdraw_before": {
+      "question": "青栎门户依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-青栎门户",
+        "notes-0",
+        "app-清泉排班",
+        "owner-GW-CEDAR",
+        "owner-GW-ASTER"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "missing_or_conflicting_owner"
+      ],
+      "searches": [
+        {
+          "terms": "GW-LINNET 维护团队 值班小组",
+          "documents": [
+            "owner-GW-DIVER",
+            "owner-GW-ASTER",
+            "owner-GW-CEDAR",
+            "owner-GW-ALDER",
+            "owner-GW-PIPIT"
+          ]
+        }
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "status": "awaiting_input",
+      "grounded": false,
+      "sources": []
+    },
+    "private_and_foreign_owner": {
+      "question": "桥西工时依赖的网关由哪个团队维护？",
+      "first_docs": [
+        "app-桥西工时",
+        "notes-1",
+        "app-清泉排班",
+        "owner-GW-CEDAR",
+        "app-紫藤仓储"
+      ],
+      "single_has_both": false,
+      "single_grounded": false,
+      "steps": [
+        "dependency_lookup",
+        "search_by_dependency",
+        "missing_or_conflicting_owner"
+      ],
+      "searches": [
+        {
+          "terms": "GW-ASTER 维护团队 值班小组",
+          "documents": [
+            "owner-GW-DIVER",
+            "owner-GW-ALDER",
+            "owner-GW-CEDAR",
+            "owner-GW-PIPIT",
+            "app-清泉排班"
+          ]
+        }
+      ],
+      "answer": "当前授权资料无法核实适用于此环境的处理步骤。请提供客户端、系统版本和完整错误信息，或申请人工协助。",
+      "status": "awaiting_input",
+      "grounded": false,
+      "sources": []
+    }
+  },
+  "embedding": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78"
+}

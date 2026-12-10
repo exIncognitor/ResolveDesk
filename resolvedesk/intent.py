@@ -1,7 +1,8 @@
 """IT intent fusion used by the live router: Flash, local E5 and explicit rules.
 
 Scores are fusion evidence, not calibrated probabilities. Missing channels are
-reported and their weights renormalized. Rules do not overwrite fused routing.
+reported and their weights renormalized. Standalone read-only shortcuts and
+explicit incident/handoff policies report distinct decision methods.
 """
 from __future__ import annotations
 
@@ -151,6 +152,41 @@ class ITIntentRecognizer:
                 self.vector_error=type(exc).__name__;self.vector_retry_at=time.monotonic()+self.vector_cooldown_s;self.vector_success=False
                 return {"scores":{},"available":False,"error":self.vector_error}
 
+    @staticmethod
+    def shortcuts(message, history, context):
+        """Only complete standalone requests can bypass the semantic channels."""
+        text = message.strip().rstrip("。？！!?").strip()
+        # The runner includes the current user turn in history on a new run.
+        last = history[-1] if history else {}
+        prior = history[:-1] if last.get("role")=="user" and last.get("content")==message else history
+        if prior or context.get("entities") or context.get("domain") not in (None,"","general"):
+            return None
+        for label, expression in (
+            ("greeting", CATALOG["greeting"][2]),
+            ("ticket_status", r"(?:请|帮我|请帮我)?(?:查一下|查询|查看)(?:一下)?(?:我的|本人)?工单(?:进度|状态)"),
+            ("asset_lookup", r"(?:请|帮我|请帮我)?(?:查询|查看|核对)(?:我的|本人名下的?)资产(?:清单|列表)?"),
+            ("vpn_failure", r"VPN\s*(?:提示|报错?|错误(?:码)?)\s*[:：]?\s*(?:691|809|800)(?:\s*(?:连接失败|认证失败|持续出现))?(?:(?:但|，)(?:浏览器上网正常|公网正常))?(?:[，,]\s*(?:要先检查什么|先查什么|需要记录哪些信息|客户端版本和时间有用吗))?"),
+            ("dns_failure", r"(?:内网域名|DNS)解析(?:超时|失败)"),
+        ):
+            if re.fullmatch(expression,text,re.I):
+                return label
+        return None
+
+    @staticmethod
+    def incident(message):
+        # Require a positive incident report in a clause. Quoted, hypothetical
+        # and negative mentions stay with the context-aware classifier.
+        if re.search(r"如果|假如|假设|演练|举例|文档|手册|说过|提到|[“”「」\"']|已恢复|已经恢复", message):
+            return False
+        return any(not re.search(r"不是|并非|没有|并未|未出现|是否|会不会|只有一台",clause) and
+                   re.search(r"(?:同(?:一)?楼层[^，。]{0,8}都|整个办公区|多台(?:机器|电脑|设备)|多个部门|全楼|整层|全公司)[^，。]{0,20}(?:无法联网|不能联网|断网|无法上网|网络中断|连不上网)",clause)
+                   for clause in re.split(r"[，,。；;！？!?]",message))
+
+    def remember(self, key, result, expiry):
+        if len(self.cache)>=500:self.cache.pop(next(iter(self.cache)))
+        self.cache[key]=(expiry,result)
+        return result
+
     async def recognize(self,message,history=None,context=None,*,cache_scope=None):
         history,context=history or [],context or {}
         identity = model_identity(self.client)
@@ -159,6 +195,15 @@ class ITIntentRecognizer:
         if cached and cached[0]>time.monotonic():return cached[1]
         started=time.monotonic()
         pattern=self.patterns(message)
+        shortcut = self.shortcuts(message,history,context)
+        if shortcut and self.threshold <= .98:
+            domain = CATALOG[shortcut][0]
+            skipped = {"available":False,"scores":{},"weight":0,"skipped":"standalone_rule"}
+            channels = {"pattern":{"scores":{shortcut:.98},"available":True,"weight":1},
+                        "llm":dict(skipped),"embedding":dict(skipped)}
+            result = ITIntentResult(domain,shortcut,[domain],.98,UrgencyLevel(1),entities_from(message),channels,
+                "完整问句匹配单一只读意图",round((time.monotonic()-started)*1000,3),method="standalone_rule_v1")
+            return self.remember(key,result,time.monotonic()+60)
         elliptical="unknown" in pattern["scores"] and entities_from(message) and context.get("domain") in DOMAIN_FINE and context["domain"] not in {"general","escalation"} and not re.search(r"换个|新的|另一个|取消之前",message)
         if elliptical:
             pattern={"scores":{DOMAIN_FINE[context["domain"]]:.88},"available":True,"inherited_context":True}
@@ -180,13 +225,24 @@ class ITIntentRecognizer:
         result=ITIntentResult(domain,fine,domains,confidence,UrgencyLevel(urgency),entities_from(message),channels,
             llm.get("reason") or "依据可用识别来源融合",round((time.monotonic()-started)*1000,3),
             confidence<self.threshold or fine=="unknown",vector.get("source","unavailable"))
+        incident=self.incident(message)
+        if incident or self.requests_handoff(message):
+            urgency=4 if incident else urgency
+            result.domain,result.fine_intent,result.urgency="escalation","human_handoff",UrgencyLevel(urgency)
+            result.domains=list(dict.fromkeys(["escalation"]+result.domains)) if incident else ["escalation"]
+            result.needs_clarification=False
+            result.method="incident_escalation_v1" if incident else "explicit_handoff_v1"
+            result.confidence=scores["human_handoff"]  # semantic support for the final label, before policy
+            result.reasoning="已报告区域网络中断" if incident else "员工明确要求转人工"
         if urgency==4:
             result.domains=list(dict.fromkeys(["escalation"]+result.domains))
             result.needs_clarification=False
-        if len(self.cache)>=500:self.cache.pop(next(iter(self.cache)))
         # Briefly coalesce repeated failures; a recovered channel must get a vote.
         expires_at = time.monotonic() + (60 if llm["available"] else 3)
         if self.embedding is not None and not vector["available"]:
             expires_at = min(expires_at, self.vector_retry_at)
-        self.cache[key]=(expires_at,result)
-        return result
+        return self.remember(key,result,expires_at)
+
+    @staticmethod
+    def requests_handoff(message):
+        return bool(re.fullmatch(r"(?:麻烦|请|帮我|请帮我|我要)?(?:找|转|联系)人工(?:IT)?(?:同事|客服|支持)?[。！!\s]*",message.strip(),re.I))

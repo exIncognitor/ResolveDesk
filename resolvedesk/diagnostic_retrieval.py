@@ -177,7 +177,7 @@ def covers_error_code(query, item):
     return all(re.search(r"(?<![a-z0-9])"+re.escape(code)+r"(?![a-z0-9])",text) for code in codes)
 
 
-async def investigate(client, query, initial, search, *, allow_supplement=True, filter_scope=True, adaptive=True, read_context=None, plan_compound=True, plan_recalled=True):
+async def investigate(client, query, initial, search, *, allow_supplement=True, filter_scope=True, adaptive=True, read_context=None, plan_compound=True, plan_recalled=True, verify_sources=None):
     """The model proposes; the host controls tools, scope, evidence and stop conditions."""
     result = initial
     steps = []
@@ -194,6 +194,15 @@ async def investigate(client, query, initial, search, *, allow_supplement=True, 
         field = missing_environment(query, items) if adaptive and window is None else None
         if field:
             return "awaiting_input", QUESTION_PREFIX + QUESTIONS[field], [], steps + ["clarify"]
+        if attempt==0 and allow_supplement and verify_sources and not facets:
+            from resolvedesk.dependency_lookup import lookup_owner
+            def eligible(row):
+                meta=row["publication"]["metadata"]
+                return ("network_endpoint" in meta["domains"] and compatible(query," ".join(meta["applicability"]))
+                        and covers_error_code(query,row))
+            outcome=await lookup_owner(query,items,search,verify_sources,eligible,NO_EVIDENCE)
+            if outcome is not None:
+                return outcome
         supported = result.get("evidence_sufficient") and evidence_sufficient(query, items)
         can_search = allow_supplement and attempt == 0
         spans = [applicable_spans(query, item) for item in items]

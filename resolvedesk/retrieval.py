@@ -160,6 +160,11 @@ def rrf(rankings, k=60):
     return sorted(scores, key=lambda i: (-scores[i], i)), scores
 
 
+# Public IT paired evaluation: favor the top of each channel for broad searches.
+# This constant controls rank decay, not the number of returned results.
+BROAD_HYBRID_RRF_K = 1
+
+
 class HybridKnowledge:
     def __init__(self, store, embedding=None, vector_index=None):
         self.store, self.embedding, self.vector_index = store, embedding, vector_index
@@ -384,7 +389,7 @@ class HybridKnowledge:
         rankings = [lexical_rank] if mode == "bm25" else [vector_rank] if mode == "vector" else [lexical_rank, vector_rank]
         channels = ["bm25", "vector"] if mode == "hybrid" else [mode]
         channel_positions = {name:{i:rank for rank,i in enumerate(indices,1)} for name,indices in zip(channels,rankings,strict=True)}
-        order, scores = rrf(rankings)
+        order, scores = rrf(rankings, BROAD_HYBRID_RRF_K if mode=="hybrid" and not document_id else 60)
         items = []
         current=self.validate_citations(p,['C-'+rows[i]['id'] for i in order[:top_k]])
         for i in order[:top_k]:

@@ -605,7 +605,10 @@ class DeskAgent:
                     and (references(retrieval,latest) or not retrieval['items'] or routing.get('needs_clarification'))):
                 async def supplement(query):
                     return await self.services.search(p,query,8,optimize=False,role=state["role"])
-                status,answer,selected,steps=await investigate(self.client,latest,retrieval,supplement,read_context=lambda citation: asyncio.to_thread(self.knowledge.citation_context,p,citation))
+                async def verify_sources(items):
+                    current=await asyncio.to_thread(self.knowledge.validate_citations,p,[i["citation"] for i in items])
+                    return all(i["citation"] in current and all(i.get(k)==v for k,v in current[i["citation"]].items()) for i in items)
+                status,answer,selected,steps=await investigate(self.client,latest,retrieval,supplement,read_context=lambda citation: asyncio.to_thread(self.knowledge.citation_context,p,citation),verify_sources=verify_sources)
                 state["sources"]={item["citation"]:item for item in selected}
                 context["diagnostic_result"]={"status":status,"answer":answer,"steps":steps}
                 context["evidence"]=selected
@@ -623,7 +626,13 @@ class DeskAgent:
             return None
         if 'diagnostic_result' in context:
             decision=context['diagnostic_result']
-            await self._validate_sources(p,state["sources"])
+            from resolvedesk.working_set import SourceSnapshotChanged
+            try:
+                await self._validate_sources(p,state["sources"])
+            except SourceSnapshotChanged:
+                self.store.event(p,run_id,"diagnostic_retrieval",{"steps":["source_changed_before_delivery"],"citations":[]})
+                self.store.finish(p,run_id,"awaiting_input",NO_EVIDENCE,"source_changed")
+                return None
             self.store.event(p,run_id,"diagnostic_retrieval",{
                 "facet_bindings":[binding for source in state["sources"].values() for binding in source.get("facet_bindings",[])],
                 "steps":decision["steps"],"citations":list(state["sources"]),"source_ranges":{cid:item.get("diagnostic_spans",[item["diagnostic_span"]]) for cid,item in state["sources"].items() if "diagnostic_span" in item},

@@ -84,7 +84,7 @@ class ReliableRetrieval:
             if not isinstance(document_id,str) or not document_id.strip() or len(document_id)>100:
                 raise ValueError('Invalid knowledge document id')
             context['document_id']=document_id
-        context['rank_trace_version'] = 2
+        context['rank_trace_version'] = 3
         scope=['rag-v7-scoped-definitions',self.optimization_policy,context,query,top_k,mode,optimize]
         key=encode(scope)
         cached=None;layer=None

@@ -114,13 +114,17 @@ def referenced_citations(call, content):
     return citations
 
 
+class SourceSnapshotChanged(RuntimeError):
+    """Previously read knowledge is no longer the same authorized version."""
+
+
 async def validate_source_snapshot(knowledge, principal, sources):
     snapshot = dict(sources)
     current = await asyncio.to_thread(knowledge.validate_citations, principal, list(snapshot))
     if len(current) != len(snapshot) or any(
         snapshot[cid].get(key) != value for cid, item in current.items() for key, value in item.items()
     ):
-        raise RuntimeError("Knowledge authorization or version changed")
+        raise SourceSnapshotChanged("Knowledge authorization or version changed")
 
 
 def result_page(call, content, *, offset=0, find=None, max_bytes=PAGE_BYTES, metadata_only=False):
