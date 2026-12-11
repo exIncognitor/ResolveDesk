@@ -17,6 +17,7 @@ import time
 from core.intent_recognizer import IntentCategory,UrgencyLevel
 from core.model_client import model_identity
 from resolvedesk.store import encode
+from resolvedesk.repair_questions import RepairQuestion, classify as classify_repair_question
 
 
 # fine intent -> (business domain, templates, explicit rule expressions)
@@ -71,6 +72,7 @@ class ITIntentResult:
     needs_clarification:bool=False
     embedding_source:str="unavailable"
     method:str="it_three_way_fusion_v1"
+    repair_question:RepairQuestion | None=None
     @property
     def intent(self):return DOMAIN_CATEGORY[self.domain]
     @property
@@ -78,6 +80,8 @@ class ITIntentResult:
 
 
 class ITIntentRecognizer:
+    repair_query = staticmethod(classify_repair_question)
+
     def __init__(self,client,embedding=None,threshold=.5):
         self.client,self.embedding,self.threshold=client,embedding,threshold
         self.template_vectors=None
@@ -237,6 +241,20 @@ class ITIntentRecognizer:
         if urgency==4:
             result.domains=list(dict.fromkeys(["escalation"]+result.domains))
             result.needs_clarification=False
+        else:
+            question=self.repair_query(message,history,context)
+            if question and "escalation" not in result.domains and (
+                    len(result.domains)==1 or set(result.domains)<= {"device_service","general"}):
+                label="ticket_status" if question.mode=="progress" else "device_repair"
+                result.source_scores["pattern"]["repair_query"]={"mode":question.mode,"fused_label":fine,"fused_score":scores[fine]}
+                result.fine_intent=label
+                result.domain=CATALOG[label][0]
+                result.domains=[result.domain]
+                result.method="repair_"+question.mode
+                result.reasoning={"progress":"读取本人工单记录","meaning":"查阅维修流程的状态说明","clarify":"需要区分实际进度与状态含义"}[question.mode]
+                result.confidence=scores[label]
+                result.needs_clarification=question.mode=="clarify"
+                result.repair_question=question
         # Briefly coalesce repeated failures; a recovered channel must get a vote.
         expires_at = time.monotonic() + (60 if llm["available"] else 3)
         if self.embedding is not None and not vector["available"]:

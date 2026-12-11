@@ -53,6 +53,8 @@ async def main(path):
         if variant=="legacy":
             engine.shortcuts=lambda *args:None
             engine.incident=engine.requests_handoff=lambda *args:False
+        # Both policies in this December 10 experiment predate repair disambiguation.
+        engine.repair_query=lambda *args:None
         rows=[]
         for msg,(_,_,gold,group) in records.items():
             history=[{"role":"user","content":msg}]

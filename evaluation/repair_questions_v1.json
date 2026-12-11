@@ -1,0 +1,33 @@
+{
+  "description": "Human-authored contrast cases. A null mode leaves the existing route in control.",
+  "cases": [
+    ["设备维修完成进入resolved，等于已经closed了吗？","meaning"],
+    ["维修单上 resolved 和 closed 有什么区别？","meaning"],
+    ["谁能解释一下维修流程里的待验收是什么意思？","meaning"],
+    ["我的工单显示 resolved，就是已经关闭了吗？","meaning"],
+    ["报修状态 assigned 指什么？","meaning"],
+    ["维修流程有哪些状态？","meaning"],
+    ["帮我查一下我的维修单进度。","progress"],
+    ["我提交的报修单到哪一步了？","progress"],
+    ["维修单 RD-AABBCCDDEEFF 当前状态是什么？","progress"],
+    ["我的维修单已经 resolved 了吗？","progress"],
+    ["我的维修单修好了吗？","progress"],
+    ["我那张维修单算结束了吗？","clarify"],
+    ["我的维修单状态？","clarify"],
+    ["我这张报修单显示待验收。","clarify"],
+    ["我这张维修单算是完成了吗？","clarify"],
+    ["要查的是权限申请的进度。",null],
+    ["请帮我把这张维修单关闭。",null],
+    ["帮我提交设备报修申请。",null],
+    ["维修单到了待验收，电脑又冒烟了，请转人工。",null],
+    ["VPN 报 691",null],
+    ["请帮我验收维修单，再告诉我进度。",null],
+    ["软件许可证处于 closed 是什么意思？",null],
+    ["维修工单同时还需要申请仓库权限。",null],
+    ["查询我的工单状态",null],
+    ["把我的维修单改成已关闭",null],
+    ["将我的报修单验收，然后告诉我进度。",null],
+    ["我的维修单是什么状态？","progress"],
+    ["这张报修工单的状态含义是什么？","meaning"]
+  ]
+}

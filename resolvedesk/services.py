@@ -121,10 +121,15 @@ class DeskServices:
 
     async def route(self,p,run_id,message,history,context):
         previous=self.entities.get(p,run_id)
+        intent_context={"domain":previous["domain"],"entities":previous["entities"]}
+        if (context or {}).get("linked_repair"):
+            intent_context["linked_repair"]=True
         result=await self.roles._intent_recognizer.recognize(message,history[-4:],
-            context={"domain":previous["domain"],"entities":previous["entities"]},
+            context=intent_context,
             cache_scope=(p.tenant, p.user, p.role, getattr(self.client, "profile_revision", None)))
-        state=self.entities.merge(p,run_id,message,result.domain)
+        read_question=getattr(result,"repair_question",None)
+        state=(dict(previous,reset=False,cancelled=False) if read_question else
+               self.entities.merge(p,run_id,message,result.domain))
         mapping = {"account_access": AgentType.GENERAL, "network_endpoint": AgentType.TECHNICAL,
                    "software_license": AgentType.BILLING, "device_service": AgentType.TECHNICAL,
                    "escalation": AgentType.ESCALATION, "general": AgentType.GENERAL}
@@ -136,7 +141,7 @@ class DeskServices:
         degraded = [r.value for r in roles if penalties.get(r.value)]
         probe,ticket=False,None
         if result.urgency.name=="CRITICAL":primary=AgentType.ESCALATION
-        elif not result.needs_clarification:
+        elif not result.needs_clarification and not read_question:
             unhealthy=penalties.get(primary.value,0)>=self.monitor.policy['fallback_penalty']
             try:
                 admitted,probe,ticket=await asyncio.to_thread(self.role_recovery.admit,p.tenant,primary.value,
@@ -155,6 +160,7 @@ class DeskServices:
             "needs_clarification":result.needs_clarification,"recovery_probe":probe,"recovery_ticket":ticket,"entities":state["entities"],"entity_state":state,
             'routing_scores':scores,'monitor_penalties':penalties,
             'monitor_available':measured.get('monitor_available',True),
+            **({"repair_read":{"mode":read_question.mode,"text":read_question.text}} if read_question else {}),
             "reason":result.reasoning+("；异常节点降权："+",".join(degraded) if degraded else ""),"mission":profile.mission,"workflow":list(profile.workflow)}
 
     async def consult(self,p,run_id,message,history,context,routing,cached=None,on_result=None):

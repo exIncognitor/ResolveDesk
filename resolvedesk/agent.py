@@ -518,6 +518,7 @@ class DeskAgent:
                     self.store.finish(p,run_id,"completed",f"工单 {run['ticket_id']} 当前状态为 {label}。可在业务工单面板查看处理记录。")
                     return None
             if "routing" not in context:
+                context["linked_repair"]=bool(run.get("ticket_id") and draft.get("workflow")=="device_repair")
                 routing=await self.services.route(p,run_id,latest,history,context)
                 context["routing"]=routing
                 state["entities"]=routing.get("entities",{})
@@ -528,6 +529,15 @@ class DeskAgent:
                 self.store.event(p,run_id,"routing",redact(routing))
                 self.store.checkpoint(p,run_id,state)
             routing=context["routing"]
+            if routing.get("repair_read"):
+                from resolvedesk.repair_questions import RepairQuestion, answer
+                question=RepairQuestion(**routing["repair_read"])
+                linked=run.get("ticket_id") if context.get("linked_repair") else None
+                status,reply,details=await answer(question,p,self.business,self.knowledge,linked)
+                action="answer" if status=="completed" else "clarify"
+                self.store.event(p,run_id,"turn_action",{"action":action,"source":routing["intent_method"],**details})
+                self.store.finish(p,run_id,status,reply)
+                return None
             from resolvedesk.task_contract import facts,update,missing_slots
             task=routing.get('entity_state',{}).get('task')
             if task is None:

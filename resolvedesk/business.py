@@ -284,6 +284,19 @@ class BusinessService:
                     actions = [action for action in actions if action not in {"start", "resolve"}]
         return actions
 
+    def repair_progress(self, p, ticket_id=None, *, personal=True):
+        """Read minimal status using case ACLs. An unnumbered lookup is always personal."""
+        sql="SELECT ticket_id,status FROM service_cases WHERE tenant=? AND kind='device_repair'"
+        args=[p.tenant]
+        if personal or not ticket_id or p.role!="support":
+            sql+=" AND owner=?"
+            args.append(p.user)
+        if ticket_id:
+            sql+=" AND ticket_id=?"
+            args.append(ticket_id)
+        with self.store.db() as db:
+            return [dict(row) for row in db.execute(sql+" ORDER BY updated DESC,ticket_id LIMIT 5",args)]
+
     def get(self, p, ticket_id):
         from resolvedesk.licenses import expire_case
         with self.store.db(True) as db: return self._public(db, p, expire_case(db,self._get(db, p, ticket_id)))
